@@ -1,8 +1,9 @@
 Designator,Mid X,Mid Y,Layer,Rotation
 R1,142.00mm,-91.20mm,Top,270
 R2,148.00mm,-91.20mm,Top,270
-R3,136.00mm,-91.20mm,Top,270
+R3,133.00mm,-92.20mm,Top,270
 R4,117.00mm,-96.00mm,Top,0
+R5,137.90mm,-91.20mm,Top,270
 R7,103.40mm,-91.20mm,Top,270
 R8,107.00mm,-91.20mm,Top,270
 R9,110.60mm,-91.20mm,Top,270

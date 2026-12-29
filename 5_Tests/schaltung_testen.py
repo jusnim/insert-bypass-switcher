@@ -7,18 +7,19 @@ P={}
 for f in pcbnew.LoadBoard(sys.argv[1]).GetFootprints():
     for q in f.Pads():
         if q.GetNumber(): P.setdefault(f.GetReference(),{})[q.GetNumber()]=q.GetNetname()
-VAL={'R1':3300,'R2':3300,'R3':15,'R4':100,'R7':4700,'R8':4700,'R9':220,'R10':22e3,'R11':22e3,'R12':22e3,'R13':22e3,'R14':10,'R15':10,'R16':10,'R17':10}
-CAP={'C1':10e-9,'C2':22e-6,'C3':22e-6,'C4':22e-6,'C5':22e-6}; ESR=1.2
-TOL={**{r:.01 for r in VAL},'R3':.05,**{c:.2 for c in CAP},'C1':.1}
+VAL={'R1':3300,'R2':3300,'R3':220,'R4':100,'R5':1000,'R7':4700,'R8':4700,'R9':220,'R10':22e3,'R11':22e3,'R12':22e3,'R13':22e3,'R14':10,'R15':10,'R16':10,'R17':10}
+CAP={'C1':10e-9,'C2':22e-6,'C3':22e-6,'C4':22e-6,'C5':22e-6}; ESR=1.2; POT=10000
+TOL={**{r:.01 for r in VAL},'RVa':.2,'RVb':.2,**{c:.2 for c in CAP},'C1':.1}
 # Hebelstellung -> geschlossene Kontakte (Hebel zeigt vom geschlossenen Kontakt weg)
 A=(('1','2'),('4','5')); B=(('2','3'),('5','6'))
-SW={'SW5':{'MIC':A,'LINE':B},'SW4':{'0':A,'-20':B},'SW3':{'ON':A,'OFF':B},'SW1':{'INPUT':A,'RETURN':B}}
+SW={'SW5':{'0 dB':A,'-34 dB':B},'SW4':{'0':A,'-20':B},'SW3':{'ON':A,'OFF':B},'SW1':{'INPUT':A,'RETURN':B}}
 STATES=[dict(zip(SW,s)) for s in itertools.product(*SW.values())]
 def parts(st,fine=1.,v=None,skip=()):
     v={**VAL,**CAP,**(v or {})}; o=[]
     for r in VAL: o.append((r,'R',P[r]['1'],P[r]['2'],v[r]))
     for c in CAP: o.append((c,'C',P[c]['1'],P[c]['2'],v[c]))
-    x=max(1000*fine,.5); o+=[('RVa','R',P['RV1']['1'],P['RV1']['2'],x),('RVb','R',P['RV1']['2'],P['RV1']['3'],max(1000-x,.5))]
+    for i,k in enumerate(('123','456')):   # Doppelpoti 2 x 10 kOhm linear: Ende links, Schleifer, Ende rechts
+        w=v.get('RV'+'ab'[i],POT); p=P['RV1']; o+=[(f'RV{i}u','R',p[k[0]],p[k[1]],max(w*fine,1)),(f'RV{i}o','R',p[k[1]],p[k[2]],max(w*(1-fine),1))]
     for s,k in st.items():
         for i,(a,b) in enumerate(SW[s][k]): o.append((s+'ab'[i],'R',P[s][a],P[s][b],.02))
     return [z for z in o if z[0] not in skip]
@@ -52,16 +53,19 @@ say('## Pegel bei 1 kHz in allen Schalterstellungen\n\n| INPUT | COARSE | SEND |
 fmt=lambda x:'kein Ton' if x<-100 else f'{x:.1f} dB'.replace('.',',').replace('-','−')
 G={}
 for s in STATES:
-    a,b=gain(s,'INPUT','OUTPUT'),gain(s,'INPUT','SEND'); c=[gain(s,'RETURN','OUTPUT',fine=x) for x in (1,.15,0)]
-    G[tuple(s.values())]=(a,b,c); say(f"| {s['SW5']} | {s['SW4']} dB | {s['SW3']} | {s['SW1']} | {fmt(a)} | {fmt(b)} | {' / '.join(map(fmt,c)) if c[0]>-100 else 'kein Ton'} |".replace('| -','| −'))
+    a,b=gain(s,'INPUT','OUTPUT'),gain(s,'INPUT','SEND'); c=[gain(s,'RETURN','OUTPUT',fine=x) for x in (1,.5,0)]
+    G[tuple(s.values())]=(a,b,c); say(f"| {s['SW5'].replace('-','−')} | {s['SW4']} dB | {s['SW3']} | {s['SW1']} | {fmt(a)} | {fmt(b)} | {' / '.join(map(fmt,c)) if c[0]>-100 else 'kein Ton'} |".replace('| -','| −'))
 say('\n## Prüfungen\n\n| Prüfung | Ergebnis | |\n|---|---|---|')
 g=lambda *k:G[k]
 check('Bypass nur mit passender Quelle',all((v[0]>-100)==(k[3]=='INPUT') and (v[2][0]>-100)==(k[3]=='RETURN') for k,v in G.items()),'in allen 16 Stellungen kommt am OUTPUT genau die gewählte Quelle an')
 check('SEND abschaltbar',all((v[1]>-100)==(k[2]=='ON') for k,v in G.items()),'SEND führt nur bei ON Ton')
-x=g('MIC','0','OFF','INPUT')[0]; check('Verlust INPUT MIC',x>-1,fmt(x))
-x=g('MIC','0','OFF','INPUT')[0]-g('MIC','0','ON','INPUT')[0]; check('Zusatzverlust durch SEND ON',.2<x<1.3,fmt(x)+' (PDF: 0,4 bis 1,3 dB)')
-for k in ('ON','OFF'): x=g('LINE','0',k,'INPUT')[0]; check(f'LINE-Dämpfung, SEND {k}',-36.5<x<-32.5,fmt(x))
-c=g('MIC','-20','ON','RETURN')[2]; check('COARSE −20 dB mit FINE',-21<c[0]<-19 and -55<c[2]<-51,f'{fmt(c[0])} bis {fmt(c[2])}')
+x=g('0 dB','0','OFF','INPUT')[0]; check('Verlust INPUT 0 dB',x>-1,fmt(x))
+x=g('0 dB','0','OFF','INPUT')[0]-g('0 dB','0','ON','INPUT')[0]; check('Zusatzverlust durch SEND ON',.2<x<1.3,fmt(x)+' (PDF: 0,4 bis 1,3 dB)')
+for k in ('ON','OFF'): x=g('-34 dB','0',k,'INPUT')[0]; check(f'INPUT −34 dB, SEND {k}',-36.5<x<-32.5,fmt(x))
+for k,o,u in (('0',-1,-41.5),('-20',-21.7,-60)):
+    c=g('0 dB',k,'ON','RETURN')[2]; check(f'FINE bei COARSE {k} dB'.replace('-','−'),o<c[0]<o+2 and u<c[2]<u+3,f'{fmt(c[0])} bis {fmt(c[2])}')
+L_=[gain(dict(zip(SW,('0 dB','0','ON','RETURN'))),'RETURN','OUTPUT',fine=x/100) for x in range(101)]
+check('FINE stufenlos, keine Lücke',all(a<b for a,b in zip(L_,L_[1:])) and max(b-a for a,b in zip(L_[10:],L_[11:]))<1,f'steigt überall; ab 10 % Drehung höchstens {max(b-a for a,b in zip(L_[10:],L_[11:])):.1f} dB je 1 % Drehweg'.replace('.',','))
 w=0
 for s in STATES:
     for fr in ('INPUT','RETURN'):
@@ -73,23 +77,23 @@ pol=all(np.real(solve(parts(s),dev(fr,1.),1000,IN('OUTPUT')+IN('SEND')+[(f'x{k}'
 check('Phase',pol,'Pin 2 bleibt Pin 2, nichts wird verpolt')
 # Brummen: Stoerspannung zwischen LOOP_GND und GND
 rng=np.random.default_rng(1)
-def hum(s,vals):
-    V=solve(parts(s,1.,vals),dev('INPUT',0)+dev('RETURN',0)+[('LOOP_GND','GND',.001,.1)],50,IN('OUTPUT')+IN('SEND')); return abs(V(J['OUTPUT']['2'])-V(J['OUTPUT']['3']))*1e6
+def hum(s,vals,fine=1.):
+    V=solve(parts(s,fine,vals),dev('INPUT',0)+dev('RETURN',0)+[('LOOP_GND','GND',.001,.1)],50,IN('OUTPUT')+IN('SEND')); return abs(V(J['OUTPUT']['2'])-V(J['OUTPUT']['3']))*1e6
 for c in ('0','-20'):
-    s={'SW5':'MIC','SW4':c,'SW3':'ON','SW1':'RETURN'}; h=[hum(s,{k:({**VAL,**CAP}[k])*(1+rng.uniform(-t,t)) for k,t in TOL.items()}) for _ in range(400)]
-    check(f'Brummen auf RETURN, COARSE {c} dB'.replace('-','−'),np.percentile(h,95)<60,f'1 mV Störung zwischen den Massen → 95 % unter {np.percentile(h,95):.0f} µV (gestreute Toleranzen)')
-s=dict(zip(SW,('MIC','0','OFF','INPUT'))); h=max(hum(s,{k:({**VAL,**CAP}[k])*(1+rng.uniform(-t,t)) for k,t in TOL.items()}) for _ in range(100)); check('Brummen im Bypass, SEND OFF',h<5,f'höchstens {h:.2f} µV'.replace('.',','))
+    s={'SW5':'0 dB','SW4':c,'SW3':'ON','SW1':'RETURN'}; h=[hum(s,{k:({**VAL,**CAP,'RVa':POT,'RVb':POT}[k])*(1+rng.uniform(-t,t)) for k,t in TOL.items()},x) for _ in range(150) for x in (0,.25,.5,.75,1)]
+    check(f'Brummen auf RETURN, COARSE {c} dB, FINE in fünf Stellungen'.replace('-','−'),np.percentile(h,95)<60,f'1 mV Störung zwischen den Massen → 95 % unter {np.percentile(h,95):.0f} µV (gestreute Toleranzen)')
+s=dict(zip(SW,('0 dB','0','OFF','INPUT'))); h=max(hum(s,{k:({**VAL,**CAP,'RVa':POT,'RVb':POT}[k])*(1+rng.uniform(-t,t)) for k,t in TOL.items()}) for _ in range(100)); check('Brummen im Bypass, SEND OFF',h<5,f'höchstens {h:.2f} µV'.replace('.',','))
 # Gleichstromwiderstaende fuer das Multimeter
 def ohm(s,a,b,fine=1.):
     pt=[z for z in parts(s,fine) if z[1]=='R']; V=solve(pt,[(a,b,1.,1.)],1e-6); d=np.real(V(a)-V(b)); return d/(1-d)
 say('\n## Sollwerte für das Multimeter (Box ohne Kabel)\n\nEin Multimeter zeigt an D1 bis D8 bei kleiner Messspannung nichts an, deshalb sind die Dioden nicht enthalten.\n\n| Messung | Schalter | Soll |\n|---|---|---|')
 S=lambda *k:dict(zip(SW,k)); i,rt,o_,sd=J['INPUT'],J['RETURN'],J['OUTPUT'],J['SEND']
-for n,s,a,b,f in (('LOOP_GND gegen GND','beliebig',sd['1'],i['1'],1),('INPUT Pin 2 gegen Pin 3','LINE, SEND ON, SOURCE INPUT',i['2'],i['3'],1),('INPUT Pin 2 gegen Pin 1','MIC, SEND ON, SOURCE INPUT',i['2'],i['1'],1),('INPUT Pin 2 gegen Pin 1','MIC, SEND ON, SOURCE RETURN',i['2'],i['1'],1),('RETURN Pin 2 gegen Pin 3','COARSE −20, FINE rechts, SOURCE RETURN',rt['2'],rt['3'],1),('RETURN Pin 2 gegen Pin 3','COARSE −20, FINE links, SOURCE RETURN',rt['2'],rt['3'],0)):
-    k=S('LINE' if 'LINE' in s else 'MIC','-20' if '20' in s else '0','ON','RETURN' if 'SOURCE RETURN' in s else 'INPUT'); r=ohm(k,a,b,f); say(f'| {n} | {s} | '+(f'{r/1000:.1f} kΩ'.replace('.',',') if r>999 else f'{r:.0f} Ω')+' |')
+for n,s,a,b,f in (('LOOP_GND gegen GND','beliebig',sd['1'],i['1'],1),('INPUT Pin 2 gegen Pin 3','INPUT −34 dB, SEND ON, SOURCE INPUT',i['2'],i['3'],1),('INPUT Pin 2 gegen Pin 1','INPUT 0 dB, SEND ON, SOURCE INPUT',i['2'],i['1'],1),('INPUT Pin 2 gegen Pin 1','INPUT 0 dB, SEND ON, SOURCE RETURN',i['2'],i['1'],1),('RETURN Pin 2 gegen Pin 3','COARSE −20, FINE rechts, SOURCE RETURN',rt['2'],rt['3'],1),('RETURN Pin 2 gegen Pin 3','COARSE −20, FINE links, SOURCE RETURN',rt['2'],rt['3'],0)):
+    k=S('-34 dB' if '−34 dB' in s else '0 dB','-20' if '20' in s else '0','ON','RETURN' if 'SOURCE RETURN' in s else 'INPUT'); r=ohm(k,a,b,f); say(f'| {n} | {s} | '+(f'{r/1000:.1f} kΩ'.replace('.',',') if r>999 else f'{r:.0f} Ω')+' |')
 say('| SEND und OUTPUT, Pin 2 oder 3 gegen Pin 1 | beliebig | kein fester Wert, Elkos laden sich auf |')
 # Einzelfehler
-say('\n## Ein Bauteil fällt aus\n\nVerglichen wird der Bypass (MIC, SEND ON, SOURCE INPUT) und der Weg über den PC (COARSE −20 dB, FINE rechts). Aufgeführt sind nur Fehler, die mehr als 1 dB ändern.\n\n| Bauteil | Fehler | Bypass | RETURN |\n|---|---|---|---|')
-s1,s2=S('MIC','0','ON','INPUT'),S('MIC','-20','ON','RETURN'); b1,b2=gain(s1,'INPUT','OUTPUT'),gain(s2,'RETURN','OUTPUT'); TV={d:(P[d]['1'],P[d]['2']) for d in ('D5','D6','D7','D8')}
+say('\n## Ein Bauteil fällt aus\n\nVerglichen wird der Bypass (INPUT 0 dB, SEND ON, SOURCE INPUT) und der Weg über den PC (COARSE −20 dB, FINE rechts). Aufgeführt sind nur Fehler, die mehr als 1 dB ändern.\n\n| Bauteil | Fehler | Bypass | RETURN |\n|---|---|---|---|')
+s1,s2=S('0 dB','0','ON','INPUT'),S('0 dB','-20','ON','RETURN'); b1,b2=gain(s1,'INPUT','OUTPUT'),gain(s2,'RETURN','OUTPUT'); TV={d:(P[d]['1'],P[d]['2']) for d in ('D5','D6','D7','D8')}
 def fault(ref,kind):
     r=[]
     for s,fr in ((s1,'INPUT'),(s2,'RETURN')):

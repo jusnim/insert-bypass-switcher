@@ -2,7 +2,7 @@
 
 Passive Box, die ein Mikrofon zwischen Original (INPUT) und bearbeitetem Signal (RETURN) umschaltet und das Original gleichzeitig an den PC weitergibt. Sie braucht keinen Strom. Pro Mikrofon wird eine Box gebaut.
 
-> **Stand V20 (29.12.2026):** am Rechner geprüft, aber noch nicht gebaut und nicht gemessen. **Nicht mit den Dateien von V18 bestellen:** Dort waren C2 bis C5 in der Bestückungsdatei um 180° verdreht. Die PDF beschreibt noch V16. V20 rückt INPUT und RETURN LEVEL auseinander, die Schaltung ist gleich. Bei Schaltplan, Bauteilen, Bohrungen und Einbau gilt diese README.
+> **Stand V21 (29.12.2026):** am Rechner geprüft, aber noch nicht gebaut und nicht gemessen. **Nicht mit den Dateien von V18 bestellen:** Dort waren C2 bis C5 in der Bestückungsdatei um 180° verdreht. Die PDF beschreibt noch V16. **V21 ersetzt V20:** FINE wirkt jetzt in beiden Stellungen von COARSE und geht stufenlos von 0 dB bis −40 dB. Dafür gibt es ein Doppelpoti, eine neue Platine und ein 2 mm tieferes Gehäuse. Bei Schaltplan, Bauteilen, Bohrungen und Einbau gilt diese README.
 
 <p>
   <img src="2_Bilder/front.png" alt="Frontplatte mit Schaltern, Regler und farbigem Signalweg" width="380">
@@ -23,18 +23,18 @@ flowchart LR
 
 | Element | Stellungen | Aufgabe |
 |---|---|---|
-| INPUT (SW5) | 0 dB / MIC, −34 dB / LINE | passt den Eingang an Mikrofon oder Line-Gerät an |
+| INPUT (SW5) | 0 dB, −34 dB LINE → MIC | **0 dB:** Signal geht unverändert durch, für Mikrofon → Mikrofoneingang und Line → Line-Eingang. **−34 dB:** nur wenn ein Line-Gerät an INPUT hängt, OUTPUT oder SEND aber an einem Mikrofoneingang |
 | Umschalter (SW1) | DRY, WET | wählt, was am OUTPUT ankommt: DRY ist das Original von INPUT, WET das bearbeitete Signal von RETURN. Auf Platine und Schaltplan heißt er OUTPUT SOURCE mit INPUT und RETURN |
 | SEND (SW3) | ON, OFF | gibt das Original an das Interface oder legt SEND auf Masse |
-| RETURN LEVEL COARSE (SW4) | 0 dB, −20 dB | Pegel von RETURN grob |
-| RETURN LEVEL FINE (RV1) | stufenlos | Pegel von RETURN fein, zusammen mit COARSE −20 dB etwa −20 bis −53 dB; bei COARSE 0 dB ohne Wirkung |
+| RETURN LEVEL COARSE (SW4) | 0 dB, −20 dB | senkt RETURN zusätzlich um etwa 20 dB |
+| RETURN LEVEL FINE (RV1) | stufenlos | Pegel von RETURN fein, von 0 dB (rechts) bis −40 dB (links), immer zusätzlich zu COARSE |
 
 In Stellung WET mit SEND OFF kommt kein Ton, weil das Interface dann kein Signal erhält.
 
 ## Wichtig
 
 - **Keine Phantomspeisung (48 V)** an Mischpult und Interface einschalten. Kondensatormikrofone gehen nicht.
-- **Keine Lautsprecherausgänge** von Verstärkern anschließen. In Stellung MIC können ab etwa 17 V Spitze die Schutzdioden durchbrennen und heiß werden, und die Spannung erreicht Interface und Mischpult.
+- **Keine Lautsprecherausgänge** von Verstärkern anschließen. In Stellung 0 dB können ab etwa 17 V Spitze die Schutzdioden durchbrennen und heiß werden, und die Spannung erreicht Interface und Mischpult.
 - An SEND und OUTPUT nur Stereo-Klinkenkabel (TRS) verwenden.
 - Pin 1 von SEND und RETURN darf ein Metallgehäuse nicht berühren, sonst ist der Ground Loop Breaker überbrückt. Deshalb an diesen Buchsen den Gehäusekontakt (G) nicht mit Pin 1 verbinden und Kabel verwenden, deren Steckergehäuse nicht mit Pin 1 verbunden ist.
 - Der Schutzleiter am Netzstecker bleibt immer angeschlossen.
@@ -59,7 +59,7 @@ D5 bis D8 und R14 bis R17 schützen angeschlossene Geräte, falls doch einmal 48
 
 ![Platine, Vorder- und Rückseite](2_Bilder/platine.png)
 
-Die Platine ist 54 × 64 mm groß, das [Gehäuse](2_Bilder/gehaeuse.png) 60 × 70 × 66 mm.
+Die Platine ist 54 × 64 mm groß, das [Gehäuse](2_Bilder/gehaeuse.png) 60 × 70 × 68 mm.
 
 ![3D-Modell, auseinandergezogen](2_Bilder/box_explosion.png)
 
@@ -67,8 +67,8 @@ Die Platine ist 54 × 64 mm groß, das [Gehäuse](2_Bilder/gehaeuse.png) 60 × 7
 
 ### 1. Platine bei JLCPCB bestellen
 
-1. `gerber_v20.zip` hochladen, nicht entpacken.
-2. Bestückung wählen, dann `stueckliste_bom_v20.csv` und `bestueckung_cpl_v20.csv` hochladen.
+1. `gerber_v21.zip` hochladen, nicht entpacken.
+2. Bestückung wählen, dann `stueckliste_bom_v21.csv` und `bestueckung_cpl_v21.csv` hochladen.
 3. In der Vorschau prüfen: Strich von D1 bis D4 und Plus von C2 bis C5 müssen zur Markierung auf der Platine passen.
 4. Zuerst die kleinste Menge bestellen.
 
@@ -77,7 +77,8 @@ Die Platine ist 54 × 64 mm groß, das [Gehäuse](2_Bilder/gehaeuse.png) 60 × 7
 | Anzahl | Teil | Typ |
 |---|---|---|
 | 4 | Schalter | Multicomp Pro 2MD1T2B2M2RE (Farnell 9472991) |
-| 1 | Poti 1 kΩ, logarithmisch | Alpha RV09AF-40-20K-A1K (Tayda A-1879) |
+| 1 | Doppelpoti 2 × 10 kΩ linear, **ohne Mittelraste** | Alpha RD902F-40-15F-B10K: 9 mm, stehend, Achse 6 mm abgeflacht, 15 mm lang |
+| 1 | Knopf für FINE | für 6-mm-Achse mit Madenschraube, höchstens 12 mm Durchmesser |
 | 2 | Kombibuchse für INPUT und RETURN | Neutrik NCJ6FI-S |
 | 2 | XLR-Buchse für SEND und OUTPUT | Neutrik NC3MD-L-1 |
 | 1 | Klinkenbuchse für OUTPUT | Neutrik NMJ6HCD2 |
@@ -89,11 +90,13 @@ Zum Anpassen zuerst `6_Gehaeuse/gehaeuse.stl` und `deckel.stl` in Kunststoff dru
 
 1. **Zuerst die Platine** von hinten einsetzen und anschrauben. Sind die Kombibuchsen drin, passt sie nicht mehr hindurch.
 2. Danach die Buchsen einsetzen und verdrahten. Die Kabel vorher an der Platine anlöten.
-3. Die Stifte der Klinkenbuchsen zeigen zur Front. Die Mitte der Klinkenbuchsen liegt 55,5 mm hinter der Front.
+3. Die Stifte der Klinkenbuchsen zeigen zur Front. Die Mitte der Klinkenbuchsen liegt 57,5 mm hinter der Front.
 
-- Abstandshalter: **9 mm lang, rund, höchstens 5 mm Durchmesser**, sonst stößt der bei H4 an C2.
+- Abstandshalter: **11 mm lang, rund, höchstens 5 mm Durchmesser**, sonst stößt der bei H4 an C2.
 - Am Schraubloch oben links (H1, blanker Ring, hinten mit CHASSIS beschriftet) einen **Abstandshalter aus Metall** verwenden. Er verbindet GND mit dem Metallgehäuse. Die Kontaktstelle am Gehäuse muss blank sein.
 - An den drei anderen Löchern **Abstandshalter und Schrauben aus Kunststoff** verwenden oder isolieren.
+- Poti FINE: ganz auf die Platine drücken und erst dann löten. Hat es vorne eine kleine Nase neben dem Gewinde, diese abbrechen. Es wird nicht mit der Front verschraubt.
+- Knopf FINE: Achse bis zum linken Anschlag drehen, den Strich des Knopfs auf die Markierung bei „−40 dB“ stellen und festschrauben. Rechts muss er dann auf der Markierung bei „0 dB“ stehen.
 - Kabel an der Platine gegen Zug sichern.
 
 ### 4. Vor dem ersten Anschließen messen
@@ -104,11 +107,11 @@ Mit dem Multimeter, ohne angeschlossene Geräte. Vor dem Einlöten an einem Scha
 |---|---|---|
 | Pin 1 RETURN gegen Pin 1 INPUT | beliebig | 100 Ω |
 | Pin 1 SEND gegen Metallgehäuse | beliebig | 100 Ω, nicht 0 Ω |
-| INPUT Pin 2 gegen Pin 1 | MIC, DRY | 7,2 kΩ |
-| INPUT Pin 2 gegen Pin 1 | MIC, WET | 13,0 kΩ |
-| INPUT Pin 2 gegen Pin 3 | LINE | 9,6 kΩ |
-| RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, FINE rechts | 7,6 kΩ |
-| RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, FINE links | 6,6 kΩ |
+| INPUT Pin 2 gegen Pin 1 | INPUT 0 dB, DRY | 7,2 kΩ |
+| INPUT Pin 2 gegen Pin 1 | INPUT 0 dB, WET | 13,0 kΩ |
+| INPUT Pin 2 gegen Pin 3 | INPUT −34 dB | 9,6 kΩ |
+| RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, FINE rechts | 7,5 kΩ |
+| RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, FINE links | 7,6 kΩ |
 
 ## Platine neu erzeugen
 
@@ -119,12 +122,12 @@ mkdir -p build && cd build
 python3 ../4_Quelldateien/platine_erzeugen.py
 ```
 
-Es schreibt die KiCad-Platine, `bestueckung_cpl_v20.csv` und den Prüfbericht `drc.rpt` in den aktuellen Ordner. Nach Änderungen an Bauteilen sucht `--suche` neue Leiterbahnen, das dauert mehrere Minuten. `platine_bild.py <platine> <bild.png>` erzeugt das Bild der Platine, `schaltplan_bild.py <bild.svg>` den Schaltplan. Gerber-Dateien müssen danach aus KiCad exportiert werden.
+Es schreibt die KiCad-Platine, `bestueckung_cpl_v21.csv` und den Prüfbericht `drc.rpt` in den aktuellen Ordner. Nach Änderungen an Bauteilen sucht `--suche` neue Leiterbahnen, das dauert mehrere Minuten. `platine_bild.py <platine> <bild.png>` erzeugt das Bild der Platine, `schaltplan_bild.py <bild.svg>` den Schaltplan. Gerber-Dateien müssen danach aus KiCad exportiert werden.
 
 ## Am Rechner prüfen
 
 ```bash
-P=4_Quelldateien/insert_bypass_switcher_v20.kicad_pcb
+P=4_Quelldateien/insert_bypass_switcher_v21.kicad_pcb
 mkdir -p build
 python3 5_Tests/schaltung_testen.py $P build/bericht.md
 python3 5_Tests/bestelldaten_testen.py $P 1_JLCPCB_Bestellung
@@ -151,4 +154,5 @@ Die Herstellermodelle gehören Neutrik und liegen deshalb nicht im Repository.
 - [ ] Klinkenbuchse mit Kunststoffring für SEND aussuchen
 - [ ] Einen Kanal bauen und messen
 - [ ] Testgehäuse in 3D drucken und alle Teile probeweise einsetzen
+- [ ] Beim Kauf des Doppelpotis bestätigen lassen, dass es keine Mittelraste hat
 - [ ] Einen Schalter mit dem Multimeter prüfen

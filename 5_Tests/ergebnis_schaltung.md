@@ -6,22 +6,22 @@ Alle Werte sind aus der Platinendatei berechnet, nicht gemessen. Annahmen: Quell
 
 | INPUT | COARSE | SEND | SOURCE | INPUT → OUTPUT | INPUT → SEND | RETURN → OUTPUT (FINE rechts / Mitte / links) |
 |---|---|---|---|---|---|---|
-| MIC | 0 dB | ON | INPUT | −1,1 dB | −1,1 dB | kein Ton |
-| MIC | 0 dB | ON | RETURN | kein Ton | −0,6 dB | −0,7 dB / −0,7 dB / −0,7 dB |
-| MIC | 0 dB | OFF | INPUT | −0,7 dB | kein Ton | kein Ton |
-| MIC | 0 dB | OFF | RETURN | kein Ton | kein Ton | −0,7 dB / −0,7 dB / −0,7 dB |
-| MIC | −20 dB | ON | INPUT | −1,1 dB | −1,1 dB | kein Ton |
-| MIC | −20 dB | ON | RETURN | kein Ton | −0,6 dB | −20,1 dB / −33,0 dB / −52,9 dB |
-| MIC | −20 dB | OFF | INPUT | −0,7 dB | kein Ton | kein Ton |
-| MIC | −20 dB | OFF | RETURN | kein Ton | kein Ton | −20,1 dB / −33,0 dB / −52,9 dB |
-| LINE | 0 dB | ON | INPUT | −34,2 dB | −34,2 dB | kein Ton |
-| LINE | 0 dB | ON | RETURN | kein Ton | −33,7 dB | −0,7 dB / −0,7 dB / −0,7 dB |
-| LINE | 0 dB | OFF | INPUT | −33,7 dB | kein Ton | kein Ton |
-| LINE | 0 dB | OFF | RETURN | kein Ton | kein Ton | −0,7 dB / −0,7 dB / −0,7 dB |
-| LINE | −20 dB | ON | INPUT | −34,2 dB | −34,2 dB | kein Ton |
-| LINE | −20 dB | ON | RETURN | kein Ton | −33,7 dB | −20,1 dB / −33,0 dB / −52,9 dB |
-| LINE | −20 dB | OFF | INPUT | −33,7 dB | kein Ton | kein Ton |
-| LINE | −20 dB | OFF | RETURN | kein Ton | kein Ton | −20,1 dB / −33,0 dB / −52,9 dB |
+| 0 dB | 0 dB | ON | INPUT | −1,1 dB | −1,1 dB | kein Ton |
+| 0 dB | 0 dB | ON | RETURN | kein Ton | −0,6 dB | −0,7 dB / −15,2 dB / −40,1 dB |
+| 0 dB | 0 dB | OFF | INPUT | −0,7 dB | kein Ton | kein Ton |
+| 0 dB | 0 dB | OFF | RETURN | kein Ton | kein Ton | −0,7 dB / −15,2 dB / −40,1 dB |
+| 0 dB | −20 dB | ON | INPUT | −1,1 dB | −1,1 dB | kein Ton |
+| 0 dB | −20 dB | ON | RETURN | kein Ton | −0,6 dB | −20,5 dB / −33,3 dB / −58,1 dB |
+| 0 dB | −20 dB | OFF | INPUT | −0,7 dB | kein Ton | kein Ton |
+| 0 dB | −20 dB | OFF | RETURN | kein Ton | kein Ton | −20,5 dB / −33,3 dB / −58,1 dB |
+| −34 dB | 0 dB | ON | INPUT | −34,2 dB | −34,2 dB | kein Ton |
+| −34 dB | 0 dB | ON | RETURN | kein Ton | −33,7 dB | −0,7 dB / −15,2 dB / −40,1 dB |
+| −34 dB | 0 dB | OFF | INPUT | −33,7 dB | kein Ton | kein Ton |
+| −34 dB | 0 dB | OFF | RETURN | kein Ton | kein Ton | −0,7 dB / −15,2 dB / −40,1 dB |
+| −34 dB | −20 dB | ON | INPUT | −34,2 dB | −34,2 dB | kein Ton |
+| −34 dB | −20 dB | ON | RETURN | kein Ton | −33,7 dB | −20,5 dB / −33,3 dB / −58,1 dB |
+| −34 dB | −20 dB | OFF | INPUT | −33,7 dB | kein Ton | kein Ton |
+| −34 dB | −20 dB | OFF | RETURN | kein Ton | kein Ton | −20,5 dB / −33,3 dB / −58,1 dB |
 
 ## Prüfungen
 
@@ -29,15 +29,17 @@ Alle Werte sind aus der Platinendatei berechnet, nicht gemessen. Annahmen: Quell
 |---|---|---|
 | Bypass nur mit passender Quelle | in allen 16 Stellungen kommt am OUTPUT genau die gewählte Quelle an | ok |
 | SEND abschaltbar | SEND führt nur bei ON Ton | ok |
-| Verlust INPUT MIC | −0,7 dB | ok |
+| Verlust INPUT 0 dB | −0,7 dB | ok |
 | Zusatzverlust durch SEND ON | 0,4 dB (PDF: 0,4 bis 1,3 dB) | ok |
-| LINE-Dämpfung, SEND ON | −34,2 dB | ok |
-| LINE-Dämpfung, SEND OFF | −33,7 dB | ok |
-| COARSE −20 dB mit FINE | −20,1 dB bis −52,9 dB | ok |
+| INPUT −34 dB, SEND ON | −34,2 dB | ok |
+| INPUT −34 dB, SEND OFF | −33,7 dB | ok |
+| FINE bei COARSE 0 dB | −0,7 dB bis −40,1 dB | ok |
+| FINE bei COARSE −20 dB | −20,5 dB bis −58,1 dB | ok |
+| FINE stufenlos, keine Lücke | steigt überall; ab 10 % Drehung höchstens 0,6 dB je 1 % Drehweg | ok |
 | Frequenzgang 20 Hz bis 20 kHz | größte Abweichung 0,22 dB | ok |
 | Phase | Pin 2 bleibt Pin 2, nichts wird verpolt | ok |
-| Brummen auf RETURN, COARSE 0 dB | 1 mV Störung zwischen den Massen → 95 % unter 26 µV (gestreute Toleranzen) | ok |
-| Brummen auf RETURN, COARSE −20 dB | 1 mV Störung zwischen den Massen → 95 % unter 7 µV (gestreute Toleranzen) | ok |
+| Brummen auf RETURN, COARSE 0 dB, FINE in fünf Stellungen | 1 mV Störung zwischen den Massen → 95 % unter 44 µV (gestreute Toleranzen) | ok |
+| Brummen auf RETURN, COARSE −20 dB, FINE in fünf Stellungen | 1 mV Störung zwischen den Massen → 95 % unter 23 µV (gestreute Toleranzen) | ok |
 | Brummen im Bypass, SEND OFF | höchstens 0,00 µV | ok |
 
 ## Sollwerte für das Multimeter (Box ohne Kabel)
@@ -47,34 +49,35 @@ Ein Multimeter zeigt an D1 bis D8 bei kleiner Messspannung nichts an, deshalb si
 | Messung | Schalter | Soll |
 |---|---|---|
 | LOOP_GND gegen GND | beliebig | 100 Ω |
-| INPUT Pin 2 gegen Pin 3 | LINE, SEND ON, SOURCE INPUT | 9,6 kΩ |
-| INPUT Pin 2 gegen Pin 1 | MIC, SEND ON, SOURCE INPUT | 7,2 kΩ |
-| INPUT Pin 2 gegen Pin 1 | MIC, SEND ON, SOURCE RETURN | 13,0 kΩ |
-| RETURN Pin 2 gegen Pin 3 | COARSE −20, FINE rechts, SOURCE RETURN | 7,6 kΩ |
-| RETURN Pin 2 gegen Pin 3 | COARSE −20, FINE links, SOURCE RETURN | 6,6 kΩ |
+| INPUT Pin 2 gegen Pin 3 | INPUT −34 dB, SEND ON, SOURCE INPUT | 9,6 kΩ |
+| INPUT Pin 2 gegen Pin 1 | INPUT 0 dB, SEND ON, SOURCE INPUT | 7,2 kΩ |
+| INPUT Pin 2 gegen Pin 1 | INPUT 0 dB, SEND ON, SOURCE RETURN | 13,0 kΩ |
+| RETURN Pin 2 gegen Pin 3 | COARSE −20, FINE rechts, SOURCE RETURN | 7,5 kΩ |
+| RETURN Pin 2 gegen Pin 3 | COARSE −20, FINE links, SOURCE RETURN | 7,6 kΩ |
 | SEND und OUTPUT, Pin 2 oder 3 gegen Pin 1 | beliebig | kein fester Wert, Elkos laden sich auf |
 
 ## Ein Bauteil fällt aus
 
-Verglichen wird der Bypass (MIC, SEND ON, SOURCE INPUT) und der Weg über den PC (COARSE −20 dB, FINE rechts). Aufgeführt sind nur Fehler, die mehr als 1 dB ändern.
+Verglichen wird der Bypass (INPUT 0 dB, SEND ON, SOURCE INPUT) und der Weg über den PC (COARSE −20 dB, FINE rechts). Aufgeführt sind nur Fehler, die mehr als 1 dB ändern.
 
 | Bauteil | Fehler | Bypass | RETURN |
 |---|---|---|---|
-| R1 | offen | unverändert | −7,3 dB |
-| R1 | Kurzschluss | unverändert | +9,3 dB |
-| R2 | offen | unverändert | −7,3 dB |
-| R2 | Kurzschluss | unverändert | +9,3 dB |
-| R3 | offen | unverändert | +9,4 dB |
-| R10 | Kurzschluss | −5,9 dB | −2,5 dB |
-| R11 | Kurzschluss | −5,9 dB | −2,5 dB |
+| R1 | offen | unverändert | −7,4 dB |
+| R1 | Kurzschluss | unverändert | +9,4 dB |
+| R2 | offen | unverändert | −7,4 dB |
+| R2 | Kurzschluss | unverändert | +9,4 dB |
+| R5 | offen | unverändert | +9,0 dB |
+| R5 | Kurzschluss | unverändert | −82,2 dB |
+| R10 | Kurzschluss | −5,9 dB | −2,4 dB |
+| R11 | Kurzschluss | −5,9 dB | −2,4 dB |
 | R12 | Kurzschluss | −5,9 dB | unverändert |
 | R13 | Kurzschluss | −5,9 dB | unverändert |
-| R14 | offen | −6,0 dB | −10,5 dB |
-| R15 | offen | −6,0 dB | −10,5 dB |
-| C2 | offen | −6,0 dB | −10,5 dB |
-| C3 | offen | −6,0 dB | −10,5 dB |
-| D5 | Kurzschluss | −5,9 dB | −2,5 dB |
-| D6 | Kurzschluss | −5,9 dB | −2,5 dB |
+| R14 | offen | −6,0 dB | −10,6 dB |
+| R15 | offen | −6,0 dB | −10,6 dB |
+| C2 | offen | −6,0 dB | −10,6 dB |
+| C3 | offen | −6,0 dB | −10,6 dB |
+| D5 | Kurzschluss | −5,9 dB | −2,4 dB |
+| D6 | Kurzschluss | −5,9 dB | −2,4 dB |
 | D7 | Kurzschluss | −2,2 dB | unverändert |
 | D8 | Kurzschluss | −2,2 dB | unverändert |
 

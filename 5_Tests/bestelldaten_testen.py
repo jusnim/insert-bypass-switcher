@@ -25,7 +25,7 @@ def rawslot(e): return drl(e)
 A=drl('-PTH.drl'); 
 if any('G85' in z.read(x).decode() or 'G00' in z.read(x).decode() for x in n if x.endswith('-PTH.drl')):
     s=z.read([x for x in n if x.endswith('-PTH.drl')][0]).decode()
-slots=sum(1 for q in pth if q[2]==2.0); ck('Bohrungen',same([q for q in A if q[2]!=2.0],[q for q in pth if q[2]!=2.0]) and same(drl('-NPTH.drl'),npth),f'{len(pth)} metallisiert (davon {slots} Langloecher), {len(npth)} ohne Metall')
+slots=sum(1 for q in pth if q[2]==1.2); ck('Bohrungen',same([q for q in A if q[2]!=1.2],[q for q in pth if q[2]!=1.2]) and same(drl('-NPTH.drl'),npth),f'{len(pth)} metallisiert (davon {slots} Langloecher), {len(npth)} ohne Metall')
 bom={x:r for r in csv.DictReader(open(g('stueck*.csv'))) for x in r['Designator'].split(',')}; cpl={r['Designator']:r for r in csv.DictReader(open(g('best*cpl*.csv')))}; F={f.GetReference():f for f in b.GetFootprints()}
 ck('Stueckliste = Bestueckung',set(bom)==set(cpl),f'{len(bom)} Bauteile')
 smd={r for r,f in F.items() if any(q.GetAttribute()==p.PAD_ATTRIB_SMD for q in f.Pads()) and r!='JP1'}; ck('alle SMD-Teile enthalten',smd==set(bom))

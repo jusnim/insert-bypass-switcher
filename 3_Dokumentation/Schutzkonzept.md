@@ -1,6 +1,6 @@
 # Was kaputtgehen kann und was dagegen hilft
 
-Stand: V20, 29.12.2026. Die Schaltung ist seit V18 gleich. Alle Werte sind gerechnet oder mit ngspice simuliert, nicht gemessen.
+Stand: V21, 29.12.2026. Die Schutzschaltung ist seit V18 gleich, V21 ändert nur den Pegelsteller von RETURN. Alle Werte sind gerechnet oder mit ngspice simuliert, nicht gemessen.
 
 
 | Nr. | Fehlerfall | Folge | Schutz | Offen |
@@ -8,8 +8,8 @@ Stand: V20, 29.12.2026. Die Schaltung ist seit V18 gleich. Alle Werte sind gerec
 | 1 | 48 V liegen an OUTPUT oder SEND, dann berühren Pin 2 und 3 Masse (Kabel stecken, falscher Stecker) | C2 bis C5 entladen sich nach innen: kurz bis ca. −48 V am angeschlossenen Mikrofon oder Interface-Ausgang | **A:** D5 bis D8 und R14 bis R17 begrenzen die Spitze auf ca. −18 bis −21 V | – |
 | 2 | 48 V kommen durch falsche Verkabelung an INPUT oder RETURN | C2 bis C5 werden falsch herum geladen und können ausfallen | D5 bis D8 begrenzen die Spannung auf ca. 17 bis 19 V | **B:** falsche Polung bleibt möglich |
 | 3 | Netzfehler oder großer Ausgleichsstrom zwischen PC und Mischpult | Strom läuft durch D1 bis D4. Brennen sie oder die Leiterbahn durch, fehlt die Begrenzung auf ca. 1,2 V | **C:** S3MA (3 A) statt M7 (1 A), Leiterbahn 1,2 mm | echter Netzkurzschluss |
-| 4 | Lautsprecherausgang an INPUT, Stellung MIC | volle Spannung geht an Interface und Mischpult. Ab ca. 17 V Spitze leiten D5 bis D8 dauerhaft, werden heiß und können durchbrennen. Gilt auch für RETURN bei COARSE 0 dB | Hinweis auf der Platine und in der Anleitung | **D:** Aufdruck am Gehäuse; **G:** keine Sicherung |
-| 5 | Lautsprecherausgang an INPUT, Stellung LINE | bei 28 V nur ca. 0,04 W in R7 und R8. Trotzdem nicht machen: Bei Brückenendstufen schließt Pin 1 den Ausgang kurz | R7, R8 | **D:** Aufdruck am Gehäuse |
+| 4 | Lautsprecherausgang an INPUT, Stellung 0 dB | volle Spannung geht an Interface und Mischpult. Ab ca. 17 V Spitze leiten D5 bis D8 dauerhaft, werden heiß und können durchbrennen. Gilt auch für RETURN bei COARSE 0 dB | Hinweis auf der Platine und in der Anleitung | **D:** Aufdruck am Gehäuse; **G:** keine Sicherung |
+| 5 | Lautsprecherausgang an INPUT, Stellung −34 dB | bei 28 V nur ca. 0,04 W in R7 und R8. Trotzdem nicht machen: Bei Brückenendstufen schließt Pin 1 den Ausgang kurz | R7, R8 | **D:** Aufdruck am Gehäuse |
 | 6 | Pin 1 von SEND oder RETURN berührt das Metallgehäuse, auch über Kontakt G oder das Steckergehäuse eines Kabels | Ground Loop Breaker überbrückt, es kann brummen; kein Schaden | Kunststoffring an der SEND-Klinke, G frei lassen | messen: 100 Ω zwischen Pin 1 SEND und Gehäuse |
 | 7 | Metallgehäuse hat keine festgelegte Verbindung zu GND | Schirmung wirkt schlecht. Über Schrauben und Lack entsteht Kontakt nur zufällig | **E:** blanker GND-Ring an H1 | – |
 | 8 | Zug an Kabeln oder Schlag auf einen Hebel | Lötstellen reißen, denn die Schalter haben kein Gewinde | vier Abstandshalter | **F:** Zugentlastung, Schutzbügel |

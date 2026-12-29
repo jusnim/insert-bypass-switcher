@@ -1,7 +1,7 @@
 import pcbnew as p, math, multiprocessing, sys
 from pcbnew import VECTOR2I, FromMM as mm
 L='/usr/share/kicad/footprints/'
-b=p.NewBoard('insert_bypass_switcher_v20.kicad_pcb'); OX,OY=100,60
+b=p.NewBoard('insert_bypass_switcher_v21.kicad_pcb'); OX,OY=100,60
 def V(x,y): return VECTOR2I(mm(x+OX),mm(y+OY))
 nets={}
 def net(n):
@@ -53,8 +53,8 @@ def dpdt(ref,X,Y,n,typ=GOLD):
     for k,x,y in (('3',-2.54,-2.54),('2',-2.54,0),('1',-2.54,2.54),('6',2.54,-2.54),('5',2.54,0),('4',2.54,2.54)): pad(f,k,X+x,Y+y,1.9,1.65,1.1,1.1,n[k])
     rect(X-4.6,Y-4.1,X+4.6,Y+4.1)
 D2=lambda *a: dict(zip('123456',a))
-x,y=E(9.5,21); dpdt('SW5',x,y,D2('INR2','IN2','PI2','INR3','IN3','PI3')); silk(b,'SW5 INPUT',x+3,y-6.8,.8); silk(b,'0 dB / MIC',x,y-5.1,.8); silk(b,'-34 dB / LINE',x,y+5.1,.8); 
-x,y=E(50.5,21); dpdt('SW4',x,y,D2('RTN2','RO2','B2','RTN3','RO3','B3')); silk(b,'SW4 COARSE',x-3.7,y-6.8,.8); silk(b,'0 dB',x,y-5.1,.8); silk(b,'-20 dB',x,y+5.1,.8)
+x,y=E(9.5,21); dpdt('SW5',x,y,D2('INR2','IN2','PI2','INR3','IN3','PI3')); silk(b,'SW5 INPUT',x+3,y-6.8,.8); silk(b,'0 dB',x,y-5.1,.8); silk(b,'-34 dB',x,y+5.1,.8); silk(b,'LINE > MIC',x,y+6.4,.8); 
+x,y=E(50.5,21); dpdt('SW4',x,y,D2('RTN2','A2','B2','RTN3','A3','B3')); silk(b,'SW4 COARSE',x-3.7,y-6.8,.8); silk(b,'0 dB',x,y-5.1,.8); silk(b,'-20 dB',x,y+5.1,.8)
 # SW1 lies on its side: lever left = INPUT, so the INPUT contacts are on the right
 x,y=E(39,49); f=fp('SW1',GOLD,x,y)
 for k,px,py,t in (('3',-2.54,-2.54,'RO2'),('2',-2.54,0,'OUT2'),('1',-2.54,2.54,'IN2'),('6',2.54,-2.54,'RO3'),('5',2.54,0,'OUT3'),('4',2.54,2.54,'IN3')): pad(f,k,x+py,y-px,1.65,1.9,1.1,1.1,t)
@@ -63,13 +63,14 @@ rect(x-4.1,y-4.6,x+4.1,y+4.6); silk(b,'SW1 OUTPUT SOURCE',x,y+5.7,.8); silk(b,'I
 x,y=E(12,59.5); f=fp('SW3',GOLD,x,y)
 for k,px,py,t in (('3',-2.54,-2.54,'LOOP_GND'),('2',-2.54,0,'SND2'),('1',-2.54,2.54,'IN2'),('6',2.54,-2.54,'LOOP_GND'),('5',2.54,0,'SND3'),('4',2.54,2.54,'IN3')): pad(f,k,x+px,y+py,1.9,1.65,1.1,1.1,t)
 rect(x-4.6,y-4.1,x+4.6,y+4.1); silk(b,'SW3 SEND',x,y-5.1,.8); silk(b,'ON',x+6.3,y-2.5,.8); silk(b,'OFF',x+6.6,y+2.5,.8)
-x,y=E(35.5,21); f=fp('RV1','1k log (A1K) 9mm',x,y)
-pad(f,'1',x+7.5,y+2.5,1.8,1.8,1,1,'N1',p.PAD_SHAPE_RECT); pad(f,'2',x+7.5,y,1.8,1.8,1,1,'B2',p.PAD_SHAPE_CIRCLE); pad(f,'3',x+7.5,y-2.5,1.8,1.8,1,1,'B2',p.PAD_SHAPE_CIRCLE)
-# datasheet: tabs 7.0 mm from the pins, so the shaft sits at x+.5 (36 mm on the front)
-for d in (-4.4,4.4): pad(f,'MP',x+.5,y+d,4.2,3.2,2.8,2.0,'GND')
-for u in (-5.1,5.1): line(x-5,y+u,x-1.9,y+u); line(x+2.9,y+u,x+6,y+u)   # gaps leave the mounting pads free
-for u in (-5,6): line(x+u,y-5.1,x+u,y+5.1)
-circ(x+.5,y,2.4); silk(b,'RETURN LEVEL FINE',x,y-9.1,.8); silk(b,'RV1',x+.5,y,.8); silk(b,'1k LOG',x,y-7.4,.8); silk(b,'-',x-5,y+5.9,1.2); silk(b,'0 dB',x+5.4,y+5.9,.8)
+# FINE: Alpha RD902F-40 (dual 10k linear). Drawing seen from the shaft side: pins below the shaft, 1 = left end, 2 = wiper, 3 = right end
+x,y=E(36,21); f=fp('RV1','2x 10k lin (RD902F-40-15F-B10K)',x,y)
+for k,dx,dy,n in (('1',-2.5,10,'N2'),('2',0,10,'RO2'),('3',2.5,10,'A2'),('4',-2.5,7.5,'N3'),('5',0,7.5,'RO3'),('6',2.5,7.5,'A3')):
+    pad(f,k,x+dx,y+dy,1.6,1.6,1.1,1.1,n,p.PAD_SHAPE_RECT if k=='1' else p.PAD_SHAPE_CIRCLE)
+for d in (-4.75,4.75): pad(f,'MP',x+d,y,3.2,2.5,1.9,1.2,'GND')
+line(x-4.75,y-4.85,x+4.75,y-4.85); line(x-4.75,y+6.5,x+4.75,y+6.5)
+for u in (-4.75,4.75): line(x+u,y-4.85,x+u,y-1.6); line(x+u,y+1.6,x+u,y+6.5)
+circ(x,y,2.4); silk(b,'RETURN LEVEL FINE',x-.5,y-8.4,.8); silk(b,'RV1',x,y,.8); silk(b,'2x 10k LIN',x-.5,y-6.7,.8); silk(b,'-40 dB',x-7.6,y+5.2,.8); silk(b,'0 dB',x+7.3,y+5.2,.8)
 def lib(l,n,ref,val,x,y,rot,ns):
     f=p.FootprintLoad(L+l+'.pretty',n); f.SetReference(ref); f.SetValue(val); b.Add(f); f.SetPosition(V(x,y)); f.SetOrientationDegrees(rot)
     f.Value().SetVisible(False); f.Reference().SetVisible(False)
@@ -79,9 +80,10 @@ def lib(l,n,ref,val,x,y,rot,ns):
 
 R='R_1206_3216Metric_Pad1.30x1.75mm_HandSolder'; A='Resistor_SMD'
 YR=31.2
-for ref,v,X,n1,n2 in (('R7','4k7',3.4,'INR2','PI2'),('R8','4k7',7,'INR3','PI3'),('R9','220R',10.6,'PI2','PI3'),('R3','15R',36,'N1','B3'),
+for ref,v,X,n1,n2 in (('R7','4k7',3.4,'INR2','PI2'),('R8','4k7',7,'INR3','PI3'),('R9','220R',10.6,'PI2','PI3'),('R5','1k',37.9,'B2','B3'),
                       ('R1','3k3',42,'RTN2','B2'),('R2','3k3',48,'RTN3','B3')):
     lib(A,R,ref,v,X,YR,-90,{'1':n1,'2':n2}); silk(b,ref,X,YR-3.3,.8)
+lib(A,R,'R3','220R',33,32.2,-90,{'1':'N2','2':'N3'}); silk(b,'R3',34.9,32.2,.8)   # sets the left end of FINE to -40 dB
 D='D_SMA'
 # phantom blocking: + towards OUTPUT / SEND jack, bleeders hold the inner side at 0 V
 for ref,X,Y,rot,a,c in (('C2',48.6,42.5,0,'OUJ2','OC2'),('C3',48.6,50.2,0,'OUJ3','OC3'),('C4',17.4,45.8,90,'SNJ2','SC2'),('C5',25.1,45.8,90,'SNJ3','SC3')):
@@ -99,9 +101,9 @@ lib('Diode_SMD',D,'D3','S3MA',26,27.6,0,{'1':'GLB_B','2':'GND'}); lib('Diode_SMD
 lib(A,R,'R4','100R',17,36,0,{'1':'GND','2':'LOOP_GND'})
 lib('Capacitor_SMD','C_1206_3216Metric_Pad1.33x1.80mm_HandSolder','C1','10n',26,36,0,{'1':'GND','2':'LOOP_GND'})
 lib('Jumper','SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm','JP1','OPEN',33.6,36,0,{'1':'GND','2':'LOOP_GND'})
-for t,X,Y in (('D1',21.5,25.2),('D2',21.5,33.9),('D3',30.6,25.2),('D4',30.6,33.9),('R4',20.9,36),('C1',29.9,36)): silk(b,t,X,Y,.8)
+for t,X,Y in (('D1',14,25.2),('D2',21.5,33.9),('D3',23,25.2),('D4',30.6,33.9),('R4',20.9,36),('C1',29.9,36)): silk(b,t,X,Y,.8)
 silk(b,'JP1 GND',39,36,.8)
-silk(b,'INSERT BYPASS SWITCHER',W/2,29,1.3,p.B_SilkS); silk(b,'V20',W/2,31.6,1.3,p.B_SilkS); silk(b,'NO PHANTOM POWER',W/2,34.2,1.0,p.B_SilkS); silk(b,'NO SPEAKER OUTPUTS',W/2,36.2,1.0,p.B_SilkS); silk(b,'1=GND 2=HOT(+) 3=COLD(-)',W/2,38.4,1.0,p.B_SilkS)
+silk(b,'INSERT BYPASS SWITCHER',W/2,30.2,1.3,p.B_SilkS); silk(b,'V21',W/2,32.3,1.3,p.B_SilkS); silk(b,'NO PHANTOM POWER',W/2,34.2,1.0,p.B_SilkS); silk(b,'NO SPEAKER OUTPUTS',W/2,36.2,1.0,p.B_SilkS); silk(b,'1=GND 2=HOT(+) 3=COLD(-)',W/2,38.4,1.0,p.B_SilkS)
 MH=[(3.4,9.6),(50.6,9.6),(3.4,38),(50.6,36.2)]
 # H1 joins GND and the metal case through its bare ring, the other three stay insulated
 pad(fp('H1','M2.5 CHASSIS',*MH[0]),'1',*MH[0],5,5,2.7,2.7,'GND',p.PAD_SHAPE_CIRCLE); silk(b,'CHASSIS',MH[0][0]+6.2,MH[0][1],.8,p.B_SilkS)
@@ -130,7 +132,7 @@ cls=lambda n: FAULT if n in ('LOOP_GND','GLB_A','GLB_B') else AUDIO
 BACK=1.6   # a track on B.Cu costs this much more than on F.Cu: keeps the ground plane whole
 VIA={AUDIO:18,FAULT:60}
 # no signal via under the metal switch housings (only solder mask would insulate it)
-bodies=[(p.ToMM(f.GetPosition().x)-OX,p.ToMM(f.GetPosition().y)-OY,*((4.1,4.6) if f.GetReference()=='SW1' else (4.6,4.1))) for f in b.GetFootprints() if f.GetReference().startswith('SW')]
+bodies=[(p.ToMM(f.GetPosition().x)-OX,p.ToMM(f.GetPosition().y)-OY,*((4.1,4.6) if f.GetReference()=='SW1' else (4.6,4.1))) for f in b.GetFootprints() if f.GetReference().startswith('SW') or f.GetReference()=='RV1']
 def under(x,y): return any(abs(x-u)<w+.6 and abs(y-v)<h+.6 for u,v,w,h in bodies)
 tvia={(i,j) for i in range(NX) for j in range(NY) if in_text(i*G,j*G) or under(i*G,j*G)}
 pads=[]
@@ -140,9 +142,9 @@ for f in b.GetFootprints():
         th=q.GetAttribute()==p.PAD_ATTRIB_PTH
         if q.GetAttribute()==p.PAD_ATTRIB_NPTH: pads.append(('#H',p.ToMM(c.x)-OX,p.ToMM(c.y)-OY,2.8,2.8,(0,1))); continue
         pads.append((q.GetNetname(),p.ToMM(c.x)-OX,p.ToMM(c.y)-OY,hw,hh,(0,1) if th else (0,)))
-# C1 and JP1 sit in a crowded spot: keep room for their ground vias before routing (pad x, via x, y)
-TIES={'C1':(24.4,22.9,36.0),'JP1':(32.95,31.5,36.0)}
-for x1,x2,y in TIES.values(): pads.append(('GND',(x1+x2)/2,y,abs(x1-x2)/2+.4,.4,(0,1)))
+# these sit in crowded spots: keep room for their ground vias before routing (pad x, y, via x, y)
+TIES={'C1':[(24.4,36,22.9,36)],'JP1':[(32.95,36,31.5,36)],'D3':[(28,27.6,x,25.3) for x in (26.4,27.4,28.4)],'D6':[(43.8,54.4,43.8,53.2)]}
+for x1,y1,x2,y2 in sum(TIES.values(),[]): pads.append(('GND',(x1+x2)/2,(y1+y2)/2,abs(x1-x2)/2+.4,abs(y1-y2)/2+.4,(0,1)))
 def route(order):
     owns={c:[{},{}] for c in (AUDIO,FAULT)}  # cell -> nets that block, per width of the track being routed
     viabs={c:{} for c in (AUDIO,FAULT)}
@@ -198,7 +200,8 @@ def route(order):
                 if u[2]!=v[2]: block(n,u[0]*G,u[1]*G,C[1]/2,C[1]/2,(0,1))
     return out,tot
 names=sorted({q[0] for q in pads}-{'','GND','#H'})
-def search(seed,rounds=36):
+def search(seed):
+    rounds=RUNDEN
     rnd=random.Random(seed); best=None; order=names[:]; rnd.shuffle(order)
     order.sort(key=lambda n:cls(n)!=FAULT)   # wide ones first, they need the room
     for t in range(rounds):
@@ -209,8 +212,9 @@ def search(seed,rounds=36):
             order=best[2][:]; i,j=rnd.sample(range(len(order)),2); order[i],order[j]=order[j],order[i]
     return best
 # routing order found by "--suche" (several minutes); without it the board is rebuilt from this list in seconds
-ORDER='GLB_B B2 GLB_A INR2 SND3 SC2 SND2 B3 PI2 OUJ2 OC2 N1 OUT2 SNJ3 SC3 OUJ3 INR3 RTN3 LOOP_GND SNJ2 RTN2 OUT3 RO3 OC3 IN2 PI3 RO2 IN3'.split()
+ORDER='SC3 A3 B2 GLB_B LOOP_GND GLB_A SNJ2 OUJ3 OC2 SND2 RO2 OC3 RTN2 A2 PI2 IN2 PI3 B3 N3 IN3 SNJ3 RO3 N2 SND3 OUT2 INR3 INR2 RTN3 OUJ2 OUT3 SC2'.split()
 if '--suche' in sys.argv:
+    RUNDEN=int(sys.argv[2]) if len(sys.argv)>2 else 36
     with multiprocessing.get_context('fork').Pool(6) as pool: found=[x for x in pool.map(search,range(1,7)) if x]
     best=min(found,key=lambda x:x[1]); print('ORDER',' '.join(best[2]))
 else:
@@ -250,7 +254,7 @@ st=[]
 def gvia(x,y): st.append((x,y)); via('GND',x,y)
 def gtrack(x1,y1,x2,y2):
     t=p.PCB_TRACK(b); t.SetStart(V(x1,y1)); t.SetEnd(V(x2,y2)); t.SetLayer(F); t.SetWidth(mm(.6)); t.SetNet(net('GND')); b.Add(t)
-for x1,x2,y in TIES.values(): gvia(x2,y); gtrack(x1,y,x2,y)
+for x1,y1,x2,y2 in sum(TIES.values(),[]): gvia(x2,y2); gtrack(x1,y1,x2,y2)
 # every SMD ground pad gets its own via next to it, the diodes get three
 for f in b.GetFootprints():
     for q in f.Pads():
@@ -280,14 +284,14 @@ for ly in (F,B):
     for x,y in ((.5,.5),(W-.5,.5),(W-.5,H-.5),(.5,H-.5)): o.Append(V(x,y))
     b.Add(z)
 p.ZONE_FILLER(b).Fill(b.Zones()); b.BuildConnectivity()
-p.SaveBoard('insert_bypass_switcher_v20.kicad_pcb',b)
-b=p.LoadBoard('insert_bypass_switcher_v20.kicad_pcb'); p.WriteDRCReport(b,'drc.rpt',p.EDA_UNITS_MILLIMETRES,True)
+p.SaveBoard('insert_bypass_switcher_v21.kicad_pcb',b)
+b=p.LoadBoard('insert_bypass_switcher_v21.kicad_pcb'); p.WriteDRCReport(b,'drc.rpt',p.EDA_UNITS_MILLIMETRES,True)
 print('unrouted',b.GetConnectivity().GetUnconnectedCount(True) if hasattr(b.GetConnectivity(),'GetUnconnectedCount') else '?')
 
 
 for f in sorted(b.GetFootprints(),key=lambda f:f.GetReference()): print(f.GetReference(),{q.GetNumber():q.GetNetname() for q in f.Pads()})
-S=['R1','R2','R3','R4','R7','R8','R9','R10','R11','R12','R13','C1','C2','C3','C4','C5','D1','D2','D3','D4','R14','R15','R16','R17','D5','D6','D7','D8']; M={f.GetReference():f for f in b.GetFootprints()}
-with open('bestueckung_cpl_v20.csv','w') as o:
+S=['R1','R2','R3','R4','R5','R7','R8','R9','R10','R11','R12','R13','C1','C2','C3','C4','C5','D1','D2','D3','D4','R14','R15','R16','R17','D5','D6','D7','D8']; M={f.GetReference():f for f in b.GetFootprints()}
+with open('bestueckung_cpl_v21.csv','w') as o:
     o.write('Designator,Mid X,Mid Y,Layer,Rotation\n')
     for r in S:
         # JLCPCB's model of the electrolytics is turned by 180 degrees against KiCad's

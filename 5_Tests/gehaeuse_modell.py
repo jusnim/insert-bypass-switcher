@@ -6,10 +6,10 @@ import sys,json,itertools,os
 import cadquery as cq
 D=json.load(open(sys.argv[1])); OUT=sys.argv[2]; OLD='--wie-gezeichnet' in sys.argv; os.makedirs(OUT,exist_ok=True)
 MOD=next((a.split('=',1)[1] for a in sys.argv if a.startswith('--modelle=')),None)
-CW,CH,CD=60,70,66; T=2.0        # Aussenmasse, Wand (3D-Druck)
-GAP=8.7 if OLD else 9.0; PCB=1.6 # Abstandshalter, Platine
-TOPY=37.1                       # Mitte Kombibuchsen ab Front
-XLRY=29.9; JACKY=53.0 if OLD else 55.5
+CW,CH,CD=60,70,68; T=2.0        # Aussenmasse, Wand (3D-Druck)
+GAP=8.7 if OLD else 11.0; PCB=1.6 # Abstandshalter, Platine
+TOPY=39.1                       # Mitte Kombibuchsen ab Front
+XLRY=31.9; JACKY=55.0 if OLD else 57.5
 XS=(15.9,43.9) if OLD else (16,44); M=-1 if OLD else 1   # M=-1: Schraubloecher gespiegelt wie im Bild
 B=lambda x0,x1,y0,y1,z0,z1:cq.Workplane('XY').box(x1-x0,y1-y0,z1-z0,centered=False).translate((x0,y0,z0))
 Cz=lambda x,y,z0,z1,r:cq.Workplane('XY').center(x,y).circle(r).extrude(z1-z0).translate((0,0,z0))
@@ -51,17 +51,20 @@ for ref in ('SW1','SW3','SW4','SW5'):       # Multicomp B2/T2: 9.14 x 8.13 x 8.6
     fuss=None
     for a,b in D['pads'][ref]: q=d(B(-.38,.38,Y0-.4,Y0+3.3,-.255,.255).translate((X,0,Z))).translate((PX(a)-X,0,PZ(b)-Z)); fuss=q if fuss is None else fuss.union(q)
     put(ref,(case,'schalter'),(blech,'stahl'),(buchse,'nickel'),(hebel,'chrom'),(fuss,'silber')); SWP[ref]=(X,Z)
-SX,SZ=PX(D['shaft'][0]),PZ(D['shaft'][1])   # Alpha RV09AF: 9.8 x 11, 6.8 hoch, Achse 20 mm, 7 mm bis zu den Stiften
-geh=B(SX-5.5,SX+4.4,Y0-6.8,Y0-1.2,SZ-4.9,SZ+4.9).edges('|Y').chamfer(.6).union(Cy(SX,SZ,Y0-7.6,Y0-6.8,3.6))
-for a in (1,-1): geh=geh.union(B(SX-1,SX+1,Y0-4,Y0+3.5,SZ+a*4.4-.4,SZ+a*4.4+.4))
-trag=B(SX-5.2,SX+5.5,Y0-1.2,Y0,SZ-4.7,SZ+4.7).union(B(SX+4.4,SX+6.2,Y0-3.6,Y0,SZ-3.9,SZ+3.9)); stift=None
-for a in (-2.5,0,2.5): q=B(SX+6.2,SX+7.3,Y0-1.4,Y0-1.0,SZ+a-.4,SZ+a+.4).union(B(SX+6.75,SX+7.25,Y0-1.4,Y0+3.5,SZ+a-.4,SZ+a+.4)); stift=q if stift is None else stift.union(q)
-achse=Cy(SX,SZ,Y0-13,Y0-7.6,3.04).union(Cy(SX,SZ,Y0-20,Y0-13,2.9))
-for k in range(40): achse=achse.union(B(-.12,.12,Y0-19.6,Y0-13,2.7,3.0).translate((SX,0,SZ)).rotate((SX,0,SZ),(SX,1,SZ),9*k)) if MOD else achse
-put('RV1',(geh,'stahl'),(trag,'pertinax'),(stift,'silber'),(achse,'alu'))
-kn=Cy(SX,SZ,-9.2,-.8,5.5).union(cq.Workplane('XZ',origin=(SX,-9.2,SZ)).circle(5.5).workplane(offset=2.8).circle(4.45).loft()).cut(Cy(SX,SZ,-10.5,0,3.05))
-for k in range(24): kn=kn.cut(Cy(SX+5.75*sin(k*pi/12),SZ+5.75*cos(k*pi/12),-9,-1.6,.42)) if MOD else kn
-strich=B(SX-.5,SX+.5,-12.06,-11.9,SZ+1.8,SZ+4.35); put('Knopf',(kn,'knopf'),(strich,'strich'))
+SX,SZ=PX(D['shaft'][0]),PZ(D['shaft'][1])   # Alpha RD902F-40-15F: 9.5 x 11.35, Schulter 10 vor der Platine, Buchse M7 x 5, Achse 15 ab Schulter
+SH=Y0-10
+geh=B(SX-4.75,SX+4.75,SH,Y0-.9,SZ-6.5,SZ+4.85).edges('|Y').chamfer(.5); trag=B(SX-4.7,SX+4.7,Y0-.9,Y0,SZ-4.6,SZ+4.8); stift=None
+for a in (1,-1): geh=geh.union(B(SX+a*5.3-.7,SX+a*5.3+.7,Y0-1.2,Y0-.3,SZ-1.2,SZ+1.2)).union(B(SX+a*4.75-.8,SX+a*4.75+.8,Y0-1.2,Y0+3.5,SZ-.4,SZ+.4))
+for t0,z in ((5.2,-10),(2.7,-7.5)):         # vordere Bahn aussen, hintere Bahn innen
+    for a in (-2.5,0,2.5):
+        q=B(SX+a-.9,SX+a+.9,Y0-t0-.4,Y0-t0,SZ+z-.2,SZ-6.4).union(B(SX+a-.45,SX+a+.45,Y0-t0,Y0+3.5,SZ+z-.2,SZ+z+.2)); stift=q if stift is None else stift.union(q)
+gew=Cy(SX,SZ,SH-5,SH,3.5)
+achse=Cy(SX,SZ,SH-15,SH-5,3.0).cut(B(SX-4,SX+4,SH-16,SH-7,SZ-4,SZ-1.5))   # Flachseite zeigt in Mittelstellung nach unten
+put('RV1',(geh,'nickel'),(trag,'pertinax'),(stift,'silber'),(gew,'stahl'),(achse,'alu'))
+KU=SH-5.4; KO=KU-11.5                       # Knopf 11 mm Durchmesser, sitzt vor der Gewindebuchse
+kn=Cy(SX,SZ,KO+2.8,KU,5.5).union(cq.Workplane('XZ',origin=(SX,KO+2.8,SZ)).circle(5.5).workplane(offset=2.8).circle(4.45).loft()).cut(Cy(SX,SZ,SH-15.2,1,3.05))
+for k in range(24): kn=kn.cut(Cy(SX+5.75*sin(k*pi/12),SZ+5.75*cos(k*pi/12),KO+3,KU-.8,.42)) if MOD else kn
+strich=B(SX-.5,SX+.5,KO-.06,KO+.1,SZ+1.8,SZ+4.35); put('Knopf',(kn,'knopf'),(strich,'strich'))
 zi=CH-T
 def combo(X):                                 # Neutrik NCJ6FI-S, von innen montiert, Verriegelung nach hinten
     if MOD: return
@@ -143,7 +146,7 @@ print('Enger als 0,8 mm:'); [print('  %.2f mm  %s <-> %s'%t) for t in sorted(tig
 print('Luft Kombibuchse -> Klinkenbuchse: %.1f mm'%parts['Buchse INPUT'].val().distance(parts['Klinke SEND'].val()))
 print('Luft Kombibuchse -> XLR: %.1f mm'%parts['Buchse INPUT'].val().distance(parts['XLR SEND'].val()))
 print('Luft Platine -> Kombibuchse: %.1f mm, -> XLR: %.1f mm'%(parts['Platine'].val().distance(parts['Buchse INPUT'].val()),parts['Platine'].val().distance(parts['XLR SEND'].val())))
-print('Hebelbuchse steht vor der Front: %.1f mm, Potiachse: %.1f mm'%(8.64+5.59-GAP-T,20-GAP-T))
+print('Hebelbuchse steht vor der Front: %.1f mm, Potiachse: %.1f mm'%(8.64+5.59-GAP-T,25-GAP-T))
 # Montage: Platine und Buchsen muessen durch die offene Rueckseite passen
 print('Platine passt durch die Rueckseite:',54<CW-2*T and 64<CH-2*T)
 asm=cq.Assembly()
