@@ -8,8 +8,6 @@ _autosave-*
 fp-info-cache
 
 # Ausgaben von platine_erzeugen.py
-karaoke_ab_kanal.*
-cpl_jlcpcb.csv
 drc.rpt
 
 # Python und Betriebssystem

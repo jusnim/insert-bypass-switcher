@@ -2,7 +2,7 @@
 
 Passive Box, die ein Mikrofon zwischen Original (INPUT) und bearbeitetem Signal (RETURN) umschaltet und das Original gleichzeitig an den PC weitergibt. Sie braucht keinen Strom. Pro Mikrofon wird eine Box gebaut.
 
-> **Stand V16 (29.12.2026):** gezeichnet, aber noch nicht gebaut und nicht gemessen.
+> **Stand V17 (29.12.2026):** gezeichnet, aber noch nicht gebaut und nicht gemessen. Schaltung, Bauteile und Positionen sind dieselben wie in V16, nur die Leiterbahnen sind neu. Die PDF beschreibt V16 und gilt dafür weiter.
 
 <p>
   <img src="2_Bilder/front.png" alt="Frontplatte mit Schaltern, Regler und farbigem Signalweg" width="380">
@@ -46,6 +46,7 @@ In Stellung RETURN mit SEND OFF kommt kein Ton, weil das Interface dann kein Sig
 | [`1_JLCPCB_Bestellung`](1_JLCPCB_Bestellung) | Gerber, Stückliste (BOM) und Bestückungspositionen (CPL) |
 | [`2_Bilder`](2_Bilder) | Front, Gehäuse, Platine, Schaltplan |
 | [`3_Dokumentation`](3_Dokumentation/Dokumentation.pdf) | komplettes Dokument als PDF: Anforderungen, Bauteilwahl, Gehäuse, Alternativen |
+| [`Schutzkonzept.md`](3_Dokumentation/Schutzkonzept.md) | was kaputtgehen kann und was dagegen hilft |
 | [`4_Quelldateien`](4_Quelldateien) | KiCad-Platine und Python-Skript zum Erzeugen |
 
 ## Schaltung und Platine
@@ -62,8 +63,8 @@ Die Platine ist 54 × 64 mm groß, das [Gehäuse](2_Bilder/gehaeuse.png) 60 × 7
 
 ### 1. Platine bei JLCPCB bestellen
 
-1. `gerber_v16.zip` hochladen, nicht entpacken.
-2. Bestückung wählen, dann `stueckliste_bom_v16.csv` und `bestueckung_cpl_v16.csv` hochladen.
+1. `gerber_v17.zip` hochladen, nicht entpacken.
+2. Bestückung wählen, dann `stueckliste_bom_v17.csv` und `bestueckung_cpl_v17.csv` hochladen.
 3. In der Vorschau prüfen: Strich von D1 bis D4 und Plus von C2 bis C5 müssen zur Markierung auf der Platine passen.
 4. Zuerst die kleinste Menge bestellen.
 
@@ -87,12 +88,13 @@ mkdir -p build && cd build
 python3 ../4_Quelldateien/platine_erzeugen.py
 ```
 
-Es schreibt `karaoke_ab_kanal.kicad_pcb` (früherer Projektname), `cpl_jlcpcb.csv` und den Prüfbericht `drc.rpt` in den aktuellen Ordner. Gerber-Dateien müssen danach aus KiCad exportiert werden.
+Es schreibt die KiCad-Platine, `bestueckung_cpl_v17.csv` und den Prüfbericht `drc.rpt` in den aktuellen Ordner. Nach Änderungen an Bauteilen sucht `--suche` neue Leiterbahnen, das dauert mehrere Minuten. `platine_bild.py <platine> <bild.png>` erzeugt das Bild oben. Gerber-Dateien müssen danach aus KiCad exportiert werden.
 
 ## Offen
 
 - [ ] Verzögerung über Interface und PC testen, bevor Platinen bestellt werden
 - [ ] Platine in Originalgröße ausdrucken und mit echten Teilen vergleichen
 - [ ] Klinkenbuchse mit Kunststoffring für SEND aussuchen
+- [ ] Vor der Bestellung über die Vorschläge im [Schutzkonzept](3_Dokumentation/Schutzkonzept.md) entscheiden
 - [ ] Einen Kanal bauen und messen
 - [ ] Bohrschablone für das Metallgehäuse zeichnen

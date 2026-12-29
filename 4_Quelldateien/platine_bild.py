@@ -1,0 +1,31 @@
+# render.py board out.png : front and mirrored back, same look as V16's picture
+import sys,subprocess,os,tempfile
+import numpy as np
+from PIL import Image
+src,out=sys.argv[1:3]; D=700; t=tempfile.mkdtemp()
+def lay(l):
+    f=f'{t}/{l}'; subprocess.run(['kicad-cli','pcb','export','pdf','-l',l,'--black-and-white','-o',f+'.pdf',src],check=True,capture_output=True)
+    s=D/25.4
+    subprocess.run(['pdftoppm','-r',str(D),'-gray','-singlefile','-x',str(round(100*s)),'-y',str(round(60*s)),'-W',str(round(54*s)),'-H',str(round(64*s)),f+'.pdf',f],check=True)
+    return 1-np.asarray(Image.open(f+'.pgm'),float)[...,None]/255
+def side(c):
+    cu,mask,silk,paste=(lay(f'{c}.{x}') for x in ('Cu','Mask','SilkS','Paste'))
+    im=np.ones_like(cu)*np.array([66,115,64.]); mix=lambda im,a,col: im*(1-a)+np.array(col,float)*a
+    im=mix(im,cu,(50,99,50)); im=mix(im,mask*cu,(204,204,204)); im=mix(im,paste*mask*cu,(155,155,155)); im=mix(im,silk*(1-mask),(238,238,238))
+    return im
+import pcbnew as p
+b=p.LoadBoard(src); holes=[]
+for f in b.GetFootprints():
+    for q in f.Pads():
+        d=q.GetDrillSize()
+        if d.x: holes.append((q.GetPosition(),d.x,d.y))
+for v in b.GetTracks():
+    if v.GetClass()=='PCB_VIA': holes.append((v.GetPosition(),v.GetDrill(),v.GetDrill()))
+def drill(im):
+    s=D/25.4; Y,X=np.mgrid[:im.shape[0],:im.shape[1]]
+    for c,w,h in holes:
+        x,y=(p.ToMM(c.x)-100)*s,(p.ToMM(c.y)-60)*s; w,h=p.ToMM(w)*s,p.ToMM(h)*s; r=min(w,h)/2
+        dx=np.maximum(abs(X-x)-(w/2-r),0); dy=np.maximum(abs(Y-y)-(h/2-r),0); im[dx*dx+dy*dy<r*r]=(50,50,50)
+    return im
+f=drill(side('F')); k=drill(side('B'))[:,::-1]; gap=np.full((f.shape[0],round(D*.07),3),255.)
+im=Image.fromarray(np.hstack([f,gap,k]).clip(0,255).astype('uint8')); im.resize((2910,round(im.height*2910/im.width)),Image.LANCZOS).save(out,optimize=True)
