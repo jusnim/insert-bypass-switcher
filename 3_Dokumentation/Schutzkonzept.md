@@ -1,6 +1,6 @@
 # Was kaputtgehen kann und was dagegen hilft
 
-Stand: V19, 29.12.2026. Die Schaltung ist seit V18 gleich. Alle Werte sind gerechnet oder mit ngspice simuliert, nicht gemessen.
+Stand: V20, 29.12.2026. Die Schaltung ist seit V18 gleich. Alle Werte sind gerechnet oder mit ngspice simuliert, nicht gemessen.
 
 
 | Nr. | Fehlerfall | Folge | Schutz | Offen |
@@ -56,4 +56,4 @@ Nicht umgesetzt. Eine selbstrückstellende Sicherung (PTC) oder Schmelzsicherung
 
 ### F: Mechanik
 
-Kabel an der Platine mit Kabelbinder oder Heißkleber sichern. Schutzbügel für OUTPUT SOURCE.
+Kabel an der Platine mit Kabelbinder oder Heißkleber sichern. Schutzbügel für den Umschalter DRY / WET.

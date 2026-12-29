@@ -2,7 +2,7 @@
 
 Passive Box, die ein Mikrofon zwischen Original (INPUT) und bearbeitetem Signal (RETURN) umschaltet und das Original gleichzeitig an den PC weitergibt. Sie braucht keinen Strom. Pro Mikrofon wird eine Box gebaut.
 
-> **Stand V19 (29.12.2026):** am Rechner geprüft, aber noch nicht gebaut und nicht gemessen. **Nicht mit den Dateien von V18 bestellen:** Dort waren C2 bis C5 in der Bestückungsdatei um 180° verdreht. Die PDF beschreibt noch V16. Bei Schaltplan, Bauteilen, Bohrungen und Einbau gilt diese README.
+> **Stand V20 (29.12.2026):** am Rechner geprüft, aber noch nicht gebaut und nicht gemessen. **Nicht mit den Dateien von V18 bestellen:** Dort waren C2 bis C5 in der Bestückungsdatei um 180° verdreht. Die PDF beschreibt noch V16. V20 rückt INPUT und RETURN LEVEL auseinander, die Schaltung ist gleich. Bei Schaltplan, Bauteilen, Bohrungen und Einbau gilt diese README.
 
 <p>
   <img src="2_Bilder/front.png" alt="Frontplatte mit Schaltern, Regler und farbigem Signalweg" width="380">
@@ -24,12 +24,12 @@ flowchart LR
 | Element | Stellungen | Aufgabe |
 |---|---|---|
 | INPUT (SW5) | 0 dB / MIC, −34 dB / LINE | passt den Eingang an Mikrofon oder Line-Gerät an |
-| OUTPUT SOURCE (SW1) | INPUT, RETURN | wählt, was am OUTPUT ankommt |
+| Umschalter (SW1) | DRY, WET | wählt, was am OUTPUT ankommt: DRY ist das Original von INPUT, WET das bearbeitete Signal von RETURN. Auf Platine und Schaltplan heißt er OUTPUT SOURCE mit INPUT und RETURN |
 | SEND (SW3) | ON, OFF | gibt das Original an das Interface oder legt SEND auf Masse |
 | RETURN LEVEL COARSE (SW4) | 0 dB, −20 dB | Pegel von RETURN grob |
 | RETURN LEVEL FINE (RV1) | stufenlos | Pegel von RETURN fein, zusammen mit COARSE −20 dB etwa −20 bis −53 dB; bei COARSE 0 dB ohne Wirkung |
 
-In Stellung RETURN mit SEND OFF kommt kein Ton, weil das Interface dann kein Signal erhält.
+In Stellung WET mit SEND OFF kommt kein Ton, weil das Interface dann kein Signal erhält.
 
 ## Wichtig
 
@@ -67,8 +67,8 @@ Die Platine ist 54 × 64 mm groß, das [Gehäuse](2_Bilder/gehaeuse.png) 60 × 7
 
 ### 1. Platine bei JLCPCB bestellen
 
-1. `gerber_v19.zip` hochladen, nicht entpacken.
-2. Bestückung wählen, dann `stueckliste_bom_v19.csv` und `bestueckung_cpl_v19.csv` hochladen.
+1. `gerber_v20.zip` hochladen, nicht entpacken.
+2. Bestückung wählen, dann `stueckliste_bom_v20.csv` und `bestueckung_cpl_v20.csv` hochladen.
 3. In der Vorschau prüfen: Strich von D1 bis D4 und Plus von C2 bis C5 müssen zur Markierung auf der Platine passen.
 4. Zuerst die kleinste Menge bestellen.
 
@@ -104,8 +104,8 @@ Mit dem Multimeter, ohne angeschlossene Geräte. Vor dem Einlöten an einem Scha
 |---|---|---|
 | Pin 1 RETURN gegen Pin 1 INPUT | beliebig | 100 Ω |
 | Pin 1 SEND gegen Metallgehäuse | beliebig | 100 Ω, nicht 0 Ω |
-| INPUT Pin 2 gegen Pin 1 | MIC, SOURCE INPUT | 7,2 kΩ |
-| INPUT Pin 2 gegen Pin 1 | MIC, SOURCE RETURN | 13,0 kΩ |
+| INPUT Pin 2 gegen Pin 1 | MIC, DRY | 7,2 kΩ |
+| INPUT Pin 2 gegen Pin 1 | MIC, WET | 13,0 kΩ |
 | INPUT Pin 2 gegen Pin 3 | LINE | 9,6 kΩ |
 | RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, FINE rechts | 7,6 kΩ |
 | RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, FINE links | 6,6 kΩ |
@@ -119,12 +119,12 @@ mkdir -p build && cd build
 python3 ../4_Quelldateien/platine_erzeugen.py
 ```
 
-Es schreibt die KiCad-Platine, `bestueckung_cpl_v19.csv` und den Prüfbericht `drc.rpt` in den aktuellen Ordner. Nach Änderungen an Bauteilen sucht `--suche` neue Leiterbahnen, das dauert mehrere Minuten. `platine_bild.py <platine> <bild.png>` erzeugt das Bild der Platine, `schaltplan_bild.py <bild.svg>` den Schaltplan. Gerber-Dateien müssen danach aus KiCad exportiert werden.
+Es schreibt die KiCad-Platine, `bestueckung_cpl_v20.csv` und den Prüfbericht `drc.rpt` in den aktuellen Ordner. Nach Änderungen an Bauteilen sucht `--suche` neue Leiterbahnen, das dauert mehrere Minuten. `platine_bild.py <platine> <bild.png>` erzeugt das Bild der Platine, `schaltplan_bild.py <bild.svg>` den Schaltplan. Gerber-Dateien müssen danach aus KiCad exportiert werden.
 
 ## Am Rechner prüfen
 
 ```bash
-P=4_Quelldateien/insert_bypass_switcher_v19.kicad_pcb
+P=4_Quelldateien/insert_bypass_switcher_v20.kicad_pcb
 mkdir -p build
 python3 5_Tests/schaltung_testen.py $P build/bericht.md
 python3 5_Tests/bestelldaten_testen.py $P 1_JLCPCB_Bestellung
@@ -132,7 +132,7 @@ python3 5_Tests/platine_lesen.py $P build/platine.json
 python3 5_Tests/gehaeuse_modell.py build/platine.json build/gehaeuse
 ```
 
-Nötig sind KiCad 7, numpy und ngspice, für das Gehäuse zusätzlich `cadquery`. `box_rendern.py` erzeugt mit Blender die Bilder.
+Nötig sind KiCad 7, numpy und ngspice, für das Gehäuse zusätzlich `cadquery`. `beschriftung.py <ordner>` zeichnet die Beschriftung und die Bilder von Front und Gehäuse.
 
 Drehbare 3D-Ansicht mit den Originalmodellen der Hersteller (`ansicht.html` öffnen, sie lädt `modell.js` aus demselben Ordner):
 

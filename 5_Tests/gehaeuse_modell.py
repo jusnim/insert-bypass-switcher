@@ -103,7 +103,7 @@ for n,X in zip(('SEND','OUTPUT'),XS):
 # ---------------------------------------------------------------- GEHAEUSE
 body=B(0,CW,0,CD-T,0,CH).edges('|Y').fillet(2).cut(B(T,CW-T,T,CD,T,CH-T))
 for ref,(X,Z) in SWP.items(): body=body.cut(Cy(X,Z,-1,T+1,2.6))
-body=body.cut(Cy(31.5,CH-21,-1,T+1,4.0))
+body=body.cut(Cy(SX,SZ,-1,T+1,4.0))
 for X in XS:
     body=body.cut(Cz(X,TOPY,zi-1,CH+1,11.95)).cut(Cz(X,XLRY,-1,T+1,11.9)).cut(Cz(X,JACKY,-1,T+1,5.75))
     for a in (1,-1): body=body.cut(Cz(X-10*a*M,TOPY+11.5*a,zi-1,CH+1,1.6)).cut(Cz(X-9.5*a*M,XLRY-12*a,-1,T+1,1.6))
