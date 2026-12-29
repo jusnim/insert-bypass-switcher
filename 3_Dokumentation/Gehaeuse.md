@@ -1,0 +1,58 @@
+# Gehäuse
+
+Das Gehäuse ist 60 × 70 × 68 mm groß (Breite × Höhe × Tiefe). INPUT und RETURN sitzen oben, SEND und OUTPUT unten, die Rückseite bleibt frei.
+
+![Alle Seiten mit Beschriftung](../2_Bilder/gehaeuse.png)
+
+Zuerst kommt ein Testgehäuse aus dem 3D-Drucker, danach die endgültige Version aus Aluminium. Modelle, Bohrschablone und Beschriftung liegen in [`6_Gehaeuse`](../6_Gehaeuse). Die Reihenfolge beim Einbau steht in der [README des Projekts](../README.md#3-in-das-gehäuse-einbauen).
+
+## Bauweise
+
+- **Test:** 3D-Druck mit 2 mm Wand, zum Beispiel bei JLC3DP für etwa 13 $ (Nylon, geschätzt, ohne Versand).
+- **Endgültig:** Aluminiumblech 1,5 mm bei JLCCNC, geschätzt 25 bis 75 $ pro Stück ohne Versand und Einfuhrumsatzsteuer. Metall schirmt die schwachen Mikrofonsignale ab.
+- **Zwei Teile aus Blech:** Oberseite, Front und Unterseite aus einem gebogenen Blech, Seiten und Rückseite als Deckel. So liegen die großen Buchsenlöcher nicht an einer Biegekante. Gezeichnet ist bisher nur das Testgehäuse.
+- **Blanke Stellen innen:** Pulverbeschichtung leitet nicht. Beide Teile brauchen eine unbeschichtete Kontaktstelle, sonst schirmt der Deckel nicht mit ab. Auch die Stelle am Abstandshalter H1 muss blank sein.
+- **Farbige Linien:** Dafür ist mehrfarbiger UV-Druck nötig. Ob JLCCNC das bei gebogenem Blech anbietet, ist offen. Alternative ist eine bedruckte Platine als Frontplatte.
+- **Platine:** hängt an vier M2,5-Abstandshaltern, 11 mm lang, hinter der Front. Schalter und Poti werden nicht mit der Front verschraubt und tragen die Platine nicht.
+
+## Bohrmaße
+
+Lochmitten in mm, von außen gesehen. Vor dem Bohren mit den echten Teilen prüfen. Die [Bohrschablone 1:1](../6_Gehaeuse/bohrschablone_1zu1.pdf) enthält dieselben Maße.
+
+### Front
+
+| Loch | von links | von oben | Durchmesser |
+|---|---|---|---|
+| INPUT (SW5) | 9,5 | 21 | 5,2 |
+| FINE (RV1) | 36 | 21 | 8 |
+| COARSE (SW4) | 50,5 | 21 | 5,2 |
+| DRY / WET (SW1) | 39 | 49 | 5,2 |
+| SEND (SW3) | 12 | 59,5 | 5,2 |
+| Abstandshalter innen H1 und H2 | 6,4 und 53,6 | 12,6 | M2,5 |
+| Abstandshalter innen H3 | 6,4 | 41 | M2,5 |
+| Abstandshalter innen H4 | 53,6 | 39,2 | M2,5 |
+
+### Oben und unten
+
+| Loch | von links | von der Front | Durchmesser | Schraublöcher Ø 3,2 |
+|---|---|---|---|---|
+| Kombibuchsen INPUT und RETURN, oben | 16 und 44 | 39,1 | 23,8 | Abstand 20 × 23, diagonal |
+| XLR SEND und OUTPUT, unten | 16 und 44 | 31,9 | 23,8 | Abstand 19 × 24, diagonal |
+| Klinke SEND und OUTPUT, unten | 16 und 44 | 57,5 | 11,4 | – |
+
+## Poti und Knopf
+
+- Das Poti ragt mit Gewinde etwa 2 mm und mit der Achse 12 mm aus der Front des Testgehäuses. Bei 1,5 mm Blech ist es 0,5 mm mehr.
+- Der Knopf ist mit 11 mm Durchmesser und 11,5 mm Höhe gezeichnet. Er sitzt vor dem Gewinde und verdeckt das 8-mm-Loch.
+- Der Drehweg ist 300°. Die beiden Striche auf der Front markieren die Enden.
+
+## Einkauf
+
+| Quelle | Teile |
+|---|---|
+| JLCPCB | Platine mit allen Widerständen, Kondensatoren und Dioden |
+| Farnell | vier Goldschalter pro Box, Bestellnummer 9472991 |
+| Thonk oder Tayda | Doppelpoti Alpha RD902F-40-15F-B10K. Lieferbarkeit und „ohne Mittelraste“ vorher bestätigen lassen |
+| Thomann | Neutrik-Buchsen |
+
+Die vollständige Liste mit Stückzahlen steht in der [README des Projekts](../README.md#2-von-hand-löten-pro-box).

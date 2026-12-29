@@ -44,7 +44,7 @@ S3MA hat dasselbe Gehäuse wie M7. Einen Netzkurzschluss mit über 100 A hält a
 
 ### D: Aufdruck
 
-"NO SPEAKER / NO 48V" neben INPUT auf dem Gehäuse, sobald die Front gezeichnet wird.
+"NO SPEAKER / NO 48V" neben INPUT auf dem Gehäuse. Auf der gezeichneten Front fehlt der Aufdruck noch.
 
 ### E: Gehäusekontakt
 

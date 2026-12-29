@@ -60,7 +60,7 @@ g=lambda *k:G[k]
 check('Bypass nur mit passender Quelle',all((v[0]>-100)==(k[3]=='INPUT') and (v[2][0]>-100)==(k[3]=='RETURN') for k,v in G.items()),'in allen 16 Stellungen kommt am OUTPUT genau die gewählte Quelle an')
 check('SEND abschaltbar',all((v[1]>-100)==(k[2]=='ON') for k,v in G.items()),'SEND führt nur bei ON Ton')
 x=g('0 dB','0','OFF','INPUT')[0]; check('Verlust INPUT 0 dB',x>-1,fmt(x))
-x=g('0 dB','0','OFF','INPUT')[0]-g('0 dB','0','ON','INPUT')[0]; check('Zusatzverlust durch SEND ON',.2<x<1.3,fmt(x)+' (PDF: 0,4 bis 1,3 dB)')
+x=g('0 dB','0','OFF','INPUT')[0]-g('0 dB','0','ON','INPUT')[0]; check('Zusatzverlust durch SEND ON',.2<x<1.3,fmt(x)+' (erwartet: 0,4 bis 1,3 dB)')
 for k in ('ON','OFF'): x=g('-34 dB','0',k,'INPUT')[0]; check(f'INPUT −34 dB, SEND {k}',-36.5<x<-32.5,fmt(x))
 for k,o,u in (('0',-1,-41.5),('-20',-21.7,-60)):
     c=g('0 dB',k,'ON','RETURN')[2]; check(f'FINE bei COARSE {k} dB'.replace('-','−'),o<c[0]<o+2 and u<c[2]<u+3,f'{fmt(c[0])} bis {fmt(c[2])}')

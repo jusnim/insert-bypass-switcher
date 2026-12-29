@@ -2,7 +2,7 @@
 
 Passive Box, die ein Mikrofon zwischen Original (INPUT) und bearbeitetem Signal (RETURN) umschaltet und das Original gleichzeitig an den PC weitergibt. Sie braucht keinen Strom. Pro Mikrofon wird eine Box gebaut.
 
-> **Stand V21 (29.12.2026):** am Rechner geprüft, aber noch nicht gebaut und nicht gemessen. **Nicht mit den Dateien von V18 bestellen:** Dort waren C2 bis C5 in der Bestückungsdatei um 180° verdreht. Die PDF beschreibt noch V16. **V21 ersetzt V20:** FINE wirkt jetzt in beiden Stellungen von COARSE und geht stufenlos von 0 dB bis −40 dB. Dafür gibt es ein Doppelpoti, eine neue Platine und ein 2 mm tieferes Gehäuse. Bei Schaltplan, Bauteilen, Bohrungen und Einbau gilt diese README.
+> **Stand V21 (29.12.2026):** am Rechner geprüft, aber noch nicht gebaut und nicht gemessen. **Nicht mit den Dateien von V18 bestellen:** Dort waren C2 bis C5 in der Bestückungsdatei um 180° verdreht. **V21 ersetzt V20:** FINE wirkt jetzt in beiden Stellungen von COARSE und geht stufenlos von 0 dB bis −40 dB. Dafür gibt es ein Doppelpoti, eine neue Platine und ein 2 mm tieferes Gehäuse.
 
 <p>
   <img src="2_Bilder/front.png" alt="Frontplatte mit Schaltern, Regler und farbigem Signalweg" width="380">
@@ -33,11 +33,11 @@ In Stellung WET mit SEND OFF kommt kein Ton, weil das Interface dann kein Signal
 
 ## Wichtig
 
-- **Keine Phantomspeisung (48 V)** an Mischpult und Interface einschalten. Kondensatormikrofone gehen nicht.
+- **Keine Phantomspeisung (48 V)** an Mischpult und Interface einschalten. Kondensatormikrofone gehen nicht. Am MG12 gilt der Schalter für die Kanäle 1 bis 4 gemeinsam.
 - **Keine Lautsprecherausgänge** von Verstärkern anschließen. In Stellung 0 dB können ab etwa 17 V Spitze die Schutzdioden durchbrennen und heiß werden, und die Spannung erreicht Interface und Mischpult.
 - An SEND und OUTPUT nur Stereo-Klinkenkabel (TRS) verwenden.
 - Pin 1 von SEND und RETURN darf ein Metallgehäuse nicht berühren, sonst ist der Ground Loop Breaker überbrückt. Deshalb an diesen Buchsen den Gehäusekontakt (G) nicht mit Pin 1 verbinden und Kabel verwenden, deren Steckergehäuse nicht mit Pin 1 verbunden ist.
-- Der Schutzleiter am Netzstecker bleibt immer angeschlossen.
+- Der Schutzleiter am Netzstecker bleibt immer angeschlossen. Die Box schützt nicht vor einem Stromschlag.
 
 ## Dateien
 
@@ -45,7 +45,7 @@ In Stellung WET mit SEND OFF kommt kein Ton, weil das Interface dann kein Signal
 |---|---|
 | [`1_JLCPCB_Bestellung`](1_JLCPCB_Bestellung) | Gerber, Stückliste (BOM) und Bestückungspositionen (CPL) |
 | [`2_Bilder`](2_Bilder) | Front, Gehäuse, Platine, Schaltplan |
-| [`3_Dokumentation`](3_Dokumentation/Dokumentation.pdf) | komplettes Dokument als PDF: Anforderungen, Bauteilwahl, Gehäuse, Alternativen |
+| [`3_Dokumentation`](3_Dokumentation/README.md) | [Anforderungen](3_Dokumentation/Anforderungen.md), [Schaltung](3_Dokumentation/Schaltung.md), [Geräte](3_Dokumentation/Geraete.md), [Gehäuse](3_Dokumentation/Gehaeuse.md), [Alternativen](3_Dokumentation/Alternativen.md) |
 | [`Schutzkonzept.md`](3_Dokumentation/Schutzkonzept.md) | was kaputtgehen kann und was dagegen hilft |
 | [`4_Quelldateien`](4_Quelldateien) | KiCad-Platine und Python-Skript zum Erzeugen |
 | [`5_Tests`](5_Tests) | Prüfprogramme für Schaltung, Bestelldaten und Gehäuse, mit [Ergebnis](5_Tests/ergebnis_schaltung.md) |
@@ -156,3 +156,6 @@ Die Herstellermodelle gehören Neutrik und liegen deshalb nicht im Repository.
 - [ ] Testgehäuse in 3D drucken und alle Teile probeweise einsetzen
 - [ ] Beim Kauf des Doppelpotis bestätigen lassen, dass es keine Mittelraste hat
 - [ ] Einen Schalter mit dem Multimeter prüfen
+- [ ] Warnung „NO SPEAKER / NO 48V“ auf dem Gehäuse ergänzen
+- [ ] Entscheiden, ob der Umschalter DRY / WET einen Schutzbügel bekommt
+- [ ] JLCCNC nach mehrfarbigem Druck auf gebogenem Blech fragen

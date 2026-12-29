@@ -1,4 +1,4 @@
-# render.py board out.png : front and mirrored back, same look as V16's picture
+# platine_bild.py board out.png : picture of the front and the mirrored back
 import sys,subprocess,os,tempfile
 import numpy as np
 from PIL import Image

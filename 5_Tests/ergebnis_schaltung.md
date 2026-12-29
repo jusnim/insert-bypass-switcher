@@ -30,7 +30,7 @@ Alle Werte sind aus der Platinendatei berechnet, nicht gemessen. Annahmen: Quell
 | Bypass nur mit passender Quelle | in allen 16 Stellungen kommt am OUTPUT genau die gewählte Quelle an | ok |
 | SEND abschaltbar | SEND führt nur bei ON Ton | ok |
 | Verlust INPUT 0 dB | −0,7 dB | ok |
-| Zusatzverlust durch SEND ON | 0,4 dB (PDF: 0,4 bis 1,3 dB) | ok |
+| Zusatzverlust durch SEND ON | 0,4 dB (erwartet: 0,4 bis 1,3 dB) | ok |
 | INPUT −34 dB, SEND ON | −34,2 dB | ok |
 | INPUT −34 dB, SEND OFF | −33,7 dB | ok |
 | FINE bei COARSE 0 dB | −0,7 dB bis −40,1 dB | ok |
