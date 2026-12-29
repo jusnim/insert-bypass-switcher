@@ -48,6 +48,7 @@ Stift 3 liegt mit am Schleifer. Verliert der Schleifer kurz den Kontakt, bleiben
 - [ ] Aufbau: Line-Quelle, je Leitung 150 Ω, 5 kΩ log quer, Mikrofoneingang. Für COARSE −20 dB zusätzlich 10 kΩ je Leitung.
 - [ ] Nach Gehör prüfen, ob FINE fein genug regelt, besonders zwischen −10 und −20 dB. **Wenn nicht, hier stoppen** und V21 mit ausgesuchten Teilen bauen.
 - [ ] Poti festlegen: Typ mit Datenblatt und Lieferbarkeit. Ist 5 kΩ log nicht zu bekommen, 10 kΩ log nehmen; dann ändern sich die Skala rechts auf −1,7 dB und die Sollwerte in Aufgabe 1.
+- [ ] Belastbarkeit des Potis im Datenblatt nachsehen: Bei +20 dBu, COARSE 0 dB und FINE weit links fallen bis zu etwa 29 mW am Poti ab, bei üblichem Pegel (+4 dBu) unter 1 mW. Kleine 9-mm-Potis sind oft nur für 25 bis 50 mW angegeben, logarithmische eher für weniger.
 - [ ] Elkos festlegen: gepolt und selbst gepaart (Vorgabe dieses Plans) oder bipolar. Bipolar braucht mehr Platz und eine Änderung an Aufgabe 3.
 
 ### Aufgabe 1: Schaltungstest beschreibt V22
@@ -56,7 +57,7 @@ Stift 3 liegt mit am Schleifer. Verliert der Schleifer kurz den Kontakt, bleiben
 
 **Liefert:** `parts(st, fine, v, skip)` mit einem Poti `RV` statt `RVa`/`RVb`, Kennlinie `taper(k)`: 0 bis 50 % Drehung linear auf 15 % des Werts, danach linear auf 100 %. `POT=5000`.
 
-- [ ] Prüfungen eintragen (Mikrofoneingang an OUTPUT, 1 kHz):
+- [x] Prüfungen eintragen (Mikrofoneingang an OUTPUT, 1 kHz):
 
 | Prüfung | Soll |
 |---|---|
@@ -68,18 +69,22 @@ Stift 3 liegt mit am Schleifer. Verliert der Schleifer kurz den Kontakt, bleiben
 | Brummen, Pedal 1 kΩ Mono, COARSE −20 dB | unter 10 µV |
 | DRY | −1,1 dB ±0,2 dB bei SEND ON |
 
-- [ ] Toleranzen: Poti ±20 %, C2 bis C5 ±2 %, R1, R2, R18, R19 ±0,1 %, übrige Widerstände ±1 %.
-- [ ] Mit der V21-Platine starten. Erwartet: Abbruch oder FEHLER, weil R18 bis R20 fehlen.
-- [ ] Committen.
+- [x] Toleranzen: Poti ±20 %, C2 bis C5 ±2 %, R1, R2, R18, R19 ±0,1 %, übrige Widerstände ±1 %.
+- [x] Mit der V21-Platine starten. Erwartet: Abbruch oder FEHLER, weil R18 bis R20 fehlen.
+- [x] Committen.
+
+**Ergebnis (30.12.2026), gerechnet mit der V22-Schaltung auf einer Prüfplatine:** alle Prüfungen bestanden. Brummrest 2,5 µV (COARSE 0 dB), 0,3 µV (−20 dB) und 6,8 µV (Pedal). Mit der V21-Platine bricht der Test wie erwartet ab. Er erkennt auch ein verkehrt herum angeschlossenes Poti und einen falsch angeschlossenen R19. Bis Aufgabe 3 gehört `ergebnis_schaltung.md` noch zu V21.
 
 ### Aufgabe 2: Schutz neu rechnen
 
 **Dateien:** Ändern `5_Tests/schaltung_testen.py` (`fault`, `spice`), später `3_Dokumentation/5_Schutzkonzept.md`
 
-- [ ] Prüfung „Leistung R18/R19“: +20 dBu (7,75 V) an RETURN, COARSE 0 dB, FINE ganz links. Soll: unter 0,125 W je Widerstand (halbe Nennleistung von 1206).
-- [ ] Vorhandene 48-V-Fälle mit FINE bei 0, 50 und 100 % und beiden COARSE-Stellungen rechnen. Soll: Spitzen an INPUT und RETURN höchstens so hoch wie im V21-Bericht `5_Tests/ergebnis_schaltung.md`.
-- [ ] Werden die Sollwerte verfehlt: stoppen und melden, nicht die Grenze ändern.
-- [ ] Committen.
+- [x] Prüfung „Leistung R18/R19“: +20 dBu (7,75 V) an RETURN, COARSE 0 dB, FINE ganz links. Soll: unter 0,125 W je Widerstand (halbe Nennleistung von 1206).
+- [x] Vorhandene 48-V-Fälle mit FINE bei 0, 50 und 100 % und beiden COARSE-Stellungen rechnen. Soll: Spitzen an INPUT und RETURN höchstens so hoch wie im V21-Bericht `5_Tests/ergebnis_schaltung.md`.
+- [x] Werden die Sollwerte verfehlt: stoppen und melden, nicht die Grenze ändern.
+- [x] Committen.
+
+**Ergebnis (30.12.2026):** alle Sollwerte erreicht. R18 und R19 nehmen höchstens 44 mW auf. Die 48-V-Spitzen sind nicht höher als bei V21 (192 Simulationen). Die Beschreibung im Schutzkonzept folgt in Aufgabe 6.
 
 ### Aufgabe 3: Platine V22
 
