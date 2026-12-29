@@ -49,7 +49,7 @@ In Stellung RETURN mit SEND OFF kommt kein Ton, weil das Interface dann kein Sig
 | [`Schutzkonzept.md`](3_Dokumentation/Schutzkonzept.md) | was kaputtgehen kann und was dagegen hilft |
 | [`4_Quelldateien`](4_Quelldateien) | KiCad-Platine und Python-Skript zum Erzeugen |
 | [`5_Tests`](5_Tests) | Prüfprogramme für Schaltung, Bestelldaten und Gehäuse, mit [Ergebnis](5_Tests/ergebnis_schaltung.md) |
-| [`6_Gehaeuse`](6_Gehaeuse) | 3D-Modell (STEP, STL) und [Bohrschablone 1:1](6_Gehaeuse/bohrschablone_1zu1.pdf) |
+| [`6_Gehaeuse`](6_Gehaeuse) | 3D-Modell (STEP, STL), [Bohrschablone 1:1](6_Gehaeuse/bohrschablone_1zu1.pdf) und Beschriftung aller Seiten als Vektorgrafik |
 
 ## Schaltung und Platine
 
@@ -133,6 +133,16 @@ python3 5_Tests/gehaeuse_modell.py build/platine.json build/gehaeuse
 ```
 
 Nötig sind KiCad 7, numpy und ngspice, für das Gehäuse zusätzlich `cadquery`. `box_rendern.py` erzeugt mit Blender die Bilder.
+
+Drehbare 3D-Ansicht mit den Originalmodellen der Hersteller (`ansicht.html` öffnen, sie lädt `modell.js` aus demselben Ordner):
+
+```bash
+sh 5_Tests/modelle_laden.sh build/modelle
+python3 5_Tests/ansicht_bauen.py build/platine.json 2_Bilder/platine.png build/modelle build/modell.js
+cp 5_Tests/ansicht.html build/
+```
+
+Die Herstellermodelle gehören Neutrik und liegen deshalb nicht im Repository.
 
 ## Offen
 

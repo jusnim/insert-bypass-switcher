@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Insert Bypass Switcher 3D</title>
+<meta name="claude:search" content="Drehbares 3D-Modell einer kleinen schwarzen Audio-Box mit Platine, Buchsen, Schaltern und Drehknopf. Man kann es drehen, zoomen, auseinanderziehen, die Verkabelung zeigen, das Gehäuse durchsichtig machen und Teile antippen, um Namen und Maße zu sehen. 3D-Viewer, Explosionsansicht, CAD-Ansicht.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e2e3de,#23241f);--ink:light-dark(#171815,#f1f2ec);--soft:light-dark(#4c4e48,#b9bbb2);--btn:light-dark(#fff,#34362f);--on:#0a6fc2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Figtree,system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;overflow:hidden}
+header{padding:16px 20px 0}h1{font-size:clamp(22px,4vw,34px);line-height:1.05;margin:0;font-weight:800}header p{margin:6px 0 0;color:var(--soft);font-size:15px}
+#v{position:relative;touch-action:none}canvas{display:block;width:100%;height:100%;cursor:grab}
+#t{margin:0;padding:6px 20px 0;font-size:15px;min-height:52px}
+#t b{display:block;font-size:18px}
+footer{padding:10px 20px 16px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+button{font:600 15px Figtree,system-ui,sans-serif;min-height:44px;padding:0 12px;border:0;border-radius:6px;background:var(--btn);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--on);color:#fff}:focus-visible{outline:3px solid var(--on);outline-offset:2px}
+label{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;flex:1 1 220px;min-height:44px}input{flex:1;accent-color:var(--on);height:32px}
+</style></head><body>
+<header><h1>Insert Bypass Switcher V19</h1><p>Ziehen dreht, Mausrad oder zwei Finger zoomen, Antippen erklärt ein Teil.</p></header>
+<div id="v"></div><p id="t" aria-live="polite"><b>Modell lädt …</b></p>
+<footer><label for="ex">Auseinanderziehen<input id="ex" type="range" min="0" max="100" value="0"></label>
+<button id="glas" aria-pressed="false">Durchsichtig</button><button id="weg" aria-pressed="false">Ohne Gehäuse</button>
+<button id="kab" aria-pressed="true">Kabel</button>
+<button data-b="vorne">Vorne</button><button data-b="hinten">Hinten</button><button data-b="oben">Oben</button><button data-b="unten">Unten</button></footer>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="modell.js"></script>
+<script>{
+const $=i=>document.getElementById(i),box=$('v'),tip=$('t'),T=THREE;
+const say=(a,b)=>{tip.textContent='';const h=document.createElement('b');h.textContent=a;tip.append(h,b||'')};
+const ren=new T.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputEncoding=T.sRGBEncoding;box.prepend(ren.domElement);
+const sc=new T.Scene(),cam=new T.PerspectiveCamera(32,1,20,2000);
+cam.up.set(0,0,1);const ctl=new T.OrbitControls(cam,ren.domElement); // Hochachse muss vor OrbitControls gesetzt sein
+const mid=new T.Vector3(30,30,35);
+sc.add(new T.HemisphereLight(0xffffff,0x77786f,.3));
+for(const[x,y,z,i]of[[-120,-200,260,.75],[220,-60,80,.25],[60,260,160,.4],[0,-80,-220,.3]]){const l=new T.DirectionalLight(0xffffff,i);l.position.set(x,y,z);sc.add(l)}
+{ // helle Flaechen, die sich im Metall spiegeln
+const e=new T.Scene();e.background=new T.Color(0x2c2d2a);for(const[x,y,z,w,h,c]of[[0,0,90,90,90,1.5],[-90,-60,30,50,110,1.2],[90,-70,20,30,110,.9],[0,90,10,90,50,.8],[0,-60,-90,120,26,1.0]]){const q=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c,c,c),side:2}));q.position.set(x,y,z);q.lookAt(0,0,0);e.add(q)}
+const g=new T.PMREMGenerator(ren);sc.environment=g.fromScene(e,.03).texture}
+const M={gehaeuse:[0x1f1f1e,.62,0],platine:[0x1f5a2b,.55,0],schwarz:[0x1b1b1c,.5,0],stahl:[0xc9cacb,.32,1],nickel:[0xbdbab2,.3,1],chrom:[0xe4e5e6,.12,1],silber:[0xd9d6cc,.28,1],zinn:[0xcfd0d0,.35,1],alu:[0xc4c6c8,.4,1],elko:[0xc8cacc,.36,.9],keramik:[0xa98a63,.6,0],widerstand:[0x141414,.45,0],weiss:[0xe9e8e2,.7,0],druck:[0xb9b9b4,.6,0],schalter:[0x26282b,.55,0],pertinax:[0x6b4226,.7,0],gummi:[0x161616,.85,0],knopf:[0xdcdcd4,.5,0],strich:[0x111111,.6,0]};
+const mat=k=>{const[c,r,e]=M[k];return new T.MeshStandardMaterial({color:new T.Color(c).convertSRGBToLinear(),roughness:r,metalness:e,envMapIntensity:e?1:.45,side:k=='gehaeuse'?2:0})};
+const move=n=>n=='Gehaeuse'?[0,0,0]:n=='Deckel'?[0,165,0]:/^Schraube Deckel l/.test(n)?[-26,0,0]:/^Schraube Deckel/.test(n)?[26,0,0]:/^Schraube XLR/.test(n)?[0,0,-62]:/^(Ring|Scheibe)/.test(n)?[0,0,/^R/.test(n)?-72:-62]:/^Mutter/.test(n)?[0,0,-16]:n=='Knopf'?[0,-28,0]:/^Schraube Pl/.test(n)?[0,96,0]:/^Buchse/.test(n)?[0,0,44]:/^Schraube/.test(n)?[0,0,58]:/^XLR/.test(n)?[0,0,-44]:/^Klinke/.test(n)?[0,0,-44]:[0,76,0];
+const info=n=>{const s={Gehaeuse:['Gehäuse','60 × 70 × 66 mm, Wand 2 mm. Testgehäuse für den 3D-Druck.'],Deckel:['Deckel','Rückseite. Zwei Schrauben von der Seite halten ihn.'],Platine:['Platine','54 × 64 mm, hängt an vier 9 mm langen Abstandshaltern.'],Knopf:['Knopf FINE','11 mm Durchmesser, 11 mm hoch. Typ noch frei wählbar.'],RV1:['Poti FINE','Alpha RV09AF, 1 kΩ logarithmisch.'],SW1:['Schalter OUTPUT SOURCE','Links INPUT, rechts RETURN.'],SW3:['Schalter SEND','Oben ON, unten OFF.'],SW4:['Schalter COARSE','Oben 0 dB, unten −20 dB.'],SW5:['Schalter INPUT','Oben MIC, unten −34 dB für LINE.']}[n];if(s)return s;
+if(/^Buchse/.test(n))return[n.replace('Buchse','Kombibuchse'),'Neutrik NCJ6FI-S. Gezeigt ist das Neutrik-Modell NCJ10FI-S, das dieselbe Bauform hat.'];if(/^XLR/.test(n))return[n.replace('XLR','XLR-Buchse'),'Neutrik NC3MD-L-1, Originalmodell.'];if(/^Klinke/.test(n))return[n.replace('Klinke','Klinkenbuchse'),'Neutrik NMJ6HCD2, Originalmodell. Stifte zeigen zur Front.'];
+if(/^C[2-5]/.test(n))return[n,'Elko 22 µF, 63 V. Hält 48 V ab.'];if(/^D[1-4]$/.test(n))return[n,'Diode zwischen den beiden Massen.'];if(/^D/.test(n))return[n,'Klemmdiode gegen die 48-V-Entladung.'];if(/^R1[4-7]/.test(n))return[n,'10 Ω, begrenzt den Entladestrom.'];if(/^R/.test(n))return[n,'Widerstand.'];if(n=='C1')return[n,'10 nF, leitet Funkstörungen ab.'];if(/^Ring/.test(n))return['Einschraubbuchse','Gehört zur NMJ6HCD2, Schlüsselweite 11.'];if(/^Scheibe/.test(n))return['Scheibe 1,2 mm','Liegt der NMJ6HCD2 bei. Bei 2 mm Wand reicht eine.'];return[n.replace(/_/g,' '),'']};
+const bin=(s,C)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new C(u.buffer)};
+const geo={};for(const k in GEO)geo[k]=GEO[k].map(([c,P,Q])=>{const g=new T.BufferGeometry(),p=bin(P,Int16Array),f=new Float32Array(p.length);for(let i=0;i<p.length;i++)f[i]=p[i]/250;g.setAttribute('position',new T.BufferAttribute(f,3));g.setAttribute('normal',new T.BufferAttribute(bin(Q,Int8Array),3,true));return[c,g]});
+const parts=TEILE.map(([n,k,m])=>{const o=new T.Group(),i=new T.Group();if(m){i.matrixAutoUpdate=false;i.matrix.set(m[0],m[3],m[6],m[9],m[1],m[4],m[7],m[10],m[2],m[5],m[8],m[11],0,0,0,1)}
+ for(const[c,g]of geo[k])i.add(new T.Mesh(g,mat(c)));o.add(i);o.userData={n,d:move(n)};sc.add(o);return o});
+const by=n=>parts.find(o=>o.userData.n==n),shell=[by('Gehaeuse'),by('Deckel')],pcb=by('Platine');
+const bild=(k,w,h,x,y,z,rx,ry,rz,o,klar)=>{const t=new T.TextureLoader().load(BILD[k],draw);t.encoding=T.sRGBEncoding;t.anisotropy=16;const q=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:t,roughness:.6,envMapIntensity:.6,transparent:!!klar,depthWrite:!klar}));q.position.set(x,y,z);q.rotation.set(rx,ry,rz,'XYZ');q.userData.druck=1;o.add(q)};
+const R=Math.PI/2;
+bild('platine_vorn',54,64,30,10.96,35,R,0,0,pcb);bild('platine_hinten',54,64,30,12.64,35,R,2*R,0,pcb);
+bild('vorne',60,70,30,-.04,35,R,0,0,shell[0],true);bild('oben',60,66,30,33,70.04,0,0,0,shell[0],true);bild('unten',60,66,30,33,-.04,2*R,0,0,shell[0],true);
+{const g=new T.Group();g.position.set(-.04,33,35);g.rotation.z=-R;shell[0].add(g);bild('links',66,70,0,0,0,R,0,0,g,true)}
+{const c=document.createElement('canvas');c.width=256;c.height=96;const k=c.getContext('2d');k.fillStyle='#222';k.font='700 78px Arial,sans-serif';k.textAlign='center';k.fillText('PUSH',128,76);const t=new T.CanvasTexture(c);for(const n of['INPUT','RETURN']){const q=new T.Mesh(new T.PlaneGeometry(7.2,2.7),new T.MeshBasicMaterial({map:t,transparent:true}));const b=new T.Box3().setFromObject(by('Buchse '+n));q.position.set(n=='INPUT'?16:44,37.1+13.4,b.max.z+.03);by('Buchse '+n).add(q)}}
+// Kabel: Platine (Rueckseite) -> XLR -> Klinke, je Pin 1, 2, 3
+const kabel=new T.Group();sc.add(kabel);
+const draht=(c,...p)=>{const u=new T.CatmullRomCurve3(p.map(q=>new T.Vector3(...q)),false,'centripetal'),q=new T.Mesh(new T.TubeGeometry(u,48,.6,10),new T.MeshStandardMaterial({color:new T.Color(c).convertSRGBToLinear(),roughness:.55,envMapIntensity:.4}));kabel.add(q)};
+const F=[0x2b2b2b,0xc62828,0xe8e8e4];
+[[16,[4.4,9.48,14.56]],[44,[39.44,44.52,49.6]]].forEach(([X,p])=>{const x=[[7.2,0],[-7.2,0],[.5,-7.1]],k=[[-6.51,-5.09],[-5.09,6.51],[6.51,-5.09]];p.forEach((a,i)=>{const e=[X+x[i][0],37.1+x[i][1]],g=[X+k[i][0],37.1+k[i][1]];
+ draht(F[i],[a+3,12.4,62.8],[a+3,14.6+i*.9,62.6],[a+3,15.2+i*.9,57],[(a+3+e[0])/2,16+i*1.2,44-i],[e[0],(17+e[1])/2,36.6-i*1.2],[e[0],e[1],37.2-i*.4],[e[0],e[1],40.5]);draht(F[i],[e[0],e[1],40.5],[e[0],e[1],37.6],[(e[0]+g[0])/2,(e[1]+g[1])/2,35.6-i],[g[0],g[1],37.6],[g[0],g[1],40.5])})});
+[[16,[19.5,24.58,29.66]],[44,[39.44,44.52,49.6]]].forEach(([X,p])=>{const x=[[-3.8,0],[3.8,0],[0,3.8]],h=[6,18.7,12.35];p.forEach((a,i)=>{const e=[X+x[i][0],29.9+x[i][1]],Z=20.4;
+ draht(F[i],[a+3,12.4,7.2],[a+3,14.4+i*.8,7.4],[a+3,15+i*.8,13],[(a+3+e[0])/2,16.2+i,23.5+i],[e[0],(18+e[1])/2,25.5+i],[e[0],e[1],24],[e[0],e[1],Z]);draht(F[i],[e[0],e[1],Z],[e[0],e[1]+.4,24.2],[(e[0]+X-8.1)/2,(e[1]+43)/2-1,25.5+i],[X-8.1,41.6,h[i]+2.5],[X-8.1,43.8,h[i]])})});
+let want=false;function draw(){if(!want){want=true;requestAnimationFrame(()=>{want=false;ren.render(sc,cam)})}}
+const V={start:[-.55,-1,.5],vorne:[0,-1,.02],hinten:[.45,1,.5],oben:[0,-.25,1],unten:[0,-.35,-1]};
+function view(n){const e=+$('ex').value/100,a=box.clientWidth/box.clientHeight,d=(205+260*e)*Math.max(1,1.05/a);ctl.target.copy(mid).add(new T.Vector3(0,38*e,-4*e));cam.position.copy(ctl.target).add(new T.Vector3(...V[n]).normalize().multiplyScalar(d));ctl.update();draw()}
+ctl.addEventListener('change',draw);ctl.minDistance=50;ctl.maxDistance=900;
+let last=0;$('ex').oninput=()=>{const e=+$('ex').value/100;for(const o of parts)o.position.set(...o.userData.d.map(x=>x*e));const f=(205+260*e)/(205+260*last);cam.position.sub(ctl.target).multiplyScalar(f);const t=mid.clone().add(new T.Vector3(0,38*e,-4*e));cam.position.add(t);ctl.target.copy(t);last=e;ctl.update();state()};
+const state=()=>{const g=$('glas').getAttribute('aria-pressed')=='true',w=$('weg').getAttribute('aria-pressed')=='true';for(const o of shell){o.visible=!w;o.traverse(q=>{if(q.isMesh&&!q.userData.druck){const m=q.material;m.transparent=g;m.opacity=g?.2:1;m.depthWrite=!g;m.needsUpdate=true}})}for(const o of parts)if(/^Schraube Deckel/.test(o.userData.n))o.visible=!w;kabel.visible=$('kab').getAttribute('aria-pressed')=='true'&&+$('ex').value<2;draw()};
+for(const i of['glas','weg','kab'])$(i).onclick=()=>{$(i).setAttribute('aria-pressed',$(i).getAttribute('aria-pressed')!='true');state()};
+document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>view(b.dataset.b));
+const ray=new T.Raycaster();let dn,hot;const el=ren.domElement;el.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
+el.addEventListener('pointerup',e=>{if(!dn||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>6)return;const r=el.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);const g=$('glas').getAttribute('aria-pressed')=='true';
+ const h=ray.intersectObjects(parts.filter(o=>o.visible&&!(g&&shell.includes(o))),true)[0],glow=c=>hot.traverse(q=>q.isMesh&&q.material.emissive&&q.material.emissive.setHex(c));if(hot)glow(0);hot=h&&h.object;while(hot&&!hot.userData.n)hot=hot.parent;if(hot){glow(0x0a3a66);say(...info(hot.userData.n))}else say('65 Teile, keine Kollision','Buchsen und Elektronik aus Herstellermodellen, Schalter und Poti nach Datenblatt. Noch nicht gebaut.');draw()});
+const ro=new ResizeObserver(()=>{const w=box.clientWidth,h=box.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();draw()});ro.observe(box);
+ren.setSize(box.clientWidth,box.clientHeight,false);cam.aspect=box.clientWidth/box.clientHeight;cam.updateProjectionMatrix();say('65 Teile, keine Kollision','Buchsen und Elektronik aus Herstellermodellen, Schalter und Poti nach Datenblatt. Noch nicht gebaut.');view('start');
+}</script></body></html>
