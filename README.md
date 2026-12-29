@@ -1,6 +1,8 @@
 # Insert Bypass Switcher
 
-Passive Box, die ein Mikrofon zwischen Original (INPUT) und bearbeitetem Signal (RETURN) umschaltet und das Original gleichzeitig an den PC weitergibt. Sie braucht keinen Strom. Pro Mikrofon wird eine Box gebaut.
+Diese passive Box schaltet ein Audiosignal zwischen Original (INPUT) und bearbeitetem Signal (RETURN) um. Das Original lässt sich dabei die ganze Zeit über SEND ausgeben, egal ob gerade DRY oder WET gewählt ist. Sie braucht keinen Strom. Pro Mono-Kanal wird eine Box gebaut.
+
+Entstanden ist sie für Mikrofone, sie funktioniert aber auch mit Line-Geräten wie Keyboards, Effektgeräten und Mischpulten.
 
 > **Stand V21 (29.12.2026):** am Rechner geprüft, aber noch nicht gebaut und nicht gemessen. **Nicht mit den Dateien von V18 bestellen:** Dort waren C2 bis C5 in der Bestückungsdatei um 180° verdreht. **V21 ersetzt V20:** FINE wirkt jetzt in beiden Stellungen von COARSE und geht stufenlos von 0 dB bis −40 dB. Dafür gibt es ein Doppelpoti, eine neue Platine und ein 2 mm tieferes Gehäuse.
 
@@ -12,11 +14,10 @@ Passive Box, die ein Mikrofon zwischen Original (INPUT) und bearbeitetem Signal 
 
 ```mermaid
 flowchart LR
-    Mikrofon -->|INPUT| Box[Insert Bypass Switcher]
-    Box -->|OUTPUT| Mischpult
-    Box -->|"SEND: Original"| Interface
-    Interface -->|"RETURN: bearbeitet"| Box
-    Interface <-->|USB| PC
+    Quelle["Quelle<br/>Mikrofon oder Line"] -->|INPUT| Box[Insert Bypass Switcher]
+    Box -->|OUTPUT| Ziel["Ziel<br/>z. B. Mischpult"]
+    Box -->|"SEND: Original"| FX["Externe Bearbeitung<br/>z. B. Effektgerät oder Interface"]
+    FX -->|"RETURN: bearbeitet"| Box
 ```
 
 ## Bedienung
@@ -25,16 +26,16 @@ flowchart LR
 |---|---|---|
 | INPUT (SW5) | 0 dB, −34 dB LINE → MIC | **0 dB:** Signal geht unverändert durch, für Mikrofon → Mikrofoneingang und Line → Line-Eingang. **−34 dB:** nur wenn ein Line-Gerät an INPUT hängt, OUTPUT oder SEND aber an einem Mikrofoneingang |
 | Umschalter (SW1) | DRY, WET | wählt, was am OUTPUT ankommt: DRY ist das Original von INPUT, WET das bearbeitete Signal von RETURN. Auf Platine und Schaltplan heißt er OUTPUT SOURCE mit INPUT und RETURN |
-| SEND (SW3) | ON, OFF | gibt das Original an das Interface oder legt SEND auf Masse |
+| SEND (SW3) | ON, OFF | ON gibt das Original dauerhaft aus, egal ob DRY oder WET gewählt ist. OFF legt SEND auf Masse |
 | RETURN LEVEL COARSE (SW4) | 0 dB, −20 dB | senkt RETURN zusätzlich um etwa 20 dB |
 | RETURN LEVEL FINE (RV1) | stufenlos | Pegel von RETURN fein, von 0 dB (rechts) bis −40 dB (links), immer zusätzlich zu COARSE |
 
-In Stellung WET mit SEND OFF kommt kein Ton, weil das Interface dann kein Signal erhält.
+In Stellung WET mit SEND OFF kommt kein Ton, weil die Bearbeitung dann kein Signal erhält.
 
 ## Wichtig
 
-- **Keine Phantomspeisung (48 V)** an Mischpult und Interface einschalten. Kondensatormikrofone gehen nicht. Am MG12 gilt der Schalter für die Kanäle 1 bis 4 gemeinsam.
-- **Keine Endstufen-Ausgänge (NO POWER AMP OUTPUTS)** an INPUT oder RETURN: nie den Ausgang anschließen, an dem ein Lautsprecher ohne eigenen Verstärker hängt. Line-Ausgänge sind erlaubt, auch wenn sie sonst zu Aktivboxen führen. In Stellung 0 dB können ab etwa 17 V Spitze die Schutzdioden durchbrennen und heiß werden, und die Spannung erreicht Interface und Mischpult.
+- **Keine Phantomspeisung (48 V)** an den angeschlossenen Geräten einschalten. Kondensatormikrofone gehen nicht. An manchen Mischpulten gilt der 48-V-Schalter für mehrere Kanäle gemeinsam.
+- **Keine Endstufen-Ausgänge (NO POWER AMP OUTPUTS)** an INPUT oder RETURN: nie den Ausgang anschließen, an dem ein Lautsprecher ohne eigenen Verstärker hängt. Line-Ausgänge sind erlaubt, auch wenn sie sonst zu Aktivboxen führen. In Stellung 0 dB können ab etwa 17 V Spitze die Schutzdioden durchbrennen und heiß werden, und die Spannung erreicht die Geräte an SEND und OUTPUT.
 - An SEND und OUTPUT nur Stereo-Klinkenkabel (TRS) verwenden.
 - Pin 1 von SEND und RETURN darf ein Metallgehäuse nicht berühren, sonst ist der Ground Loop Breaker überbrückt. Deshalb an diesen Buchsen den Gehäusekontakt (G) nicht mit Pin 1 verbinden und Kabel verwenden, deren Steckergehäuse nicht mit Pin 1 verbunden ist.
 - Der Schutzleiter am Netzstecker bleibt immer angeschlossen. Die Box schützt nicht vor einem Stromschlag.
@@ -149,7 +150,7 @@ Die Herstellermodelle gehören Neutrik und liegen deshalb nicht im Repository.
 
 ## Offen
 
-- [ ] Verzögerung über Interface und PC testen, bevor Platinen bestellt werden
+- [ ] Bei digitaler Bearbeitung die Verzögerung mit dem eigenen Gerät testen, bevor Platinen bestellt werden
 - [ ] Platine in Originalgröße ausdrucken und mit echten Teilen vergleichen
 - [ ] Klinkenbuchse mit Kunststoffring für SEND aussuchen
 - [ ] Einen Kanal bauen und messen

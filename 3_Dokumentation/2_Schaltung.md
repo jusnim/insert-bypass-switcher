@@ -1,15 +1,15 @@
 # Schaltung
 
-Der Ton läuft durchgehend symmetrisch auf Pin 2 und Pin 3. Verstärkt wird nur im Interface und im Mischpult.
+Der Ton läuft durchgehend symmetrisch auf Pin 2 und Pin 3. Verstärkt wird nur in den angeschlossenen Geräten.
 
 ## Signalweg
 
 ```mermaid
 flowchart LR
     IN[INPUT] --> SW5["SW5 INPUT<br/>0 dB / −34 dB"]
-    SW5 --> SW3["SW3 SEND<br/>ON / OFF"] --> SEND[SEND] --> PC[Interface und PC]
+    SW5 --> SW3["SW3 SEND<br/>ON / OFF"] --> SEND[SEND] --> FX[Externe Bearbeitung]
     SW5 -->|DRY| SW1["SW1<br/>DRY / WET"]
-    PC --> RET[RETURN] --> SW4["SW4 COARSE<br/>0 dB / −20 dB"] --> RV1["RV1 FINE<br/>0 bis −40 dB"]
+    FX --> RET[RETURN] --> SW4["SW4 COARSE<br/>0 dB / −20 dB"] --> RV1["RV1 FINE<br/>0 bis −40 dB"]
     RV1 -->|WET| SW1 --> OUT[OUTPUT]
 ```
 
@@ -40,7 +40,7 @@ Gezeichnet sind SW5 auf 0 dB, SEND ON, SW1 auf INPUT (DRY) und SW4 auf −20 dB.
 | Teil | Wert | Aufgabe | Warum so gewählt |
 |---|---|---|---|
 | SW1 | DPDT ON-ON, Gold (Multicomp Pro 2MD1T2B2M2RE) | wählt DRY oder WET für OUTPUT | zweipolig, damit Pin 2 und 3 gemeinsam schalten. Gold, weil Silberkontakte bei schwachen Mikrofonsignalen mit der Zeit knacken können |
-| SW3 | wie SW1 | SEND an oder auf Masse | Masse statt offen, damit der Eingang am Interface ruhig bleibt |
+| SW3 | wie SW1 | SEND an oder auf Masse | Masse statt offen, damit der Eingang der Bearbeitung ruhig bleibt |
 | SW4 | wie SW1 | COARSE: 0 dB oder −20 dB | bei 0 dB liegt nur der Schalter im Weg |
 | SW5 | wie SW1 | INPUT: 0 dB oder −34 dB | sitzt vor der Aufteilung, damit SEND und OUTPUT denselben Pegel bekommen |
 | RV1 | 2 × 10 kΩ linear, Doppelpoti (Alpha RD902F-40-15F-B10K) | FINE: stellt RETURN stufenlos ein | je ein Regler pro Leitung. Ganz rechts ist der Ausgang direkt mit dem Eingang verbunden, deshalb echte 0 dB |
@@ -49,8 +49,8 @@ Gezeichnet sind SW5 auf 0 dB, SEND ON, SW1 auf INPUT (DRY) und SW4 auf −20 dB.
 | R3 | 220 Ω, 1 % | verbindet die linken Enden von RV1 | legt das linke Ende von FINE auf −40 dB fest |
 | R7, R8 | 4,7 kΩ, 1 % | dämpfen INPUT bei −34 dB | belasten Line-Geräte nur mit etwa 10 kΩ |
 | R9 | 220 Ω, 1 % | bildet mit R7 und R8 den Spannungsteiler | macht aus Line etwa Mikrofonpegel und verhält sich am Ausgang ähnlich wie ein Mikrofon |
-| C2, C3 | 22 µF, 63 V, Elko | halten 48 V vom Mischpult ab | 63 V, weil Phantomspeisung 48 V hat. 22 µF, damit Bässe durchgehen |
-| C4, C5 | 22 µF, 63 V, Elko | halten 48 V vom Interface ab | wie C2 und C3 |
+| C2, C3 | 22 µF, 63 V, Elko | halten 48 V vom Gerät an OUTPUT ab | 63 V, weil Phantomspeisung 48 V hat. 22 µF, damit Bässe durchgehen |
+| C4, C5 | 22 µF, 63 V, Elko | halten 48 V vom Gerät an SEND ab | wie C2 und C3 |
 | R10, R11 | 22 kΩ, 1 % | halten den Ausgangszweig auf 0 V | leiten den Leckstrom der Elkos ab, damit das Umschalten leise bleibt |
 | R12, R13 | 22 kΩ, 1 % | halten den INPUT-Zweig auf 0 V | wie R10 und R11 |
 | R14 bis R17 | 10 Ω, stoßfest (Panasonic ERJ-P08) | begrenzen den Strom, wenn sich C2 bis C5 entladen | siehe [Schutzkonzept](5_Schutzkonzept.md) |
@@ -69,7 +69,7 @@ Gerechnet mit 150 Ω Quellwiderstand und Mikrofoneingängen mit 3 kΩ. Alle Stel
 | COARSE | FINE links | FINE Mitte | FINE rechts | Für |
 |---|---|---|---|---|
 | 0 dB | −40 dB | −15 dB | −0,7 dB | alles bis etwa −15 dB, Geräte mit Mikrofonpegel, Line durchleiten |
-| −20 dB | −58 dB | −33 dB | −20,5 dB | Interface, Studiogeräte und Pedale an einem Mikrofoneingang |
+| −20 dB | −58 dB | −33 dB | −20,5 dB | Bearbeitung mit Line-Ausgang, OUTPUT an einem Mikrofoneingang |
 
 RETURN LEVEL hat nur eine Aufgabe: RETURN so laut machen wie INPUT.
 
@@ -81,14 +81,14 @@ FINE hat keine Rasten. In der rechten Hälfte ändert sich der Pegel am feinsten
 
 ### INPUT
 
-SW5 liegt vor der Aufteilung auf SEND und SW1. Interface und Mischpult bekommen dadurch beide denselben Pegel.
+SW5 liegt vor der Aufteilung auf SEND und SW1. Die Geräte an SEND und OUTPUT bekommen dadurch denselben Pegel.
 
 | Stellung | Dämpfung | Beispiel | Wann |
 |---|---|---|---|
 | 0 dB | höchstens ca. 1 dB | 3 mV bleiben ca. 3 mV | Mikrofon → Mikrofoneingang, Line → Line-Eingang |
 | −34 dB, LINE → MIC | ca. 34 dB | aus 0,3 V werden ca. 6 mV | Line-Gerät an INPUT, aber Mikrofoneingang an OUTPUT oder SEND |
 
-Fein eingestellt wird mit GAIN an Mischpult und Interface. Danach RETURN mit RETURN LEVEL an INPUT angleichen.
+Fein eingestellt wird mit GAIN an den angeschlossenen Geräten. Danach RETURN mit RETURN LEVEL an INPUT angleichen.
 
 ### FINE und Brummen
 
@@ -96,12 +96,12 @@ Die beiden Hälften eines Doppelpotis laufen nie ganz gleich, laut Datenblatt bi
 
 ## Masse: Ground Loop Breaker
 
-SEND und RETURN hängen am PC und haben eine eigene Masse (LOOP_GND). Sie ist über R4, C1 und D1 bis D4 mit GND verbunden.
+SEND und RETURN hängen am selben Bearbeitungsgerät und haben eine eigene Masse (LOOP_GND). Sie ist über R4, C1 und D1 bis D4 mit GND verbunden.
 
 | Fall | Wirksames Bauteil | Ergebnis |
 |---|---|---|
 | Masseschleife, ca. 1 mV | R4 | Strom sinkt von 10 mA auf ca. 0,01 mA |
-| PC ohne Schutzleiter, ca. 0,16 mA | R4 | ca. 16 mV zwischen den Massen |
+| Bearbeitungsgerät ohne Schutzleiter, ca. 0,16 mA | R4 | ca. 16 mV zwischen den Massen |
 | Funk ab etwa 1 MHz | C1 | nur noch ca. 16 Ω zwischen den Massen |
 | Spannung über etwa 1,2 V | D1 bis D4 | Dioden leiten und schützen R4 |
 

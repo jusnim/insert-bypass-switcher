@@ -9,7 +9,7 @@ Zuerst kommt ein Testgehäuse aus dem 3D-Drucker, danach die endgültige Version
 ## Bauweise
 
 - **Test:** 3D-Druck mit 2 mm Wand, zum Beispiel bei JLC3DP für etwa 13 $ (Nylon, geschätzt, ohne Versand).
-- **Endgültig:** Aluminiumblech 1,5 mm bei JLCCNC, geschätzt 25 bis 75 $ pro Stück ohne Versand und Einfuhrumsatzsteuer. Metall schirmt die schwachen Mikrofonsignale ab.
+- **Endgültig:** Aluminiumblech 1,5 mm bei JLCCNC, geschätzt 25 bis 75 $ pro Stück ohne Versand und Einfuhrumsatzsteuer. Metall schirmt schwache Signale ab, vor allem von Mikrofonen.
 - **Zwei Teile aus Blech:** Oberseite, Front und Unterseite aus einem gebogenen Blech, Seiten und Rückseite als Deckel. So liegen die großen Buchsenlöcher nicht an einer Biegekante. Gezeichnet ist bisher nur das Testgehäuse.
 - **Blanke Stellen innen:** Pulverbeschichtung leitet nicht. Beide Teile brauchen eine unbeschichtete Kontaktstelle, sonst schirmt der Deckel nicht mit ab. Auch die Stelle am Abstandshalter H1 muss blank sein.
 - **Farbige Linien:** Dafür ist mehrfarbiger UV-Druck nötig. Ob JLCCNC das bei gebogenem Blech anbietet, ist offen. Alternative ist eine bedruckte Platine als Frontplatte.

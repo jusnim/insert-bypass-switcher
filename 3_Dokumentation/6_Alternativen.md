@@ -6,12 +6,12 @@
 
 | Alternative | Warum nicht gewählt |
 |---|---|
-| Lautstärke in der Software einstellen | Pegel hängt von der Software ab, mehr Rauschen |
+| Lautstärke nur am Bearbeitungsgerät einstellen | hängt vom Gerät ab, bei Software mehr Rauschen |
 | Einfaches Poti nur hinter COARSE −20 dB (bis V20) | FINE hatte bei COARSE 0 dB keine Wirkung, zwischen 0 und −20 dB gab es keine Zwischenwerte |
 | Einfaches Poti mit festen Widerständen davor | auch ganz rechts fehlen etwa 3 dB, echte 0 dB sind nicht möglich |
 | Doppelpoti mit 2 × 5 kΩ | etwas feiner einstellbar, in dieser Bauform aber nicht im Handel gefunden |
 | Aktiver Verstärker | braucht Strom, DRY bei Stromausfall wäre aufwendiger |
-| PAD-Schalter an Mischpult und Interface statt SW5 | zwei Schalter pro Gerätewechsel, danach RETURN LEVEL neu einstellen |
+| PAD-Schalter an den angeschlossenen Geräten statt SW5 | zwei Schalter pro Gerätewechsel, danach RETURN LEVEL neu einstellen |
 | Dritte Stufe MID (bis V8.1) | unnötig, brauchte einen schwer erhältlichen Schalter |
 | COARSE oben mit −4 dB (V14, V15) | ein Gerät ohne Verstärkung wäre immer zu leise |
 
@@ -20,7 +20,7 @@
 | Alternative | Warum nicht gewählt |
 |---|---|
 | Direkt verbunden | eine Masseschleife kann brummen |
-| Ganz offen | kein gemeinsamer Bezug bei PCs ohne Schutzleiter, Schirm gegen Funk schlechter |
+| Ganz offen | kein gemeinsamer Bezug bei Geräten ohne Schutzleiter, Schirm gegen Funk schlechter |
 | Nur Kondensator | bei 50 Hz kein gemeinsamer Bezug |
 | Nur Widerstand | Schirm gegen Funk nur teilweise wirksam |
 | Schalter GND/LIFT (V5) | muss von Hand gestellt werden, bei mehreren Boxen überall gleich |

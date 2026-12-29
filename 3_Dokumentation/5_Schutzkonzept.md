@@ -5,16 +5,16 @@ Stand: V21, 29.12.2026. Die Schutzschaltung ist seit V18 gleich, V21 ändert nur
 
 | Nr. | Fehlerfall | Folge | Schutz | Offen |
 |---|---|---|---|---|
-| 1 | 48 V liegen an OUTPUT oder SEND, dann berühren Pin 2 und 3 Masse (Kabel stecken, falscher Stecker) | C2 bis C5 entladen sich nach innen: kurz bis ca. −48 V am angeschlossenen Mikrofon oder Interface-Ausgang | **A:** D5 bis D8 und R14 bis R17 begrenzen die Spitze auf ca. −18 bis −21 V | – |
+| 1 | 48 V liegen an OUTPUT oder SEND, dann berühren Pin 2 und 3 Masse (Kabel stecken, falscher Stecker) | C2 bis C5 entladen sich nach innen: kurz bis ca. −48 V am Gerät an INPUT oder RETURN | **A:** D5 bis D8 und R14 bis R17 begrenzen die Spitze auf ca. −18 bis −21 V | – |
 | 2 | 48 V kommen durch falsche Verkabelung an INPUT oder RETURN | C2 bis C5 werden falsch herum geladen und können ausfallen | D5 bis D8 begrenzen die Spannung auf ca. 17 bis 19 V | **B:** falsche Polung bleibt möglich |
-| 3 | Netzfehler oder großer Ausgleichsstrom zwischen PC und Mischpult | Strom läuft durch D1 bis D4. Brennen sie oder die Leiterbahn durch, fehlt die Begrenzung auf ca. 1,2 V | **C:** S3MA (3 A) statt M7 (1 A), Leiterbahn 1,2 mm | echter Netzkurzschluss |
-| 4 | Endstufen-Ausgang (Lautsprecherausgang) an INPUT, Stellung 0 dB | volle Spannung geht an Interface und Mischpult. Ab ca. 17 V Spitze leiten D5 bis D8 dauerhaft, werden heiß und können durchbrennen. Gilt auch für RETURN bei COARSE 0 dB | **D:** Aufdruck auf Gehäuse und Platine, Hinweis in der Anleitung | **G:** keine Sicherung |
+| 3 | Netzfehler oder großer Ausgleichsstrom zwischen den Geräten an SEND/RETURN und INPUT/OUTPUT | Strom läuft durch D1 bis D4. Brennen sie oder die Leiterbahn durch, fehlt die Begrenzung auf ca. 1,2 V | **C:** S3MA (3 A) statt M7 (1 A), Leiterbahn 1,2 mm | echter Netzkurzschluss |
+| 4 | Endstufen-Ausgang (Lautsprecherausgang) an INPUT, Stellung 0 dB | volle Spannung geht an die Geräte an SEND und OUTPUT. Ab ca. 17 V Spitze leiten D5 bis D8 dauerhaft, werden heiß und können durchbrennen. Gilt auch für RETURN bei COARSE 0 dB | **D:** Aufdruck auf Gehäuse und Platine, Hinweis in der Anleitung | **G:** keine Sicherung |
 | 5 | Endstufen-Ausgang (Lautsprecherausgang) an INPUT, Stellung −34 dB | bei 28 V nur ca. 0,04 W in R7 und R8. Trotzdem nicht machen: Bei Brückenendstufen schließt Pin 1 den Ausgang kurz | R7, R8, **D:** Aufdruck | – |
 | 6 | Pin 1 von SEND oder RETURN berührt das Metallgehäuse, auch über Kontakt G oder das Steckergehäuse eines Kabels | Ground Loop Breaker überbrückt, es kann brummen; kein Schaden | Kunststoffring an der SEND-Klinke, G frei lassen | messen: 100 Ω zwischen Pin 1 SEND und Gehäuse |
 | 7 | Metallgehäuse hat keine festgelegte Verbindung zu GND | Schirmung wirkt schlecht. Über Schrauben und Lack entsteht Kontakt nur zufällig | **E:** blanker GND-Ring an H1 | – |
 | 8 | Zug an Kabeln oder Schlag auf einen Hebel | Lötstellen reißen, denn die Schalter haben kein Gewinde | vier Abstandshalter | **F:** Zugentlastung, Schutzbügel |
 | 9 | Elkos altern | Bässe werden dünner, beide Leitungen ungleich | 63 V, 105 °C | bei Verdacht C2 bis C5 tauschen |
-| 10 | C2 und C3 weichen voneinander ab (±20 %) und der PC hat keinen Schutzleiter | Brummen auf RETURN wird schlechter unterdrückt, im ungünstigsten Fall bis ca. 0,6 mV | Ground Loop Breaker | C2 und C3 möglichst gleich auswählen |
+| 10 | C2 und C3 weichen voneinander ab (±20 %) und das Bearbeitungsgerät hat keinen Schutzleiter | Brummen auf RETURN wird schlechter unterdrückt, im ungünstigsten Fall bis ca. 0,6 mV | Ground Loop Breaker | C2 und C3 möglichst gleich auswählen |
 
 ## Einzelheiten
 
