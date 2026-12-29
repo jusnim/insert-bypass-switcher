@@ -62,3 +62,23 @@ Nicht umgesetzt. Eine selbstrückstellende Sicherung (PTC) oder Schmelzsicherung
 ### F: Mechanik
 
 Kabel an der Platine mit Kabelbinder oder Heißkleber sichern. Schutzbügel für den Umschalter DRY / WET.
+
+## Offene Diskussion: 48 V Phantomspeisung
+
+**Stand V21:** 48 V sind nicht erlaubt. Liegen sie versehentlich an SEND oder OUTPUT an, halten C2 bis C5 sie aus der Box heraus. Ein Kondensatormikrofon an INPUT bekommt deshalb keinen Strom.
+
+Zu entscheiden:
+
+- [ ] **Sollen Kondensatormikrofone gehen?** Wenn nein, bleibt alles wie jetzt.
+- [ ] **Falls ja, woher kommen die 48 V?**
+
+| Möglichkeit | Dafür | Dagegen |
+|---|---|---|
+| Externes Speisegerät zwischen Mikrofon und INPUT | Box bleibt unverändert. Übliche Speisegeräte lassen am Ausgang keine 48 V durch | zusätzliches Gerät und Netzteil. Am konkreten Gerät prüfen, dass am Ausgang keine 48 V anliegen |
+| 48 V vom Gerät an OUTPUT oder SEND zum Mikrofon durchleiten | kein zusätzliches Gerät | neue Schaltung und neue Platine. Beim Umschalten darf die Speisung nicht abreißen, und nur ein Gerät darf speisen. Die Speisung ginge auch an Line-Geräte an INPUT |
+| Speisung in der Box | unabhängig von anderen Geräten | Box braucht Strom und ist nicht mehr passiv |
+
+- [ ] **Reicht der Schutz bei falscher Verkabelung?** 48 V an INPUT oder RETURN laden C2 bis C5 falsch herum. Bipolare Elkos würden das lösen, siehe B.
+- [ ] **Halten R14 bis R17 die Entladung aus?** Das Datenblatt nennt keine Grenze für so kurze Impulse, siehe A. Am ersten Aufbau testen.
+- [ ] **Knacken:** Beim Ein- und Ausschalten der 48 V kann es an SEND und OUTPUT laut knacken. Vorher stummschalten.
+- [ ] **Aufdruck:** Bleibt „NO 48V“, oder wird er nach der Entscheidung geändert?

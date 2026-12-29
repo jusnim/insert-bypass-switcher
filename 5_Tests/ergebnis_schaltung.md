@@ -38,8 +38,8 @@ Alle Werte sind aus der Platinendatei berechnet, nicht gemessen. Annahmen: Quell
 | FINE stufenlos, keine Lücke | steigt überall; ab 10 % Drehung höchstens 0,6 dB je 1 % Drehweg | ok |
 | Frequenzgang 20 Hz bis 20 kHz | größte Abweichung 0,22 dB | ok |
 | Phase | Pin 2 bleibt Pin 2, nichts wird verpolt | ok |
-| Brummen auf RETURN, COARSE 0 dB, FINE in fünf Stellungen | 1 mV Störung zwischen den Massen → 95 % unter 44 µV (gestreute Toleranzen) | ok |
-| Brummen auf RETURN, COARSE −20 dB, FINE in fünf Stellungen | 1 mV Störung zwischen den Massen → 95 % unter 23 µV (gestreute Toleranzen) | ok |
+| Brummen auf RETURN, COARSE 0 dB | 1 mV Störung zwischen den Massen → 95 % unter 66 µV in der ungünstigsten Stellung von FINE (90 %), ganz rechts unter 25 µV (gestreute Toleranzen, Poti ±20 % je Hälfte) | ok |
+| Brummen auf RETURN, COARSE −20 dB | 1 mV Störung zwischen den Massen → 95 % unter 30 µV in der ungünstigsten Stellung von FINE (75 %), ganz rechts unter 7 µV (gestreute Toleranzen, Poti ±20 % je Hälfte) | ok |
 | Brummen im Bypass, SEND OFF | höchstens 0,00 µV | ok |
 
 ## Sollwerte für das Multimeter (Box ohne Kabel)

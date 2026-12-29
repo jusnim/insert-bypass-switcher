@@ -15,6 +15,27 @@
 | Dritte Stufe MID (bis V8.1) | unnötig, brauchte einen schwer erhältlichen Schalter |
 | COARSE oben mit −4 dB (V14, V15) | ein Gerät ohne Verstärkung wäre immer zu leise |
 
+### FINE ohne den Nachteil des Doppelpotis
+
+Gewählt ist das Doppelpoti, weil es als einzige einfache Lösung stufenlos ist und echte 0 dB erreicht. Der Preis ist eine etwas schwächere Brummunterdrückung, siehe [FINE und Brummen](2_Schaltung.md#fine-und-brummen). Andere Wege (die Variante mit einfachem Poti ist als [Konzept V22](7_Konzept_V22.md) ausgearbeitet):
+
+| Lösung | Brummen | Stufenlos | Echte 0 dB | Aufwand und Nachteile |
+|---|---|---|---|---|
+| **Doppelpoti aussuchen** (empfohlen) | fast wie mit gleichen Hälften | ja | ja | etwa 5 Potis kaufen und messen, Platine bleibt |
+| Einfaches Poti zwischen Pin 2 und 3 (Konzept V22) | Poti ohne Einfluss | ja | nein, ganz rechts etwa −2 dB | neue Platine, Bereich um −10 bis −20 dB nur grob einstellbar |
+| Stufenschalter mit festen 1-%-Widerständen | sehr gering | **nein**, zum Beispiel 11 Stufen | ja | größer, viele Widerstände, neue Platine |
+| Präzisions-Doppelpoti mit engem Gleichlauf | gering | ja | ja | teurer, meist größer. Passendes Modell nicht gesucht |
+| Übertrager an RETURN | am geringsten, trennt auch die Masse | ja | fast | teuer und groß, siehe Masse |
+| Aktive Schaltung | gering | ja | ja | braucht Strom |
+
+**So sucht man das Poti aus**, vor dem Einlöten mit dem Multimeter:
+
+1. Ganz links, in der Mitte und bei etwa drei Vierteln Drehung jeweils Stift 1 gegen 2 und Stift 4 gegen 5 messen. Nach der Drehung den Knopf nicht mehr bewegen.
+2. Außerdem den Gesamtwert messen: Stift 1 gegen 3 und Stift 4 gegen 6.
+3. Das Poti nehmen, bei dem die beiden Werte am nächsten beieinanderliegen, möglichst unter 5 % Unterschied.
+
+Die Stiftnummern sind die der Platine: 1 bis 3 ist die Reihe weiter weg von der Achse, 4 bis 6 die Reihe näher daran, 1 und 4 jeweils links.
+
 ### Masse
 
 | Alternative | Warum nicht gewählt |

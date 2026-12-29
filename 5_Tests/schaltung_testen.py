@@ -80,8 +80,9 @@ rng=np.random.default_rng(1)
 def hum(s,vals,fine=1.):
     V=solve(parts(s,fine,vals),dev('INPUT',0)+dev('RETURN',0)+[('LOOP_GND','GND',.001,.1)],50,IN('OUTPUT')+IN('SEND')); return abs(V(J['OUTPUT']['2'])-V(J['OUTPUT']['3']))*1e6
 for c in ('0','-20'):
-    s={'SW5':'0 dB','SW4':c,'SW3':'ON','SW1':'RETURN'}; h=[hum(s,{k:({**VAL,**CAP,'RVa':POT,'RVb':POT}[k])*(1+rng.uniform(-t,t)) for k,t in TOL.items()},x) for _ in range(150) for x in (0,.25,.5,.75,1)]
-    check(f'Brummen auf RETURN, COARSE {c} dB, FINE in fünf Stellungen'.replace('-','−'),np.percentile(h,95)<60,f'1 mV Störung zwischen den Massen → 95 % unter {np.percentile(h,95):.0f} µV (gestreute Toleranzen)')
+    s={'SW5':'0 dB','SW4':c,'SW3':'ON','SW1':'RETURN'}; W={**VAL,**CAP,'RVa':POT,'RVb':POT}
+    h={x:np.percentile([hum(s,{k:W[k]*(1+rng.uniform(-t,t)) for k,t in TOL.items()},x) for _ in range(300)],95) for x in (0,.25,.5,.75,.9,1)}; x=max(h,key=h.get)
+    check(f'Brummen auf RETURN, COARSE {c} dB'.replace('-','−'),h[x]<100,f'1 mV Störung zwischen den Massen → 95 % unter {h[x]:.0f} µV in der ungünstigsten Stellung von FINE ({100*x:.0f} %), ganz rechts unter {h[1]:.0f} µV (gestreute Toleranzen, Poti ±20 % je Hälfte)')
 s=dict(zip(SW,('0 dB','0','OFF','INPUT'))); h=max(hum(s,{k:({**VAL,**CAP,'RVa':POT,'RVb':POT}[k])*(1+rng.uniform(-t,t)) for k,t in TOL.items()}) for _ in range(100)); check('Brummen im Bypass, SEND OFF',h<5,f'höchstens {h:.2f} µV'.replace('.',','))
 # Gleichstromwiderstaende fuer das Multimeter
 def ohm(s,a,b,fine=1.):

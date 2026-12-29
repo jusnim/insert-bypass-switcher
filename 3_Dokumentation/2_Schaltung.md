@@ -43,7 +43,7 @@ Gezeichnet sind SW5 auf 0 dB, SEND ON, SW1 auf INPUT (DRY) und SW4 auf −20 dB.
 | SW3 | wie SW1 | SEND an oder auf Masse | Masse statt offen, damit der Eingang der Bearbeitung ruhig bleibt |
 | SW4 | wie SW1 | COARSE: 0 dB oder −20 dB | bei 0 dB liegt nur der Schalter im Weg |
 | SW5 | wie SW1 | INPUT: 0 dB oder −34 dB | sitzt vor der Aufteilung, damit SEND und OUTPUT denselben Pegel bekommen |
-| RV1 | 2 × 10 kΩ linear, Doppelpoti (Alpha RD902F-40-15F-B10K) | FINE: stellt RETURN stufenlos ein | je ein Regler pro Leitung. Ganz rechts ist der Ausgang direkt mit dem Eingang verbunden, deshalb echte 0 dB |
+| RV1 | 2 × 10 kΩ linear, Doppelpoti (Alpha RD902F-40-15F-B10K) | FINE: stellt RETURN stufenlos ein | je ein Regler pro Leitung. Ganz rechts ist der Ausgang direkt mit dem Eingang verbunden, deshalb echte 0 dB. **Nachteil:** Die Hälften sind nie ganz gleich, das schwächt die Brummunterdrückung, siehe [FINE und Brummen](#fine-und-brummen) |
 | R1, R2 | 3,3 kΩ, 1 % | dämpfen RETURN bei COARSE −20 dB | ergeben mit R5 rund −20 dB |
 | R5 | 1 kΩ, 1 % | bildet mit R1 und R2 den Spannungsteiler | |
 | R3 | 220 Ω, 1 % | verbindet die linken Enden von RV1 | legt das linke Ende von FINE auf −40 dB fest |
@@ -92,11 +92,56 @@ Fein eingestellt wird mit GAIN an den angeschlossenen Geräten. Danach RETURN mi
 
 ### FINE und Brummen
 
-Die beiden Hälften eines Doppelpotis laufen nie ganz gleich, laut Datenblatt bis zu 3 dB auseinander. In Zwischenstellungen wird eine Störung auf dem Kabel deshalb etwas schlechter unterdrückt. Gerechnet mit gestreuten Toleranzen (±20 % je Hälfte) macht 1 mV Störung zwischen den Massen am OUTPUT in 95 % der Fälle weniger als 44 µV, bei COARSE −20 dB weniger als 23 µV. DRY ist davon nicht betroffen.
+**Bewusst in Kauf genommener Nachteil des Doppelpotis:** In Stellung WET wird Brummen etwas schlechter unterdrückt als mit einem einfachen Poti.
+
+Das Gerät an OUTPUT bildet die Differenz aus Pin 2 und Pin 3. Brummen, das beide Leitungen gleich trifft, hebt sich dabei auf. Dafür müssen beide Leitungen gleich behandelt werden. Im Doppelpoti hat jede Leitung ihren eigenen Regler, und die beiden Hälften sind nie ganz gleich, laut Datenblatt bis zu 3 dB auseinander. Deshalb bleibt ein Rest.
+
+Gerechnet für 1 mV Störung zwischen den Massen, in 95 % der Fälle liegt der Rest am OUTPUT unter diesen Werten:
+
+| Unterschied der Potihälften vom Nennwert | COARSE 0 dB, ungünstigste Stellung | COARSE 0 dB, FINE ganz rechts | COARSE −20 dB, ungünstigste Stellung |
+|---|---|---|---|
+| bis ±20 % je Hälfte (gekauft wie geliefert) | ca. 70 µV | ca. 25 µV | ca. 30 µV |
+| bis ±5 % je Hälfte | ca. 25 µV | ca. 25 µV | ca. 8 µV |
+| bis ±2 % je Hälfte (ausgesucht) | ca. 25 µV | ca. 25 µV | ca. 7 µV |
+
+- Am stärksten wirkt der Unterschied bei etwa 75 bis 90 % Drehung.
+- Die 25 bis 30 µV ganz rechts (der Wert schwankt je nach Zufallsrechnung) kommen fast nur von den Elkos C2 und C3, nicht vom Poti, siehe [Elkos und Brummen](#offene-diskussion-elkos-und-brummen).
+- DRY ist nicht betroffen, das Signal läuft dort nicht durch FINE.
+- **Abhilfe ohne Umbau:** mehrere Potis kaufen und das mit den ähnlichsten Hälften einbauen, siehe [Alternativen](6_Alternativen.md#fine-ohne-den-nachteil-des-doppelpotis).
+
+### Offene Diskussion: Elkos und Brummen
+
+C2 und C3 halten 48 V vom Gerät an OUTPUT ab. Bei 50 Hz wirkt jeder wie etwa 145 Ω, wegen ±20 % Toleranz aber zwischen etwa 121 und 181 Ω. Sind beide verschieden, hebt sich Brummen nicht ganz auf.
+
+Gerechneter Rest am OUTPUT bei WET, 1 mV Störung, Potihälften bis ±5 %, in 95 % der Fälle weniger:
+
+| Elkos | COARSE 0 dB, FINE ganz rechts | COARSE 0 dB, FINE 90 % | COARSE −20 dB, FINE Mitte (Normalfall) |
+|---|---|---|---|
+| 22 µF ±20 % (V21) | 30 µV | 18 µV | 6,7 µV |
+| 22 µF ±2 % (gepaart) | 3 µV | 16 µV | 6,5 µV |
+| 100 µF ±20 % | 7 µV | 16 µV | 6,5 µV |
+
+Bessere Elkos helfen also vor allem bei Mikrofonpegel an RETURN. Im Normalfall bestimmt das Poti den Rest.
+
+Zu entscheiden:
+
+- [ ] **So lassen?** Vorschlag, solange an RETURN Line-Pegel anliegt und beim Test nichts brummt.
+- [ ] **Paaren?** Platine bleibt. Elkos bei JLCPCB weglassen, etwa zehn messen und selbst einlöten.
+- [ ] **100 µF, 63 V?** Kein Messen nötig. Zu prüfen: Platz auf der Platine, Lieferbarkeit und der 48-V-Schutz, weil mehr Energie gespeichert wird.
+- [ ] **C4 und C5 (SEND) gleich behandeln?** Für diesen Weg ist noch nichts gerechnet.
+- [ ] Zusammen mit der Frage nach bipolaren Elkos entscheiden, siehe [Schutzkonzept](5_Schutzkonzept.md#b-bipolare-elkos).
 
 ## Masse: Ground Loop Breaker
 
-SEND und RETURN hängen am selben Bearbeitungsgerät und haben eine eigene Masse (LOOP_GND). Sie ist über R4, C1 und D1 bis D4 mit GND verbunden.
+**Das Problem:** Zwei Geräte mit Netzstecker sind schon über den Schutzleiter miteinander verbunden. Verbindet man zusätzlich ihre Audiokabel, entsteht ein geschlossener Kreis, die Masseschleife. Darin fließt ein kleiner 50-Hz-Strom über die Kabelschirme, und der ist als Brummen zu hören.
+
+**Die Lösung:** Die Box hat zwei getrennte Massen. INPUT, OUTPUT und das Gehäuse liegen auf GND, SEND und RETURN auf LOOP_GND. Verbunden sind sie nur über drei Wege, die parallel liegen:
+
+- **R4 (100 Ω)** bremst den Brummstrom, hält beide Seiten aber auf fast gleichem Potenzial.
+- **C1 (10 nF)** verbindet die Schirme für Funkfrequenzen, bei 50 Hz wirkt er praktisch nicht.
+- **D1 bis D4** leiten erst ab etwa 1,2 V und begrenzen die Spannung bei einem Fehler.
+
+Einen Schalter (Ground Lift) braucht es dafür nicht. Wird Pin 1 von SEND oder RETURN mit dem Metallgehäuse verbunden, ist der Ground Loop Breaker überbrückt und wirkungslos.
 
 | Fall | Wirksames Bauteil | Ergebnis |
 |---|---|---|

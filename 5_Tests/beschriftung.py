@@ -14,7 +14,9 @@ vorne=weg(G,(238,42),(238,102),(297,102),(297,518),(109,518),(109,828),enden=(0,
 vorne+=weg(DRY,(294,42),(294,70),(328,70),(328,623),(483,623),(483,683),enden=(0,1))+weg(WET,(658,42),(658,70),(854,70),(854,623),(697,623),(697,683),enden=(0,1))+weg('#fff',(588,793),(588,956),(658,956),(658,1022),enden=(1,0))
 vorne+=f'<path d="M{P((75,836))}L{P((109,914))}" stroke="{G}" stroke-width=".64"/><path d="M{P((94,875))}L{P((173,875))}" stroke="{G}" stroke-width=".3" stroke-dasharray=".95 .65"/>'+kreis(109,828)+kreis(109,921)
 vorne+=f'<polyline points="{P((465,152),(465,143),(826,143),(826,152))}" fill="none" stroke="#fff" stroke-width=".32"/>'
-for s,x,y,g in (('INPUT',175,193,46),('0 dB',175,250,33),('−34 dB',175,432,33),('LINE → MIC',175,471,31),('RETURN LEVEL',645.5,131,47),('FINE',546,189,36),('COARSE',749,189,36),('0 dB',749,250,33),('−20 dB',749,432,33),('−40 dB',470,468,33),('0 dB',618,468,33),('DRY',483,742,44),('WET',697,742,44),('SEND',210,805,44),('ON',290,856,35),('OFF',294,918,35)): vorne+=t(s,(x-42)/14,(y-42)/14,g/14)
+for s,x,y,g in (('INPUT',175,193,46),('0 dB',175,250,33),('−34 dB',175,432,33),('LINE',126,471,31),('MIC',233,471,31),('RETURN LEVEL',645.5,131,47),('FINE',546,189,36),('COARSE',749,189,36),('0 dB',749,250,33),('−20 dB',749,432,33),('−40 dB',470,468,33),('0 dB',618,468,33),('DRY',483,742,44),('WET',697,742,44),('SEND',210,805,44),('ON',290,856,35),('OFF',294,918,35)): vorne+=t(s,(x-42)/14,(y-42)/14,g/14)
+# Pfeil zwischen LINE und MIC: Linie mit gefuellter Spitze auf halber Buchstabenhoehe
+vorne+=f'<path d="M{P((168,460))}H{(188-42)/14:.3f}" stroke="#fff" stroke-width=".3" stroke-linecap="round"/><path d="M{P((186,453.5))}L{P((198,460))}L{P((186,466.5))}Z" fill="#fff" stroke="#fff" stroke-width=".12" stroke-linejoin="round"/>'
 # Anschlaege von FINE: 150 Grad links und rechts von oben (300 Grad Drehweg laut Datenblatt)
 for v in (-1,1): vorne+=f'<path d="M{36+v*6.2*.5:.3f} {21+6.2*.866:.3f}L{36+v*7.5*.5:.3f} {21+7.5*.866:.3f}" stroke="#fff" stroke-width=".45" stroke-linecap="round"/>'
 # Oben und unten laufen die Linien ab der Vorderkante weiter bis unter den Rand der Buchse

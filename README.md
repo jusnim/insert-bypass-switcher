@@ -155,7 +155,10 @@ Die Herstellermodelle gehören Neutrik und liegen deshalb nicht im Repository.
 - [ ] Klinkenbuchse mit Kunststoffring für SEND aussuchen
 - [ ] Einen Kanal bauen und messen
 - [ ] Testgehäuse in 3D drucken und alle Teile probeweise einsetzen
-- [ ] Beim Kauf des Doppelpotis bestätigen lassen, dass es keine Mittelraste hat
+- [ ] Beim Kauf des Doppelpotis bestätigen lassen, dass es keine Mittelraste hat. Etwa 5 Stück kaufen und das mit den [ähnlichsten Hälften aussuchen](3_Dokumentation/6_Alternativen.md#fine-ohne-den-nachteil-des-doppelpotis)
 - [ ] Einen Schalter mit dem Multimeter prüfen
+- [ ] 48 V Phantomspeisung diskutieren und entscheiden, siehe [Überlegungen](3_Dokumentation/5_Schutzkonzept.md#offene-diskussion-48-v-phantomspeisung)
+- [ ] Elkos C2 bis C5 diskutieren: so lassen, paaren oder größer wählen, siehe [Überlegungen](3_Dokumentation/2_Schaltung.md#offene-diskussion-elkos-und-brummen)
+- [ ] [Konzept V22](3_Dokumentation/7_Konzept_V22.md) (weniger Brummen, freigegeben am 30.12.2026) umsetzen. V21 bis dahin nicht bestellen
 - [ ] Entscheiden, ob der Umschalter DRY / WET einen Schutzbügel bekommt
 - [ ] JLCCNC nach mehrfarbigem Druck auf gebogenem Blech fragen
