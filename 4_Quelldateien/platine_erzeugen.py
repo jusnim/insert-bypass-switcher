@@ -1,7 +1,7 @@
 import pcbnew as p, math, multiprocessing, sys
 from pcbnew import VECTOR2I, FromMM as mm
 L='/usr/share/kicad/footprints/'
-b=p.NewBoard('insert_bypass_switcher_v21.kicad_pcb'); OX,OY=100,60
+b=p.NewBoard('insert_bypass_switcher_v22.kicad_pcb'); OX,OY=100,60
 def V(x,y): return VECTOR2I(mm(x+OX),mm(y+OY))
 nets={}
 def net(n):
@@ -63,14 +63,14 @@ rect(x-4.1,y-4.6,x+4.1,y+4.6); silk(b,'SW1 OUTPUT SOURCE',x,y+5.7,.8); silk(b,'I
 x,y=E(12,59.5); f=fp('SW3',GOLD,x,y)
 for k,px,py,t in (('3',-2.54,-2.54,'LOOP_GND'),('2',-2.54,0,'SND2'),('1',-2.54,2.54,'IN2'),('6',2.54,-2.54,'LOOP_GND'),('5',2.54,0,'SND3'),('4',2.54,2.54,'IN3')): pad(f,k,x+px,y+py,1.9,1.65,1.1,1.1,t)
 rect(x-4.6,y-4.1,x+4.6,y+4.1); silk(b,'SW3 SEND',x,y-5.1,.8); silk(b,'ON',x+6.3,y-2.5,.8); silk(b,'OFF',x+6.6,y+2.5,.8)
-# FINE: Alpha RD902F-40 (dual 10k linear). Drawing seen from the shaft side: pins below the shaft, 1 = left end, 2 = wiper, 3 = right end
-x,y=E(36,21); f=fp('RV1','2x 10k lin (RD902F-40-15F-B10K)',x,y)
-for k,dx,dy,n in (('1',-2.5,10,'N2'),('2',0,10,'RO2'),('3',2.5,10,'A2'),('4',-2.5,7.5,'N3'),('5',0,7.5,'RO3'),('6',2.5,7.5,'A3')):
-    pad(f,k,x+dx,y+dy,1.6,1.6,1.1,1.1,n,p.PAD_SHAPE_RECT if k=='1' else p.PAD_SHAPE_CIRCLE)
+# FINE: Alpha RD901F-40 (single 5k log) across pin 2 and 3. Drawing seen from the shaft side: pins below the shaft, 1 = left end, 2 = wiper, 3 = right end
+x,y=E(36,21); f=fp('RV1','5k log (RD901F-40-15R1-A5K)',x,y)
+for k,dx,n in (('1',-2.5,'RO3'),('2',0,'RO2'),('3',2.5,'RO2')):   # 3 joins the wiper: a bad wiper contact leaves 5k instead of an open circuit
+    pad(f,k,x+dx,y+7.5,1.6,1.6,1.1,1.1,n,p.PAD_SHAPE_RECT if k=='1' else p.PAD_SHAPE_CIRCLE)
 for d in (-4.75,4.75): pad(f,'MP',x+d,y,3.2,2.5,1.9,1.2,'GND')
 line(x-4.75,y-4.85,x+4.75,y-4.85); line(x-4.75,y+6.5,x+4.75,y+6.5)
 for u in (-4.75,4.75): line(x+u,y-4.85,x+u,y-1.6); line(x+u,y+1.6,x+u,y+6.5)
-circ(x,y,2.4); silk(b,'RETURN LEVEL FINE',x-.5,y-8.4,.8); silk(b,'RV1',x,y,.8); silk(b,'2x 10k LIN',x-.5,y-6.7,.8); silk(b,'-40 dB',x-7.6,y+5.2,.8); silk(b,'0 dB',x+7.3,y+5.2,.8)
+circ(x,y,2.4); silk(b,'RETURN LEVEL FINE',x-.5,y-8.4,.8); silk(b,'RV1',x,y,.8); silk(b,'5k LOG',x-.5,y-6.7,.8); silk(b,'-26 dB',x-7.6,y+5.2,.8); silk(b,'-2 dB',x+7.3,y+5.2,.8)
 def lib(l,n,ref,val,x,y,rot,ns):
     f=p.FootprintLoad(L+l+'.pretty',n); f.SetReference(ref); f.SetValue(val); b.Add(f); f.SetPosition(V(x,y)); f.SetOrientationDegrees(rot)
     f.Value().SetVisible(False); f.Reference().SetVisible(False)
@@ -80,10 +80,10 @@ def lib(l,n,ref,val,x,y,rot,ns):
 
 R='R_1206_3216Metric_Pad1.30x1.75mm_HandSolder'; A='Resistor_SMD'
 YR=31.2
-for ref,v,X,n1,n2 in (('R7','4k7',3.4,'INR2','PI2'),('R8','4k7',7,'INR3','PI3'),('R9','220R',10.6,'PI2','PI3'),('R5','1k',37.9,'B2','B3'),
-                      ('R1','3k3',42,'RTN2','B2'),('R2','3k3',48,'RTN3','B3')):
+for ref,v,X,n1,n2 in (('R7','4k7',3.4,'INR2','PI2'),('R8','4k7',7,'INR3','PI3'),('R9','220R',10.6,'PI2','PI3'),('R19','150R',37.9,'A3','RO3'),
+                      ('R1','10k',42,'RTN2','B2'),('R2','10k',48,'RTN3','B3')):
     lib(A,R,ref,v,X,YR,-90,{'1':n1,'2':n2}); silk(b,ref,X,YR-3.3,.8)
-lib(A,R,'R3','220R',33,32.2,-90,{'1':'N2','2':'N3'}); silk(b,'R3',34.9,32.2,.8)   # sets the left end of FINE to -40 dB
+lib(A,R,'R18','150R',33,32.2,-90,{'1':'A2','2':'RO2'}); silk(b,'R18',35.1,32.2,.8)   # R18 and R19 let the shunt pot work
 D='D_SMA'
 # phantom blocking: + towards OUTPUT / SEND jack, bleeders hold the inner side at 0 V
 for ref,X,Y,rot,a,c in (('C2',48.6,42.5,0,'OUJ2','OC2'),('C3',48.6,50.2,0,'OUJ3','OC3'),('C4',17.4,45.8,90,'SNJ2','SC2'),('C5',25.1,45.8,90,'SNJ3','SC3')):
@@ -103,7 +103,7 @@ lib('Capacitor_SMD','C_1206_3216Metric_Pad1.33x1.80mm_HandSolder','C1','10n',26,
 lib('Jumper','SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm','JP1','OPEN',33.6,36,0,{'1':'GND','2':'LOOP_GND'})
 for t,X,Y in (('D1',14,25.2),('D2',21.5,33.9),('D3',23,25.2),('D4',30.6,33.9),('R4',20.9,36),('C1',29.9,36)): silk(b,t,X,Y,.8)
 silk(b,'JP1 GND',39,36,.8)
-silk(b,'INSERT BYPASS SWITCHER',W/2,30.2,1.3,p.B_SilkS); silk(b,'V21',W/2,32.3,1.3,p.B_SilkS); silk(b,'MIC / LINE LEVEL ONLY',W/2,34.6,1.0,p.B_SilkS); silk(b,'NO POWER AMP OUTPUTS - NO 48V',W/2,37.1,1.0,p.B_SilkS); silk(b,'1=GND 2=HOT(+) 3=COLD(-)',W/2,38.9,1.0,p.B_SilkS)
+silk(b,'INSERT BYPASS SWITCHER',W/2,30.2,1.3,p.B_SilkS); silk(b,'V22',W/2,32.3,1.3,p.B_SilkS); silk(b,'MIC / LINE LEVEL ONLY',W/2,34.6,1.0,p.B_SilkS); silk(b,'NO POWER AMP OUTPUTS - NO 48V',W/2,37.1,1.0,p.B_SilkS); silk(b,'1=GND 2=HOT(+) 3=COLD(-)',W/2,38.9,1.0,p.B_SilkS)
 MH=[(3.4,9.6),(50.6,9.6),(3.4,38),(50.6,36.2)]
 # H1 joins GND and the metal case through its bare ring, the other three stay insulated
 pad(fp('H1','M2.5 CHASSIS',*MH[0]),'1',*MH[0],5,5,2.7,2.7,'GND',p.PAD_SHAPE_CIRCLE); silk(b,'CHASSIS',MH[0][0]+6.2,MH[0][1],.8,p.B_SilkS)
@@ -212,7 +212,7 @@ def search(seed):
             order=best[2][:]; i,j=rnd.sample(range(len(order)),2); order[i],order[j]=order[j],order[i]
     return best
 # routing order found by "--suche" (several minutes); without it the board is rebuilt from this list in seconds
-ORDER='SC3 A3 B2 GLB_B LOOP_GND GLB_A SNJ2 OUJ3 OC2 SND2 RO2 OC3 RTN2 A2 PI2 IN2 PI3 B3 N3 IN3 SNJ3 RO3 N2 SND3 OUT2 INR3 INR2 RTN3 OUJ2 OUT3 SC2'.split()
+ORDER='INR2 LOOP_GND OC2 SND2 OUJ2 RTN3 INR3 SNJ3 SC3 OC3 PI2 SNJ2 IN2 OUT2 PI3 RTN2 B3 A3 IN3 OUJ3 A2 OUT3 RO3 SND3 B2 GLB_B SC2 GLB_A RO2'.split()
 if '--suche' in sys.argv:
     RUNDEN=int(sys.argv[2]) if len(sys.argv)>2 else 36
     with multiprocessing.get_context('fork').Pool(6) as pool: found=[x for x in pool.map(search,range(1,7)) if x]
@@ -284,15 +284,15 @@ for ly in (F,B):
     for x,y in ((.5,.5),(W-.5,.5),(W-.5,H-.5),(.5,H-.5)): o.Append(V(x,y))
     b.Add(z)
 p.ZONE_FILLER(b).Fill(b.Zones()); b.BuildConnectivity()
-p.SaveBoard('insert_bypass_switcher_v21.kicad_pcb',b)
-b=p.LoadBoard('insert_bypass_switcher_v21.kicad_pcb'); p.WriteDRCReport(b,'drc.rpt',p.EDA_UNITS_MILLIMETRES,True)
+p.SaveBoard('insert_bypass_switcher_v22.kicad_pcb',b)
+b=p.LoadBoard('insert_bypass_switcher_v22.kicad_pcb'); p.WriteDRCReport(b,'drc.rpt',p.EDA_UNITS_MILLIMETRES,True)
 print('unrouted',b.GetConnectivity().GetUnconnectedCount(True) if hasattr(b.GetConnectivity(),'GetUnconnectedCount') else '?')
 
 
 for f in sorted(b.GetFootprints(),key=lambda f:f.GetReference()): print(f.GetReference(),{q.GetNumber():q.GetNetname() for q in f.Pads()})
-S=['R1','R2','R3','R4','R5','R7','R8','R9','R10','R11','R12','R13','C1','C2','C3','C4','C5','D1','D2','D3','D4','R14','R15','R16','R17','D5','D6','D7','D8']; M={f.GetReference():f for f in b.GetFootprints()}
-with open('bestueckung_cpl_v21.csv','w') as o:
+S=['R1','R2','R4','R7','R8','R9','R10','R11','R12','R13','C1','D1','D2','D3','D4','R14','R15','R16','R17','R18','R19','D5','D6','D7','D8']; M={f.GetReference():f for f in b.GetFootprints()}
+with open('bestueckung_cpl_v22.csv','w') as o:
     o.write('Designator,Mid X,Mid Y,Layer,Rotation\n')
     for r in S:
-        # JLCPCB's model of the electrolytics is turned by 180 degrees against KiCad's
-        c=M[r].GetPosition(); o.write('%s,%.2fmm,%.2fmm,Top,%d\n'%(r,p.ToMM(c.x),-p.ToMM(c.y),(M[r].GetOrientationDegrees()+(180 if r in ('C2','C3','C4','C5') else 0))%360))
+        # C2 to C5 are missing on purpose: they are matched in pairs and soldered by hand
+        c=M[r].GetPosition(); o.write('%s,%.2fmm,%.2fmm,Top,%d\n'%(r,p.ToMM(c.x),-p.ToMM(c.y),M[r].GetOrientationDegrees()%360))

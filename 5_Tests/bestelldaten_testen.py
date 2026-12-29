@@ -28,9 +28,10 @@ if any('G85' in z.read(x).decode() or 'G00' in z.read(x).decode() for x in n if 
 slots=sum(1 for q in pth if q[2]==1.2); ck('Bohrungen',same([q for q in A if q[2]!=1.2],[q for q in pth if q[2]!=1.2]) and same(drl('-NPTH.drl'),npth),f'{len(pth)} metallisiert (davon {slots} Langloecher), {len(npth)} ohne Metall')
 bom={x:r for r in csv.DictReader(open(g('stueck*.csv'))) for x in r['Designator'].split(',')}; cpl={r['Designator']:r for r in csv.DictReader(open(g('best*cpl*.csv')))}; F={f.GetReference():f for f in b.GetFootprints()}
 ck('Stueckliste = Bestueckung',set(bom)==set(cpl),f'{len(bom)} Bauteile')
-smd={r for r,f in F.items() if any(q.GetAttribute()==p.PAD_ATTRIB_SMD for q in f.Pads()) and r!='JP1'}; ck('alle SMD-Teile enthalten',smd==set(bom))
+smd={r for r,f in F.items() if any(q.GetAttribute()==p.PAD_ATTRIB_SMD for q in f.Pads()) and r!='JP1'}; HAND={'C2','C3','C4','C5'}   # werden paarweise ausgesucht und von Hand geloetet
+ck('alle SMD-Teile enthalten, ausser C2 bis C5',smd-HAND==set(bom) and HAND<=smd)
 fl=lambda s:float(s[:-2]); ck('Positionen',all(abs(fl(r['Mid X'])-mm(F[k].GetPosition().x))<.01 and abs(-fl(r['Mid Y'])-mm(F[k].GetPosition().y))<.01 for k,r in cpl.items()))
-ck('Drehung (Elkos 180 Grad gegen KiCad)',all((float(r['Rotation'])-F[k].GetOrientationDegrees()-(180 if k in('C2','C3','C4','C5') else 0))%360==0 for k,r in cpl.items()))
+ck('Drehung',all((float(r['Rotation'])-F[k].GetOrientationDegrees())%360==0 for k,r in cpl.items()))
 W=lambda s:float(re.match(r'([\d.]+)',s)[1])*({'k':1e3}.get(re.match(r'[\d.]+(k?)',s)[1],1))
 V=lambda s:(lambda m:float(m[1]+('.'+m[3] if m[3] else ''))*(1e3 if m[2]=='k' else 1))(re.match(r'(\d+)([kR])(\d*)',s))
 ck('Widerstandswerte',all(abs(W(bom[k]['Comment'])-V(F[k].GetValue()))<1e-6 for k in bom if k[0]=='R'))

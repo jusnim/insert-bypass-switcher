@@ -7,7 +7,7 @@ def hole(x,y,d,t='',dy=0):
     if t: txt(x,y+d/2+3.4+dy,t,2.1)
 def panel(X,Y,w,h,t,sub):
     o.append(f'<rect x="{X}" y="{Y}" width="{w}" height="{h}" rx="2" fill="none" stroke="#000" stroke-width=".25"/>'); txt(X,Y-6,t,4,'start',1); txt(X,Y-2,sub,2.4,'start')
-txt(15,14,'Insert Bypass Switcher V21: Bohrschablone 1:1',5.5,'start',1)
+txt(15,14,'Insert Bypass Switcher V22: Bohrschablone 1:1',5.5,'start',1)
 txt(15,20,'Mit 100 % drucken, nicht „an Seite anpassen“. Alle Ansichten von außen. Maße in mm. Vor dem Bohren mit den echten Teilen prüfen.',2.8,'start')
 X,Y=15,38; panel(X,Y,60,70,'Vorne','60 × 70')
 for x,y,d,t in ((9.5,21,5.2,'INPUT Ø 5,2'),(36,21,8,'FINE Ø 8'),(50.5,21,5.2,'COARSE Ø 5,2'),(39,49,5.2,'DRY/WET Ø 5,2'),(12,59.5,5.2,'SEND Ø 5,2')): hole(X+x,Y+y,d,t)

@@ -1,27 +1,27 @@
 # Testbericht Schaltung
 
-Alle Werte sind aus der Platinendatei berechnet, nicht gemessen. Annahmen: Quelle 150 Ω, Mikrofoneingänge 3 kΩ. Kapazitives Übersprechen ist nicht enthalten.
+Alle Werte sind aus der Platinendatei berechnet, nicht gemessen. Annahmen: Quelle 150 Ω, Mikrofoneingänge 3 kΩ, FINE 5 kΩ logarithmisch mit 15 % bei halber Drehung, C2 bis C5 auf 2 % gepaart. Kapazitives Übersprechen ist nicht enthalten.
 
 ## Pegel bei 1 kHz in allen Schalterstellungen
 
 | INPUT | COARSE | SEND | SOURCE | INPUT → OUTPUT | INPUT → SEND | RETURN → OUTPUT (FINE rechts / Mitte / links) |
 |---|---|---|---|---|---|---|
 | 0 dB | 0 dB | ON | INPUT | −1,1 dB | −1,1 dB | kein Ton |
-| 0 dB | 0 dB | ON | RETURN | kein Ton | −0,6 dB | −0,7 dB / −15,2 dB / −40,1 dB |
+| 0 dB | 0 dB | ON | RETURN | kein Ton | −0,6 dB | −2,0 dB / −5,0 dB / −27,5 dB |
 | 0 dB | 0 dB | OFF | INPUT | −0,7 dB | kein Ton | kein Ton |
-| 0 dB | 0 dB | OFF | RETURN | kein Ton | kein Ton | −0,7 dB / −15,2 dB / −40,1 dB |
+| 0 dB | 0 dB | OFF | RETURN | kein Ton | kein Ton | −2,0 dB / −5,0 dB / −27,5 dB |
 | 0 dB | −20 dB | ON | INPUT | −1,1 dB | −1,1 dB | kein Ton |
-| 0 dB | −20 dB | ON | RETURN | kein Ton | −0,6 dB | −20,5 dB / −33,3 dB / −58,1 dB |
+| 0 dB | −20 dB | ON | RETURN | kein Ton | −0,6 dB | −21,9 dB / −31,1 dB / −60,3 dB |
 | 0 dB | −20 dB | OFF | INPUT | −0,7 dB | kein Ton | kein Ton |
-| 0 dB | −20 dB | OFF | RETURN | kein Ton | kein Ton | −20,5 dB / −33,3 dB / −58,1 dB |
+| 0 dB | −20 dB | OFF | RETURN | kein Ton | kein Ton | −21,9 dB / −31,1 dB / −60,3 dB |
 | −34 dB | 0 dB | ON | INPUT | −34,2 dB | −34,2 dB | kein Ton |
-| −34 dB | 0 dB | ON | RETURN | kein Ton | −33,7 dB | −0,7 dB / −15,2 dB / −40,1 dB |
+| −34 dB | 0 dB | ON | RETURN | kein Ton | −33,7 dB | −2,0 dB / −5,0 dB / −27,5 dB |
 | −34 dB | 0 dB | OFF | INPUT | −33,7 dB | kein Ton | kein Ton |
-| −34 dB | 0 dB | OFF | RETURN | kein Ton | kein Ton | −0,7 dB / −15,2 dB / −40,1 dB |
+| −34 dB | 0 dB | OFF | RETURN | kein Ton | kein Ton | −2,0 dB / −5,0 dB / −27,5 dB |
 | −34 dB | −20 dB | ON | INPUT | −34,2 dB | −34,2 dB | kein Ton |
-| −34 dB | −20 dB | ON | RETURN | kein Ton | −33,7 dB | −20,5 dB / −33,3 dB / −58,1 dB |
+| −34 dB | −20 dB | ON | RETURN | kein Ton | −33,7 dB | −21,9 dB / −31,1 dB / −60,3 dB |
 | −34 dB | −20 dB | OFF | INPUT | −33,7 dB | kein Ton | kein Ton |
-| −34 dB | −20 dB | OFF | RETURN | kein Ton | kein Ton | −20,5 dB / −33,3 dB / −58,1 dB |
+| −34 dB | −20 dB | OFF | RETURN | kein Ton | kein Ton | −21,9 dB / −31,1 dB / −60,3 dB |
 
 ## Prüfungen
 
@@ -30,17 +30,24 @@ Alle Werte sind aus der Platinendatei berechnet, nicht gemessen. Annahmen: Quell
 | Bypass nur mit passender Quelle | in allen 16 Stellungen kommt am OUTPUT genau die gewählte Quelle an | ok |
 | SEND abschaltbar | SEND führt nur bei ON Ton | ok |
 | Verlust INPUT 0 dB | −0,7 dB | ok |
+| DRY mit SEND ON | −1,1 dB | ok |
 | Zusatzverlust durch SEND ON | 0,4 dB (erwartet: 0,4 bis 1,3 dB) | ok |
 | INPUT −34 dB, SEND ON | −34,2 dB | ok |
 | INPUT −34 dB, SEND OFF | −33,7 dB | ok |
-| FINE bei COARSE 0 dB | −0,7 dB bis −40,1 dB | ok |
-| FINE bei COARSE −20 dB | −20,5 dB bis −58,1 dB | ok |
-| FINE stufenlos, keine Lücke | steigt überall; ab 10 % Drehung höchstens 0,6 dB je 1 % Drehweg | ok |
+| FINE bei COARSE 0 dB | 0 %: −27,5 dB, 25 %: −8,1 dB, 50 %: −5,0 dB, 100 %: −2,0 dB | ok |
+| FINE bei COARSE −20 dB | 0 %: −60,3 dB, 25 %: −36,9 dB, 50 %: −31,1 dB, 100 %: −21,9 dB | ok |
+| FINE einstellbar, COARSE 0 dB | wird nach rechts nie leiser; oberhalb von −20 dB höchstens 1,8 dB je 2° Drehung, auch im ungünstigsten Fall der Kennlinie | ok |
+| FINE einstellbar, COARSE −20 dB | wird nach rechts nie leiser; oberhalb von −50 dB höchstens 1,7 dB je 2° Drehung, auch im ungünstigsten Fall der Kennlinie | ok |
 | Frequenzgang 20 Hz bis 20 kHz | größte Abweichung 0,22 dB | ok |
 | Phase | Pin 2 bleibt Pin 2, nichts wird verpolt | ok |
-| Brummen auf RETURN, COARSE 0 dB | 1 mV Störung zwischen den Massen → 95 % unter 66 µV in der ungünstigsten Stellung von FINE (90 %), ganz rechts unter 25 µV (gestreute Toleranzen, Poti ±20 % je Hälfte) | ok |
-| Brummen auf RETURN, COARSE −20 dB | 1 mV Störung zwischen den Massen → 95 % unter 30 µV in der ungünstigsten Stellung von FINE (75 %), ganz rechts unter 7 µV (gestreute Toleranzen, Poti ±20 % je Hälfte) | ok |
+| Brummen auf RETURN, COARSE 0 dB | 1 mV Störung zwischen den Massen → 95 % unter 2,7 µV in der ungünstigsten Stellung von FINE (0 %). Grenze 5 µV | ok |
+| Brummen auf RETURN, COARSE −20 dB | 1 mV Störung zwischen den Massen → 95 % unter 0,4 µV in der ungünstigsten Stellung von FINE (0 %). Grenze 1 µV | ok |
+| Brummen mit Pedal (Mono-Klinke, 1 kΩ), COARSE −20 dB | 1 mV Störung zwischen den Massen → 95 % unter 6,8 µV in der ungünstigsten Stellung von FINE (100 %). Grenze 10 µV | ok |
 | Brummen im Bypass, SEND OFF | höchstens 0,00 µV | ok |
+| Last an RETURN, COARSE 0 dB | mindestens 300 Ω. Grenze 300 Ω | ok |
+| Last an RETURN, COARSE −20 dB | mindestens 20300 Ω. Grenze 20000 Ω | ok |
+| Leistung R18 und R19 | 44 mW bei +20 dBu an RETURN, COARSE 0 dB, FINE ganz links. Grenze 125 mW | ok |
+| Leistung FINE | 18 mW bei dauerhaft +18 dBu an RETURN, COARSE 0 dB; bei +4 dBu unter 1 mW. Grenze laut Datenblatt 20 mW | ok |
 
 ## Sollwerte für das Multimeter (Box ohne Kabel)
 
@@ -52,47 +59,47 @@ Ein Multimeter zeigt an D1 bis D8 bei kleiner Messspannung nichts an, deshalb si
 | INPUT Pin 2 gegen Pin 3 | INPUT −34 dB, SEND ON, SOURCE INPUT | 9,6 kΩ |
 | INPUT Pin 2 gegen Pin 1 | INPUT 0 dB, SEND ON, SOURCE INPUT | 7,2 kΩ |
 | INPUT Pin 2 gegen Pin 1 | INPUT 0 dB, SEND ON, SOURCE RETURN | 13,0 kΩ |
-| RETURN Pin 2 gegen Pin 3 | COARSE −20, FINE rechts, SOURCE RETURN | 7,5 kΩ |
-| RETURN Pin 2 gegen Pin 3 | COARSE −20, FINE links, SOURCE RETURN | 7,6 kΩ |
+| RETURN Pin 2 gegen Pin 3 | COARSE −20, FINE rechts, SOURCE RETURN | 24,8 kΩ |
+| RETURN Pin 2 gegen Pin 3 | COARSE −20, FINE links, SOURCE RETURN | 20,3 kΩ |
 | SEND und OUTPUT, Pin 2 oder 3 gegen Pin 1 | beliebig | kein fester Wert, Elkos laden sich auf |
 
 ## Ein Bauteil fällt aus
 
-Verglichen wird der Bypass (INPUT 0 dB, SEND ON, SOURCE INPUT) und der Weg über den PC (COARSE −20 dB, FINE rechts). Aufgeführt sind nur Fehler, die mehr als 1 dB ändern.
+Verglichen wird der Bypass (INPUT 0 dB, SEND ON, SOURCE INPUT) und der Weg über RETURN (COARSE −20 dB, FINE rechts). Aufgeführt sind nur Fehler, die mehr als 1 dB ändern.
 
 | Bauteil | Fehler | Bypass | RETURN |
 |---|---|---|---|
-| R1 | offen | unverändert | −7,4 dB |
-| R1 | Kurzschluss | unverändert | +9,4 dB |
-| R2 | offen | unverändert | −7,4 dB |
-| R2 | Kurzschluss | unverändert | +9,4 dB |
-| R5 | offen | unverändert | +9,0 dB |
-| R5 | Kurzschluss | unverändert | −82,2 dB |
-| R10 | Kurzschluss | −5,9 dB | −2,4 dB |
-| R11 | Kurzschluss | −5,9 dB | −2,4 dB |
+| R1 | offen | unverändert | −6,3 dB |
+| R1 | Kurzschluss | unverändert | +13,1 dB |
+| R2 | offen | unverändert | −6,3 dB |
+| R2 | Kurzschluss | unverändert | +13,1 dB |
+| R10 | Kurzschluss | −5,9 dB | −4,4 dB |
+| R11 | Kurzschluss | −5,9 dB | −4,4 dB |
 | R12 | Kurzschluss | −5,9 dB | unverändert |
 | R13 | Kurzschluss | −5,9 dB | unverändert |
-| R14 | offen | −6,0 dB | −10,6 dB |
-| R15 | offen | −6,0 dB | −10,6 dB |
-| C2 | offen | −6,0 dB | −10,6 dB |
-| C3 | offen | −6,0 dB | −10,6 dB |
-| D5 | Kurzschluss | −5,9 dB | −2,4 dB |
-| D6 | Kurzschluss | −5,9 dB | −2,4 dB |
+| R14 | offen | −6,0 dB | −11,0 dB |
+| R15 | offen | −6,0 dB | −11,0 dB |
+| R18 | offen | unverändert | −6,3 dB |
+| R19 | offen | unverändert | −6,3 dB |
+| C2 | offen | −6,0 dB | −11,0 dB |
+| C3 | offen | −6,0 dB | −11,0 dB |
+| D5 | Kurzschluss | −5,9 dB | −4,4 dB |
+| D6 | Kurzschluss | −5,9 dB | −4,4 dB |
 | D7 | Kurzschluss | −2,2 dB | unverändert |
 | D8 | Kurzschluss | −2,2 dB | unverändert |
 
 ## 48 V an einer Buchse, danach Kurzschluss von Pin 2 und 3 nach Pin 1
 
-Je 16 Schalterstellungen, schlimmster Wert. TVS mit 18,5 V Durchbruch gerechnet (oberes Ende).
+Je 16 Schalterstellungen mit FINE links, Mitte und rechts, schlimmster Wert. TVS mit 18,5 V Durchbruch gerechnet (oberes Ende).
 
-| 48 V an | Spitze an Mikrofon oder Interface-Ausgang | Spitze an Mischpult- oder Interface-Eingang | größte falsche Polung C2 bis C5 | Spitzenleistung R14 bis R17 |
+| 48 V an | Spitze an Gerät an INPUT oder RETURN | Spitze an Gerät an SEND oder OUTPUT | größte falsche Polung C2 bis C5 | Spitzenleistung R14 bis R17 |
 |---|---|---|---|---|
 | INPUT | 0 V | 19 V | 19 V | 0 W |
 | SEND | 19 V | 19 V | 8 V | 179 W |
-| RETURN | 0 V | 19 V | 19 V | 0 W |
+| RETURN | 0 V | 18 V | 19 V | 0 W |
 | OUTPUT | 21 V | 19 V | 8 V | 58 W |
 
-Ausgewertete Simulationen: 64 von 64.
+Ausgewertete Simulationen: 192 von 192.
 
 ## Ergebnis
 
