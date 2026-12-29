@@ -1,0 +1,20 @@
+# KiCad: Sicherungen, lokale Einstellungen, Zwischendateien
+*-backups/
+*.kicad_prl
+*.kicad_pcb-bak
+*.lck
+~*
+_autosave-*
+fp-info-cache
+
+# Ausgaben von platine_erzeugen.py
+karaoke_ab_kanal.*
+cpl_jlcpcb.csv
+drc.rpt
+
+# Python und Betriebssystem
+__pycache__/
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+build/
