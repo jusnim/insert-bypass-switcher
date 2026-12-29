@@ -39,7 +39,7 @@ Gezeichnet sind SW5 auf 0 dB, SEND ON, SW1 auf INPUT (DRY) und SW4 auf −20 dB.
 
 | Teil | Wert | Aufgabe | Warum so gewählt |
 |---|---|---|---|
-| SW1 | DPDT ON-ON, Gold (Multicomp Pro 2MD1T2B2M2RE) | wählt DRY oder WET für OUTPUT | zweipolig, damit Pin 2 und 3 gemeinsam schalten. Gold, weil Silberkontakte bei schwachen Mikrofonsignalen mit der Zeit knacken können |
+| SW1 | DPDT ON-ON, Gold (Dailywell 2MD1T2B2M2RES, baugleich Multicomp Pro 2MD1T2B2M2RE) | wählt DRY oder WET für OUTPUT | zweipolig, damit Pin 2 und 3 gemeinsam schalten. Gold, weil Silberkontakte bei schwachen Mikrofonsignalen mit der Zeit knacken können |
 | SW3 | wie SW1 | SEND an oder auf Masse | Masse statt offen, damit der Eingang der Bearbeitung ruhig bleibt |
 | SW4 | wie SW1 | COARSE: 0 dB oder −20 dB | bei 0 dB liegt nur der Schalter im Weg |
 | SW5 | wie SW1 | INPUT: 0 dB oder −34 dB | sitzt vor der Aufteilung, damit SEND und OUTPUT denselben Pegel bekommen |
@@ -48,7 +48,7 @@ Gezeichnet sind SW5 auf 0 dB, SEND ON, SW1 auf INPUT (DRY) und SW4 auf −20 dB.
 | R1, R2 | 10 kΩ, 0,1 % | dämpfen RETURN bei COARSE −20 dB | RETURN sieht dort mindestens 20 kΩ, das vertragen auch Pedale |
 | R7, R8 | 4,7 kΩ, 1 % | dämpfen INPUT bei −34 dB | belasten Line-Geräte nur mit etwa 10 kΩ |
 | R9 | 220 Ω, 1 % | bildet mit R7 und R8 den Spannungsteiler | macht aus Line etwa Mikrofonpegel und verhält sich am Ausgang ähnlich wie ein Mikrofon |
-| C2, C3 | 22 µF, 63 V, Elko, **auf 2 % gepaart** | halten 48 V vom Gerät an OUTPUT ab | 63 V, weil Phantomspeisung 48 V hat. 22 µF, damit Bässe durchgehen. Gepaart gegen Brummen |
+| C2, C3 | 22 µF, 63 V, Elko, **höchstens 4 % auseinander** | halten 48 V vom Gerät an OUTPUT ab | 63 V, weil Phantomspeisung 48 V hat. 22 µF, damit Bässe durchgehen. Gleiche Werte helfen gegen Brummen |
 | C4, C5 | 22 µF, 63 V, Elko | halten 48 V vom Gerät an SEND ab | wie C2 und C3 |
 | R10, R11 | 22 kΩ, 1 % | halten den Ausgangszweig auf 0 V | leiten den Leckstrom der Elkos ab, damit das Umschalten leise bleibt |
 | R12, R13 | 22 kΩ, 1 % | halten den INPUT-Zweig auf 0 V | wie R10 und R11 |
@@ -82,7 +82,7 @@ FINE hat keine Rasten. In der rechten Hälfte ändert sich der Pegel am feinsten
 
 **Last:** RETURN sieht bei COARSE −20 dB mindestens 20 kΩ. Bei COARSE 0 dB und FINE ganz links sind es nur etwa 300 Ω. Deshalb Pedale, Cinch-Ausgänge und Röhrengeräte immer mit COARSE −20 dB betreiben.
 
-**Höchster Pegel:** Bei COARSE 0 dB dauerhaft höchstens +18 dBu an RETURN, sonst wird das Poti überlastet (20 mW laut Datenblatt). Üblicher Line-Pegel (+4 dBu) belastet es mit unter 1 mW.
+**Höchster Pegel:** Bei COARSE 0 dB und FINE in der linken Hälfte nicht dauerhaft lauter als +4 dBu (üblicher Profi-Line-Pegel). Weit links fließt der Strom nur durch einen kleinen Teil der Widerstandsbahn, sie kann sonst verschleißen. Kurze Spitzen und COARSE −20 dB sind unkritisch.
 
 ### INPUT
 
@@ -104,11 +104,11 @@ Rest am OUTPUT bei WET für 1 mV Störung zwischen den Massen, in 95 % der Fäll
 | | COARSE 0 dB | COARSE −20 dB |
 |---|---|---|
 | V21 mit Doppelpoti, wie geliefert | ca. 70 µV | ca. 30 µV |
-| **V22 mit gepaarten Elkos** | **ca. 3 µV** | **ca. 0,4 µV** |
-| V22 ohne Paaren (±20 %) | ca. 27 µV | ca. 4 µV |
+| **V22, C2 und C3 höchstens 4 % auseinander** | **ca. 3 µV** | **ca. 0,4 µV** |
+| V22, Elkos ungeprüft (±20 %) | ca. 27 µV | ca. 4 µV |
 | V22, Pedal mit 1 kΩ und Mono-Klinke | ca. 300 µV | ca. 7 µV |
 
-Der Rest kommt fast nur von C2 und C3: Bei 50 Hz wirkt jeder wie etwa 145 Ω, bei ±20 % Toleranz aber zwischen 121 und 181 Ω. Deshalb werden sie paarweise ausgesucht, siehe [Anleitung](../README.md#2-von-hand-löten-pro-box). Kabel, Abschirmung und die Eingänge der anderen Geräte sind nicht mitgerechnet und können überwiegen.
+Der Rest kommt fast nur von C2 und C3: Bei 50 Hz wirkt jeder wie etwa 145 Ω, bei ±20 % Toleranz aber zwischen 121 und 181 Ω. Deshalb werden sie auf der fertigen Platine nachgemessen, siehe [Anleitung](../README.md#2-von-hand-löten-pro-box). Kabel, Abschirmung und die Eingänge der anderen Geräte sind nicht mitgerechnet und können überwiegen.
 
 ## Masse: Ground Loop Breaker
 

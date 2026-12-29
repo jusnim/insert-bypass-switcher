@@ -3,13 +3,16 @@ python3 schaltung_testen.py platine.kicad_pcb bericht.md     (braucht pcbnew, nu
 import sys,itertools,subprocess,re,os,tempfile,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 import pcbnew
-P={}
+P={}; WERT={}
 for f in pcbnew.LoadBoard(sys.argv[1]).GetFootprints():
+    WERT[f.GetReference()]=f.GetValue()
     for q in f.Pads():
         if q.GetNumber(): P.setdefault(f.GetReference(),{})[q.GetNumber()]=q.GetNetname()
 VAL={'R1':10e3,'R2':10e3,'R4':100,'R7':4700,'R8':4700,'R9':220,'R10':22e3,'R11':22e3,'R12':22e3,'R13':22e3,'R14':10,'R15':10,'R16':10,'R17':10,'R18':150,'R19':150}
+ohmwert=lambda s:float(re.sub('[kR]','.',s).rstrip('.'))*(1e3 if 'k' in s else 1)   # 4k7 -> 4700
+for r_ in VAL: assert abs(ohmwert(WERT[r_])-VAL[r_])<1e-6,f'{r_}: Platine {WERT[r_]}, Test {VAL[r_]}'
 CAP={'C1':10e-9,'C2':22e-6,'C3':22e-6,'C4':22e-6,'C5':22e-6}; ESR=1.2; POT=5000
-TOL={**{r:.01 for r in VAL},**{r:.001 for r in ('R1','R2')},'RV':.2,**{c:.02 for c in CAP},'C1':.1}   # C2 bis C5 paarweise ausgesucht
+TOL={**{r:.01 for r in VAL},**{r:.001 for r in ('R1','R2')},'RV':.2,**{c:.02 for c in CAP},'C1':.1}   # C2 bis C5 gemessen und hoechstens 4 % auseinander
 REST=20   # Restwiderstand am linken Anschlag, Hoechstwert laut Alpha-Datenblatt
 def taper(k,mitte=.15):   # RD901F, Kennlinie A: 10 bis 25 % des Werts bei halber Drehung, die ersten und letzten 5 % des Wegs sind tot
     k=min(1,max(0,(k-.05)/.9)); return 2*mitte*k if k<=.5 else mitte+2*(1-mitte)*(k-.5)
@@ -51,7 +54,7 @@ def gain(st,frm,to,f=1000,fine=1.,send_load=True,**k):
 out=[]; bad=[]
 def say(s=''): out.append(s)
 def check(name,ok,text): out.append(f"| {name} | {text} | {'ok' if ok else '**FEHLER**'} |"); ok or bad.append(name+': '+text)
-say('# Testbericht Schaltung\n\nAlle Werte sind aus der Platinendatei berechnet, nicht gemessen. Annahmen: Quelle 150 Ω, Mikrofoneingänge 3 kΩ, FINE 5 kΩ logarithmisch mit 15 % bei halber Drehung, C2 bis C5 auf 2 % gepaart. Kapazitives Übersprechen ist nicht enthalten.\n')
+say('# Testbericht Schaltung\n\nAlle Werte sind aus der Platinendatei berechnet, nicht gemessen. Annahmen: Quelle 150 Ω, Mikrofoneingänge 3 kΩ, FINE 5 kΩ logarithmisch mit 15 % bei halber Drehung, C2 und C3 höchstens 4 % auseinander. Kapazitives Übersprechen ist nicht enthalten.\n')
 say('## Pegel bei 1 kHz in allen Schalterstellungen\n\n| INPUT | COARSE | SEND | SOURCE | INPUT → OUTPUT | INPUT → SEND | RETURN → OUTPUT (FINE rechts / Mitte / links) |\n|---|---|---|---|---|---|---|')
 fmt=lambda x:'kein Ton' if x<-100 else f'{x:.1f} dB'.replace('.',',').replace('-','−')
 G={}
@@ -93,6 +96,9 @@ def brumm(c,ret=None):
     h={x:np.percentile([hum(S(c),STREU(),x,ret) for _ in range(200)],95) for x in (0,.1,.25,.5,.75,1)}; x=max(h,key=h.get); return h[x],x
 for n,c,ret,lim in (('Brummen auf RETURN, COARSE 0 dB','0',None,5),('Brummen auf RETURN, COARSE −20 dB','-20',None,1),('Brummen mit Pedal (Mono-Klinke, 1 kΩ), COARSE −20 dB','-20',PEDAL,10)):
     h,x=brumm(c,ret); check(n,h<lim,f'1 mV Störung zwischen den Massen → 95 % unter {h:.1f} µV in der ungünstigsten Stellung von FINE ({100*x:.0f} %). Grenze {lim} µV'.replace('.',',',1))
+alt=dict(TOL); TOL.update({c:.2 for c in ('C2','C3','C4','C5')})
+for c,lim in (('0',35),('-20',5)): h,x=brumm(c); check(f'Brummen, Elkos ungeprüft (±20 %), COARSE {c} dB'.replace('-','−'),h<lim,f'95 % unter {h:.1f} µV. Grenze {lim} µV'.replace('.',',',1))
+TOL.update(alt)
 h=max(hum(S('0','INPUT','OFF'),STREU()) for _ in range(100)); check('Brummen im Bypass, SEND OFF',h<5,f'höchstens {h:.2f} µV'.replace('.',','))
 def last(c,x):   # Widerstand, den das Geraet an RETURN sieht, Poti ohne Restwiderstand
     V=solve(parts(S(c),x,{'REST':.01}),[(J['RETURN']['2'],J['RETURN']['3'],1.,1.)]+dev('INPUT',0),1000,IN('OUTPUT')+IN('SEND')); d=abs(V(J['RETURN']['2'])-V(J['RETURN']['3'])); return d/(1-d)
@@ -100,9 +106,9 @@ for c,lim in (('0',300),('-20',20000)): x=min(last(c,k/20) for k in range(21)); 
 V=solve(parts(S('0'),0,{'REST':.01}),dev('RETURN',7.75)+dev('INPUT',0),1000,IN('OUTPUT')+IN('SEND')); x=max(abs(V(P[r_]['1'])-V(P[r_]['2']))**2/150 for r_ in ('R18','R19')); check('Leistung R18 und R19',x<.125,f'{1000*x:.0f} mW bei +20 dBu an RETURN, COARSE 0 dB, FINE ganz links. Grenze 125 mW')
 def pot(dbu):   # groesste Leistung im Poti ueber den ganzen Drehweg in mW
     m=0
-    for x in range(101): V=solve(parts(S('0'),x/100),dev('RETURN',.7746*10**(dbu/20))+dev('INPUT',0),1000,IN('OUTPUT')+IN('SEND')); m=max(m,abs(V(P['RV1']['1'])-V(P['RV1']['2']))**2/max(POT*taper(x/100),REST)*1e3)
+    for x in range(101): V=solve(parts(S('0'),x/100),dev('RETURN',.7746*10**(dbu/20),.1)+dev('INPUT',0),1000,IN('OUTPUT')+IN('SEND')); m=max(m,abs(V(P['RV1']['1'])-V(P['RV1']['2']))**2/max(POT*taper(x/100),REST)*1e3)
     return m
-x=pot(18); check('Leistung FINE',x<20,f'{x:.0f} mW bei dauerhaft +18 dBu an RETURN, COARSE 0 dB. Bei +4 dBu {pot(4):.1f} mW. Grenze laut Datenblatt 20 mW'.replace('.',',',1) if 0 else f'{x:.0f} mW bei dauerhaft +18 dBu an RETURN, COARSE 0 dB; bei +4 dBu unter 1 mW. Grenze laut Datenblatt 20 mW')
+x=pot(4); check('Leistung FINE',x<2,f'höchstens {x:.1f} mW bei dauerhaft +4 dBu an RETURN, COARSE 0 dB, Quelle fast 0 Ω; bei +16 dBu {pot(16):.0f} mW. Grenze 2 mW, ein Zehntel des Datenblattwerts, weil der Strom weit links nur durch einen kleinen Teil der Bahn fließt'.replace('.',',',1))
 # Gleichstromwiderstaende fuer das Multimeter
 def ohm(s,a,b,fine=1.):
     pt=[z for z in parts(s,fine) if z[1]=='R']; V=solve(pt,[(a,b,1.,1.)],1e-6); d=np.real(V(a)-V(b)); return d/(1-d)
@@ -164,4 +170,4 @@ for j in J:
 say(f'\nAusgewertete Simulationen: {len(R)-miss} von {len(R)}.')
 if miss: bad.append(f'{miss} Simulationen ohne Ergebnis')
 say('\n## Ergebnis\n\n'+('Alle Prüfungen bestanden.' if not bad else 'Auffällig:\n\n'+'\n'.join('- '+b for b in bad)))
-open(sys.argv[2],'w').write('\n'.join(out)+'\n'); print('\n'.join(out))
+open(sys.argv[2],'w').write('\n'.join(out)+'\n'); print('\n'.join(out)); sys.exit(bool(bad))

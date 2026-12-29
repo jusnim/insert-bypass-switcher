@@ -59,7 +59,7 @@ Gewählt ist ein einfaches Poti quer zwischen Pin 2 und 3, weil möglichst wenig
 | V19 | Drehung der Elkos in der Bestückungsdatei korrigiert, stoßfeste Widerstände R14 bis R17, Gehäusemodell und Tests |
 | V20 | INPUT und RETURN LEVEL weiter auseinander, neue Front mit DRY und WET |
 | V21 | FINE wirkt immer, stufenlos von 0 bis −40 dB (Doppelpoti), INPUT neu beschriftet, Gehäuse 68 statt 66 mm tief |
-| V22 | FINE als einfaches Poti quer zwischen den Leitungen (−2 bis −26 dB), R1 und R2 10 kΩ, R18 und R19 neu, R3 und R5 entfallen, C2 bis C5 gepaart und von Hand gelötet |
+| V22 | FINE als einfaches Poti quer zwischen den Leitungen (−2 bis −26 dB), R1 und R2 10 kΩ, R18 und R19 neu, R3 und R5 entfallen, C2 bis C5 werden nachgemessen |
 
 ## Idee: Gitarreneingang mit Strom
 

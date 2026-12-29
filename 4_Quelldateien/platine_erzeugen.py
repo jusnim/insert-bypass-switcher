@@ -290,9 +290,9 @@ print('unrouted',b.GetConnectivity().GetUnconnectedCount(True) if hasattr(b.GetC
 
 
 for f in sorted(b.GetFootprints(),key=lambda f:f.GetReference()): print(f.GetReference(),{q.GetNumber():q.GetNetname() for q in f.Pads()})
-S=['R1','R2','R4','R7','R8','R9','R10','R11','R12','R13','C1','D1','D2','D3','D4','R14','R15','R16','R17','R18','R19','D5','D6','D7','D8']; M={f.GetReference():f for f in b.GetFootprints()}
+S=['R1','R2','R4','R7','R8','R9','R10','R11','R12','R13','C1','D1','D2','D3','D4','R14','R15','R16','R17','R18','R19','C2','C3','C4','C5','SW1','SW3','SW4','SW5','D5','D6','D7','D8']; M={f.GetReference():f for f in b.GetFootprints()}
 with open('bestueckung_cpl_v22.csv','w') as o:
     o.write('Designator,Mid X,Mid Y,Layer,Rotation\n')
     for r in S:
-        # C2 to C5 are missing on purpose: they are matched in pairs and soldered by hand
-        c=M[r].GetPosition(); o.write('%s,%.2fmm,%.2fmm,Top,%d\n'%(r,p.ToMM(c.x),-p.ToMM(c.y),M[r].GetOrientationDegrees()%360))
+        # JLCPCB's model of the electrolytics is turned by 180 degrees against KiCad's
+        c=M[r].GetPosition(); o.write('%s,%.2fmm,%.2fmm,Top,%d\n'%(r,p.ToMM(c.x),-p.ToMM(c.y),(M[r].GetOrientationDegrees()+(180 if r in ('C2','C3','C4','C5') else 0))%360))

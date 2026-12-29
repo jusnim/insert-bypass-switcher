@@ -28,10 +28,16 @@ if any('G85' in z.read(x).decode() or 'G00' in z.read(x).decode() for x in n if 
 slots=sum(1 for q in pth if q[2]==1.2); ck('Bohrungen',same([q for q in A if q[2]!=1.2],[q for q in pth if q[2]!=1.2]) and same(drl('-NPTH.drl'),npth),f'{len(pth)} metallisiert (davon {slots} Langloecher), {len(npth)} ohne Metall')
 bom={x:r for r in csv.DictReader(open(g('stueck*.csv'))) for x in r['Designator'].split(',')}; cpl={r['Designator']:r for r in csv.DictReader(open(g('best*cpl*.csv')))}; F={f.GetReference():f for f in b.GetFootprints()}
 ck('Stueckliste = Bestueckung',set(bom)==set(cpl),f'{len(bom)} Bauteile')
-smd={r for r,f in F.items() if any(q.GetAttribute()==p.PAD_ATTRIB_SMD for q in f.Pads()) and r!='JP1'}; HAND={'C2','C3','C4','C5'}   # werden paarweise ausgesucht und von Hand geloetet
-ck('alle SMD-Teile enthalten, ausser C2 bis C5',smd-HAND==set(bom) and HAND<=smd)
+smd={r for r,f in F.items() if any(q.GetAttribute()==p.PAD_ATTRIB_SMD for q in f.Pads()) and r!='JP1'}; SWI={'SW1','SW3','SW4','SW5'}
+ck('alle SMD-Teile und Schalter enthalten',smd|SWI==set(bom))
+# JLCPCB-Nummern, einzeln im Katalog nachgesehen: Wert, Bauform, Nummer. Schalter haben keine, sie werden zugekauft
+NR={'R1 R2':'C136889','R18 R19':'C17917','R4':'C17901','R7 R8':'C17936','R9':'C17957','R10 R11 R12 R13':'C25830','R14 R15 R16 R17':'C4064522','C1':'C1846','C2 C3 C4 C5':'C344075','D1 D2 D3 D4':'C48928301','D5 D6 D7 D8':'C123803','SW1 SW3 SW4 SW5':''}
+ck('JLCPCB-Nummern',{r:n for k,n in NR.items() for r in k.split()}=={r:x['JLCPCB Part #'] for r,x in bom.items()})
+ck('Schaltertyp',all('2MD1T2B2M2RES' in bom[r]['Comment'] for r in SWI))
+N=lambda r,k:F[r].FindPadByNumber(k).GetNetname(); ck('Richtung D1 bis D4 (1 = Strich)',N('D1','2')=='LOOP_GND' and N('D1','1')==N('D2','2') and N('D2','1')=='GND' and N('D3','2')=='GND' and N('D3','1')==N('D4','2') and N('D4','1')=='LOOP_GND')
+b.BuildConnectivity(); k=b.GetConnectivity().GetUnconnectedCount(False); ck('Leiterbahnen vollstaendig',k==0,f'{k} offen')
 fl=lambda s:float(s[:-2]); ck('Positionen',all(abs(fl(r['Mid X'])-mm(F[k].GetPosition().x))<.01 and abs(-fl(r['Mid Y'])-mm(F[k].GetPosition().y))<.01 for k,r in cpl.items()))
-ck('Drehung',all((float(r['Rotation'])-F[k].GetOrientationDegrees())%360==0 for k,r in cpl.items()))
+ck('Drehung (Elkos 180 Grad gegen KiCad)',all((float(r['Rotation'])-F[k].GetOrientationDegrees()-(180 if k in('C2','C3','C4','C5') else 0))%360==0 for k,r in cpl.items()))
 W=lambda s:float(re.match(r'([\d.]+)',s)[1])*({'k':1e3}.get(re.match(r'[\d.]+(k?)',s)[1],1))
 V=lambda s:(lambda m:float(m[1]+('.'+m[3] if m[3] else ''))*(1e3 if m[2]=='k' else 1))(re.match(r'(\d+)([kR])(\d*)',s))
 ck('Widerstandswerte',all(abs(W(bom[k]['Comment'])-V(F[k].GetValue()))<1e-6 for k in bom if k[0]=='R'))

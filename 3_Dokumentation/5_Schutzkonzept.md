@@ -14,8 +14,8 @@ Stand: V22, 30.12.2026. Die Schutzschaltung ist seit V18 gleich. V22 ändert nur
 | 7 | Metallgehäuse hat keine festgelegte Verbindung zu GND | Schirmung wirkt schlecht. Über Schrauben und Lack entsteht Kontakt nur zufällig | **E:** blanker GND-Ring an H1 | – |
 | 8 | Zug an Kabeln oder Schlag auf einen Hebel | Lötstellen reißen, denn die Schalter haben kein Gewinde | vier Abstandshalter | **F:** Zugentlastung, Schutzbügel |
 | 9 | Elkos altern | Bässe werden dünner, beide Leitungen ungleich | 63 V, 105 °C | bei Verdacht C2 bis C5 tauschen |
-| 10 | C2 und C3 weichen voneinander ab (±20 %) und das Bearbeitungsgerät hat keinen Schutzleiter | Brummen auf RETURN wird schlechter unterdrückt, gerechnet ca. 0,4 mV statt ca. 0,04 mV | Ground Loop Breaker, C2 und C3 auf 2 % gepaart | – |
-| 11 | Sehr lauter Line-Pegel dauerhaft an RETURN, COARSE 0 dB, FINE weit links | über +18 dBu wird das Poti FINE überlastet (20 mW). R18 und R19 halten mit 44 mW bei +20 dBu | COARSE −20 dB verwenden | Endstufen siehe Nr. 4 |
+| 10 | C2 und C3 weichen voneinander ab (±20 %) und das Bearbeitungsgerät hat keinen Schutzleiter | Brummen auf RETURN wird schlechter unterdrückt, gerechnet ca. 0,4 mV statt ca. 0,04 mV | Ground Loop Breaker, C2 und C3 nachgemessen | – |
+| 11 | Sehr lauter Line-Pegel dauerhaft an RETURN, COARSE 0 dB, FINE weit links | über +4 dBu kann die Bahn des Potis FINE verschleißen, ab etwa +16 dBu ist die Grenze des Datenblatts (20 mW) erreicht. R18 und R19 halten | COARSE −20 dB verwenden | Endstufen siehe Nr. 4 |
 
 ## Einzelheiten
 

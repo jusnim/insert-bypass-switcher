@@ -139,6 +139,8 @@ Stift 3 liegt mit am Schleifer. Verliert der Schleifer kurz den Kontakt, bleiben
 - **R20 (3 Ω) und das Netz FN entfallen**, RV1 Stift 1 liegt direkt an RO3. Das Poti hat selbst bis zu 20 Ω Restwiderstand.
 - **Skala:** „−26 dB“ statt „−40 dB“ links, weil nur das mit 20 Ω sicher erreicht wird.
 - **R18 und R19 mit 1 %** statt 0,1 %, das ändert den Brummrest nicht messbar.
-- **Aufdruck „PAIR“** an den Elkos fehlt aus Platzgründen, das Paaren steht in der README.
+- **Aufdruck „PAIR“** an den Elkos fehlt aus Platzgründen, das Nachmessen steht in der README.
 - **Lagerbestand bei JLCPCB** war auf den Seiten nicht zu sehen. Vor dem Bestellen prüfen, besonders C17917 (R18, R19) und C136889 (R1, R2).
 - **Neu geprüft:** Leistung im Poti, höchstens 20 mW laut Datenblatt.
+- **C2 bis C5 werden doch von JLCPCB bestückt** und danach auf der Platine nachgemessen. Der Auftraggeber möchte so viel Bestückung wie möglich. Die Schalter stehen ebenfalls in der Stückliste, sie müssen aber zugekauft werden.
+- **Unabhängige Prüfung am Ende:** keine kritischen Fehler. Grenze für das Poti auf +4 dBu gesenkt, Regel für Line-Geräte an RETURN berichtigt, Reihenfolge beim Löten ergänzt, Tests um Dioden, Teilenummern und Leiterbahnen erweitert.

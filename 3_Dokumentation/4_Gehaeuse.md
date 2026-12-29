@@ -50,10 +50,9 @@ Lochmitten in mm, von außen gesehen. Vor dem Bohren mit den echten Teilen prüf
 
 | Quelle | Teile |
 |---|---|
-| JLCPCB | Platine mit allen Widerständen und Dioden und C1. C2 bis C5 bleiben leer |
-| Farnell | vier Goldschalter pro Box, Bestellnummer 9472991 |
+| JLCPCB | Platine mit allen Widerständen, Kondensatoren und Dioden, auf Wunsch mit zugekauften Schaltern (Dailywell 2MD1T2B2M2RES) |
+| Farnell | vier Goldschalter pro Box, Bestellnummer 9472991, falls JLCPCB sie nicht bestückt |
 | Tayda | Poti Alpha RD901F-40-15R1-A5K. Lieferbarkeit und „ohne Mittelraste“ vorher bestätigen lassen |
-| LCSC | etwa zehn Elkos C344075 zum Paaren |
 | Thomann | Neutrik-Buchsen |
 
 Die vollständige Liste mit Stückzahlen steht in der [README des Projekts](../README.md#2-von-hand-löten-pro-box).

@@ -20,7 +20,7 @@ FINE ist ein **einfaches Poti quer zwischen Pin 2 und Pin 3**. Beide Leitungen w
 flowchart LR
     RET[RETURN] --> SW4["SW4 COARSE<br/>0 dB: direkt<br/>−20 dB: 10 kΩ je Leitung"]
     SW4 --> RS["R18, R19<br/>150 Ω je Leitung"] --> RV1["RV1 FINE<br/>5 kΩ log, quer<br/>zwischen Pin 2 und 3"]
-    RV1 --> SW1["SW1 WET"] --> C["C2, C3<br/>gepaart"] --> OUT[OUTPUT]
+    RV1 --> SW1["SW1 WET"] --> C["C2, C3<br/>nachgemessen"] --> OUT[OUTPUT]
 ```
 
 | Bauteil | V21 | V22 | Warum |
@@ -29,7 +29,7 @@ flowchart LR
 | R1, R2 | 3,3 kΩ | 10 kΩ, 0,1 % | COARSE −20 dB, RETURN sieht dort mindestens 20 kΩ |
 | R3, R5 | 220 Ω, 1 kΩ | entfallen | |
 | R18, R19 | – | 150 Ω, 1 %, Bauform 1206 | nötig, damit FINE wirken kann. 1206 wegen der Wärme bei lautem Line-Pegel |
-| C2 bis C5 | 22 µF ±20 % | 22 µF, paarweise auf 2 % gleich | wichtigster Schritt gegen Brummen bei COARSE 0 dB |
+| C2 bis C5 | 22 µF ±20 % | 22 µF, höchstens 4 % auseinander | wichtigster Schritt gegen Brummen bei COARSE 0 dB |
 
 ## Front
 
@@ -93,8 +93,8 @@ Der offene Ring schützt nur DRY. Am Eingang des Pedals bleibt die volle Störun
 
 ## Beim Umsetzen entschieden
 
-- **Poti:** Alpha RD901F-40-15R1-A5K, laut Suche am 30.12.2026 bei Tayda lieferbar. Lochbild, Schulter und Achslänge passen zum Platz des alten Doppelpotis.
+- **Poti:** Alpha RD901F-40-15R1-A5K, laut Suche am 30.12.2026 bei Tayda gelistet, vor der Platine kaufen. Lochbild, Schulter und Achslänge passen zum Platz des alten Doppelpotis.
 - **Kein zusätzlicher 3-Ω-Widerstand:** Das Poti hat selbst bis zu 20 Ω Restwiderstand.
-- **Elkos:** gepolt und von Hand gepaart. Bipolare mit 22 µF und 63 V fanden sich nicht, siehe [Schutzkonzept](5_Schutzkonzept.md#b-bipolare-elkos).
+- **Elkos:** gepolt, von JLCPCB bestückt und danach auf der Platine nachgemessen. Ungeprüft (±20 %) wären es bis ca. 27 µV bei COARSE 0 dB und ca. 4 µV bei −20 dB. Bipolare mit 22 µF und 63 V fanden sich nicht, siehe [Schutzkonzept](5_Schutzkonzept.md#b-bipolare-elkos).
 - **Regelweg:** statt auf dem Steckbrett mit den Grenzkurven des Datenblatts (10 bis 25 % bei halber Drehung) gerechnet: höchstens 1,8 dB je 2° Drehung.
 - **Schutz:** 48-V-Spitzen wie bei V21, siehe [Schutzkonzept](5_Schutzkonzept.md).

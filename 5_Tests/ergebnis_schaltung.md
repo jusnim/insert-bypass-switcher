@@ -1,6 +1,6 @@
 # Testbericht Schaltung
 
-Alle Werte sind aus der Platinendatei berechnet, nicht gemessen. Annahmen: Quelle 150 Ω, Mikrofoneingänge 3 kΩ, FINE 5 kΩ logarithmisch mit 15 % bei halber Drehung, C2 bis C5 auf 2 % gepaart. Kapazitives Übersprechen ist nicht enthalten.
+Alle Werte sind aus der Platinendatei berechnet, nicht gemessen. Annahmen: Quelle 150 Ω, Mikrofoneingänge 3 kΩ, FINE 5 kΩ logarithmisch mit 15 % bei halber Drehung, C2 und C3 höchstens 4 % auseinander. Kapazitives Übersprechen ist nicht enthalten.
 
 ## Pegel bei 1 kHz in allen Schalterstellungen
 
@@ -43,11 +43,13 @@ Alle Werte sind aus der Platinendatei berechnet, nicht gemessen. Annahmen: Quell
 | Brummen auf RETURN, COARSE 0 dB | 1 mV Störung zwischen den Massen → 95 % unter 2,7 µV in der ungünstigsten Stellung von FINE (0 %). Grenze 5 µV | ok |
 | Brummen auf RETURN, COARSE −20 dB | 1 mV Störung zwischen den Massen → 95 % unter 0,4 µV in der ungünstigsten Stellung von FINE (0 %). Grenze 1 µV | ok |
 | Brummen mit Pedal (Mono-Klinke, 1 kΩ), COARSE −20 dB | 1 mV Störung zwischen den Massen → 95 % unter 6,8 µV in der ungünstigsten Stellung von FINE (100 %). Grenze 10 µV | ok |
+| Brummen, Elkos ungeprüft (±20 %), COARSE 0 dB | 95 % unter 25,5 µV. Grenze 35 µV | ok |
+| Brummen, Elkos ungeprüft (±20 %), COARSE −20 dB | 95 % unter 3,7 µV. Grenze 5 µV | ok |
 | Brummen im Bypass, SEND OFF | höchstens 0,00 µV | ok |
 | Last an RETURN, COARSE 0 dB | mindestens 300 Ω. Grenze 300 Ω | ok |
 | Last an RETURN, COARSE −20 dB | mindestens 20300 Ω. Grenze 20000 Ω | ok |
 | Leistung R18 und R19 | 44 mW bei +20 dBu an RETURN, COARSE 0 dB, FINE ganz links. Grenze 125 mW | ok |
-| Leistung FINE | 18 mW bei dauerhaft +18 dBu an RETURN, COARSE 0 dB; bei +4 dBu unter 1 mW. Grenze laut Datenblatt 20 mW | ok |
+| Leistung FINE | höchstens 1,1 mW bei dauerhaft +4 dBu an RETURN, COARSE 0 dB, Quelle fast 0 Ω; bei +16 dBu 18 mW. Grenze 2 mW, ein Zehntel des Datenblattwerts, weil der Strom weit links nur durch einen kleinen Teil der Bahn fließt | ok |
 
 ## Sollwerte für das Multimeter (Box ohne Kabel)
 

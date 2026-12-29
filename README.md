@@ -4,7 +4,7 @@ Diese passive Box schaltet ein Audiosignal zwischen Original (INPUT) und bearbei
 
 Entstanden ist sie für Mikrofone, sie funktioniert aber auch mit Line-Geräten wie Keyboards, Effektgeräten und Mischpulten.
 
-> **Stand V22 (30.12.2026):** am Rechner geprüft, aber noch nicht gebaut und nicht gemessen. **V22 ersetzt V21** und unterdrückt Brummen im WET-Weg deutlich besser: FINE ist jetzt ein einfaches Poti quer zwischen beiden Leitungen. Dafür endet FINE rechts bei −2 dB statt 0 dB, und C2 bis C5 werden von Hand gepaart. Nicht mit Dateien älterer Versionen mischen.
+> **Stand V22 (30.12.2026):** am Rechner geprüft, aber noch nicht gebaut und nicht gemessen. **V22 ersetzt V21** und unterdrückt Brummen im WET-Weg deutlich besser: FINE ist jetzt ein einfaches Poti quer zwischen beiden Leitungen. Dafür endet FINE rechts bei −2 dB statt 0 dB, und C2 bis C5 werden nach der Lieferung kurz nachgemessen. Nicht mit Dateien älterer Versionen mischen.
 
 <p>
   <img src="2_Bilder/front.png" alt="Frontplatte mit Schaltern, Regler und farbigem Signalweg" width="380">
@@ -37,7 +37,7 @@ In Stellung WET mit SEND OFF kommt kein Ton, weil die Bearbeitung dann kein Sign
 - **Keine Phantomspeisung (48 V)** an den angeschlossenen Geräten einschalten. Kondensatormikrofone gehen nicht. An manchen Mischpulten gilt der 48-V-Schalter für mehrere Kanäle gemeinsam.
 - **Keine Endstufen-Ausgänge (NO POWER AMP OUTPUTS)** an INPUT oder RETURN: nie den Ausgang anschließen, an dem ein Lautsprecher ohne eigenen Verstärker hängt. Line-Ausgänge sind erlaubt, auch wenn sie sonst zu Aktivboxen führen. In Stellung 0 dB können ab etwa 17 V Spitze die Schutzdioden durchbrennen und heiß werden, und die Spannung erreicht die Geräte an SEND und OUTPUT.
 - An SEND und OUTPUT nur Stereo-Klinkenkabel (TRS) verwenden. Für Pedale siehe [Geräte](3_Dokumentation/3_Geraete.md#pedale).
-- **Pedale und Line-Geräte an RETURN:** COARSE auf −20 dB stellen.
+- **RETURN:** Pedale immer mit COARSE −20 dB. Line-Geräte mit −20 dB, wenn OUTPUT an einem Mikrofoneingang hängt. An einem Line-Eingang COARSE 0 dB und FINE weit rechts.
 - Pin 1 von SEND und RETURN darf ein Metallgehäuse nicht berühren, sonst ist der Ground Loop Breaker überbrückt. Deshalb an diesen Buchsen den Gehäusekontakt (G) nicht mit Pin 1 verbinden und Kabel verwenden, deren Steckergehäuse nicht mit Pin 1 verbunden ist.
 - Der Schutzleiter am Netzstecker bleibt immer angeschlossen. Die Box schützt nicht vor einem Stromschlag.
 
@@ -69,30 +69,35 @@ Die Platine ist 54 × 64 mm groß, das [Gehäuse](2_Bilder/gehaeuse.png) 60 × 7
 
 ### 1. Platine bei JLCPCB bestellen
 
-1. `gerber_v22.zip` hochladen, nicht entpacken.
-2. Bestückung wählen, dann `stueckliste_bom_v22.csv` und `bestueckung_cpl_v22.csv` hochladen.
-3. In der Vorschau prüfen: Der Strich von D1 bis D4 muss zur Markierung auf der Platine passen. **C2 bis C5 bleiben leer**, sie fehlen absichtlich in der Stückliste.
-4. Zuerst die kleinste Menge bestellen.
+JLCPCB bestückt alle Widerstände, Dioden und Kondensatoren und auf Wunsch die vier Schalter.
+
+1. **Poti zuerst kaufen** und auf einen Ausdruck der Platine in Originalgröße legen. Die Platine passt nur zu dieser Poti-Familie.
+2. **Schalter vorbestellen:** im JLCPCB-Konto unter „Global Sourcing Parts“ nach `2MD1T2B2M2RES` (Dailywell) suchen. Das dauert etwa 9 bis 20 Tage, Schalter können eine Prüfgebühr von 20 $ kosten, und eine Stornierung ist nicht möglich. Gibt es ihn dort nicht oder ist er zu teuer: selbst kaufen und einlöten.
+3. `gerber_v22.zip` hochladen, nicht entpacken.
+4. Bestückung wählen, dann `stueckliste_bom_v22.csv` und `bestueckung_cpl_v22.csv` hochladen.
+5. SW1, SW3, SW4 und SW5 haben keine JLCPCB-Nummer. Den vorbestellten Schalter zuweisen oder die Zeile abwählen. **Keinen automatisch vorgeschlagenen Ersatz annehmen.**
+6. In der Vorschau prüfen: Strich von D1 bis D4 und Plus von C2 bis C5 müssen zur Markierung auf der Platine passen.
+7. Zuerst die kleinste Menge bestellen.
 
 ### 2. Von Hand löten (pro Box)
 
 | Anzahl | Teil | Typ |
 |---|---|---|
-| 4 | Schalter | Multicomp Pro 2MD1T2B2M2RE (Farnell 9472991) |
-| 1 | Poti 5 kΩ **logarithmisch (A)**, ohne Mittelraste | Alpha RD901F-40-15R1-A5K: 9 mm, stehend, runde Achse 6,35 mm (1/4 Zoll), 15 mm lang |
-| 4 | Elko 22 µF, 63 V, SMD 6,3 × 7,7 mm | LCSC C344075, etwa 10 kaufen und **paaren**, siehe unten |
+| 1 | Poti 5 kΩ **logarithmisch (A)**, ohne Mittelraste | Alpha RD901F-40-15R1-A5K (Tayda): 9 mm, stehend, runde Achse 6,35 mm (1/4 Zoll), 15 mm lang. JLCPCB führt es nicht |
+| 4 | Schalter, falls nicht von JLCPCB bestückt | Dailywell 2MD1T2B2M2RES oder baugleich Multicomp Pro 2MD1T2B2M2RE (Farnell 9472991) |
 | 1 | Knopf für FINE | für runde 6,35-mm-Achse (1/4 Zoll) mit Madenschraube, höchstens 12 mm Durchmesser |
 | 2 | Kombibuchse für INPUT und RETURN | Neutrik NCJ6FI-S |
 | 2 | XLR-Buchse für SEND und OUTPUT | Neutrik NC3MD-L-1 |
 | 1 | Klinkenbuchse für OUTPUT | Neutrik NMJ6HCD2 |
 | 1 | Klinkenbuchse für SEND | Metallgehäuse: mit Kunststoffring, Typ noch offen. Kunststoffgehäuse: NMJ6HCD2 |
 
-**Elkos paaren:** Der wichtigste Handgriff gegen Brummen.
+Reihenfolge: Elkos prüfen, Schalter, Poti, zuletzt die Kabel zu den Buchsen. Das Poti höchstens 3 Sekunden je Stift bei 350 °C löten. Vor dem Einlöten der Schalter an einem prüfen: Der Hebel zeigt vom geschlossenen Kontakt weg.
 
-1. Etwa zehn Elkos mit einem Kapazitätsmessgerät messen und die Werte notieren. Vorher entladen, nicht mit den Fingern wärmen.
-2. Zwei Paare bilden, deren Werte höchstens 2 % auseinanderliegen (bei 22 µF etwa 0,4 µF). Der genaue Wert ist egal, nur die Gleichheit zählt.
-3. Ein Paar für C2 und C3 (OUTPUT), das andere für C4 und C5 (SEND).
-4. Einlöten: Plus zum „+“ auf der Platine. Der dunkle Balken auf dem Elko ist Minus.
+**Elkos prüfen, wichtig gegen Brummen:** C2 und C3 sollen gleich sein, der genaue Wert ist egal. Das geht mit einem Kapazitätsmessgerät direkt auf der bestückten Platine, solange keine Kabel angeschlossen sind.
+
+1. C2 und C3 jeweils an den beiden Lötstellen des Elkos messen, danach C4 und C5.
+2. Höchstens 4 % Unterschied (bei 22 µF etwa 0,9 µF): nichts tun.
+3. Mehr Unterschied: Die Box funktioniert, kann in WET aber etwas mehr brummen. Eine andere Platine nehmen oder einen der beiden Elkos tauschen. Der dunkle Balken auf dem Elko ist Minus.
 
 ### 3. In das Gehäuse einbauen
 
@@ -111,7 +116,7 @@ Zum Anpassen zuerst `6_Gehaeuse/gehaeuse.stl` und `deckel.stl` in Kunststoff dru
 
 ### 4. Vor dem ersten Anschließen messen
 
-Mit dem Multimeter, ohne angeschlossene Geräte. Vor dem Einlöten an einem Schalter prüfen, welche Kontakte in welcher Hebelstellung verbunden sind. Die Platine setzt voraus, dass der Hebel vom geschlossenen Kontakt weg zeigt.
+Mit dem Multimeter, ohne angeschlossene Geräte.
 
 | Messung | Stellung | Soll |
 |---|---|---|
@@ -122,6 +127,7 @@ Mit dem Multimeter, ohne angeschlossene Geräte. Vor dem Einlöten an einem Scha
 | INPUT Pin 2 gegen Pin 3 | INPUT −34 dB | 9,6 kΩ |
 | RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, WET, FINE rechts | 24,8 kΩ (±1 kΩ) |
 | RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, WET, FINE links | 20,3 kΩ |
+| RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, WET, FINE Mitte | etwa 21 kΩ. Bei 22,7 kΩ ist es ein lineares Poti (B5K), also das falsche |
 
 ## Platine neu erzeugen
 
@@ -160,13 +166,14 @@ Die Herstellermodelle gehören Neutrik und liegen deshalb nicht im Repository.
 ## Offen
 
 - [ ] Bei digitaler Bearbeitung die Verzögerung mit dem eigenen Gerät testen, bevor Platinen bestellt werden
-- [ ] Vor dem Bestellen den Lagerbestand von C17917 (R18, R19) und C136889 (R1, R2) bei JLCPCB prüfen
+- [ ] Vor dem Bestellen den Lagerbestand von C17917 (R18, R19), C136889 (R1, R2) und C344075 (C2 bis C5) bei JLCPCB prüfen
+- [ ] Preis und Verfügbarkeit der Schalter bei „Global Sourcing Parts“ prüfen
 - [ ] Am ersten Aufbau nach Gehör prüfen, ob FINE bei COARSE 0 dB zwischen −10 und −20 dB fein genug regelt
 - [ ] Platine in Originalgröße ausdrucken und mit echten Teilen vergleichen
 - [ ] Klinkenbuchse mit Kunststoffring für SEND aussuchen
 - [ ] Einen Kanal bauen und messen
 - [ ] Testgehäuse in 3D drucken und alle Teile probeweise einsetzen
-- [ ] Beim Kauf des Potis auf „A5K“ achten und bestätigen lassen, dass es keine Mittelraste hat
+- [ ] **Vor der Platine** das Poti kaufen, dabei auf „A5K“ achten und bestätigen lassen, dass es keine Mittelraste hat
 - [ ] Einen Schalter mit dem Multimeter prüfen
 - [ ] 48 V Phantomspeisung diskutieren und entscheiden, siehe [Überlegungen](3_Dokumentation/5_Schutzkonzept.md#offene-diskussion-48-v-phantomspeisung)
 - [ ] Entscheiden, ob der Umschalter DRY / WET einen Schutzbügel bekommt
