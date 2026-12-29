@@ -1,19 +1,20 @@
 # Was kaputtgehen kann und was dagegen hilft
 
-Stand: V18, 29.12.2026. Alle Werte sind gerechnet oder mit ngspice simuliert, nicht gemessen.
+Stand: V19, 29.12.2026. Die Schaltung ist seit V18 gleich. Alle Werte sind gerechnet oder mit ngspice simuliert, nicht gemessen.
 
 
-| Nr. | Fehlerfall | Folge | Schutz in V18 | Offen |
+| Nr. | Fehlerfall | Folge | Schutz | Offen |
 |---|---|---|---|---|
 | 1 | 48 V liegen an OUTPUT oder SEND, dann berühren Pin 2 und 3 Masse (Kabel stecken, falscher Stecker) | C2 bis C5 entladen sich nach innen: kurz bis ca. −48 V am angeschlossenen Mikrofon oder Interface-Ausgang | **A:** D5 bis D8 und R14 bis R17 begrenzen die Spitze auf ca. −18 bis −21 V | – |
 | 2 | 48 V kommen durch falsche Verkabelung an INPUT oder RETURN | C2 bis C5 werden falsch herum geladen und können ausfallen | D5 bis D8 begrenzen die Spannung auf ca. 17 bis 19 V | **B:** falsche Polung bleibt möglich |
 | 3 | Netzfehler oder großer Ausgleichsstrom zwischen PC und Mischpult | Strom läuft durch D1 bis D4. Brennen sie oder die Leiterbahn durch, fehlt die Begrenzung auf ca. 1,2 V | **C:** S3MA (3 A) statt M7 (1 A), Leiterbahn 1,2 mm | echter Netzkurzschluss |
-| 4 | Lautsprecherausgang an INPUT, Stellung MIC | volle Spannung geht an Interface und Mischpult | Hinweis auf der Platine und in der Anleitung | **D:** Aufdruck am Gehäuse |
+| 4 | Lautsprecherausgang an INPUT, Stellung MIC | volle Spannung geht an Interface und Mischpult. Ab ca. 17 V Spitze leiten D5 bis D8 dauerhaft, werden heiß und können durchbrennen. Gilt auch für RETURN bei COARSE 0 dB | Hinweis auf der Platine und in der Anleitung | **D:** Aufdruck am Gehäuse; **G:** keine Sicherung |
 | 5 | Lautsprecherausgang an INPUT, Stellung LINE | bei 28 V nur ca. 0,04 W in R7 und R8. Trotzdem nicht machen: Bei Brückenendstufen schließt Pin 1 den Ausgang kurz | R7, R8 | **D:** Aufdruck am Gehäuse |
-| 6 | Pin 1 von SEND oder RETURN berührt das Metallgehäuse | Ground Loop Breaker überbrückt, es kann brummen; kein Schaden | Kunststoffring an der SEND-Klinke | vor dem Einbau messen |
+| 6 | Pin 1 von SEND oder RETURN berührt das Metallgehäuse, auch über Kontakt G oder das Steckergehäuse eines Kabels | Ground Loop Breaker überbrückt, es kann brummen; kein Schaden | Kunststoffring an der SEND-Klinke, G frei lassen | messen: 100 Ω zwischen Pin 1 SEND und Gehäuse |
 | 7 | Metallgehäuse hat keine festgelegte Verbindung zu GND | Schirmung wirkt schlecht. Über Schrauben und Lack entsteht Kontakt nur zufällig | **E:** blanker GND-Ring an H1 | – |
 | 8 | Zug an Kabeln oder Schlag auf einen Hebel | Lötstellen reißen, denn die Schalter haben kein Gewinde | vier Abstandshalter | **F:** Zugentlastung, Schutzbügel |
 | 9 | Elkos altern | Bässe werden dünner, beide Leitungen ungleich | 63 V, 105 °C | bei Verdacht C2 bis C5 tauschen |
+| 10 | C2 und C3 weichen voneinander ab (±20 %) und der PC hat keinen Schutzleiter | Brummen auf RETURN wird schlechter unterdrückt, im ungünstigsten Fall bis ca. 0,6 mV | Ground Loop Breaker | C2 und C3 möglichst gleich auswählen |
 
 ## Einzelheiten
 
@@ -29,7 +30,7 @@ Simuliert: 48 V liegen an, dann werden Pin 2 und 3 mit Pin 1 verbunden. Am INPUT
 | V18, OUTPUT | −19 bis −21 V | 2,8 A |
 | V18, SEND | −18 bis −19 V | 2,8 A |
 
-Der Widerstand nimmt dabei etwa 10 mJ auf, in der Spitze rund 80 W für Bruchteile einer Millisekunde. Verbaut ist deshalb ein 0,5-W-Typ. Seine Impulsfestigkeit ist nicht anhand des Datenblatts geprüft.
+Die Widerstände nehmen in der Spitze kurz bis zu 58 W (OUTPUT) auf, an SEND bei SEND OFF bis zu 179 W. Seit V19 ist deshalb ein stoßfester Typ vorgesehen (Panasonic ERJ-P08, 0,66 W). Das Datenblatt nennt aber keine Grenze für so kurze Impulse. Nach einem solchen Fehler R14 bis R17 nachmessen: 10 Ω.
 
 Symmetrische Line-Pegel bis +24 dBu (8,7 V Spitze pro Leitung) bleiben unter 15 V. Unsymmetrisch verzerrt es ab etwa +22 dBu.
 
@@ -48,6 +49,10 @@ S3MA hat dasselbe Gehäuse wie M7. Einen Netzkurzschluss mit über 100 A hält a
 ### E: Gehäusekontakt
 
 H1 hat einen blanken GND-Ring. An den anderen drei Löchern hält die Massefläche 3 mm Abstand zur Lochmitte. Auch die Haltelaschen des Potis liegen auf GND: Berührt sein Metall die Front, ist das eine zweite Verbindung. Sie schadet nicht, denn beide führen zu GND.
+
+### G: Sicherung gegen Lautsprecherausgänge
+
+Nicht umgesetzt. Eine selbstrückstellende Sicherung (PTC) oder Schmelzsicherung in den Signalleitungen würde die Dioden schützen, braucht aber Platz und kann das Signal ungleich machen.
 
 ### F: Mechanik
 
