@@ -22,6 +22,8 @@ linie=lambda c,x,a,b:f'<path d="M{x} {a}V{b}" stroke="{c}" stroke-width=".64"/>'
 # Namen stehen in einer Luecke der Linien, .9 mm Abstand ueber und unter der Schrift
 def name(s,x,y,a,b,*L,g=4.4,rand=.9): return ''.join(linie(c,u,a,y-.716*g-rand)+linie(c,u,y+rand,b) for c,u in L)+t(s,x,y,g)
 oben=name('INPUT',16,55.5,40.7,68,(G,14),(DRY,18))+name('RETURN',44,55.5,40.9,68,(WET,44))
+# Warnung hinter den Kombibuchsen, weit hinten, damit die PUSH-Hebel sie nicht verdecken, gilt fuer INPUT und RETURN
+oben+=t('MIC / LINE LEVEL ONLY',30,4.5,2.7)+t('NO POWER AMP OUTPUTS · NO 48V',30,7.3,2.2)
 unten=name('SEND',16,10.4,0,16.6,(G,16))+name('OUTPUT',44,10.4,0,16.6,('#fff',44))+linie(G,16,47.2,49.9)+linie('#fff',44,47.2,49.9)
 links=t('INSERT BYPASS SWITCHER',0,0,4.75,'transform="translate(35.7 35) rotate(-90)"')
 seiten={'vorne':(60,70,vorne),'oben':(60,68,oben),'unten':(60,68,unten),'links':(68,70,links)}

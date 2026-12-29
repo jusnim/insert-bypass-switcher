@@ -32,7 +32,7 @@ Alle elf Anforderungen sind in V21 gezeichnet und gerechnet. Bestätigt sind sie
 | R4 | SEND lässt sich abschalten | SW3 legt Pin 2 und 3 von SEND auf Masse, der Eingang am Interface bleibt ruhig |
 | R5 | INPUT und RETURN gleich laut, ohne Software-Regler | FINE stufenlos von 0 bis −40 dB, COARSE senkt um weitere 20 dB ab |
 | R6 | Auch Geräte mit Mikrofonpegel an RETURN | COARSE 0 dB und FINE ganz rechts: nur etwa 0,7 dB Verlust |
-| R7 | Brummunterdrückung der symmetrischen Leitung erhalten | gleiche Bauteile auf Pin 2 und 3, Widerstände mit 1 %. Ausnahme ist das Doppelpoti FINE, siehe [Schaltung](Schaltung.md#fine-und-brummen) |
+| R7 | Brummunterdrückung der symmetrischen Leitung erhalten | gleiche Bauteile auf Pin 2 und 3, Widerstände mit 1 %. Ausnahme ist das Doppelpoti FINE, siehe [Schaltung](2_Schaltung.md#fine-und-brummen) |
 | R8 | Masseschleife begrenzen, ohne Schalter | Ground Loop Breaker statt Ground-Lift-Schalter |
 | R9 | Kanäle einzeln baubar und nebeneinander stellbar | eine Platine und ein Gehäuse pro Kanal, 60 mm breit |
 | R10 | Bei JLCPCB bestellbar | Gerber, Stückliste und Bestückungsdatei; Poti, Schalter und Buchsen von Hand |

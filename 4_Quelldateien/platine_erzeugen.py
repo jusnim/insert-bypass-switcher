@@ -103,7 +103,7 @@ lib('Capacitor_SMD','C_1206_3216Metric_Pad1.33x1.80mm_HandSolder','C1','10n',26,
 lib('Jumper','SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm','JP1','OPEN',33.6,36,0,{'1':'GND','2':'LOOP_GND'})
 for t,X,Y in (('D1',14,25.2),('D2',21.5,33.9),('D3',23,25.2),('D4',30.6,33.9),('R4',20.9,36),('C1',29.9,36)): silk(b,t,X,Y,.8)
 silk(b,'JP1 GND',39,36,.8)
-silk(b,'INSERT BYPASS SWITCHER',W/2,30.2,1.3,p.B_SilkS); silk(b,'V21',W/2,32.3,1.3,p.B_SilkS); silk(b,'NO PHANTOM POWER',W/2,34.2,1.0,p.B_SilkS); silk(b,'NO SPEAKER OUTPUTS',W/2,36.2,1.0,p.B_SilkS); silk(b,'1=GND 2=HOT(+) 3=COLD(-)',W/2,38.4,1.0,p.B_SilkS)
+silk(b,'INSERT BYPASS SWITCHER',W/2,30.2,1.3,p.B_SilkS); silk(b,'V21',W/2,32.3,1.3,p.B_SilkS); silk(b,'MIC / LINE LEVEL ONLY',W/2,34.6,1.0,p.B_SilkS); silk(b,'NO POWER AMP OUTPUTS - NO 48V',W/2,37.1,1.0,p.B_SilkS); silk(b,'1=GND 2=HOT(+) 3=COLD(-)',W/2,38.9,1.0,p.B_SilkS)
 MH=[(3.4,9.6),(50.6,9.6),(3.4,38),(50.6,36.2)]
 # H1 joins GND and the metal case through its bare ring, the other three stay insulated
 pad(fp('H1','M2.5 CHASSIS',*MH[0]),'1',*MH[0],5,5,2.7,2.7,'GND',p.PAD_SHAPE_CIRCLE); silk(b,'CHASSIS',MH[0][0]+6.2,MH[0][1],.8,p.B_SilkS)

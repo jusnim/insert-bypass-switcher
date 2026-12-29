@@ -53,8 +53,8 @@ Gezeichnet sind SW5 auf 0 dB, SEND ON, SW1 auf INPUT (DRY) und SW4 auf −20 dB.
 | C4, C5 | 22 µF, 63 V, Elko | halten 48 V vom Interface ab | wie C2 und C3 |
 | R10, R11 | 22 kΩ, 1 % | halten den Ausgangszweig auf 0 V | leiten den Leckstrom der Elkos ab, damit das Umschalten leise bleibt |
 | R12, R13 | 22 kΩ, 1 % | halten den INPUT-Zweig auf 0 V | wie R10 und R11 |
-| R14 bis R17 | 10 Ω, stoßfest (Panasonic ERJ-P08) | begrenzen den Strom, wenn sich C2 bis C5 entladen | siehe [Schutzkonzept](Schutzkonzept.md) |
-| D5 bis D8 | SMF15CA | begrenzen die Spannung an den Geräten | siehe [Schutzkonzept](Schutzkonzept.md) |
+| R14 bis R17 | 10 Ω, stoßfest (Panasonic ERJ-P08) | begrenzen den Strom, wenn sich C2 bis C5 entladen | siehe [Schutzkonzept](5_Schutzkonzept.md) |
+| D5 bis D8 | SMF15CA | begrenzen die Spannung an den Geräten | siehe [Schutzkonzept](5_Schutzkonzept.md) |
 | R4 | 100 Ω, 1 % | verbindet LOOP_GND mit GND | groß genug gegen die Masseschleife, klein genug für einen gemeinsamen Bezug |
 | C1 | 10 nF, 50 V | verbindet den Schirm für Funkfrequenzen | bei 1 MHz etwa 16 Ω, bei 50 Hz etwa 320 kΩ, also ohne Wirkung auf Brummen |
 | D1 bis D4 | S3MA (3 A, 1000 V) | begrenzen die Spannung zwischen den Massen auf etwa 1,2 V | zwei in Reihe pro Richtung, damit sie im Normalbetrieb nicht leiten |

@@ -34,7 +34,7 @@ In Stellung WET mit SEND OFF kommt kein Ton, weil das Interface dann kein Signal
 ## Wichtig
 
 - **Keine Phantomspeisung (48 V)** an Mischpult und Interface einschalten. Kondensatormikrofone gehen nicht. Am MG12 gilt der Schalter für die Kanäle 1 bis 4 gemeinsam.
-- **Keine Lautsprecherausgänge** von Verstärkern anschließen. In Stellung 0 dB können ab etwa 17 V Spitze die Schutzdioden durchbrennen und heiß werden, und die Spannung erreicht Interface und Mischpult.
+- **Keine Endstufen-Ausgänge (NO POWER AMP OUTPUTS)** an INPUT oder RETURN: nie den Ausgang anschließen, an dem ein Lautsprecher ohne eigenen Verstärker hängt. Line-Ausgänge sind erlaubt, auch wenn sie sonst zu Aktivboxen führen. In Stellung 0 dB können ab etwa 17 V Spitze die Schutzdioden durchbrennen und heiß werden, und die Spannung erreicht Interface und Mischpult.
 - An SEND und OUTPUT nur Stereo-Klinkenkabel (TRS) verwenden.
 - Pin 1 von SEND und RETURN darf ein Metallgehäuse nicht berühren, sonst ist der Ground Loop Breaker überbrückt. Deshalb an diesen Buchsen den Gehäusekontakt (G) nicht mit Pin 1 verbinden und Kabel verwenden, deren Steckergehäuse nicht mit Pin 1 verbunden ist.
 - Der Schutzleiter am Netzstecker bleibt immer angeschlossen. Die Box schützt nicht vor einem Stromschlag.
@@ -45,8 +45,8 @@ In Stellung WET mit SEND OFF kommt kein Ton, weil das Interface dann kein Signal
 |---|---|
 | [`1_JLCPCB_Bestellung`](1_JLCPCB_Bestellung) | Gerber, Stückliste (BOM) und Bestückungspositionen (CPL) |
 | [`2_Bilder`](2_Bilder) | Front, Gehäuse, Platine, Schaltplan |
-| [`3_Dokumentation`](3_Dokumentation/README.md) | [Anforderungen](3_Dokumentation/Anforderungen.md), [Schaltung](3_Dokumentation/Schaltung.md), [Geräte](3_Dokumentation/Geraete.md), [Gehäuse](3_Dokumentation/Gehaeuse.md), [Alternativen](3_Dokumentation/Alternativen.md) |
-| [`Schutzkonzept.md`](3_Dokumentation/Schutzkonzept.md) | was kaputtgehen kann und was dagegen hilft |
+| [`3_Dokumentation`](3_Dokumentation/README.md) | [Anforderungen](3_Dokumentation/1_Anforderungen.md), [Schaltung](3_Dokumentation/2_Schaltung.md), [Geräte](3_Dokumentation/3_Geraete.md), [Gehäuse](3_Dokumentation/4_Gehaeuse.md), [Alternativen](3_Dokumentation/6_Alternativen.md) |
+| [`5_Schutzkonzept.md`](3_Dokumentation/5_Schutzkonzept.md) | was kaputtgehen kann und was dagegen hilft |
 | [`4_Quelldateien`](4_Quelldateien) | KiCad-Platine und Python-Skript zum Erzeugen |
 | [`5_Tests`](5_Tests) | Prüfprogramme für Schaltung, Bestelldaten und Gehäuse, mit [Ergebnis](5_Tests/ergebnis_schaltung.md) |
 | [`6_Gehaeuse`](6_Gehaeuse) | 3D-Modell (STEP, STL), [Bohrschablone 1:1](6_Gehaeuse/bohrschablone_1zu1.pdf) und Beschriftung aller Seiten als Vektorgrafik |
@@ -55,7 +55,7 @@ In Stellung WET mit SEND OFF kommt kein Ton, weil das Interface dann kein Signal
 
 ![Schaltplan](2_Bilder/schaltplan.png)
 
-D5 bis D8 und R14 bis R17 schützen angeschlossene Geräte, falls doch einmal 48 V anliegen und kurzgeschlossen werden. Einzelheiten stehen im [Schutzkonzept](3_Dokumentation/Schutzkonzept.md).
+D5 bis D8 und R14 bis R17 schützen angeschlossene Geräte, falls doch einmal 48 V anliegen und kurzgeschlossen werden. Einzelheiten stehen im [Schutzkonzept](3_Dokumentation/5_Schutzkonzept.md).
 
 ![Platine, Vorder- und Rückseite](2_Bilder/platine.png)
 
@@ -156,6 +156,5 @@ Die Herstellermodelle gehören Neutrik und liegen deshalb nicht im Repository.
 - [ ] Testgehäuse in 3D drucken und alle Teile probeweise einsetzen
 - [ ] Beim Kauf des Doppelpotis bestätigen lassen, dass es keine Mittelraste hat
 - [ ] Einen Schalter mit dem Multimeter prüfen
-- [ ] Warnung „NO SPEAKER / NO 48V“ auf dem Gehäuse ergänzen
 - [ ] Entscheiden, ob der Umschalter DRY / WET einen Schutzbügel bekommt
 - [ ] JLCCNC nach mehrfarbigem Druck auf gebogenem Blech fragen
