@@ -4,7 +4,7 @@ Diese passive Box schaltet ein Audiosignal zwischen Original (INPUT) und bearbei
 
 Entstanden ist sie für Mikrofone, sie funktioniert aber auch mit Line-Geräten wie Keyboards, Effektgeräten und Mischpulten.
 
-> **Stand V21 (29.12.2026):** am Rechner geprüft, aber noch nicht gebaut und nicht gemessen. **Nicht mit den Dateien von V18 bestellen:** Dort waren C2 bis C5 in der Bestückungsdatei um 180° verdreht. **V21 ersetzt V20:** FINE wirkt jetzt in beiden Stellungen von COARSE und geht stufenlos von 0 dB bis −40 dB. Dafür gibt es ein Doppelpoti, eine neue Platine und ein 2 mm tieferes Gehäuse.
+> **Stand V22 (30.12.2026):** am Rechner geprüft, aber noch nicht gebaut und nicht gemessen. **V22 ersetzt V21** und unterdrückt Brummen im WET-Weg deutlich besser: FINE ist jetzt ein einfaches Poti quer zwischen beiden Leitungen. Dafür endet FINE rechts bei −2 dB statt 0 dB, und C2 bis C5 werden von Hand gepaart. Nicht mit Dateien älterer Versionen mischen.
 
 <p>
   <img src="2_Bilder/front.png" alt="Frontplatte mit Schaltern, Regler und farbigem Signalweg" width="380">
@@ -28,7 +28,7 @@ flowchart LR
 | Umschalter (SW1) | DRY, WET | wählt, was am OUTPUT ankommt: DRY ist das Original von INPUT, WET das bearbeitete Signal von RETURN. Auf Platine und Schaltplan heißt er OUTPUT SOURCE mit INPUT und RETURN |
 | SEND (SW3) | ON, OFF | ON gibt das Original dauerhaft aus, egal ob DRY oder WET gewählt ist. OFF legt SEND auf Masse |
 | RETURN LEVEL COARSE (SW4) | 0 dB, −20 dB | senkt RETURN zusätzlich um etwa 20 dB |
-| RETURN LEVEL FINE (RV1) | stufenlos | Pegel von RETURN fein, von 0 dB (rechts) bis −40 dB (links), immer zusätzlich zu COARSE |
+| RETURN LEVEL FINE (RV1) | stufenlos | Pegel von RETURN fein, von −2 dB (rechts) bis mindestens −26 dB (links), immer zusätzlich zu COARSE |
 
 In Stellung WET mit SEND OFF kommt kein Ton, weil die Bearbeitung dann kein Signal erhält.
 
@@ -36,7 +36,8 @@ In Stellung WET mit SEND OFF kommt kein Ton, weil die Bearbeitung dann kein Sign
 
 - **Keine Phantomspeisung (48 V)** an den angeschlossenen Geräten einschalten. Kondensatormikrofone gehen nicht. An manchen Mischpulten gilt der 48-V-Schalter für mehrere Kanäle gemeinsam.
 - **Keine Endstufen-Ausgänge (NO POWER AMP OUTPUTS)** an INPUT oder RETURN: nie den Ausgang anschließen, an dem ein Lautsprecher ohne eigenen Verstärker hängt. Line-Ausgänge sind erlaubt, auch wenn sie sonst zu Aktivboxen führen. In Stellung 0 dB können ab etwa 17 V Spitze die Schutzdioden durchbrennen und heiß werden, und die Spannung erreicht die Geräte an SEND und OUTPUT.
-- An SEND und OUTPUT nur Stereo-Klinkenkabel (TRS) verwenden.
+- An SEND und OUTPUT nur Stereo-Klinkenkabel (TRS) verwenden. Für Pedale siehe [Geräte](3_Dokumentation/3_Geraete.md#pedale).
+- **Pedale und Line-Geräte an RETURN:** COARSE auf −20 dB stellen.
 - Pin 1 von SEND und RETURN darf ein Metallgehäuse nicht berühren, sonst ist der Ground Loop Breaker überbrückt. Deshalb an diesen Buchsen den Gehäusekontakt (G) nicht mit Pin 1 verbinden und Kabel verwenden, deren Steckergehäuse nicht mit Pin 1 verbunden ist.
 - Der Schutzleiter am Netzstecker bleibt immer angeschlossen. Die Box schützt nicht vor einem Stromschlag.
 
@@ -68,9 +69,9 @@ Die Platine ist 54 × 64 mm groß, das [Gehäuse](2_Bilder/gehaeuse.png) 60 × 7
 
 ### 1. Platine bei JLCPCB bestellen
 
-1. `gerber_v21.zip` hochladen, nicht entpacken.
-2. Bestückung wählen, dann `stueckliste_bom_v21.csv` und `bestueckung_cpl_v21.csv` hochladen.
-3. In der Vorschau prüfen: Strich von D1 bis D4 und Plus von C2 bis C5 müssen zur Markierung auf der Platine passen.
+1. `gerber_v22.zip` hochladen, nicht entpacken.
+2. Bestückung wählen, dann `stueckliste_bom_v22.csv` und `bestueckung_cpl_v22.csv` hochladen.
+3. In der Vorschau prüfen: Der Strich von D1 bis D4 muss zur Markierung auf der Platine passen. **C2 bis C5 bleiben leer**, sie fehlen absichtlich in der Stückliste.
 4. Zuerst die kleinste Menge bestellen.
 
 ### 2. Von Hand löten (pro Box)
@@ -78,12 +79,20 @@ Die Platine ist 54 × 64 mm groß, das [Gehäuse](2_Bilder/gehaeuse.png) 60 × 7
 | Anzahl | Teil | Typ |
 |---|---|---|
 | 4 | Schalter | Multicomp Pro 2MD1T2B2M2RE (Farnell 9472991) |
-| 1 | Doppelpoti 2 × 10 kΩ linear, **ohne Mittelraste** | Alpha RD902F-40-15F-B10K: 9 mm, stehend, Achse 6 mm abgeflacht, 15 mm lang |
-| 1 | Knopf für FINE | für 6-mm-Achse mit Madenschraube, höchstens 12 mm Durchmesser |
+| 1 | Poti 5 kΩ **logarithmisch (A)**, ohne Mittelraste | Alpha RD901F-40-15R1-A5K: 9 mm, stehend, runde Achse 6,35 mm (1/4 Zoll), 15 mm lang |
+| 4 | Elko 22 µF, 63 V, SMD 6,3 × 7,7 mm | LCSC C344075, etwa 10 kaufen und **paaren**, siehe unten |
+| 1 | Knopf für FINE | für runde 6,35-mm-Achse (1/4 Zoll) mit Madenschraube, höchstens 12 mm Durchmesser |
 | 2 | Kombibuchse für INPUT und RETURN | Neutrik NCJ6FI-S |
 | 2 | XLR-Buchse für SEND und OUTPUT | Neutrik NC3MD-L-1 |
 | 1 | Klinkenbuchse für OUTPUT | Neutrik NMJ6HCD2 |
 | 1 | Klinkenbuchse für SEND | Metallgehäuse: mit Kunststoffring, Typ noch offen. Kunststoffgehäuse: NMJ6HCD2 |
+
+**Elkos paaren:** Der wichtigste Handgriff gegen Brummen.
+
+1. Etwa zehn Elkos mit einem Kapazitätsmessgerät messen und die Werte notieren. Vorher entladen, nicht mit den Fingern wärmen.
+2. Zwei Paare bilden, deren Werte höchstens 2 % auseinanderliegen (bei 22 µF etwa 0,4 µF). Der genaue Wert ist egal, nur die Gleichheit zählt.
+3. Ein Paar für C2 und C3 (OUTPUT), das andere für C4 und C5 (SEND).
+4. Einlöten: Plus zum „+“ auf der Platine. Der dunkle Balken auf dem Elko ist Minus.
 
 ### 3. In das Gehäuse einbauen
 
@@ -97,7 +106,7 @@ Zum Anpassen zuerst `6_Gehaeuse/gehaeuse.stl` und `deckel.stl` in Kunststoff dru
 - Am Schraubloch oben links (H1, blanker Ring, hinten mit CHASSIS beschriftet) einen **Abstandshalter aus Metall** verwenden. Er verbindet GND mit dem Metallgehäuse. Die Kontaktstelle am Gehäuse muss blank sein.
 - An den drei anderen Löchern **Abstandshalter und Schrauben aus Kunststoff** verwenden oder isolieren.
 - Poti FINE: ganz auf die Platine drücken und erst dann löten. Hat es vorne eine kleine Nase neben dem Gewinde, diese abbrechen. Es wird nicht mit der Front verschraubt.
-- Knopf FINE: Achse bis zum linken Anschlag drehen, den Strich des Knopfs auf die Markierung bei „−40 dB“ stellen und festschrauben. Rechts muss er dann auf der Markierung bei „0 dB“ stehen.
+- Knopf FINE: Achse bis zum linken Anschlag drehen, den Strich des Knopfs auf die Markierung bei „−26 dB“ stellen und festschrauben. Rechts muss er dann auf der Markierung bei „−2 dB“ stehen.
 - Kabel an der Platine gegen Zug sichern.
 
 ### 4. Vor dem ersten Anschließen messen
@@ -111,8 +120,8 @@ Mit dem Multimeter, ohne angeschlossene Geräte. Vor dem Einlöten an einem Scha
 | INPUT Pin 2 gegen Pin 1 | INPUT 0 dB, DRY | 7,2 kΩ |
 | INPUT Pin 2 gegen Pin 1 | INPUT 0 dB, WET | 13,0 kΩ |
 | INPUT Pin 2 gegen Pin 3 | INPUT −34 dB | 9,6 kΩ |
-| RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, FINE rechts | 7,5 kΩ |
-| RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, FINE links | 7,6 kΩ |
+| RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, WET, FINE rechts | 24,8 kΩ (±1 kΩ) |
+| RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, WET, FINE links | 20,3 kΩ |
 
 ## Platine neu erzeugen
 
@@ -123,12 +132,12 @@ mkdir -p build && cd build
 python3 ../4_Quelldateien/platine_erzeugen.py
 ```
 
-Es schreibt die KiCad-Platine, `bestueckung_cpl_v21.csv` und den Prüfbericht `drc.rpt` in den aktuellen Ordner. Nach Änderungen an Bauteilen sucht `--suche` neue Leiterbahnen, das dauert mehrere Minuten. `platine_bild.py <platine> <bild.png>` erzeugt das Bild der Platine, `schaltplan_bild.py <bild.svg>` den Schaltplan. Gerber-Dateien müssen danach aus KiCad exportiert werden.
+Es schreibt die KiCad-Platine, `bestueckung_cpl_v22.csv` und den Prüfbericht `drc.rpt` in den aktuellen Ordner. Nach Änderungen an Bauteilen sucht `--suche` neue Leiterbahnen, das dauert mehrere Minuten. `platine_bild.py <platine> <bild.png>` erzeugt das Bild der Platine, `schaltplan_bild.py <bild.svg>` den Schaltplan. Gerber-Dateien müssen danach aus KiCad exportiert werden.
 
 ## Am Rechner prüfen
 
 ```bash
-P=4_Quelldateien/insert_bypass_switcher_v21.kicad_pcb
+P=4_Quelldateien/insert_bypass_switcher_v22.kicad_pcb
 mkdir -p build
 python3 5_Tests/schaltung_testen.py $P build/bericht.md
 python3 5_Tests/bestelldaten_testen.py $P 1_JLCPCB_Bestellung
@@ -151,14 +160,14 @@ Die Herstellermodelle gehören Neutrik und liegen deshalb nicht im Repository.
 ## Offen
 
 - [ ] Bei digitaler Bearbeitung die Verzögerung mit dem eigenen Gerät testen, bevor Platinen bestellt werden
+- [ ] Vor dem Bestellen den Lagerbestand von C17917 (R18, R19) und C136889 (R1, R2) bei JLCPCB prüfen
+- [ ] Am ersten Aufbau nach Gehör prüfen, ob FINE bei COARSE 0 dB zwischen −10 und −20 dB fein genug regelt
 - [ ] Platine in Originalgröße ausdrucken und mit echten Teilen vergleichen
 - [ ] Klinkenbuchse mit Kunststoffring für SEND aussuchen
 - [ ] Einen Kanal bauen und messen
 - [ ] Testgehäuse in 3D drucken und alle Teile probeweise einsetzen
-- [ ] Beim Kauf des Doppelpotis bestätigen lassen, dass es keine Mittelraste hat. Etwa 5 Stück kaufen und das mit den [ähnlichsten Hälften aussuchen](3_Dokumentation/6_Alternativen.md#fine-ohne-den-nachteil-des-doppelpotis)
+- [ ] Beim Kauf des Potis auf „A5K“ achten und bestätigen lassen, dass es keine Mittelraste hat
 - [ ] Einen Schalter mit dem Multimeter prüfen
 - [ ] 48 V Phantomspeisung diskutieren und entscheiden, siehe [Überlegungen](3_Dokumentation/5_Schutzkonzept.md#offene-diskussion-48-v-phantomspeisung)
-- [ ] Elkos C2 bis C5 diskutieren: so lassen, paaren oder größer wählen, siehe [Überlegungen](3_Dokumentation/2_Schaltung.md#offene-diskussion-elkos-und-brummen)
-- [ ] [Konzept V22](3_Dokumentation/7_Konzept_V22.md) (weniger Brummen, freigegeben am 30.12.2026) umsetzen. V21 bis dahin nicht bestellen
 - [ ] Entscheiden, ob der Umschalter DRY / WET einen Schutzbügel bekommt
 - [ ] JLCCNC nach mehrfarbigem Druck auf gebogenem Blech fragen

@@ -1,6 +1,6 @@
 # Was kaputtgehen kann und was dagegen hilft
 
-Stand: V21, 29.12.2026. Die Schutzschaltung ist seit V18 gleich, V21 ändert nur den Pegelsteller von RETURN. Alle Werte sind gerechnet oder mit ngspice simuliert, nicht gemessen.
+Stand: V22, 30.12.2026. Die Schutzschaltung ist seit V18 gleich. V22 ändert nur den Pegelsteller von RETURN, die Spitzen bei 48 V sind nicht höher als vorher (192 Simulationen). Alle Werte sind gerechnet oder mit ngspice simuliert, nicht gemessen.
 
 
 | Nr. | Fehlerfall | Folge | Schutz | Offen |
@@ -14,7 +14,8 @@ Stand: V21, 29.12.2026. Die Schutzschaltung ist seit V18 gleich, V21 ändert nur
 | 7 | Metallgehäuse hat keine festgelegte Verbindung zu GND | Schirmung wirkt schlecht. Über Schrauben und Lack entsteht Kontakt nur zufällig | **E:** blanker GND-Ring an H1 | – |
 | 8 | Zug an Kabeln oder Schlag auf einen Hebel | Lötstellen reißen, denn die Schalter haben kein Gewinde | vier Abstandshalter | **F:** Zugentlastung, Schutzbügel |
 | 9 | Elkos altern | Bässe werden dünner, beide Leitungen ungleich | 63 V, 105 °C | bei Verdacht C2 bis C5 tauschen |
-| 10 | C2 und C3 weichen voneinander ab (±20 %) und das Bearbeitungsgerät hat keinen Schutzleiter | Brummen auf RETURN wird schlechter unterdrückt, im ungünstigsten Fall bis ca. 0,6 mV | Ground Loop Breaker | C2 und C3 möglichst gleich auswählen |
+| 10 | C2 und C3 weichen voneinander ab (±20 %) und das Bearbeitungsgerät hat keinen Schutzleiter | Brummen auf RETURN wird schlechter unterdrückt, gerechnet ca. 0,4 mV statt ca. 0,04 mV | Ground Loop Breaker, C2 und C3 auf 2 % gepaart | – |
+| 11 | Sehr lauter Line-Pegel dauerhaft an RETURN, COARSE 0 dB, FINE weit links | über +18 dBu wird das Poti FINE überlastet (20 mW). R18 und R19 halten mit 44 mW bei +20 dBu | COARSE −20 dB verwenden | Endstufen siehe Nr. 4 |
 
 ## Einzelheiten
 
@@ -65,7 +66,7 @@ Kabel an der Platine mit Kabelbinder oder Heißkleber sichern. Schutzbügel für
 
 ## Offene Diskussion: 48 V Phantomspeisung
 
-**Stand V21:** 48 V sind nicht erlaubt. Liegen sie versehentlich an SEND oder OUTPUT an, halten C2 bis C5 sie aus der Box heraus. Ein Kondensatormikrofon an INPUT bekommt deshalb keinen Strom.
+**Stand V22:** 48 V sind nicht erlaubt. Liegen sie versehentlich an SEND oder OUTPUT an, halten C2 bis C5 sie aus der Box heraus. Ein Kondensatormikrofon an INPUT bekommt deshalb keinen Strom.
 
 Zu entscheiden:
 

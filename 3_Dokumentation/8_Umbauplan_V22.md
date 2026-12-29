@@ -2,6 +2,8 @@
 
 > **Für ausführende Agenten:** superpowers:subagent-driven-development oder superpowers:executing-plans verwenden, Aufgabe für Aufgabe. Die Kästchen zeigen den Fortschritt.
 
+**Status:** abgeschlossen am 30.12.2026, siehe „Abweichungen“ am Ende.
+
 **Ziel:** V21 zu V22 umbauen: FINE als einfaches Poti quer zwischen Pin 2 und Pin 3, damit im WET-Weg möglichst wenig Brummen übrig bleibt.
 
 **Vorgehen:** Zuerst beschreibt der Schaltungstest, was V22 können muss. Dann wird die Platine im Generator geändert, danach folgen Bestelldaten, Gehäuse, Ansicht und Dokumentation. V21 bleibt über die Git-Historie erhalten.
@@ -45,11 +47,11 @@ Stift 3 liegt mit am Schleifer. Verliert der Schleifer kurz den Kontakt, bleiben
 
 ### Aufgabe 0: Entscheidungen und Steckbrett (macht der Mensch)
 
-- [ ] Aufbau: Line-Quelle, je Leitung 150 Ω, 5 kΩ log quer, Mikrofoneingang. Für COARSE −20 dB zusätzlich 10 kΩ je Leitung.
-- [ ] Nach Gehör prüfen, ob FINE fein genug regelt, besonders zwischen −10 und −20 dB. **Wenn nicht, hier stoppen** und V21 mit ausgesuchten Teilen bauen.
-- [ ] Poti festlegen: Typ mit Datenblatt und Lieferbarkeit. Ist 5 kΩ log nicht zu bekommen, 10 kΩ log nehmen; dann ändern sich die Skala rechts auf −1,7 dB und die Sollwerte in Aufgabe 1.
-- [ ] Belastbarkeit des Potis im Datenblatt nachsehen: Bei +20 dBu, COARSE 0 dB und FINE weit links fallen bis zu etwa 29 mW am Poti ab, bei üblichem Pegel (+4 dBu) unter 1 mW. Kleine 9-mm-Potis sind oft nur für 25 bis 50 mW angegeben, logarithmische eher für weniger.
-- [ ] Elkos festlegen: gepolt und selbst gepaart (Vorgabe dieses Plans) oder bipolar. Bipolar braucht mehr Platz und eine Änderung an Aufgabe 3.
+- [ ] **Entfallen, nichts gekauft:** Aufbau: Line-Quelle, je Leitung 150 Ω, 5 kΩ log quer, Mikrofoneingang. Für COARSE −20 dB zusätzlich 10 kΩ je Leitung.
+- [ ] **Offen bis zum ersten Aufbau:** Nach Gehör prüfen, ob FINE fein genug regelt, besonders zwischen −10 und −20 dB. **Wenn nicht, hier stoppen** und V21 mit ausgesuchten Teilen bauen.
+- [x] Poti festlegen: Typ mit Datenblatt und Lieferbarkeit. Ist 5 kΩ log nicht zu bekommen, 10 kΩ log nehmen; dann ändern sich die Skala rechts auf −1,7 dB und die Sollwerte in Aufgabe 1.
+- [x] Belastbarkeit des Potis im Datenblatt nachsehen: Bei +20 dBu, COARSE 0 dB und FINE weit links fallen bis zu etwa 29 mW am Poti ab, bei üblichem Pegel (+4 dBu) unter 1 mW. Kleine 9-mm-Potis sind oft nur für 25 bis 50 mW angegeben, logarithmische eher für weniger.
+- [x] Elkos festlegen: gepolt und selbst gepaart (Vorgabe dieses Plans) oder bipolar. Bipolar braucht mehr Platz und eine Änderung an Aufgabe 3.
 
 ### Aufgabe 1: Schaltungstest beschreibt V22
 
@@ -90,43 +92,53 @@ Stift 3 liegt mit am Schleifer. Verliert der Schleifer kurz den Kontakt, bleiben
 
 **Dateien:** Ändern `4_Quelldateien/platine_erzeugen.py`; umbenennen `insert_bypass_switcher_v21.kicad_pcb` in `insert_bypass_switcher_v22.kicad_pcb`
 
-- [ ] Dateinamen und Aufdruck auf V22 stellen.
-- [ ] RV1 nach dem Datenblatt des gewählten Potis zeichnen: Lochbild, Haltelaschen an GND, Achse bei `E(36,21)`. Netze laut Tabelle oben.
-- [ ] R3 und R5 entfernen. R18, R19 und R20 (alle 1206) auf die frei gewordenen Plätze setzen. R1 und R2 auf 10 kΩ.
-- [ ] Netzliste `ORDER` anpassen (N2, N3 raus, FN rein) und Leiterbahnen mit `--suche` neu finden.
-- [ ] Aufdruck: „−2 dB“ statt „0 dB“ bei FINE, „5k LOG“ statt „2x 10k LIN“, an C2 bis C5 „PAIR“.
-- [ ] Prüfen: 0 offene Verbindungen. `drc.rpt` enthält nur Hinweise auf Bibliotheksnamen wie bei V21.
-- [ ] `python3 5_Tests/schaltung_testen.py <platine> 5_Tests/ergebnis_schaltung.md`. Erwartet: „Alle Prüfungen bestanden“.
-- [ ] Committen.
+- [x] Dateinamen und Aufdruck auf V22 stellen.
+- [x] RV1 nach dem Datenblatt des gewählten Potis zeichnen: Lochbild, Haltelaschen an GND, Achse bei `E(36,21)`. Netze laut Tabelle oben.
+- [x] R3 und R5 entfernen. R18, R19 und R20 (alle 1206) auf die frei gewordenen Plätze setzen. R1 und R2 auf 10 kΩ.
+- [x] Netzliste `ORDER` anpassen (N2, N3 raus, FN rein) und Leiterbahnen mit `--suche` neu finden.
+- [x] Aufdruck: „−2 dB“ statt „0 dB“ bei FINE, „5k LOG“ statt „2x 10k LIN“, an C2 bis C5 „PAIR“.
+- [x] Prüfen: 0 offene Verbindungen. `drc.rpt` enthält nur Hinweise auf Bibliotheksnamen wie bei V21.
+- [x] `python3 5_Tests/schaltung_testen.py <platine> 5_Tests/ergebnis_schaltung.md`. Erwartet: „Alle Prüfungen bestanden“.
+- [x] Committen.
 
 ### Aufgabe 4: Bestelldaten
 
 **Dateien:** `1_JLCPCB_Bestellung/` (alle drei Dateien als v22), `5_Tests/bestelldaten_testen.py`
 
-- [ ] Test ändern: C2 bis C5 dürfen **nicht** in Stückliste und CPL stehen, alle anderen SMD-Teile müssen es. Pluspol und Lage der Elkos auf der Platine weiter prüfen.
-- [ ] JLCPCB-Nummern suchen für 10 kΩ und 150 Ω (1206, möglichst 0,1 %) und 3 Ω (1206, 1 %). Lagerbestand und Datum notieren. Gibt es 0,1 % nicht, 1 % nehmen und Aufgabe 1 mit 1 % erneut rechnen.
-- [ ] Gerber mit `kicad-cli` exportieren, Stückliste und CPL erzeugen.
-- [ ] `python3 5_Tests/bestelldaten_testen.py <platine> 1_JLCPCB_Bestellung`. Erwartet: „alles in Ordnung“.
-- [ ] Committen.
+- [x] Test ändern: C2 bis C5 dürfen **nicht** in Stückliste und CPL stehen, alle anderen SMD-Teile müssen es. Pluspol und Lage der Elkos auf der Platine weiter prüfen.
+- [x] JLCPCB-Nummern suchen für 10 kΩ und 150 Ω (1206, möglichst 0,1 %) und 3 Ω (1206, 1 %). Lagerbestand und Datum notieren. Gibt es 0,1 % nicht, 1 % nehmen und Aufgabe 1 mit 1 % erneut rechnen.
+- [x] Gerber mit `kicad-cli` exportieren, Stückliste und CPL erzeugen.
+- [x] `python3 5_Tests/bestelldaten_testen.py <platine> 1_JLCPCB_Bestellung`. Erwartet: „alles in Ordnung“.
+- [x] Committen.
 
 ### Aufgabe 5: Gehäuse, Beschriftung und Ansicht
 
 **Dateien:** `5_Tests/gehaeuse_modell.py`, `beschriftung.py`, `bohrschablone.py`, `ansicht.html`, `6_Gehaeuse/`, `2_Bilder/`
 
-- [ ] Poti-Modell auf das einfache Poti ändern (Maße aus dem Datenblatt). Erwartet: 0 Kollisionen, auch mit den Herstellermodellen.
-- [ ] Achslänge, Gewinde und Knopf prüfen: Der Knopf muss wie bei V21 vor der Front sitzen.
-- [ ] Skala rechts „−2 dB“, Version V22 in Ansicht und Bohrschablone.
-- [ ] Pegelformel in `ansicht.html` auf das Querpoti umstellen. Erwartet: gleiche Werte wie Aufgabe 1, auf 1 dB genau.
-- [ ] Bilder, Schaltplan, STEP, STL und Bohrschablone neu erzeugen und ansehen. 3D-Ansicht aktualisieren.
-- [ ] Committen.
+- [x] Poti-Modell auf das einfache Poti ändern (Maße aus dem Datenblatt). Erwartet: 0 Kollisionen, auch mit den Herstellermodellen.
+- [x] Achslänge, Gewinde und Knopf prüfen: Der Knopf muss wie bei V21 vor der Front sitzen.
+- [x] Skala rechts „−2 dB“, Version V22 in Ansicht und Bohrschablone.
+- [x] Pegelformel in `ansicht.html` auf das Querpoti umstellen. Erwartet: gleiche Werte wie Aufgabe 1, auf 1 dB genau.
+- [x] Bilder, Schaltplan, STEP, STL und Bohrschablone neu erzeugen und ansehen. 3D-Ansicht aktualisieren.
+- [x] Committen.
 
 ### Aufgabe 6: Dokumentation
 
 **Dateien:** `README.md`, `3_Dokumentation/1` bis `7`
 
-- [ ] Bauteile, Pegel, Brummen und Bedienung auf V22 umschreiben. V21 mit Doppelpoti nach `6_Alternativen.md` verschieben.
-- [ ] Neue Anleitung in der README: Elkos messen, paaren und einlöten (Pluspol zur Buchse).
-- [ ] Neue Hinweise in `3_Geraete.md`: Pedale an RETURN immer mit COARSE −20 dB. An SEND isoliertes Netzteil und Stereoklinke mit offenem Ring.
-- [ ] Erledigte Punkte unter „Offen“ entfernen, Status im Konzept auf „umgesetzt“.
-- [ ] Alle Links prüfen. Erwartet: 0 kaputte.
-- [ ] Committen, dann vor dem Zusammenführen mit `main` fragen.
+- [x] Bauteile, Pegel, Brummen und Bedienung auf V22 umschreiben. V21 mit Doppelpoti nach `6_Alternativen.md` verschieben.
+- [x] Neue Anleitung in der README: Elkos messen, paaren und einlöten (Pluspol zur Buchse).
+- [x] Neue Hinweise in `3_Geraete.md`: Pedale an RETURN immer mit COARSE −20 dB. An SEND isoliertes Netzteil und Stereoklinke mit offenem Ring.
+- [x] Erledigte Punkte unter „Offen“ entfernen, Status im Konzept auf „umgesetzt“.
+- [x] Alle Links prüfen. Erwartet: 0 kaputte.
+- [x] Committen, dann vor dem Zusammenführen mit `main` fragen.
+
+## Abweichungen vom Plan
+
+- **Aufgabe 0:** Es wurde nichts gekauft. Statt Steckbrett wurde FINE mit den Grenzkurven des Datenblatts gerechnet und das Poti nach Datenblatt festgelegt.
+- **R20 (3 Ω) und das Netz FN entfallen**, RV1 Stift 1 liegt direkt an RO3. Das Poti hat selbst bis zu 20 Ω Restwiderstand.
+- **Skala:** „−26 dB“ statt „−40 dB“ links, weil nur das mit 20 Ω sicher erreicht wird.
+- **R18 und R19 mit 1 %** statt 0,1 %, das ändert den Brummrest nicht messbar.
+- **Aufdruck „PAIR“** an den Elkos fehlt aus Platzgründen, das Paaren steht in der README.
+- **Lagerbestand bei JLCPCB** war auf den Seiten nicht zu sehen. Vor dem Bestellen prüfen, besonders C17917 (R18, R19) und C136889 (R1, R2).
+- **Neu geprüft:** Leistung im Poti, höchstens 20 mW laut Datenblatt.

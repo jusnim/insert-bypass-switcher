@@ -43,16 +43,17 @@ Lochmitten in mm, von außen gesehen. Vor dem Bohren mit den echten Teilen prüf
 ## Poti und Knopf
 
 - Das Poti ragt mit Gewinde etwa 2 mm und mit der Achse 12 mm aus der Front des Testgehäuses. Bei 1,5 mm Blech ist es 0,5 mm mehr.
-- Der Knopf ist mit 11 mm Durchmesser und 11,5 mm Höhe gezeichnet. Er sitzt vor dem Gewinde und verdeckt das 8-mm-Loch.
+- Der Knopf ist mit 11 mm Durchmesser und 11,5 mm Höhe gezeichnet. Die Achse ist rund und 6,35 mm (1/4 Zoll) dick, der Knopf braucht die passende Bohrung. Er sitzt vor dem Gewinde und verdeckt das 8-mm-Loch.
 - Der Drehweg ist 300°. Die beiden Striche auf der Front markieren die Enden.
 
 ## Einkauf
 
 | Quelle | Teile |
 |---|---|
-| JLCPCB | Platine mit allen Widerständen, Kondensatoren und Dioden |
+| JLCPCB | Platine mit allen Widerständen und Dioden und C1. C2 bis C5 bleiben leer |
 | Farnell | vier Goldschalter pro Box, Bestellnummer 9472991 |
-| Thonk oder Tayda | Doppelpoti Alpha RD902F-40-15F-B10K. Lieferbarkeit und „ohne Mittelraste“ vorher bestätigen lassen |
+| Tayda | Poti Alpha RD901F-40-15R1-A5K. Lieferbarkeit und „ohne Mittelraste“ vorher bestätigen lassen |
+| LCSC | etwa zehn Elkos C344075 zum Paaren |
 | Thomann | Neutrik-Buchsen |
 
 Die vollständige Liste mit Stückzahlen steht in der [README des Projekts](../README.md#2-von-hand-löten-pro-box).

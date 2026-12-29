@@ -1,6 +1,6 @@
 # Konzept V22: möglichst wenig Brummen
 
-**Status:** Freigegeben am 30.12.2026, noch nicht umgesetzt, siehe [Umbauplan](8_Umbauplan_V22.md). Platine, Gehäuse und Bestelldaten sind weiterhin V21. Alle Werte sind gerechnet, nichts ist gemessen.
+**Status:** Freigegeben und umgesetzt am 30.12.2026, siehe [Umbauplan](8_Umbauplan_V22.md). Alle Werte sind gerechnet, nichts ist gemessen.
 
 ## Ziel
 
@@ -19,33 +19,32 @@ FINE ist ein **einfaches Poti quer zwischen Pin 2 und Pin 3**. Beide Leitungen w
 ```mermaid
 flowchart LR
     RET[RETURN] --> SW4["SW4 COARSE<br/>0 dB: direkt<br/>−20 dB: 10 kΩ je Leitung"]
-    SW4 --> RS["150 Ω je Leitung"] --> RV1["RV1 FINE<br/>5 kΩ log, quer<br/>zwischen Pin 2 und 3"]
-    RV1 --> C["C2, C3<br/>gepaart"] --> SW1["SW1 WET"] --> OUT[OUTPUT]
+    SW4 --> RS["R18, R19<br/>150 Ω je Leitung"] --> RV1["RV1 FINE<br/>5 kΩ log, quer<br/>zwischen Pin 2 und 3"]
+    RV1 --> SW1["SW1 WET"] --> C["C2, C3<br/>gepaart"] --> OUT[OUTPUT]
 ```
 
 | Bauteil | V21 | V22 | Warum |
 |---|---|---|---|
 | RV1 | 2 × 10 kΩ linear | 1 × 5 kΩ logarithmisch | Gleichlauf spielt keine Rolle mehr. 5 kΩ verteilt den Regelweg besser als 10 kΩ |
-| R1, R2 | 3,3 kΩ | 10 kΩ, möglichst 0,1 % | COARSE −20 dB, RETURN sieht dort mindestens 20 kΩ |
+| R1, R2 | 3,3 kΩ | 10 kΩ, 0,1 % | COARSE −20 dB, RETURN sieht dort mindestens 20 kΩ |
 | R3, R5 | 220 Ω, 1 kΩ | entfallen | |
-| neu, 2 Stück | – | 150 Ω, möglichst 0,1 %, Bauform 1206 | nötig, damit FINE wirken kann. 1206 wegen der Wärme bei lautem Line-Pegel |
-| neu | – | 3 Ω in Reihe mit RV1 | begrenzt FINE ganz links auf etwa −44 dB |
+| R18, R19 | – | 150 Ω, 1 %, Bauform 1206 | nötig, damit FINE wirken kann. 1206 wegen der Wärme bei lautem Line-Pegel |
 | C2 bis C5 | 22 µF ±20 % | 22 µF, paarweise auf 2 % gleich | wichtigster Schritt gegen Brummen bei COARSE 0 dB |
 
 ## Front
 
-Wie V21, nur das rechte Ende von FINE heißt −2 dB statt 0 dB.
+Wie V21, nur die Enden von FINE heißen −26 dB und −2 dB.
 
-<img src="../2_Bilder/front_v22_entwurf.png" width="420" alt="Front V22, Entwurf">
+<img src="../2_Bilder/front.png" width="420" alt="Front V22">
 
 ## Pegel
 
-Mikrofoneingang (3 kΩ) an OUTPUT. Der genaue Verlauf hängt vom Poti ab.
+Mikrofoneingang (3 kΩ) an OUTPUT, Kennlinie und 20 Ω Restwiderstand laut Alpha-Datenblatt. Ist der Restwiderstand kleiner, wird es ganz links leiser.
 
 | Drehweg FINE | 0 % | 5 % | 10 % | 25 % | 50 % | 75 % | 100 % |
 |---|---|---|---|---|---|---|---|
-| COARSE 0 dB | −44 | −17 | −12 | −7,5 | −5 | −2,4 | **−2,0 dB** |
-| COARSE −20 dB | −77 | −49 | −43 | −36 | −31 | −24 | **−22 dB** |
+| COARSE 0 dB | −27,5 | −27,5 | −16,4 | −8,1 | −5,0 | −2,4 | −2,0 |
+| COARSE −20 dB | −60,3 | −60,3 | −48,1 | −36,9 | −31,1 | −23,5 | −21,9 |
 
 - **Line-Gerät an Mikrofoneingang** (etwa −34 bis −40 dB nötig): COARSE −20 dB, FINE bei etwa 15 bis 35 %. Gut einstellbar.
 - **Schwachstelle:** Werte zwischen etwa −10 und −20 dB liegen bei COARSE 0 dB auf den ersten 15 % des Drehwegs und sind nur grob einstellbar. V21 ist hier besser.
@@ -60,8 +59,8 @@ Rest am OUTPUT bei WET, 1 mV Störung zwischen den Massen, in 95 % der Fälle we
 |---|---|---|
 | V21 wie geliefert | ca. 70 µV | ca. 30 µV |
 | V21, Potihälften und Elkos auf 2 % ausgesucht | ca. 7 µV | ca. 3 µV |
-| **V22, symmetrisches Gerät an RETURN** | **ca. 2,5 µV** | **ca. 0,3 µV** |
-| **V22, Pedal mit 1 kΩ und Mono-Klinke** | ca. 300 µV | **ca. 6,5 µV** |
+| **V22, symmetrisches Gerät an RETURN** | **ca. 3 µV** | **ca. 0,4 µV** |
+| **V22, Pedal mit 1 kΩ und Mono-Klinke** | ca. 300 µV | **ca. 7 µV** |
 
 Bei einem Gerät ohne Schutzleiter ist die Störung etwa 16-mal so groß. Kabel, Abschirmung und die Eingänge der anderen Geräte sind nicht mitgerechnet und können überwiegen.
 
@@ -92,9 +91,10 @@ Der offene Ring schützt nur DRY. Am Eingang des Pedals bleibt die volle Störun
 | V21 behalten, Poti und Elkos aussuchen | keine neue Platine, Regelweg besser, aber etwa das Dreifache an Restbrummen bei COARSE 0 dB und das Zehnfache bei −20 dB |
 | Übertrager | am wirksamsten, extern jederzeit nachrüstbar |
 
-## Offen vor dem Zeichnen
+## Beim Umsetzen entschieden
 
-- [ ] **Poti beschaffen:** 5 kΩ logarithmisch in 9-mm-Bauform ist seltener als 10 kΩ. Gefunden wurde bisher nur ein Typ mit anderer Achse, nicht auf Lager. Mit 10 kΩ ginge es auch: ganz rechts −1,7 dB, dafür drängt sich der Regelweg noch stärker links.
-- [ ] **Elkos:** gepolt und gepaart, oder gleich bipolar. Bipolare mit 22 µF und 63 V gibt es bedrahtet, etwa 9 bis 10 mm Durchmesser. Platz auf der Platine prüfen.
-- [ ] **Schutz bei 48 V und Endstufen** mit den neuen Widerständen neu rechnen.
-- [ ] **Regelweg testen:** Querpoti mit 150 Ω auf einem Steckbrett aufbauen und nach Gehör beurteilen, bevor die Platine gezeichnet wird.
+- **Poti:** Alpha RD901F-40-15R1-A5K, laut Suche am 30.12.2026 bei Tayda lieferbar. Lochbild, Schulter und Achslänge passen zum Platz des alten Doppelpotis.
+- **Kein zusätzlicher 3-Ω-Widerstand:** Das Poti hat selbst bis zu 20 Ω Restwiderstand.
+- **Elkos:** gepolt und von Hand gepaart. Bipolare mit 22 µF und 63 V fanden sich nicht, siehe [Schutzkonzept](5_Schutzkonzept.md#b-bipolare-elkos).
+- **Regelweg:** statt auf dem Steckbrett mit den Grenzkurven des Datenblatts (10 bis 25 % bei halber Drehung) gerechnet: höchstens 1,8 dB je 2° Drehung.
+- **Schutz:** 48-V-Spitzen wie bei V21, siehe [Schutzkonzept](5_Schutzkonzept.md).

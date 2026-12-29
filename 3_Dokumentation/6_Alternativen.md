@@ -8,33 +8,26 @@
 |---|---|
 | Lautstärke nur am Bearbeitungsgerät einstellen | hängt vom Gerät ab, bei Software mehr Rauschen |
 | Einfaches Poti nur hinter COARSE −20 dB (bis V20) | FINE hatte bei COARSE 0 dB keine Wirkung, zwischen 0 und −20 dB gab es keine Zwischenwerte |
-| Einfaches Poti mit festen Widerständen davor | auch ganz rechts fehlen etwa 3 dB, echte 0 dB sind nicht möglich |
+| Doppelpoti 2 × 10 kΩ, je ein Regler pro Leitung (V21) | echte 0 dB und gleichmäßiger Regelweg, aber die Hälften sind nie gleich: bis ca. 70 µV Brummrest statt ca. 3 µV |
 | Doppelpoti mit 2 × 5 kΩ | etwas feiner einstellbar, in dieser Bauform aber nicht im Handel gefunden |
 | Aktiver Verstärker | braucht Strom, DRY bei Stromausfall wäre aufwendiger |
 | PAD-Schalter an den angeschlossenen Geräten statt SW5 | zwei Schalter pro Gerätewechsel, danach RETURN LEVEL neu einstellen |
 | Dritte Stufe MID (bis V8.1) | unnötig, brauchte einen schwer erhältlichen Schalter |
 | COARSE oben mit −4 dB (V14, V15) | ein Gerät ohne Verstärkung wäre immer zu leise |
 
-### FINE ohne den Nachteil des Doppelpotis
+### FINE: wie der Pegel eingestellt wird
 
-Gewählt ist das Doppelpoti, weil es als einzige einfache Lösung stufenlos ist und echte 0 dB erreicht. Der Preis ist eine etwas schwächere Brummunterdrückung, siehe [FINE und Brummen](2_Schaltung.md#fine-und-brummen). Andere Wege (die Variante mit einfachem Poti ist als [Konzept V22](7_Konzept_V22.md) ausgearbeitet):
+Gewählt ist ein einfaches Poti quer zwischen Pin 2 und 3, weil möglichst wenig Brummen wichtiger war als exakt 0 dB. Die Abwägung steht im [Konzept V22](7_Konzept_V22.md).
 
-| Lösung | Brummen | Stufenlos | Echte 0 dB | Aufwand und Nachteile |
+| Lösung | Brummen | Stufenlos | Echte 0 dB | Nachteile |
 |---|---|---|---|---|
-| **Doppelpoti aussuchen** (empfohlen) | fast wie mit gleichen Hälften | ja | ja | etwa 5 Potis kaufen und messen, Platine bleibt |
-| Einfaches Poti zwischen Pin 2 und 3 (Konzept V22) | Poti ohne Einfluss | ja | nein, ganz rechts etwa −2 dB | neue Platine, Bereich um −10 bis −20 dB nur grob einstellbar |
-| Stufenschalter mit festen 1-%-Widerständen | sehr gering | **nein**, zum Beispiel 11 Stufen | ja | größer, viele Widerstände, neue Platine |
-| Präzisions-Doppelpoti mit engem Gleichlauf | gering | ja | ja | teurer, meist größer. Passendes Modell nicht gesucht |
-| Übertrager an RETURN | am geringsten, trennt auch die Masse | ja | fast | teuer und groß, siehe Masse |
-| Aktive Schaltung | gering | ja | ja | braucht Strom |
-
-**So sucht man das Poti aus**, vor dem Einlöten mit dem Multimeter:
-
-1. Ganz links, in der Mitte und bei etwa drei Vierteln Drehung jeweils Stift 1 gegen 2 und Stift 4 gegen 5 messen. Nach der Drehung den Knopf nicht mehr bewegen.
-2. Außerdem den Gesamtwert messen: Stift 1 gegen 3 und Stift 4 gegen 6.
-3. Das Poti nehmen, bei dem die beiden Werte am nächsten beieinanderliegen, möglichst unter 5 % Unterschied.
-
-Die Stiftnummern sind die der Platine: 1 bis 3 ist die Reihe weiter weg von der Achse, 4 bis 6 die Reihe näher daran, 1 und 4 jeweils links.
+| **Einfaches Poti quer (V22)** | sehr gering | ja | nein, −2 dB | Bereich um −10 bis −20 dB nur grob einstellbar |
+| Querpoti mit Schalter FINE ON / OFF | sehr gering | ja | ja, bei OFF | dreipoliger Schalter, mehr Platz, nur etwa 1,5 dB Gewinn |
+| Doppelpoti (V21), Hälften ausgesucht | gering | ja | ja | jedes Poti ausmessen, etwa das Zwei- bis Siebenfache an Brummrest |
+| Einfaches Poti in nur einer Leitung | stark | ja | fast | macht die Leitungen ungleich |
+| Stufenschalter mit festen Widerständen | sehr gering | nein | ja | groß, viele Widerstände |
+| Aktive Schaltung | sehr gering | ja | ja | braucht Strom |
+| Übertrager an SEND und RETURN | am geringsten, trennt die Masse | ja | fast | teuer und groß, lässt sich aber extern dazustecken |
 
 ### Masse
 
@@ -66,6 +59,7 @@ Die Stiftnummern sind die der Platine: 1 bis 3 ist die Reihe weiter weg von der 
 | V19 | Drehung der Elkos in der Bestückungsdatei korrigiert, stoßfeste Widerstände R14 bis R17, Gehäusemodell und Tests |
 | V20 | INPUT und RETURN LEVEL weiter auseinander, neue Front mit DRY und WET |
 | V21 | FINE wirkt immer, stufenlos von 0 bis −40 dB (Doppelpoti), INPUT neu beschriftet, Gehäuse 68 statt 66 mm tief |
+| V22 | FINE als einfaches Poti quer zwischen den Leitungen (−2 bis −26 dB), R1 und R2 10 kΩ, R18 und R19 neu, R3 und R5 entfallen, C2 bis C5 gepaart und von Hand gelötet |
 
 ## Idee: Gitarreneingang mit Strom
 

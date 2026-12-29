@@ -9,7 +9,7 @@ flowchart LR
     IN[INPUT] --> SW5["SW5 INPUT<br/>0 dB / −34 dB"]
     SW5 --> SW3["SW3 SEND<br/>ON / OFF"] --> SEND[SEND] --> FX[Externe Bearbeitung]
     SW5 -->|DRY| SW1["SW1<br/>DRY / WET"]
-    FX --> RET[RETURN] --> SW4["SW4 COARSE<br/>0 dB / −20 dB"] --> RV1["RV1 FINE<br/>0 bis −40 dB"]
+    FX --> RET[RETURN] --> SW4["SW4 COARSE<br/>0 dB / −20 dB"] --> RV1["RV1 FINE<br/>−2 bis −26 dB"]
     RV1 -->|WET| SW1 --> OUT[OUTPUT]
 ```
 
@@ -33,7 +33,7 @@ Gezeichnet sind SW5 auf 0 dB, SEND ON, SW1 auf INPUT (DRY) und SW4 auf −20 dB.
 - **Kombibuchsen:** XLR und Klinke werden parallel verdrahtet: Pin 1 mit Schaft, Pin 2 mit Spitze, Pin 3 mit Ring.
 - **Klinke an SEND und OUTPUT:** liegt parallel zur XLR-Buchse und führt dasselbe Signal. Die Kabel gehen von Buchse zu Buchse.
 - **SEND-Klinke:** Ihr Schaft liegt auf LOOP_GND und darf ein Metallgehäuse nicht berühren. Die NMJ6HCD2 hat vorne einen Metallring, der Kontakt zum Schaft haben kann. Im Metallgehäuse braucht SEND deshalb eine Buchse mit Kunststoffring.
-- **Nur Stereo-Klinkenkabel (TRS)** an SEND und OUTPUT. Ein Mono-Stecker legt Pin 3 auf Masse, auch an der XLR-Buchse daneben.
+- **Nur Stereo-Klinkenkabel (TRS)** an SEND und OUTPUT. Ein Mono-Stecker legt Pin 3 auf Masse, auch an der XLR-Buchse daneben, und kann sogar DRY brummen lassen. Für Pedale siehe [Geräte](3_Geraete.md#pedale).
 
 ## Bauteile
 
@@ -43,13 +43,12 @@ Gezeichnet sind SW5 auf 0 dB, SEND ON, SW1 auf INPUT (DRY) und SW4 auf −20 dB.
 | SW3 | wie SW1 | SEND an oder auf Masse | Masse statt offen, damit der Eingang der Bearbeitung ruhig bleibt |
 | SW4 | wie SW1 | COARSE: 0 dB oder −20 dB | bei 0 dB liegt nur der Schalter im Weg |
 | SW5 | wie SW1 | INPUT: 0 dB oder −34 dB | sitzt vor der Aufteilung, damit SEND und OUTPUT denselben Pegel bekommen |
-| RV1 | 2 × 10 kΩ linear, Doppelpoti (Alpha RD902F-40-15F-B10K) | FINE: stellt RETURN stufenlos ein | je ein Regler pro Leitung. Ganz rechts ist der Ausgang direkt mit dem Eingang verbunden, deshalb echte 0 dB. **Nachteil:** Die Hälften sind nie ganz gleich, das schwächt die Brummunterdrückung, siehe [FINE und Brummen](#fine-und-brummen) |
-| R1, R2 | 3,3 kΩ, 1 % | dämpfen RETURN bei COARSE −20 dB | ergeben mit R5 rund −20 dB |
-| R5 | 1 kΩ, 1 % | bildet mit R1 und R2 den Spannungsteiler | |
-| R3 | 220 Ω, 1 % | verbindet die linken Enden von RV1 | legt das linke Ende von FINE auf −40 dB fest |
+| RV1 | 5 kΩ logarithmisch (Alpha RD901F-40-15R1-A5K) | FINE: stellt RETURN stufenlos ein | liegt quer zwischen Pin 2 und 3, dadurch bleiben beide Leitungen gleich, siehe [FINE und Brummen](#fine-und-brummen). Der Schleifer ist mit dem rechten Ende verbunden: Verliert er kurz Kontakt, wird es lauter, aber keine Leitung ist offen |
+| R18, R19 | 150 Ω, 1 % | Vorwiderstände für FINE | ohne sie könnte FINE nichts absenken. Größer hieße mehr Verlust ganz rechts, kleiner mehr Last für das Gerät an RETURN |
+| R1, R2 | 10 kΩ, 0,1 % | dämpfen RETURN bei COARSE −20 dB | RETURN sieht dort mindestens 20 kΩ, das vertragen auch Pedale |
 | R7, R8 | 4,7 kΩ, 1 % | dämpfen INPUT bei −34 dB | belasten Line-Geräte nur mit etwa 10 kΩ |
 | R9 | 220 Ω, 1 % | bildet mit R7 und R8 den Spannungsteiler | macht aus Line etwa Mikrofonpegel und verhält sich am Ausgang ähnlich wie ein Mikrofon |
-| C2, C3 | 22 µF, 63 V, Elko | halten 48 V vom Gerät an OUTPUT ab | 63 V, weil Phantomspeisung 48 V hat. 22 µF, damit Bässe durchgehen |
+| C2, C3 | 22 µF, 63 V, Elko, **auf 2 % gepaart** | halten 48 V vom Gerät an OUTPUT ab | 63 V, weil Phantomspeisung 48 V hat. 22 µF, damit Bässe durchgehen. Gepaart gegen Brummen |
 | C4, C5 | 22 µF, 63 V, Elko | halten 48 V vom Gerät an SEND ab | wie C2 und C3 |
 | R10, R11 | 22 kΩ, 1 % | halten den Ausgangszweig auf 0 V | leiten den Leckstrom der Elkos ab, damit das Umschalten leise bleibt |
 | R12, R13 | 22 kΩ, 1 % | halten den INPUT-Zweig auf 0 V | wie R10 und R11 |
@@ -62,22 +61,28 @@ Gezeichnet sind SW5 auf 0 dB, SEND ON, SW1 auf INPUT (DRY) und SW4 auf −20 dB.
 
 ## Pegel
 
-Gerechnet mit 150 Ω Quellwiderstand und Mikrofoneingängen mit 3 kΩ. Alle Stellungen stehen im [Testbericht](../5_Tests/ergebnis_schaltung.md).
+Gerechnet mit 150 Ω Quellwiderstand, Mikrofoneingängen mit 3 kΩ und der Kennlinie des Potis laut Datenblatt. Alle Stellungen stehen im [Testbericht](../5_Tests/ergebnis_schaltung.md).
 
 ### RETURN LEVEL: COARSE und FINE
 
-| COARSE | FINE links | FINE Mitte | FINE rechts | Für |
-|---|---|---|---|---|
-| 0 dB | −40 dB | −15 dB | −0,7 dB | alles bis etwa −15 dB, Geräte mit Mikrofonpegel, Line durchleiten |
-| −20 dB | −58 dB | −33 dB | −20,5 dB | Bearbeitung mit Line-Ausgang, OUTPUT an einem Mikrofoneingang |
+| COARSE | FINE links | FINE Viertel | FINE Mitte | FINE rechts | Für |
+|---|---|---|---|---|---|
+| 0 dB | −26 dB oder leiser | −8 dB | −5 dB | −2,0 dB | Geräte mit Mikrofonpegel, Line durchleiten |
+| −20 dB | −60 dB oder leiser | −37 dB | −31 dB | −21,9 dB | Pedale und Line-Geräte, OUTPUT an einem Mikrofoneingang |
+
+An einem Line-Eingang mit 10 kΩ sind es ganz rechts etwa −1 dB und −18 dB.
 
 RETURN LEVEL hat nur eine Aufgabe: RETURN so laut machen wie INPUT.
 
-1. Bei Line-Geräten mit COARSE −20 dB und FINE ganz links beginnen.
+1. Bei Pedalen und Line-Geräten mit COARSE −20 dB und FINE ganz links beginnen.
 2. FINE nach rechts drehen, bis WET so laut ist wie DRY.
 3. Reicht es ganz rechts nicht, FINE wieder nach links drehen, COARSE auf 0 dB stellen und neu angleichen.
 
-FINE hat keine Rasten. In der rechten Hälfte ändert sich der Pegel am feinsten, ganz links am gröbsten. Die Skala gilt immer zusätzlich zu COARSE.
+FINE hat keine Rasten. In der rechten Hälfte ändert sich der Pegel am feinsten, ganz links am gröbsten: im nutzbaren Bereich höchstens etwa 1,8 dB je 2° Drehung, auch mit der ungünstigsten Kennlinie laut Datenblatt. Die ersten und letzten etwa 5 % des Drehwegs ändern nichts. Muss RETURN bei COARSE 0 dB um mehr als etwa 15 dB leiser werden, besser am Ausgangsregler des Geräts absenken.
+
+**Last:** RETURN sieht bei COARSE −20 dB mindestens 20 kΩ. Bei COARSE 0 dB und FINE ganz links sind es nur etwa 300 Ω. Deshalb Pedale, Cinch-Ausgänge und Röhrengeräte immer mit COARSE −20 dB betreiben.
+
+**Höchster Pegel:** Bei COARSE 0 dB dauerhaft höchstens +18 dBu an RETURN, sonst wird das Poti überlastet (20 mW laut Datenblatt). Üblicher Line-Pegel (+4 dBu) belastet es mit unter 1 mW.
 
 ### INPUT
 
@@ -92,44 +97,18 @@ Fein eingestellt wird mit GAIN an den angeschlossenen Geräten. Danach RETURN mi
 
 ### FINE und Brummen
 
-**Bewusst in Kauf genommener Nachteil des Doppelpotis:** In Stellung WET wird Brummen etwas schlechter unterdrückt als mit einem einfachen Poti.
+Das Gerät an OUTPUT bildet die Differenz aus Pin 2 und Pin 3. Brummen, das beide Leitungen gleich trifft, hebt sich dabei auf. Dafür müssen beide Leitungen gleich behandelt werden. FINE liegt deshalb quer zwischen den Leitungen und wirkt auf beide immer gleich.
 
-Das Gerät an OUTPUT bildet die Differenz aus Pin 2 und Pin 3. Brummen, das beide Leitungen gleich trifft, hebt sich dabei auf. Dafür müssen beide Leitungen gleich behandelt werden. Im Doppelpoti hat jede Leitung ihren eigenen Regler, und die beiden Hälften sind nie ganz gleich, laut Datenblatt bis zu 3 dB auseinander. Deshalb bleibt ein Rest.
+Rest am OUTPUT bei WET für 1 mV Störung zwischen den Massen, in 95 % der Fälle weniger, ungünstigste Stellung von FINE:
 
-Gerechnet für 1 mV Störung zwischen den Massen, in 95 % der Fälle liegt der Rest am OUTPUT unter diesen Werten:
+| | COARSE 0 dB | COARSE −20 dB |
+|---|---|---|
+| V21 mit Doppelpoti, wie geliefert | ca. 70 µV | ca. 30 µV |
+| **V22 mit gepaarten Elkos** | **ca. 3 µV** | **ca. 0,4 µV** |
+| V22 ohne Paaren (±20 %) | ca. 27 µV | ca. 4 µV |
+| V22, Pedal mit 1 kΩ und Mono-Klinke | ca. 300 µV | ca. 7 µV |
 
-| Unterschied der Potihälften vom Nennwert | COARSE 0 dB, ungünstigste Stellung | COARSE 0 dB, FINE ganz rechts | COARSE −20 dB, ungünstigste Stellung |
-|---|---|---|---|
-| bis ±20 % je Hälfte (gekauft wie geliefert) | ca. 70 µV | ca. 25 µV | ca. 30 µV |
-| bis ±5 % je Hälfte | ca. 25 µV | ca. 25 µV | ca. 8 µV |
-| bis ±2 % je Hälfte (ausgesucht) | ca. 25 µV | ca. 25 µV | ca. 7 µV |
-
-- Am stärksten wirkt der Unterschied bei etwa 75 bis 90 % Drehung.
-- Die 25 bis 30 µV ganz rechts (der Wert schwankt je nach Zufallsrechnung) kommen fast nur von den Elkos C2 und C3, nicht vom Poti, siehe [Elkos und Brummen](#offene-diskussion-elkos-und-brummen).
-- DRY ist nicht betroffen, das Signal läuft dort nicht durch FINE.
-- **Abhilfe ohne Umbau:** mehrere Potis kaufen und das mit den ähnlichsten Hälften einbauen, siehe [Alternativen](6_Alternativen.md#fine-ohne-den-nachteil-des-doppelpotis).
-
-### Offene Diskussion: Elkos und Brummen
-
-C2 und C3 halten 48 V vom Gerät an OUTPUT ab. Bei 50 Hz wirkt jeder wie etwa 145 Ω, wegen ±20 % Toleranz aber zwischen etwa 121 und 181 Ω. Sind beide verschieden, hebt sich Brummen nicht ganz auf.
-
-Gerechneter Rest am OUTPUT bei WET, 1 mV Störung, Potihälften bis ±5 %, in 95 % der Fälle weniger:
-
-| Elkos | COARSE 0 dB, FINE ganz rechts | COARSE 0 dB, FINE 90 % | COARSE −20 dB, FINE Mitte (Normalfall) |
-|---|---|---|---|
-| 22 µF ±20 % (V21) | 30 µV | 18 µV | 6,7 µV |
-| 22 µF ±2 % (gepaart) | 3 µV | 16 µV | 6,5 µV |
-| 100 µF ±20 % | 7 µV | 16 µV | 6,5 µV |
-
-Bessere Elkos helfen also vor allem bei Mikrofonpegel an RETURN. Im Normalfall bestimmt das Poti den Rest.
-
-Zu entscheiden:
-
-- [ ] **So lassen?** Vorschlag, solange an RETURN Line-Pegel anliegt und beim Test nichts brummt.
-- [ ] **Paaren?** Platine bleibt. Elkos bei JLCPCB weglassen, etwa zehn messen und selbst einlöten.
-- [ ] **100 µF, 63 V?** Kein Messen nötig. Zu prüfen: Platz auf der Platine, Lieferbarkeit und der 48-V-Schutz, weil mehr Energie gespeichert wird.
-- [ ] **C4 und C5 (SEND) gleich behandeln?** Für diesen Weg ist noch nichts gerechnet.
-- [ ] Zusammen mit der Frage nach bipolaren Elkos entscheiden, siehe [Schutzkonzept](5_Schutzkonzept.md#b-bipolare-elkos).
+Der Rest kommt fast nur von C2 und C3: Bei 50 Hz wirkt jeder wie etwa 145 Ω, bei ±20 % Toleranz aber zwischen 121 und 181 Ω. Deshalb werden sie paarweise ausgesucht, siehe [Anleitung](../README.md#2-von-hand-löten-pro-box). Kabel, Abschirmung und die Eingänge der anderen Geräte sind nicht mitgerechnet und können überwiegen.
 
 ## Masse: Ground Loop Breaker
 

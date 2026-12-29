@@ -26,7 +26,16 @@ Die Spalte „INPUT“ gilt für Mikrofoneingänge an OUTPUT und SEND. Bei Line-
 
 ## An RETURN
 
-RETURN bekommt den Ausgang der Bearbeitung. Geeignet sind Mikrofon- und Line-Ausgänge, symmetrisch oder unsymmetrisch. Bei Line-Ausgängen mit COARSE −20 dB und FINE ganz links beginnen, siehe [Schaltung](2_Schaltung.md#return-level-coarse-und-fine). Effektpedale für Gitarre gehen, wenn sie den Pegel von SEND vertragen und ihr Ausgang niederohmig ist.
+RETURN bekommt den Ausgang der Bearbeitung. Geeignet sind Mikrofon- und Line-Ausgänge, symmetrisch oder unsymmetrisch. Bei Line-Ausgängen mit COARSE −20 dB und FINE ganz links beginnen, siehe [Schaltung](2_Schaltung.md#return-level-coarse-und-fine). Pedale, Cinch-Ausgänge und Röhrengeräte immer mit COARSE −20 dB betreiben: Bei COARSE 0 dB und FINE weit links wird RETURN für sie zu niederohmig, der Ton verliert dann Pegel und Bass.
+
+## Pedale
+
+Pedale haben Mono-Klinken und sind unsymmetrisch. Damit es nicht brummt:
+
+1. **Batterie oder isoliertes Netzteil** verwenden. Ohne Masseschleife gibt es keine Störung, das wirkt am stärksten.
+2. **Von SEND zum Pedal:** ein Kabel mit Stereoklinke an der Box, deren Ring nicht angeschlossen ist: Spitze auf Spitze, Schaft auf Schaft. Ein normales Mono-Kabel legt Pin 3 auf Masse, dann kann auch DRY brummen (gerechnet 95 bis 415 µV je 1 mV Störung statt unter 1 µV). Mit offenem Ring bekommt das Pedal etwa 6 dB weniger Pegel.
+3. **Vom Pedal zu RETURN:** ein normales Mono-Kabel, COARSE auf −20 dB.
+4. **Quelle:** Line-Pegel passt gut. Mikrofone sind für Pedale zu leise und rauschen dann deutlich, davor gehört ein Vorverstärker.
 
 ## An SEND und OUTPUT
 
