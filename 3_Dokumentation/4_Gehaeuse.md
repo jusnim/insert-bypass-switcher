@@ -13,7 +13,7 @@ Zuerst kommt ein Testgehäuse aus dem 3D-Drucker, danach die endgültige Version
 - **Zwei Teile aus Blech:** Oberseite, Front und Unterseite aus einem gebogenen Blech, Seiten und Rückseite als Deckel. So liegen die großen Buchsenlöcher nicht an einer Biegekante. Gezeichnet ist bisher nur das Testgehäuse.
 - **Blanke Stellen innen:** Pulverbeschichtung leitet nicht. Beide Teile brauchen eine unbeschichtete Kontaktstelle, sonst schirmt der Deckel nicht mit ab. Auch die Stelle am Abstandshalter H1 muss blank sein.
 - **Farbige Linien:** Dafür ist mehrfarbiger UV-Druck nötig. Ob JLCCNC das bei gebogenem Blech anbietet, ist offen. Alternative ist eine bedruckte Platine als Frontplatte.
-- **Platine:** hängt an vier M2,5-Abstandshaltern, 11 mm lang, hinter der Front. Schalter und Poti werden nicht mit der Front verschraubt und tragen die Platine nicht.
+- **Platine:** hängt an vier M2,5-Abstandshaltern, 10 mm lang, hinter der Front. So schließt die Hülse der Schalter bündig mit der Front ab und der Hebel steht 6 mm heraus. Kürzer geht nicht, denn das Poti liegt dann schon innen an der Front an. Schalter und Poti werden nicht mit der Front verschraubt und tragen die Platine nicht.
 
 ## Bohrmaße
 

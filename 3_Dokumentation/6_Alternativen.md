@@ -47,6 +47,7 @@ Gewählt ist ein einfaches Poti quer zwischen Pin 2 und 3, weil möglichst wenig
 | Große Kippschalter mit Silberkontakten (bis V15) | Silber kann bei Mikrofonpegel mit der Zeit knacken, größer und höher |
 | Goldschalter Multicomp Pro 2MD1T2B2M2RE (bis V21) | gut, bei JLCPCB am 30.12.2026 aber mit Bestand 0, müsste man selbst einlöten |
 | Ultraminiatur Dailywell 2UD1T1A1M2RES | auf Lager, aber nur 10,8 mm hoch: Der Hebel reicht nicht durch die Front |
+| Poti Bourns PTV09A-4020F-A502 (C5848780), von JLCPCB bestückt | 5 kΩ logarithmisch, am 30.12.2026 aber Bestand 0, nur per Vorbestellung ab 10 Stück. Braucht ein anderes Lochbild und spart fünf Lötstellen pro Box |
 | Kein Schutz gegen 48 V (bis V13) | ein Kondensatormikrofon auf einem anderen Kanal setzt alle vier Kanäle unter Spannung |
 | Kondensatoren nur an RETURN (V14) | schützen nur dieses Gerät, das Umschalten knallt weiter |
 | Schalter vertieft einbauen | mit dem Finger schwer zu bedienen, aus Blech aufwendig |

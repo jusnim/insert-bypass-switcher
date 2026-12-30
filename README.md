@@ -82,14 +82,14 @@ JLCPCB bestückt alles außer Poti und Buchsen.
 
 | Anzahl | Teil | Typ |
 |---|---|---|
-| 1 | Poti 5 kΩ **logarithmisch (A)**, ohne Mittelraste | Alpha RD901F-40-15R1-A5K (Tayda): 9 mm, stehend, runde Achse 6,35 mm (1/4 Zoll), 15 mm lang. JLCPCB führt es nicht |
+| 1 | Poti 5 kΩ **logarithmisch (A)**, ohne Mittelraste | Alpha RD901F-40-15R1-A5K (Tayda): 9 mm, stehend, runde Achse 6,35 mm (1/4 Zoll), 15 mm lang. Bei JLCPCB ist kein passendes auf Lager, siehe [Alternativen](3_Dokumentation/6_Alternativen.md) |
 | 1 | Knopf für FINE | für runde 6,35-mm-Achse (1/4 Zoll) mit Madenschraube, höchstens 12 mm Durchmesser |
 | 2 | Kombibuchse für INPUT und RETURN | Neutrik NCJ6FI-S |
 | 2 | XLR-Buchse für SEND und OUTPUT | Neutrik NC3MD-L-1 |
 | 1 | Klinkenbuchse für OUTPUT | Neutrik NMJ6HCD2 |
 | 1 | Klinkenbuchse für SEND | Metallgehäuse: mit Kunststoffring, Typ noch offen. Kunststoffgehäuse: NMJ6HCD2 |
 
-Reihenfolge: Elkos prüfen, Poti, zuletzt die Kabel zu den Buchsen. Das Poti höchstens 3 Sekunden je Stift bei 350 °C löten.
+Reihenfolge: Elkos prüfen, Poti, zuletzt die Kabel zu den Buchsen. Das Poti erst nur einstecken, die Platine im Gehäuse festschrauben und dann von hinten löten. Es liegt innen an der Front an und sitzt so ohne Spannung. Das Poti höchstens 3 Sekunden je Stift bei 350 °C löten.
 
 **Elkos prüfen, wichtig gegen Brummen:** C2 und C3 sollen gleich sein, der genaue Wert ist egal. Das geht mit einem Kapazitätsmessgerät direkt auf der bestückten Platine, solange keine Kabel angeschlossen sind.
 
@@ -105,7 +105,7 @@ Zum Anpassen zuerst `6_Gehaeuse/gehaeuse.stl` und `deckel.stl` in Kunststoff dru
 2. Danach die Buchsen einsetzen und verdrahten. Die Kabel vorher an der Platine anlöten.
 3. Die Stifte der Klinkenbuchsen zeigen zur Front. Die Mitte der Klinkenbuchsen liegt 57,5 mm hinter der Front.
 
-- Abstandshalter: **11 mm lang, rund, höchstens 5 mm Durchmesser**, sonst stößt der bei H4 an C2.
+- Abstandshalter: **10 mm lang, rund, höchstens 5 mm Durchmesser**, sonst stößt der bei H4 an C2.
 - Am Schraubloch oben links (H1, blanker Ring, hinten mit CHASSIS beschriftet) einen **Abstandshalter aus Metall** verwenden. Er verbindet GND mit dem Metallgehäuse. Die Kontaktstelle am Gehäuse muss blank sein.
 - An den drei anderen Löchern **Abstandshalter und Schrauben aus Kunststoff** verwenden oder isolieren.
 - Poti FINE: ganz auf die Platine drücken und erst dann löten. Hat es vorne eine kleine Nase neben dem Gewinde, diese abbrechen. Es wird nicht mit der Front verschraubt.

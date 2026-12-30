@@ -7,7 +7,7 @@ import cadquery as cq
 D=json.load(open(sys.argv[1])); OUT=sys.argv[2]; OLD='--wie-gezeichnet' in sys.argv; os.makedirs(OUT,exist_ok=True)
 MOD=next((a.split('=',1)[1] for a in sys.argv if a.startswith('--modelle=')),None)
 CW,CH,CD=60,70,68; T=2.0        # Aussenmasse, Wand (3D-Druck)
-GAP=8.7 if OLD else 11.0; PCB=1.6 # Abstandshalter, Platine
+GAP=8.7 if OLD else 10.0; PCB=1.6 # Abstandshalter, Platine
 TOPY=39.1                       # Mitte Kombibuchsen ab Front
 XLRY=31.9; JACKY=55.0 if OLD else 57.5
 XS=(15.9,43.9) if OLD else (16,44); M=-1 if OLD else 1   # M=-1: Schraubloecher gespiegelt wie im Bild
