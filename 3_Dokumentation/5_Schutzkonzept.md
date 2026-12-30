@@ -64,22 +64,19 @@ Nicht umgesetzt. Eine selbstrückstellende Sicherung (PTC) oder Schmelzsicherung
 
 Kabel an der Platine mit Kabelbinder oder Heißkleber sichern. Einen Schutzbügel für den Umschalter DRY / WET gibt es bewusst nicht.
 
-## Offene Diskussion: 48 V Phantomspeisung
+## 48 V Phantomspeisung
 
-**Stand V22:** 48 V sind nicht erlaubt. Liegen sie versehentlich an SEND oder OUTPUT an, halten C2 bis C5 sie aus der Box heraus. Ein Kondensatormikrofon an INPUT bekommt deshalb keinen Strom.
+**Entschieden am 30.12.2026:** Die Box unterstützt keine 48 V, der Aufdruck „NO 48V“ bleibt. Liegen sie versehentlich an SEND oder OUTPUT an, halten C2 bis C5 sie aus der Box heraus. Ein Kondensatormikrofon an INPUT bekommt deshalb keinen Strom.
 
-Zu entscheiden:
+**Kondensatormikrofon trotzdem benutzen:** ein externes 48-V-Speisegerät zwischen Mikrofon und INPUT stecken. Die Box bleibt unverändert. Vorher am Gerät prüfen, dass an seinem Ausgang keine 48 V anliegen.
 
-- [ ] **Sollen Kondensatormikrofone gehen?** Wenn nein, bleibt alles wie jetzt.
-- [ ] **Falls ja, woher kommen die 48 V?**
+| Geprüfte Alternative | Warum nicht |
+|---|---|
+| 48 V vom Gerät an OUTPUT passiv zu INPUT durchleiten | braucht einen Umweg aus Widerständen und Kondensator, zwei weitere Kondensatoren und Schutzdioden an INPUT, einen Schalter 48 V ON / OFF und eine neue Platine. Der Umweg kostet Spannung: Bei 3 mA kämen überschlagen nur etwa 30 V statt 38 V an, manche Mikrofone laufen damit nicht. Bei falscher Schalterstellung lägen 48 V an Line-Geräten |
+| Speisung in der Box | Box braucht Strom und ist nicht mehr passiv |
 
-| Möglichkeit | Dafür | Dagegen |
-|---|---|---|
-| Externes Speisegerät zwischen Mikrofon und INPUT | Box bleibt unverändert. Übliche Speisegeräte lassen am Ausgang keine 48 V durch | zusätzliches Gerät und Netzteil. Am konkreten Gerät prüfen, dass am Ausgang keine 48 V anliegen |
-| 48 V vom Gerät an OUTPUT oder SEND zum Mikrofon durchleiten | kein zusätzliches Gerät | neue Schaltung und neue Platine. Beim Umschalten darf die Speisung nicht abreißen, und nur ein Gerät darf speisen. Die Speisung ginge auch an Line-Geräte an INPUT |
-| Speisung in der Box | unabhängig von anderen Geräten | Box braucht Strom und ist nicht mehr passiv |
+Was bei falsch angeschlossenen 48 V bleibt:
 
-- [ ] **Reicht der Schutz bei falscher Verkabelung?** 48 V an INPUT oder RETURN laden C2 bis C5 falsch herum. Bipolare Elkos würden das lösen, siehe B.
-- [ ] **Halten R14 bis R17 die Entladung aus?** Das Datenblatt nennt keine Grenze für so kurze Impulse, siehe A. Am ersten Aufbau testen.
-- [ ] **Knacken:** Beim Ein- und Ausschalten der 48 V kann es an SEND und OUTPUT laut knacken. Vorher stummschalten.
-- [ ] **Aufdruck:** Bleibt „NO 48V“, oder wird er nach der Entscheidung geändert?
+- 48 V an INPUT oder RETURN laden C2 bis C5 falsch herum. Bipolare Elkos würden das lösen, siehe B.
+- Ob R14 bis R17 den Entladestrom aushalten, nennt das Datenblatt nicht, siehe A. Nach einem solchen Fehler nachmessen.
+- Beim Ein- und Ausschalten der 48 V kann es an SEND und OUTPUT laut knacken. Vorher stummschalten.

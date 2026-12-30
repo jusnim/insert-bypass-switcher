@@ -9,7 +9,7 @@ Brummen im WET-Weg so weit senken, wie es passiv und ohne Übertrager sinnvoll g
 | Muss | Muss nicht |
 |---|---|
 | passiv, FINE stufenlos, kein zusätzlicher Schalter | exakt 0 dB im WET-Weg |
-| Front, Gehäuse und Bedienung wie V21 | Kondensatormikrofone (48 V), siehe [Schutzkonzept](5_Schutzkonzept.md#offene-diskussion-48-v-phantomspeisung) |
+| Front, Gehäuse und Bedienung wie V21 | Kondensatormikrofone (48 V), siehe [Schutzkonzept](5_Schutzkonzept.md#48-v-phantomspeisung) |
 | Pedale mit Mono-Klinke an RETURN | Pegel für Pedale anheben, die Box verstärkt nicht |
 
 ## Lösung

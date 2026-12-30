@@ -20,7 +20,7 @@ Die Spalte „INPUT“ gilt für Mikrofoneingänge an OUTPUT und SEND. Bei Line-
 | PC, Handy, Kopfhörerausgang | ca. 0,3 V, je nach Lautstärke | −34 dB | Adapter, der Stereo zu Mono mischt | ja | kein Stereokabel direkt einstecken, sonst verschwinden mittige Signale wie Gesang |
 | Aktiver Bass, Gitarre mit Vorverstärker, Pedal | ca. 0,1 bis 1 V | −34 dB | Mono-Klinke (TS) | meistens | der Ausgang muss niederohmig sein, INPUT hat bei −34 dB ca. 10 kΩ |
 | Passive E-Gitarre, passiver E-Bass | ca. 0,1 bis 1 V | 0 dB | Klinke in DI-Box, dann XLR | nur mit DI-Box | direkt eingesteckt klingt sie dumpf und leise. Die DI-Box darf keine Phantomspeisung brauchen |
-| Kondensatormikrofon mit 48 V | – | – | – | **nein** | Phantomspeisung ist nicht erlaubt |
+| Kondensatormikrofon mit 48 V | – | – | – | **nein** | nur mit externem 48-V-Speisegerät vor INPUT, siehe [Schutzkonzept](5_Schutzkonzept.md#48-v-phantomspeisung) |
 | Endstufen-Ausgang für Lautsprecher ohne eigenen Verstärker | – | – | – | **nein** | kann Box, angeschlossene Geräte und Verstärker beschädigen. Stattdessen den Line- oder DI-Ausgang des Verstärkers nehmen |
 | Line-Ausgang, der sonst zu einer Aktivbox führt | ca. 0,3 bis 1,2 V | −34 dB | XLR oder TRS-Klinke | ja | ist kein Endstufen-Ausgang |
 

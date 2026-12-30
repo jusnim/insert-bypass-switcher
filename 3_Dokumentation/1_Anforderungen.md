@@ -21,7 +21,7 @@ Welche Geräte genau passen, steht unter [Geräte](3_Geraete.md).
 
 | Nr. | Annahme | Wert oder Begründung | Status |
 |---|---|---|---|
-| A1 | Keine Quelle braucht Phantomspeisung | +48 V bleibt an allen angeschlossenen Geräten aus, Mikrofone sind also dynamisch | angenommen |
+| A1 | Keine Quelle braucht Phantomspeisung | +48 V bleibt an allen angeschlossenen Geräten aus, Mikrofone sind also dynamisch oder haben ein eigenes Speisegerät | entschieden |
 | A2 | Die Bearbeitung hat pro Kanal einen Eingang und einen Ausgang | einer für SEND, einer für RETURN | angenommen |
 | A3 | Verzögerung der Bearbeitung bleibt unter etwa 10 ms | nur bei digitaler Bearbeitung wichtig, ab etwa 20 ms stört sie | hängt vom angeschlossenen Gerät ab, wird für die Box nicht getestet |
 | A4 | Mikrofonpegel | 2 bis 10 mV, gerechnet mit 3 mV | angenommen |

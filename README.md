@@ -34,7 +34,7 @@ In Stellung WET mit SEND OFF kommt kein Ton, weil die Bearbeitung dann kein Sign
 
 ## Wichtig
 
-- **Keine Phantomspeisung (48 V)** an den angeschlossenen Geräten einschalten. Kondensatormikrofone gehen nicht. An manchen Mischpulten gilt der 48-V-Schalter für mehrere Kanäle gemeinsam.
+- **Keine Phantomspeisung (48 V)** an den angeschlossenen Geräten einschalten. Kondensatormikrofone gehen nur mit einem [externen Speisegerät](3_Dokumentation/5_Schutzkonzept.md#48-v-phantomspeisung) vor INPUT. An manchen Mischpulten gilt der 48-V-Schalter für mehrere Kanäle gemeinsam.
 - **Keine Endstufen-Ausgänge (NO POWER AMP OUTPUTS)** an INPUT oder RETURN: nie den Ausgang anschließen, an dem ein Lautsprecher ohne eigenen Verstärker hängt. Line-Ausgänge sind erlaubt, auch wenn sie sonst zu Aktivboxen führen. In Stellung 0 dB können ab etwa 17 V Spitze die Schutzdioden durchbrennen und heiß werden, und die Spannung erreicht die Geräte an SEND und OUTPUT.
 - An SEND und OUTPUT nur Stereo-Klinkenkabel (TRS) verwenden. Für Pedale siehe [Geräte](3_Dokumentation/3_Geraete.md#pedale).
 - **RETURN:** Gitarrenpedale immer mit COARSE −20 dB, sonst brummt es und der Ton wird leiser und dünner. Wie Mikrofon, Interface und Pedal zusammen angeschlossen werden, steht unter [Geräte](3_Dokumentation/3_Geraete.md#mikrofon-interface-und-pedal-zusammen). Line-Geräte mit −20 dB, wenn OUTPUT an einem Mikrofoneingang hängt. An einem Line-Eingang COARSE 0 dB und FINE weit rechts.
@@ -168,5 +168,4 @@ Die Herstellermodelle gehören Neutrik und liegen deshalb nicht im Repository.
 - [ ] Platine in Originalgröße ausdrucken und mit echten Teilen vergleichen
 - [ ] Einen Kanal bauen und messen
 - [ ] Testgehäuse in 3D drucken und alle Teile probeweise einsetzen
-- [ ] 48 V Phantomspeisung diskutieren und entscheiden, siehe [Überlegungen](3_Dokumentation/5_Schutzkonzept.md#offene-diskussion-48-v-phantomspeisung)
 - [ ] JLCCNC nach mehrfarbigem Druck auf gebogenem Blech fragen
