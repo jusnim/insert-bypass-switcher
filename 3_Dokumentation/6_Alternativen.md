@@ -79,6 +79,18 @@ Noch nicht entschieden. Stand der Suche: 30.12.2026.
 | Beides zusammen | 18 | Kombi- und Klinkenbuchsen mit Klemmen wurden nicht gefunden |
 | Buchsen zum Einlöten auf eigenen kleinen Platinen, von JLCPCB bestückt, mit Steckkabeln verbunden | 0 | größerer Umbau: neue Platinen, andere Buchsen, Gehäuse neu prüfen. Ob JLCPCB die Buchsen bestückt, ist nicht bestätigt |
 
+## Idee: Schalter für Stereo-Geräte
+
+Noch nicht gezeichnet und nicht gerechnet. Ein kleiner Schalter MONO / STEREO soll die Probleme mit [Stereo-Geräten](3_Geraete.md#stereo-ausgänge) lösen, ohne Adapter und ohne Strom.
+
+| Wo | Was der Schalter macht | Nachteil |
+|---|---|---|
+| INPUT, RETURN | mischt links und rechts über zwei Widerstände zu Mono | leiser, Leitung nicht mehr symmetrisch, kann eher brummen |
+| SEND, OUTPUT | gibt denselben Ton auf links und rechts, nicht mehr umgedreht | wie oben |
+
+- **Der Ton bleibt Mono.** Echtes Stereo braucht zwei Boxen oder eine doppelte Schaltung.
+- **Zu klären:** Platz auf Front und Platine, Brummen, und was bei falscher Stellung passiert.
+
 ## Idee: Gitarreneingang mit Strom
 
 Noch nicht gezeichnet. Mikrofon und Line bleiben passiv, nur der Gitarreneingang braucht Strom.
