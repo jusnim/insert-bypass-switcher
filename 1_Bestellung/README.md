@@ -6,15 +6,14 @@ Alles für eine Box, also einen Mono-Kanal. Für jeden Händler mit fertigen Dat
 |---|---|---|
 | [JLCPCB](https://jlcpcb.com) | Platine, bestückt mit allen Widerständen, Kondensatoren, Dioden, Schaltern und dem Poti | [`JLCPCB`](JLCPCB) |
 | [JLCCNC](https://jlccnc.com) | Gehäuse und Deckel aus Aluminiumblech, gebogen, schwarz beschichtet und bedruckt | [`JLCCNC`](JLCCNC) |
-| [Mouser](https://www.mouser.de) | Drehknopf, Klinkenbuchsen, Schrauben der Kombibuchsen | [`einkaufsliste.csv`](Mouser/einkaufsliste.csv) |
-| [Thomann](https://www.thomann.de) | Kombi- und XLR-Buchsen | [`einkaufsliste.csv`](Thomann/einkaufsliste.csv) |
+| [Mouser](https://www.mouser.de) | alle Buchsen, Drehknopf, Schrauben der Kombibuchsen | [`einkaufsliste.csv`](Mouser/einkaufsliste.csv) |
 | Schraubenhändler, Baumarkt | übrige Schrauben, Muttern, Litze, Kleber | [Liste unten](#weitere-teile-pro-box) |
 
-Mouser und Thomann sind Vorschläge. Andere Händler gehen auch, wichtig ist die genaue Typbezeichnung.
+Mouser ist ein Vorschlag. Andere Händler gehen auch, wichtig ist die genaue Typbezeichnung. Nur bei Thomann bekommt man nicht alles, dort fehlt die Klinkenbuchse NMJ6HFD2 (Stand 30.12.2026).
 
 ## Platine bei JLCPCB
 
-JLCPCB bestückt alles außer den Buchsen.
+JLCPCB bestückt alles, was auf dieser Platine sitzt. Die Buchsen sitzen im Gehäuse und werden mit Kabeln angelötet, siehe auch [Weniger löten](../3_Dokumentation/6_Alternativen.md#weniger-löten).
 
 1. **Lagerbestand prüfen:** C2921532 (Schalter Nidec ATE2D-2M3-10-Z, vier pro Platine, am 30.12.2026 waren es 26), C18213420 (Poti CTR R09542N0, eins pro Platine, 105), C344075 (Elkos C2 bis C5), C136889 (R1, R2) und C17887 (R18, R19). Andere Schalter passen nicht auf die Platine.
 2. [`gerber_v22.zip`](JLCPCB/gerber_v22.zip) hochladen, nicht entpacken. Einstellungen: 2 Lagen, 54 × 64 mm, FR-4, **1,6 mm dick**, 1 oz Kupfer. Farbe **grün**, Oberfläche HASL bleifrei (ENIG geht auch). Andere Farben schränken die Bestückung „Economic“ ein. Bietet JLCPCB Randstreifen oder Passlöcher an, „Added by JLCPCB“ wählen und Randstreifen später abbrechen.
@@ -47,8 +46,8 @@ Lehnt JLCCNC den Farbdruck ab, einfarbig weiß drucken lassen. Die Box funktioni
 | Anzahl | Teil | Typ | Wo |
 |---|---|---|---|
 | 1 | Drehknopf für FINE | Same Sky **SPK-010A**, schwarz mit weißem Strich | Mouser |
-| 2 | Kombibuchse für INPUT und RETURN | Neutrik NCJ6FI-S | Thomann |
-| 2 | XLR-Buchse für SEND und OUTPUT | Neutrik NC3MD-L-1 | Thomann |
+| 2 | Kombibuchse für INPUT und RETURN | Neutrik NCJ6FI-S | Mouser |
+| 2 | XLR-Buchse für SEND und OUTPUT | Neutrik NC3MD-L-1 | Mouser |
 | 2 | Klinkenbuchse für SEND und OUTPUT | Neutrik NMJ6HFD2, vorne ganz aus Kunststoff. Keine mit Metallring, [Grund](../3_Dokumentation/2_Schaltung.md#anschlüsse) | Mouser |
 | 4 | Schraube für die Kombibuchsen | Blechschraube 2,9 × 8 mm, Linsenkopf (kein Senkkopf), zum Beispiel Neutrik A-SCREW-1-8. Keine M3-Schraube | Mouser |
 | 4 + 4 | Schraube und Mutter für die XLR-Buchsen | M3 × 8 mm Senkkopf, Mutter M3. Nicht länger | Schraubenhändler oder Baumarkt |

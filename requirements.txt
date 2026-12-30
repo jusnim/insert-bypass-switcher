@@ -1,0 +1,7 @@
+# Python-Pakete für alle Programme in 2_Quelldateien und 5_Tests
+# Installieren: siehe 2_Quelldateien/README.md, Abschnitt "Einrichten"
+# pcbnew fehlt hier absichtlich: Es gehört zu KiCad 7 und lässt sich nicht mit pip installieren.
+cadquery>=2.8
+numpy>=1.26
+pillow>=10.2
+trimesh

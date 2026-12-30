@@ -109,7 +109,7 @@ J={m[0]:m[1] for m in re.findall(r'^\| (INPUT|RETURN|SEND|OUTPUT) \| [^|]* \| (G
 for s in ('| 1 | Masse | 1 | S | 1 und S |','| 2 | Ton + | 2 | T | 2 und T |','| 3 | Ton − | 3 | R | 3 und R |','**rechts** von unten nach oben S, R, T. Links liegen SN, RN, TN'): ck(s in rm,'README: '+s)
 # Einkaufslisten der Haendler = Tabelle der Bestellanleitung (Nummer und Anzahl)
 be=rd('1_Bestellung/README.md')
-for h in ('Mouser','Thomann'):
+for h in ('Mouser',):
     L=list(csv.DictReader(open(R+f'/1_Bestellung/{h}/einkaufsliste.csv',encoding='utf8'))); T3=[z_ for z_ in be.splitlines() if z_.startswith('|') and z_.endswith(f'| {h} |')]
     ck(len(L)==len(T3)>0 and all(any(q['Herstellernummer'] in z_ and z_.startswith(f"| {q['Anzahl pro Box']} |") for z_ in T3) for q in L),f'Einkaufsliste {h} = Bestellanleitung',f'{len(L)} Teile')
 # 12 Links

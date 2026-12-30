@@ -2,6 +2,22 @@
 
 Alles, woraus Platine und Gehäuse entstehen. Fertige Dateien zum Bestellen liegen unter [Bestellung](../1_Bestellung/README.md).
 
+## Einrichten
+
+Nötig ist Linux mit KiCad 7 (die Dateien stammen aus 7.0.11), dazu diese Pakete (Debian und Ubuntu):
+
+```bash
+sudo apt install kicad kicad-footprints ngspice curl librsvg2-bin poppler-utils python3-venv
+# In den Hauptordner des Projekts wechseln, egal in welchem Unterordner man gerade ist
+cd "$(git rev-parse --show-toplevel)"
+# Eigene Python-Umgebung anlegen. --system-site-packages, damit Python auch pcbnew von KiCad findet
+python3 -m venv --system-site-packages build/venv
+. build/venv/bin/activate
+pip install -r requirements.txt
+```
+
+Die Python-Pakete stehen in [`requirements.txt`](../requirements.txt). In einem neuen Terminal die Umgebung wieder mit `. build/venv/bin/activate` einschalten.
+
 ## Platine
 
 | Datei in [`Platine`](Platine) | Aufgabe |
@@ -13,9 +29,9 @@ Alles, woraus Platine und Gehäuse entstehen. Fertige Dateien zum Bestellen lieg
 
 ### Platine neu erzeugen
 
-Alle Befehle im Hauptordner des Projekts ausführen. `platine_erzeugen.py` nutzt die Python-Schnittstelle `pcbnew` von KiCad. Die vorliegenden Daten stammen aus KiCad 7.0.11. Das Skript erwartet die Footprints unter `/usr/share/kicad/footprints/` (Linux).
-
 ```bash
+# In den Hauptordner des Projekts wechseln, egal in welchem Unterordner man gerade ist
+cd "$(git rev-parse --show-toplevel)"
 mkdir -p build && cd build
 python3 ../2_Quelldateien/Platine/platine_erzeugen.py
 cd ..
@@ -24,6 +40,8 @@ cd ..
 Es schreibt die KiCad-Platine, `bestueckung_cpl_v22.csv` und den Prüfbericht `drc.rpt` in den aktuellen Ordner. Nach Änderungen an Bauteilen sucht `--suche` neue Leiterbahnen, das dauert mehrere Minuten. `platine_bild.py <platine> <bild.png>` erzeugt das Bild der Platine, `schaltplan_bild.py <bild.svg>` den Schaltplan. Danach die Gerber-Dateien neu exportieren und alle Dateien aus `gerber` außer `.gbrjob` als `gerber_v22.zip` packen. Platine, ZIP und CPL gehören immer zusammen, sonst meldet der [Test der Bestelldaten](../5_Tests/README.md) einen Fehler:
 
 ```bash
+# In den Hauptordner des Projekts wechseln, egal in welchem Unterordner man gerade ist
+cd "$(git rev-parse --show-toplevel)"
 P=build/insert_bypass_switcher_v22.kicad_pcb
 mkdir -p build/gerber
 kicad-cli pcb export gerbers -o build/gerber/ --subtract-soldermask -l F.Cu,B.Cu,F.Mask,B.Mask,F.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts $P
@@ -47,6 +65,8 @@ kicad-cli pcb export drill -o build/gerber/ --format excellon --excellon-separat
 ### Gehäuse neu erzeugen
 
 ```bash
+# In den Hauptordner des Projekts wechseln, egal in welchem Unterordner man gerade ist
+cd "$(git rev-parse --show-toplevel)"
 P=2_Quelldateien/Platine/insert_bypass_switcher_v22.kicad_pcb
 mkdir -p build/beschriftung
 python3 2_Quelldateien/Gehaeuse/platine_lesen.py $P build/platine.json
@@ -60,9 +80,9 @@ Danach `gehaeuse.step` und `deckel.step` nach `1_Bestellung/JLCCNC` kopieren, di
 3D-Ansicht mit den Originalmodellen. Danach `build/ansicht.html` öffnen, sie lädt `modell.js` aus demselben Ordner und braucht Internet:
 
 ```bash
+# In den Hauptordner des Projekts wechseln, egal in welchem Unterordner man gerade ist
+cd "$(git rev-parse --show-toplevel)"
 sh 2_Quelldateien/Gehaeuse/modelle_laden.sh build/modelle
 python3 2_Quelldateien/Gehaeuse/ansicht_bauen.py build/platine.json 4_Bilder/platine.png build/modelle build/modell.js
 cp 2_Quelldateien/Gehaeuse/ansicht.html build/
 ```
-
-Nötig sind `cadquery`, `trimesh`, `pillow`, `curl`, `rsvg-convert` (Paket librsvg2-bin) sowie `pdftocairo` und `pdfunite` (Paket poppler-utils).

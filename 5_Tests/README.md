@@ -42,9 +42,11 @@ Alles wird gerechnet oder am 3D-Modell geprüft, gemessen ist noch nichts. Die P
 
 ## Starten
 
-Alle Befehle im Hauptordner des Projekts ausführen. Ein Programm mit Fehlern endet mit einer Zeile `FEHLER`.
+Vorher einmal [einrichten](../2_Quelldateien/README.md#einrichten). Ein Programm mit Fehlern endet mit einer Zeile `FEHLER`.
 
 ```bash
+# In den Hauptordner des Projekts wechseln, egal in welchem Unterordner man gerade ist
+cd "$(git rev-parse --show-toplevel)"
 P=2_Quelldateien/Platine/insert_bypass_switcher_v22.kicad_pcb
 mkdir -p build
 python3 5_Tests/Skripte/schaltung_testen.py $P build/bericht.md
@@ -59,6 +61,9 @@ python3 5_Tests/Skripte/lieferstand_texte.py
 Gehäuse. Die ersten beiden Befehle erzeugen das Modell mit den [Gehäuseprogrammen](../2_Quelldateien/README.md#gehäuse):
 
 ```bash
+# In den Hauptordner des Projekts wechseln, egal in welchem Unterordner man gerade ist
+cd "$(git rev-parse --show-toplevel)"
+P=2_Quelldateien/Platine/insert_bypass_switcher_v22.kicad_pcb
 python3 2_Quelldateien/Gehaeuse/platine_lesen.py $P build/platine.json
 python3 2_Quelldateien/Gehaeuse/gehaeuse_modell.py build/platine.json build/gehaeuse
 python3 5_Tests/Skripte/passung_testen.py build/platine.json
@@ -68,8 +73,8 @@ python3 5_Tests/Skripte/lieferstand_mechanik.py
 Einbautest mit den Originalmodellen der Hersteller:
 
 ```bash
+# In den Hauptordner des Projekts wechseln, egal in welchem Unterordner man gerade ist
+cd "$(git rev-parse --show-toplevel)"
 sh 2_Quelldateien/Gehaeuse/modelle_laden.sh build/modelle
 python3 5_Tests/Skripte/einbau_testen.py build/platine.json build/modelle
 ```
-
-**Nötig sind:** KiCad 7, numpy und ngspice. Für das Gehäuse zusätzlich `cadquery`, `pdftotext` und `pdftoppm` (Paket poppler-utils), für `lieferstand_*.py` auch `trimesh`, `pillow` und `rsvg-convert` (Paket librsvg2-bin), für die Herstellermodelle `curl`.
