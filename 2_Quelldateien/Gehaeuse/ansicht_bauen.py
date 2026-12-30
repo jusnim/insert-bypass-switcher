@@ -57,7 +57,7 @@ uri=lambda b,t:f'data:image/{t};base64,'+base64.b64encode(b).decode()
 bild={}
 for n in ('schalter','buchsen'):
     im=Image.open(f'{PNG}/{n}platine.png').convert('RGB'); bw,bh=(m['D'] if n=='schalter' else m['DB'])['groesse']; w=round(im.height*bw/bh)
-    for k,b in ((n+'_vorn',(0,0,w,im.height)),(n+'_hinten',(im.width-w,0,im.width,im.height))): o=io.BytesIO(); im.crop(b).resize((24*bw,24*bh),Image.LANCZOS).save(o,'JPEG',quality=86); bild[k]=uri(o.getvalue(),'jpeg')
+    for k,b in ((n+'_vorn',(0,0,w,im.height)),(n+'_hinten',(im.width-w,0,im.width,im.height))): o=io.BytesIO(); q=np.array(im.crop(b).resize((24*bw,24*bh),Image.LANCZOS)); a=np.where(q.min(2)>247,0,255).astype('uint8'); Image.fromarray(np.dstack([q,a])).save(o,'WEBP',quality=88); bild[k]=uri(o.getvalue(),'webp')   # Schlitze und Kerben sind im Bild weiss: durchsichtig
 subprocess.run([sys.executable,H+'/beschriftung.py',tmp],check=True)
 for k in ('vorne','oben','unten','links','rechts'): bild[k]=uri(subprocess.run(['rsvg-convert','-w','1800' if k in('links','rechts') else '2600',f'{tmp}/{k}.svg'],check=True,capture_output=True).stdout,'png')
 def kabel(i,r):   # Weg des Folienkabels als Punkte (y,z): Stecker vorn, um den Rand, zwischen den Platinen, Schlitz, Schlaufe, Stecker hinten

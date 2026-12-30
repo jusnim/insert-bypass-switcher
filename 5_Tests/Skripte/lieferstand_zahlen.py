@@ -95,4 +95,7 @@ for j in ('SEND','OUTPUT'):
     V=loes(netz(OBEN,OBEN,OBEN,LINKS,100)+[(jn(j,k),jn(j,'1'),1e-4) for k in '23']+last('OUTPUT' if j=='SEND' else 'SEND',3000),q('INPUT',.005)+q('RETURN',0),1000); l,r=[V(jn(j,k))-V(jn(j,'1')) for k in '23']
     aus=db((l+r)/l); warn=any(re.search(r'Stereo-?[Ee]ing(a|ä)ng',z_) and (j in z_) for z_ in (rm+d3).splitlines())
     ck(aus>-20 or warn,f'Stereo-Eingang an {j}: Doku warnt davor',f'links {abs(l)*1e3:.2f} mV, rechts gegenphasig, Mono-Summe {aus:.0f} dB; Warnung in README/Geraete: {warn}')
+rm_=open(R+'/README.md',encoding='utf8').read(); m=re.search(r'\| Gehäuse \| (\d+) × (\d+) × (\d+) mm',rm_); ck(m and [int(v) for v in m.groups()]==[AUSSEN[k] for k in 'BHT'],'README nennt die Groesse des Gehaeuses')
+for n,b_ in PB.items():
+    q=b_.GetBoardEdgesBoundingBox(); m=re.search(rf'\| {n} [^|]*\| (\d+) × (\d+) mm, ([\d,]+) mm dick',rm_); ck(m and [int(m[1]),int(m[2])]==[round(mm(q.GetWidth())),round(mm(q.GetHeight()))] and abs(float(m[3].replace(',','.'))-mm(b_.GetDesignSettings().GetBoardThickness()))<.01,f'README nennt die Groesse der {n}')
 print(f'ERGEBNIS: {nf} FEHLER'); sys.exit(bool(nf))

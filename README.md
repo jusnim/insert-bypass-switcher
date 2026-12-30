@@ -9,6 +9,14 @@ Entstanden ist sie für Mikrofone, sie funktioniert aber auch mit Line-Geräten 
   <img src="4_Bilder/box_unten.png" alt="3D-Modell der fertigen Box, leicht von unten" width="49%">
 </p>
 
+## Größe
+
+| Teil | Breite × Höhe × Tiefe |
+|---|---|
+| Gehäuse | 96 × 70 × 62 mm, ohne Knopf, Hebel und Buchsen |
+| Schalterplatine (vorne) | 54 × 64 mm, 1,6 mm dick |
+| Buchsenplatine (dahinter) | 90 × 64 mm, 1,6 mm dick |
+
 ## Signalweg
 
 ```mermaid

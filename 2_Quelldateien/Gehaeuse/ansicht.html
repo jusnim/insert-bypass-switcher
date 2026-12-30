@@ -51,7 +51,7 @@ const geo={};for(const k in GEO)geo[k]=GEO[k].map(([c,P,Q])=>{const g=new T.Buff
 const parts=TEILE.map(([n,k,m])=>{const o=new T.Group(),i=new T.Group();if(m){i.matrixAutoUpdate=false;i.matrix.set(m[0],m[3],m[6],m[9],m[1],m[4],m[7],m[10],m[2],m[5],m[8],m[11],0,0,0,1)}
  for(const[c,g]of geo[k])i.add(new T.Mesh(g,mat(c)));o.add(i);o.userData={n,d:move(n)};sc.add(o);return o});
 const by=n=>parts.find(o=>o.userData.n==n),shell=[by('Gehaeuse'),by('Deckel')];
-const bild=(k,w,h,x,y,z,rx,ry,rz,o,klar)=>{const t=new T.TextureLoader().load(BILD[k],draw);t.encoding=T.sRGBEncoding;t.anisotropy=16;const q=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:t,roughness:.62,envMapIntensity:.45,transparent:!!klar,depthWrite:!klar}));q.position.set(x,y,z);q.rotation.set(rx,ry,rz,'XYZ');q.userData.druck=1;o.add(q)};
+const bild=(k,w,h,x,y,z,rx,ry,rz,o,klar)=>{const t=new T.TextureLoader().load(BILD[k],draw);t.encoding=T.sRGBEncoding;t.anisotropy=16;const q=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:t,roughness:.62,envMapIntensity:.45,transparent:!!klar,depthWrite:!klar,alphaTest:klar?0:.5}));q.position.set(x,y,z);q.rotation.set(rx,ry,rz,'XYZ');q.userData.druck=1;o.add(q)};
 const R=Math.PI/2;
 const{B,H,T:D}=MASS;
 for(const[n,teil,w,h,y0,y1,gedreht]of MASS.platinen){const v=n+(gedreht?'_hinten':'_vorn'),k=n+(gedreht?'_vorn':'_hinten');bild(v,w,h,B/2,y0-.04,H/2,R,0,0,by(teil));bild(k,w,h,B/2,y1+.04,H/2,R,2*R,0,by(teil))}
