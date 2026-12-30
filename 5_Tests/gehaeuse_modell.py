@@ -61,10 +61,11 @@ for a in (-2.5,0,2.5):                      # eine Stiftreihe, 7,5 mm unter der 
 gew=Cy(SX,SZ,SH-5,SH,3.5)
 achse=Cy(SX,SZ,SH-12.5,SH-5,3).cut(B(SX-4,SX+4,SH-13,SH-5.5,SZ-4,SZ-1.5))
 put('RV1',(geh,'nickel'),(trag,'pertinax'),(stift,'silber'),(gew,'stahl'),(achse,'alu'))
-KU=SH-5.4; KO=KU-11.5                       # Knopf 11 mm Durchmesser, sitzt vor der Gewindebuchse
-kn=Cy(SX,SZ,KO+2.8,KU,5.5).union(cq.Workplane('XZ',origin=(SX,KO+2.8,SZ)).circle(5.5).workplane(offset=2.8).circle(4.45).loft()).cut(Cy(SX,SZ,SH-12.7,1,3.05))
-for k in range(24): kn=kn.cut(Cy(SX+5.75*sin(k*pi/12),SZ+5.75*cos(k*pi/12),KO+3,KU-.8,.42)) if MOD else kn
-strich=B(SX-.5,SX+.5,KO-.06,KO+.1,SZ+1.8,SZ+4.35); put('Knopf',(kn,'knopf'),(strich,'strich'))
+KU=SH-5.4; KO=KU-13.5                       # Knopf Same Sky SPK-010A: d 11.03 x 13.5, sitzt vor der Gewindebuchse
+kn=cq.Workplane('XZ',origin=(SX,KU,SZ)).circle(5.515).workplane(offset=13.5).circle(5.2).loft().faces('<Y').edges().fillet(.4)
+nut=B(SX-.35,SX+.35,KO-1,KO+.1,SZ+2.04,SZ+6).union(B(SX-.35,SX+.35,KO-1,KU+1,SZ+5.1,SZ+6)); strich=nut.intersect(kn)   # Strich gegenueber der flachen Achsseite, am linken Anschlag auf 7 Uhr
+kn=kn.cut(nut).cut(Cy(SX,SZ,KU-2.9,KU+1,3.5)).cut(Cy(SX,SZ,KU-9.6,KU,3).cut(B(SX-4,SX+4,KU-10,KU-2.9,SZ-4,SZ-1.5)))
+put('Knopf',(kn,'knopf'),(strich,'strich'))
 zi=CH-T
 def combo(X):                                 # Neutrik NCJ6FI-S, von innen montiert, Verriegelung nach hinten
     if MOD: return
@@ -159,6 +160,8 @@ print('Luft Platine -> Kombibuchse: %.1f mm, -> XLR: %.1f mm'%(parts['Platine'].
 print('Hebel steht vor der Front: %.1f mm, Potiachse: %.1f mm'%(18-GAP-T,20-GAP-T))
 for a,b in [('Platine','Gehaeuse'),('Deckel','Gehaeuse')]+[(n,'Gehaeuse') for n in parts if n.startswith(('Buchse','XLR','Klinke'))]:   # Sitz: liegt auf
     d=parts[a].val().distance(parts[b].val()); assert d<.02 or OLD,f'{a} liegt nicht auf: {d:.2f} mm'
+v=sum(q.Volume() for q in kn.intersect(parts['RV1']).vals()); assert v<.01,f'Knopf klemmt auf der Achse: {v:.2f} mm3'
+print('Knopf auf der Achse: %.1f mm tief'%(KU-(SH-12.5)))
 print('Sitz: Platine, Deckel und alle Buchsen liegen auf')
 assert all(parts['Gehaeuse'].val().distance(parts[r].val())>.3 for r in SWP),'Schalter streift das Gehaeuse'
 # Montage: Platine und Buchsen muessen durch die offene Rueckseite passen

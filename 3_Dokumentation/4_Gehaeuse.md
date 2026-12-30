@@ -48,16 +48,17 @@ Der Deckel liegt hinten auf dem Rand auf. Zwei Laschen an den Seiten, ein Steg o
 
 ## Poti und Knopf
 
-- Das Poti ragt mit Gewinde etwa 2 mm und mit der Achse 12 mm aus der Front des Testgehäuses. Bei 1,5 mm Blech ist es 0,5 mm mehr.
-- Der Knopf ist mit 11 mm Durchmesser und 11,5 mm Höhe gezeichnet. Die Achse ist 6 mm dick, hat eine flache Seite (D) und steht 8 mm vor der Front. Der Knopf braucht die passende Bohrung. Er sitzt vor dem Gewinde und verdeckt das 8-mm-Loch.
+- Das Poti ragt mit dem Gewinde etwa 0,5 mm und mit der Achse 8 mm aus der Front des Testgehäuses. Bei 1,5 mm Blech ist es 0,5 mm mehr.
+- Drehknopf: [Same Sky SPK-010A](https://www.sameskydevices.com/product/motion-and-control/motion-and-control-accessories/knobs/spk-010a), 11 mm Durchmesser, 13,5 mm hoch, für eine 6-mm-Achse mit flacher Seite (4,5 mm). Sein weißer Strich liegt gegenüber der flachen Seite und passt damit zu den Markierungen auf der Front. Er sitzt vor dem Gewinde und verdeckt das 8-mm-Loch. JLCPCB hat keinen Drehknopf auf Lager und legt lose Teile nicht bei.
 - Der Drehweg ist 300°. Die beiden Striche auf der Front markieren die Enden.
 
 ## Einkauf
 
 | Quelle | Teile |
 |---|---|
+| JLC3DP | Testgehäuse und Deckel, [zusammen mit der Platine im selben Warenkorb](https://jlc3dp.com/help/article/How-to-combine-orders-for-JLC3DP-and-JLCPCB-products) |
 | JLCPCB | Platine mit allen Widerständen, Kondensatoren und Dioden sowie den vier Goldschaltern und dem Poti |
 | Thomann | Neutrik-Buchsen NCJ6FI-S und NC3MD-L-1 |
-| Mouser oder ein anderer Elektronikhändler | Neutrik NMJ6HFD2 für SEND und OUTPUT, etwa 1 € pro Stück. Die NMJ6HFD2-AU mit vergoldeten Kontakten passt auch |
+| Mouser oder ein anderer Elektronikhändler | Drehknopf Same Sky SPK-010A, unter 1 €. Neutrik NMJ6HFD2 für SEND und OUTPUT, etwa 1 € pro Stück. Die NMJ6HFD2-AU mit vergoldeten Kontakten passt auch |
 
 Die vollständige Liste mit Stückzahlen steht in der [README des Projekts](../README.md#2-von-hand-löten-pro-box).

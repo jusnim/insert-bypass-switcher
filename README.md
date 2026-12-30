@@ -81,7 +81,7 @@ JLCPCB bestückt alles außer den Buchsen.
 
 | Anzahl | Teil | Typ |
 |---|---|---|
-| 1 | Knopf für FINE | für 6-mm-Achse mit flacher Seite (D), höchstens 12 mm Durchmesser. Die Achse steht 8 mm vor der Front |
+| 1 | Drehknopf für FINE | Same Sky **SPK-010A**, schwarz mit weißem Strich, 11 × 13,5 mm. Gibt es wie die Klinkenbuchsen bei Mouser |
 | 2 | Kombibuchse für INPUT und RETURN | Neutrik NCJ6FI-S |
 | 2 | XLR-Buchse für SEND und OUTPUT | Neutrik NC3MD-L-1 |
 | 2 | Klinkenbuchse für SEND und OUTPUT | Neutrik NMJ6HFD2, vorne ganz aus Kunststoff. SEND darf das Metallgehäuse nicht berühren, deshalb keine Buchse mit Metallring nehmen |
@@ -108,7 +108,7 @@ Zum Anpassen zuerst `6_Gehaeuse/gehaeuse.stl` und `deckel.stl` in Kunststoff dru
 - Am Schraubloch oben links (H1, blanker Ring, hinten mit CHASSIS beschriftet) einen **Abstandshalter aus Metall** verwenden. Er verbindet GND mit dem Metallgehäuse. Die Kontaktstelle am Gehäuse muss blank sein.
 - An den drei anderen Löchern **Abstandshalter und Schrauben aus Kunststoff** verwenden oder isolieren.
 - Das Poti wird nicht mit der Front verschraubt. Das Gewinde steckt nur im 8-mm-Loch.
-- Knopf FINE: Achse bis zum linken Anschlag drehen, den Strich des Knopfs auf die Markierung bei „−37 dB“ stellen und festschrauben. Rechts muss er dann auf der Markierung bei „−3 dB“ stehen.
+- Knopf FINE: die flache Seite der Bohrung auf die flache Seite der Achse stecken und aufdrücken, bis er am Gewinde anliegt. Er passt nur in einer Stellung. Am linken Anschlag zeigt der Strich auf „−37 dB“, am rechten auf „−3 dB“.
 - Kabel an der Platine gegen Zug sichern.
 
 ### 4. Vor dem ersten Anschließen messen
@@ -163,12 +163,10 @@ Die Herstellermodelle gehören Neutrik und liegen deshalb nicht im Repository.
 
 ## Offen
 
-- [ ] Bei digitaler Bearbeitung die Verzögerung mit dem eigenen Gerät testen, bevor Platinen bestellt werden
 - [ ] Vor dem Bestellen den Lagerbestand von C17887 (R18, R19), C136889 (R1, R2), C344075 (C2 bis C5), C2921532 (Schalter, vier pro Platine) und C18213420 (Poti) bei JLCPCB prüfen
 - [ ] Am ersten Aufbau nach Gehör prüfen, ob FINE bei COARSE 0 dB zwischen −10 und −20 dB fein genug regelt
 - [ ] Platine in Originalgröße ausdrucken und mit echten Teilen vergleichen
 - [ ] Einen Kanal bauen und messen
 - [ ] Testgehäuse in 3D drucken und alle Teile probeweise einsetzen
 - [ ] 48 V Phantomspeisung diskutieren und entscheiden, siehe [Überlegungen](3_Dokumentation/5_Schutzkonzept.md#offene-diskussion-48-v-phantomspeisung)
-- [ ] Entscheiden, ob der Umschalter DRY / WET einen Schutzbügel bekommt
 - [ ] JLCCNC nach mehrfarbigem Druck auf gebogenem Blech fragen

@@ -12,7 +12,7 @@ Stand: V22, 30.12.2026. Die Schutzschaltung ist seit V18 gleich. V22 ändert nur
 | 5 | Endstufen-Ausgang (Lautsprecherausgang) an INPUT, Stellung −34 dB | bei 28 V nur ca. 0,04 W in R7 und R8. Trotzdem nicht machen: Bei Brückenendstufen schließt Pin 1 den Ausgang kurz | R7, R8, **D:** Aufdruck | – |
 | 6 | Pin 1 von SEND oder RETURN berührt das Metallgehäuse, auch über Kontakt G oder das Steckergehäuse eines Kabels | Ground Loop Breaker überbrückt, es kann brummen; kein Schaden | SEND-Klinke NMJ6HFD2 mit Kunststoffgewinde, G frei lassen | messen: 100 Ω zwischen Pin 1 SEND und Gehäuse |
 | 7 | Metallgehäuse hat keine festgelegte Verbindung zu GND | Schirmung wirkt schlecht. Über Schrauben und Lack entsteht Kontakt nur zufällig | **E:** blanker GND-Ring an H1 | – |
-| 8 | Zug an Kabeln oder Schlag auf einen Hebel | Lötstellen reißen, denn die Schalter sind nicht mit der Front verschraubt | vier Abstandshalter | **F:** Zugentlastung, Schutzbügel |
+| 8 | Zug an Kabeln oder Schlag auf einen Hebel | Lötstellen reißen, denn die Schalter sind nicht mit der Front verschraubt | vier Abstandshalter | **F:** Zugentlastung |
 | 9 | Elkos altern | Bässe werden dünner, beide Leitungen ungleich | 63 V, 105 °C | bei Verdacht C2 bis C5 tauschen |
 | 10 | C2 und C3 weichen voneinander ab (±20 %) und das Bearbeitungsgerät hat keinen Schutzleiter | Brummen auf RETURN wird schlechter unterdrückt, gerechnet ca. 0,4 mV statt ca. 0,04 mV | Ground Loop Breaker, C2 und C3 nachgemessen | – |
 | 11 | Sehr lauter Line-Pegel dauerhaft an RETURN, COARSE 0 dB, FINE weit links | über +4 dBu kann die Bahn des Potis FINE verschleißen, ab etwa +20 dBu ist die Grenze des Datenblatts (25 mW) erreicht. R18 und R19 halten | COARSE −20 dB verwenden | Endstufen siehe Nr. 4 |
@@ -62,7 +62,7 @@ Nicht umgesetzt. Eine selbstrückstellende Sicherung (PTC) oder Schmelzsicherung
 
 ### F: Mechanik
 
-Kabel an der Platine mit Kabelbinder oder Heißkleber sichern. Schutzbügel für den Umschalter DRY / WET.
+Kabel an der Platine mit Kabelbinder oder Heißkleber sichern. Einen Schutzbügel für den Umschalter DRY / WET gibt es bewusst nicht.
 
 ## Offene Diskussion: 48 V Phantomspeisung
 

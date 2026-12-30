@@ -23,7 +23,7 @@ Welche Geräte genau passen, steht unter [Geräte](3_Geraete.md).
 |---|---|---|---|
 | A1 | Keine Quelle braucht Phantomspeisung | +48 V bleibt an allen angeschlossenen Geräten aus, Mikrofone sind also dynamisch | angenommen |
 | A2 | Die Bearbeitung hat pro Kanal einen Eingang und einen Ausgang | einer für SEND, einer für RETURN | angenommen |
-| A3 | Verzögerung der Bearbeitung bleibt unter etwa 10 ms | nur bei digitaler Bearbeitung wichtig, ab etwa 20 ms stört sie | **mit dem eigenen Gerät prüfen** |
+| A3 | Verzögerung der Bearbeitung bleibt unter etwa 10 ms | nur bei digitaler Bearbeitung wichtig, ab etwa 20 ms stört sie | hängt vom angeschlossenen Gerät ab, wird für die Box nicht getestet |
 | A4 | Mikrofonpegel | 2 bis 10 mV, gerechnet mit 3 mV | angenommen |
 | A5 | Ausgangspegel der Bearbeitung (RETURN) | meist Line-Pegel, 0,3 bis 1,2 V, gerechnet mit 300 mV. COARSE und FINE senken ihn auf den Pegel von INPUT ab. Mikrofonpegel geht auch: COARSE 0 dB und FINE ganz rechts lassen ihn mit etwa 2 dB Verlust durch | angenommen |
 | A6 | Eingangswiderstand eines Mikrofoneingangs | ca. 3 kΩ | angenommen |
