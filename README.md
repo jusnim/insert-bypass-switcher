@@ -69,16 +69,14 @@ Die wichtigsten Regeln stehen auch auf der Box: Warnungen an den Buchsen und ein
 
 ## Wenn etwas nicht stimmt
 
-DRY und WET sind die beiden Stellungen des Umschalters: **DRY** ist das Original von INPUT, **WET** das bearbeitete Signal von RETURN.
-
 | Wenn | Dann | Grund |
 |---|---|---|
-| In WET kommt kein Ton | SEND auf ON stellen, Gerät an SEND und RETURN prüfen | Bei SEND OFF erhält die Bearbeitung kein Signal |
+| Bei WET kommt kein Ton | SEND auf ON stellen, Gerät an SEND und RETURN prüfen | Bei SEND OFF erhält die Bearbeitung kein Signal |
 | DRY ist plötzlich viel leiser | SEND auf OFF stellen. Wird es wieder laut, Kabel und Gerät an SEND prüfen | Kurzschluss an SEND |
 | WET bleibt leiser als DRY, auch mit FINE ganz rechts | FINE nach links, COARSE auf 0 dB und [neu angleichen](3_Dokumentation/8_Pegel.md#wet-so-laut-machen-wie-dry). Reicht das nicht, das Gerät an RETURN lauter stellen. Pedale bleiben auf −20 dB | Die Box kann nicht verstärken |
 | DRY und WET sind verzerrt | Hängt ein Line-Gerät (zum Beispiel ein Keyboard) an INPUT und gehen SEND und OUTPUT in Mikrofoneingänge? Dann INPUT auf −34 dB stellen | Line-Geräte sind für Mikrofoneingänge zu laut |
 | Nur WET ist verzerrt | Das Gerät zwischen SEND und RETURN leiser stellen | Dieses Gerät ist übersteuert oder gibt zu viel Pegel aus |
-| Es pfeift, sobald der Umschalter auf WET steht | Am Interface oder Mischpult prüfen, dass der Ton von OUTPUT nicht wieder zu RETURN geschickt wird, siehe [Rückkopplung](3_Dokumentation/3_Geraete.md#an-return) | Der Ton läuft im Kreis und schaukelt sich auf |
+| Bei WET pfeift es | Am Interface oder Mischpult prüfen, dass der Ton von OUTPUT nicht wieder zu RETURN geschickt wird, siehe [Rückkopplung](3_Dokumentation/3_Geraete.md#an-return) | Der Ton läuft im Kreis und schaukelt sich auf |
 | Es brummt trotz richtiger Kabel | Pedale mit Batterie betreiben, sonst Line-Übertrager, siehe [Brummen](3_Dokumentation/9_Brummen.md#was-trotzdem-brummen-kann) | Störung über Netzteile oder Schutzleiter |
 | 48 V waren versehentlich an | Vor dem Umstecken [entladen](3_Dokumentation/5_Schutzkonzept.md#48-v-phantomspeisung) | Die Kondensatoren bleiben geladen, das nächste Gerät bekommt einen Stoß |
 
