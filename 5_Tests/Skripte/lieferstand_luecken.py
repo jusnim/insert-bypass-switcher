@@ -26,7 +26,7 @@ for r in ('D1','D2','D3','D4'):
 for r,seite in (('C2','links'),('C3','links'),('C4','unten'),('C5','unten')):
     q,c=xy(pad(r,'1').GetPosition()),xy(F[r].GetPosition()); w='links' if q[0]<c[0]-1 else 'rechts' if q[0]>c[0]+1 else 'unten' if q[1]>c[1] else 'oben'; kreuz=[s for s in silk(r) if math.dist(*s)<1.2]; kl=[s for s in kreuz if math.dist(((s[0][0]+s[1][0])/2,(s[0][1]+s[1][1])/2),q)<math.dist(((s[0][0]+s[1][0])/2,(s[0][1]+s[1][1])/2),xy(pad(r,'2').GetPosition()))]
     ck(w==seite and net(r,'1')[2]=='J' and len(kreuz)==2==len(kl),f'{r}: Plus {seite}, Pluszeichen im Aufdruck dort, Buchsenseite')
-rm=rd('README.md')+rd('1_Bestellung/README.md')+rd('2_Quelldateien/README.md'); ck('Plus bei C2 und C3 links, bei C4 und C5 unten' in rm and 'bei C2 und C3 rechts und bei C4 und C5 oben liegen' in rm,'README: Plus und Minusbalken gegenueber')
+rm=rd('README.md')+rd('3_Dokumentation/7_Nachbauen.md')+rd('1_Bestellung/README.md')+rd('2_Quelldateien/README.md'); ck('Plus bei C2 und C3 links, bei C4 und C5 unten' in rm and 'bei C2 und C3 rechts und bei C4 und C5 oben liegen' in rm,'README: Plus und Minusbalken gegenueber')
 # 3 Rueckseite
 bt=[s for s,t,l in TX if l==p.B_SilkS]; ck({'MIC / LINE LEVEL ONLY','NO POWER AMP OUTPUTS - NO 48V','1=GND 2=HOT(+) 3=COLD(-)','V22','CHASSIS'}<=set(bt),'Warnungen und Legende auf der Rueckseite')
 c=[t for s,t,l in TX if s=='CHASSIS'][0]; ck(min(('H1','H2','H3','H4'),key=lambda h:math.dist(c,xy(F[h].GetPosition())))=='H1' and math.dist(c,xy(F['H1'].GetPosition()))<7,'CHASSIS steht an H1')
@@ -124,5 +124,5 @@ for f in subprocess.run(['git','-C',R,'ls-files','*.md'],capture_output=True,tex
             if h not in H: kap.append(l)
     ck(not kap,f'Links in {f}',str(kap))
 # 13 Teilenummern in der Doku = Stueckliste
-nr={r['JLCPCB Part #'] for r in bom.values()}; ck(all(c in nr for c in re.findall(r'C\d{5,}',rm)),'README nennt nur Nummern aus der Stueckliste'); ck('SPK-010A' in rm and 'SPK-016' not in rm and '| Klinkenbuchse für SEND und OUTPUT | Neutrik NMJ6HFD2' in rm and '| 1 | S | 1 und S |' in rm and 'NMJ6HCD2' not in rm and '**Oberseite (Top Side)**' in rm and 'Einheit mm' in rm,'README: Knopf, Klinke, Oberseite, mm')
+nr={r['JLCPCB Part #'] for r in bom.values()}; ck(all(c in nr for c in re.findall(r'C\d{5,}',rm)),'README nennt nur Nummern aus der Stueckliste'); ck('SPK-010A' in rm and 'SPK-016' not in rm and '| Klinkenbuchse für SEND und OUTPUT | Neutrik NMJ6HFD2' in rm and '| 1 | S | 1 und S |' in rm and 'NMJ6HCD2' not in rm and '**Oberseite (Top Side)**' in rm,'README: Knopf, Klinke, Oberseite')
 print(f'ERGEBNIS: {nf} FEHLER'); sys.exit(bool(nf))

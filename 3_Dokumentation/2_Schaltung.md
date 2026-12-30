@@ -31,7 +31,7 @@ Gezeichnet sind SW5 auf 0 dB, SEND ON, SW1 auf DRY und SW4 auf −20 dB. Leitung
 | OUTPUT | XLR male und Klinke, unten | GND | Ton + | Ton − |
 
 - **Kombibuchsen:** XLR und Klinke werden parallel verdrahtet: Pin 1 mit Schaft, Pin 2 mit Spitze, Pin 3 mit Ring.
-- **Klinke an SEND und OUTPUT:** liegt parallel zur XLR-Buchse und führt dasselbe Signal. Die Kabel gehen von Buchse zu Buchse. Kontakte S, T und R verwenden, TN, RN und SN bleiben frei, siehe [Einbau](../README.md#3-in-das-gehäuse-einbauen).
+- **Klinke an SEND und OUTPUT:** liegt parallel zur XLR-Buchse und führt dasselbe Signal. Die Kabel gehen von Buchse zu Buchse. Kontakte S, T und R verwenden, TN, RN und SN bleiben frei, siehe [Einbau](7_Nachbauen.md#3-in-das-gehäuse-einbauen).
 - **SEND-Klinke:** Ihr Schaft liegt auf LOOP_GND und darf ein Metallgehäuse nicht berühren. Deshalb wird die Neutrik NMJ6HFD2 verwendet: Gewinde, Scheibe und Mutter sind aus Kunststoff. Ein Metallring wie bei der NMJ6HCD2 kann Kontakt zum Schaft haben und den Ground Loop Breaker überbrücken, dann kann es brummen. OUTPUT bekommt denselben Typ, damit man nichts vertauschen kann. Nötig ist es dort nicht, weil GND ohnehin am Gehäuse liegt.
 - **Nur Stereo-Klinkenkabel (TRS)** an SEND und OUTPUT. Ein Mono-Stecker legt Pin 3 auf Masse, auch an der XLR-Buchse daneben, und kann sogar DRY brummen lassen. Für Pedale siehe [Geräte](3_Geraete.md#pedale).
 
@@ -126,7 +126,7 @@ Rest am OUTPUT bei WET für 1 mV Störung zwischen den Massen, in 95 % der Fäll
 | Elkos ungeprüft (±20 %) | ca. 23 µV | ca. 4 µV |
 | Pedal mit 1 kΩ und Mono-Klinke | ca. 280 µV | ca. 8 µV |
 
-Der Rest kommt fast nur von C2 und C3: Bei 50 Hz wirkt jeder wie etwa 145 Ω, bei ±20 % Toleranz aber zwischen 121 und 181 Ω. Deshalb werden sie auf der fertigen Platine nachgemessen, siehe [Anleitung](../README.md#2-elkos-prüfen). Bei einem Gerät ohne Schutzleiter ist die Störung etwa 16-mal so groß. Kabel, Abschirmung und die Eingänge der anderen Geräte sind nicht mitgerechnet und können überwiegen.
+Der Rest kommt fast nur von C2 und C3: Bei 50 Hz wirkt jeder wie etwa 145 Ω, bei ±20 % Toleranz aber zwischen 121 und 181 Ω. Deshalb werden sie auf der fertigen Platine nachgemessen, siehe [Anleitung](7_Nachbauen.md#2-elkos-prüfen). Bei einem Gerät ohne Schutzleiter ist die Störung etwa 16-mal so groß. Kabel, Abschirmung und die Eingänge der anderen Geräte sind nicht mitgerechnet und können überwiegen.
 
 ## Masse: Ground Loop Breaker
 

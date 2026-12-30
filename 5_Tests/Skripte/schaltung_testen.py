@@ -8,17 +8,9 @@ for f in pcbnew.LoadBoard(sys.argv[1]).GetFootprints():
     WERT[f.GetReference()]=f.GetValue()
     for q in f.Pads():
         if q.GetNumber(): P.setdefault(f.GetReference(),{})[q.GetNumber()]=q.GetNetname()
-VAL={'R1':10e3,'R2':10e3,'R4':100,'R7':4700,'R8':4700,'R9':220,'R10':22e3,'R11':22e3,'R12':22e3,'R13':22e3,'R14':10,'R15':10,'R16':10,'R17':10,'R18':300,'R19':300}
-ohmwert=lambda s:float(re.sub('[kR]','.',s).rstrip('.'))*(1e3 if 'k' in s else 1)   # 4k7 -> 4700
-for r_ in VAL: assert abs(ohmwert(WERT[r_])-VAL[r_])<1e-6,f'{r_}: Platine {WERT[r_]}, Test {VAL[r_]}'
-CAP={'C1':10e-9,'C2':22e-6,'C3':22e-6,'C4':22e-6,'C5':22e-6}; ESR=1.2; POT=10000
-TOL={**{r:.01 for r in VAL},**{r:.001 for r in ('R1','R2')},'RV':.2,**{c:.02 for c in CAP},'C1':.1}   # C2 bis C5 gemessen und hoechstens 4 % auseinander
-REST=10   # Restwiderstand am linken Anschlag, Hoechstwert laut CTR-Datenblatt
-# R09542N0: Kennlinien 10A, 15A (dieses Poti) und 25A, abgelesen aus dem CTR-Datenblatt S. 4: Drehweg in % -> Wert in %. Die ersten und letzten 5 % des Wegs sind tot
-KURVE={.10:((0,0),(5,0),(12,.6),(15,.75),(18,.9),(20,1.3),(22,1.7),(25,2.1),(28,2.8),(30,3.2),(33,3.9),(36,4.8),(40,6.1),(45,7.7),(50,10),(60,17.3),(70,33),(80,60),(90,86),(95,100),(100,100)),
- .15:((0,0),(5,0),(12,1.1),(15,1.4),(18,1.7),(20,2),(22,2.6),(25,3.8),(28,5.2),(30,6.3),(33,7.3),(36,8.5),(40,10),(45,12.1),(50,15),(55,17.7),(60,22.5),(65,28.3),(70,38.5),(75,50.4),(80,63),(85,74.8),(90,87),(95,100),(100,100)),
- .25:((0,0),(5,0),(12,2.5),(15,3.6),(18,4.7),(22,6.7),(25,8.5),(28,10.3),(33,14.1),(36,16.3),(40,19),(50,25),(60,34),(70,50),(80,70),(90,90),(95,100),(100,100)),
- .50:((0,0),(5,0),(95,100),(100,100))}
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from gemeinsam import SCHALT,POTI,KURVE,widerstaende,kondensatoren,bestellt,regelweg
+VAL=widerstaende(WERT); CAP=kondensatoren(WERT); POT=POTI['wert']; ESR=SCHALT['elko_innenwiderstand']; REST=POTI['rest']; TEILE=bestellt()   # Werte aus der Platine, Toleranz und Restwiderstand vom Hersteller
+ELKO=[c for c in CAP if TEILE[c]['art']=='ELKO']; TOL={**{r:TEILE[r]['tol'] for r in VAL},'RV':POTI['tol'],**{c:TEILE[c]['tol'] for c in CAP},**{c:SCHALT['elko_paar_toleranz'] for c in ELKO}}   # Elkos gemessen und hoechstens 4 % auseinander
 def taper(k,mitte=.15):   # mitte = Wert bei halber Drehung, dazwischen wird gemittelt
     m=sorted(KURVE); w=[np.interp(100*k,*zip(*KURVE[a]))/100 for a in m]; return float(np.interp(mitte,m,w))
 # Hebelstellung -> geschlossene Kontakte (Hebel zeigt vom geschlossenen Kontakt weg)
@@ -32,7 +24,7 @@ def parts(st,fine=1.,v=None,skip=()):
     w=v.get('RV',POT); p=P['RV1']   # einfaches Poti quer zwischen den Leitungen: 1 = Ende links, 2 = Schleifer, 3 = Ende rechts
     t=taper(fine,v.get('MITTE',.15)); o+=[('RVu','R',p['1'],p['2'],max(w*t,v.get('REST',REST))),('RVo','R',p['2'],p['3'],max(w*(1-t),.01))]
     for s,k in st.items():
-        for i,(a,b) in enumerate(SW[s][k]): o.append((s+'ab'[i],'R',P[s][a],P[s][b],.02))
+        for i,(a,b) in enumerate(SW[s][k]): o.append((s+'ab'[i],'R',P[s][a],P[s][b],SCHALT['kontakt_ohm']))
     return [z for z in o if z[0] not in skip]
 J={n:P[j] for n,j in (('INPUT','J1'),('SEND','J2'),('RETURN','J3'),('OUTPUT','J4'))}
 def solve(pt,src,f,extra=()):   # src: Liste (Knoten+, Knoten-, Spannung, Innenwiderstand); gibt Knotenspannungen gegen GND
@@ -73,23 +65,23 @@ check('SEND abschaltbar',all((v[1]>-100)==(k[2]=='ON') for k,v in G.items()),'SE
 S=lambda co,src='RETURN',send='ON':dict(zip(SW,('0 dB',co,send,src)))
 x=g('0 dB','0','OFF','INPUT')[0]; check('Verlust INPUT 0 dB',x>-1,fmt(x))
 x=g('0 dB','0','ON','INPUT')[0]; check('DRY mit SEND ON',abs(x+1.1)<.2,fmt(x))
-x=g('0 dB','0','OFF','INPUT')[0]-g('0 dB','0','ON','INPUT')[0]; check('Zusatzverlust durch SEND ON',.2<x<1.3,fmt(x)+' (erwartet: 0,4 bis 1,3 dB)')
+x=g('0 dB','0','OFF','INPUT')[0]-g('0 dB','0','ON','INPUT')[0]; check('Zusatzverlust durch SEND ON',SCHALT['zusatzverlust_send_db'][0]<x<SCHALT['zusatzverlust_send_db'][1],fmt(x)+' (erwartet: 0,4 bis 1,3 dB)')
 for k in ('ON','OFF'): x=g('-34 dB','0',k,'INPUT')[0]; check(f'INPUT −34 dB, SEND {k}',-36.5<x<-32.5,fmt(x))
-for k,W_ in (('0',((0,-37.7),(.25,-10.3),(.5,-5),(1,-2.6))),('-20',((0,-66.4),(.25,-36),(.5,-27),(1,-20.4)))):
-    c=[gain(S(k),'RETURN','OUTPUT',fine=x) for x,_ in W_]; check(f'FINE bei COARSE {k} dB'.replace('-','−'),all(abs(a-b)<.7 for a,(_,b) in zip(c,W_)),', '.join(f'{100*x:.0f} %: {fmt(a)}' for a,(x,_) in zip(c,W_)))
+for k,W_ in ((k,[(x/100,w) for x,w in z if x in (0,25,50,100)]) for k,z in regelweg().items()):   # Sollpegel aus der Schaltungsdoku
+    c=[gain(S(k),'RETURN','OUTPUT',fine=x) for x,_ in W_]; check(f'FINE bei COARSE {k} dB'.replace('-','−'),all(abs(a-b)<SCHALT['pegel_abweichung_db'] for a,(_,b) in zip(c,W_)),', '.join(f'{100*x:.0f} %: {fmt(a)}' for a,(x,_) in zip(c,W_)))
 # FINE von Hand: groesste Aenderung bei 2 Grad Drehung im nutzbaren Bereich, auch mit den Grenzkurven des Datenblatts
 for c,lo in (('0',-20),('-20',-50)):
     m=0; mono=True
     for q in (.1,.15,.25):   # jeder Startwinkel in Schritten von 0,25 Grad
         L_=[gain(S(c),'RETURN','OUTPUT',fine=x/1200,v={'MITTE':q}) for x in range(1201)]; mono&=all(b-a>-.001 for a,b in zip(L_,L_[1:])); m=max(m,*(b-a for a,b in zip(L_,L_[8:]) if a>=lo))
-    check(f'FINE einstellbar, COARSE {c} dB'.replace('-','−'),mono and m<3,f'wird nach rechts nie leiser; oberhalb von {lo} dB höchstens {m:.1f} dB je 2° Drehung, auch im ungünstigsten Fall der Kennlinie'.replace('.',',').replace(' -',' −'))
+    check(f'FINE einstellbar, COARSE {c} dB'.replace('-','−'),mono and m<SCHALT['schritt_je_2_grad_db'],f'wird nach rechts nie leiser; oberhalb von {lo} dB höchstens {m:.1f} dB je 2° Drehung, auch im ungünstigsten Fall der Kennlinie'.replace('.',',').replace(' -',' −'))
 ht=re.search(r'const KURVE=(\[\[.*?\]\]);',open(os.path.dirname(os.path.abspath(__file__))+'/../../2_Quelldateien/Gehaeuse/ansicht.html').read()); check('3D-Ansicht rechnet mit derselben Kennlinie',ht and tuple(map(tuple,eval(ht[1])))==KURVE[.15],f'{len(KURVE[.15])} Stützstellen')
 w=0
 for s in STATES:
     for fr in ('INPUT','RETURN'):
         r=gain(s,fr,'OUTPUT')
         if r>-100: w=max(w,*(abs(gain(s,fr,'OUTPUT',f)-r) for f in (20,50,100,5000,20000)))
-check('Frequenzgang 20 Hz bis 20 kHz',w<1,f'größte Abweichung {w:.2f} dB'.replace('.',','))
+check('Frequenzgang 20 Hz bis 20 kHz',w<SCHALT['frequenzgang_db'],f'größte Abweichung {w:.2f} dB'.replace('.',','))
 # Polaritaet
 pol=all(np.real(solve(parts(s),dev(fr,1.),1000,IN('OUTPUT')+IN('SEND')+[(f'x{k}','R',J[o]['23'[k]] if 0 else J[o][str(k+2)],J[o]['1'],75) for k in (0,1)])(J['OUTPUT']['2']))>0 for s in STATES for fr,o in (('INPUT','RETURN'),('RETURN','INPUT')) if s['SW1']==fr) and all(np.real(solve(parts(s),dev('INPUT',1.),1000,IN('OUTPUT')+IN('SEND'))(J['SEND']['2']))>0 for s in STATES if s['SW3']=='ON')
 check('Phase',pol,'Pin 2 bleibt Pin 2, nichts wird verpolt')
@@ -100,21 +92,22 @@ def hum(s,vals,fine=1.,ret=None):
     V=solve(parts(s,fine,vals),dev('INPUT',0)+(ret or dev('RETURN',0))+[('LOOP_GND','GND',.001,.1)],50,IN('OUTPUT')+IN('SEND')); return abs(V(J['OUTPUT']['2'])-V(J['OUTPUT']['3']))*1e6
 def brumm(c,ret=None):
     h={x:np.percentile([hum(S(c),STREU(),x,ret) for _ in range(200)],95) for x in (0,.1,.25,.5,.75,1)}; x=max(h,key=h.get); return h[x],x
-for n,c,ret,lim in (('Brummen auf RETURN, COARSE 0 dB','0',None,5),('Brummen auf RETURN, COARSE −20 dB','-20',None,1),('Brummen mit Pedal (Mono-Klinke, 1 kΩ), COARSE −20 dB','-20',PEDAL,10)):
+HUM=SCHALT['brummen_uv']
+for n,c,ret,lim in (('Brummen auf RETURN, COARSE 0 dB','0',None,HUM['return_0']),('Brummen auf RETURN, COARSE −20 dB','-20',None,HUM['return_20']),('Brummen mit Pedal (Mono-Klinke, 1 kΩ), COARSE −20 dB','-20',PEDAL,HUM['pedal_20'])):
     h,x=brumm(c,ret); check(n,h<lim,f'1 mV Störung zwischen den Massen → 95 % unter {h:.1f} µV in der ungünstigsten Stellung von FINE ({100*x:.0f} %). Grenze {lim} µV'.replace('.',',',1))
-alt=dict(TOL); TOL.update({c:.2 for c in ('C2','C3','C4','C5')})
-for c,lim in (('0',35),('-20',5)): h,x=brumm(c); check(f'Brummen, Elkos ungeprüft (±20 %), COARSE {c} dB'.replace('-','−'),h<lim,f'95 % unter {h:.1f} µV. Grenze {lim} µV'.replace('.',',',1))
+alt=dict(TOL); TOL.update({c:TEILE[c]['tol'] for c in ELKO})
+for c,lim in (('0',HUM['elko_ungeprueft_0']),('-20',HUM['elko_ungeprueft_20'])): h,x=brumm(c); check(f'Brummen, Elkos ungeprüft (±20 %), COARSE {c} dB'.replace('-','−'),h<lim,f'95 % unter {h:.1f} µV. Grenze {lim} µV'.replace('.',',',1))
 TOL.update(alt)
-h=max(hum(S('0','INPUT','OFF'),STREU()) for _ in range(100)); check('Brummen im Bypass, SEND OFF',h<5,f'höchstens {h:.2f} µV'.replace('.',','))
+h=max(hum(S('0','INPUT','OFF'),STREU()) for _ in range(100)); check('Brummen im Bypass, SEND OFF',h<HUM['bypass'],f'höchstens {h:.2f} µV'.replace('.',','))
 def last(c,x):   # Widerstand, den das Geraet an RETURN sieht, Poti ohne Restwiderstand
     V=solve(parts(S(c),x,{'REST':.01}),[(J['RETURN']['2'],J['RETURN']['3'],1.,1.)]+dev('INPUT',0),1000,IN('OUTPUT')+IN('SEND')); d=abs(V(J['RETURN']['2'])-V(J['RETURN']['3'])); return d/(1-d)
-for c,lim in (('0',600),('-20',20000)): x=min(last(c,k/20) for k in range(21)); check(f'Last an RETURN, COARSE {c} dB'.replace('-','−'),x>=lim,f'mindestens {x:.0f} Ω. Grenze {lim} Ω')
-V=solve(parts(S('0'),0,{'REST':.01}),dev('RETURN',7.75)+dev('INPUT',0),1000,IN('OUTPUT')+IN('SEND')); x=max(abs(V(P[r_]['1'])-V(P[r_]['2']))**2/VAL[r_] for r_ in ('R18','R19')); check('Leistung R18 und R19',x<.125,f'{1000*x:.0f} mW bei +20 dBu an RETURN, COARSE 0 dB, FINE ganz links. Grenze 125 mW')
+for c,lim in SCHALT['last_ohm'].items(): x=min(last(c,k/20) for k in range(21)); check(f'Last an RETURN, COARSE {c} dB'.replace('-','−'),x>=lim,f'mindestens {x:.0f} Ω. Grenze {lim} Ω')
+V=solve(parts(S('0'),0,{'REST':.01}),dev('RETURN',7.75)+dev('INPUT',0),1000,IN('OUTPUT')+IN('SEND')); x=max(abs(V(P[r_]['1'])-V(P[r_]['2']))**2/VAL[r_] for r_ in ('R18','R19')); check('Leistung R18 und R19',x<SCHALT['leistung_r18_w'],f'{1000*x:.0f} mW bei +20 dBu an RETURN, COARSE 0 dB, FINE ganz links. Grenze 125 mW')
 def pot(dbu):   # groesste Leistung im Poti ueber den ganzen Drehweg in mW
     m=0
     for x in range(101): V=solve(parts(S('0'),x/100),dev('RETURN',.7746*10**(dbu/20),.1)+dev('INPUT',0),1000,IN('OUTPUT')+IN('SEND')); m=max(m,abs(V(P['RV1']['1'])-V(P['RV1']['2']))**2/max(POT*taper(x/100),REST)*1e3)
     return m
-x=pot(4); check('Leistung FINE',x<2,f'höchstens {x:.1f} mW bei dauerhaft +4 dBu an RETURN, COARSE 0 dB, Quelle fast 0 Ω; bei +16 dBu {pot(16):.0f} mW. Grenze 2 mW, weniger als ein Zehntel des Datenblattwerts (25 mW), weil der Strom weit links nur durch einen kleinen Teil der Bahn fließt'.replace('.',',',1))
+x=pot(4); check('Leistung FINE',x<SCHALT['leistung_poti_mw'],f'höchstens {x:.1f} mW bei dauerhaft +4 dBu an RETURN, COARSE 0 dB, Quelle fast 0 Ω; bei +16 dBu {pot(16):.0f} mW. Grenze 2 mW, weniger als ein Zehntel des Datenblattwerts (25 mW), weil der Strom weit links nur durch einen kleinen Teil der Bahn fließt'.replace('.',',',1))
 # Gleichstromwiderstaende fuer das Multimeter
 def ohm(s,a,b,fine=1.):
     pt=[z for z in parts(s,fine) if z[1]=='R']; V=solve(pt,[(a,b,1.,1.)],1e-6); d=np.real(V(a)-V(b)); return d/(1-d)
@@ -172,7 +165,7 @@ for j in J:
     q=[{k.lower():v for k,v in d.items()} for d in q]; pk=lambda names:max((abs(d.get((a+n+k).lower(),0)) for d in q for n in names if n!=j for a in 'np' for k in '23'),default=0)
     rv=max(0,-min(d.get('rc%d'%c,0) for d in q for c in (2,3,4,5))); pw=max(d.get('wr%d'%r,0) for d in q for r in (14,15,16,17))
     a,b=pk(('INPUT','RETURN')),pk(('SEND','OUTPUT')); say(f'| {j} | {a:.0f} V | {b:.0f} V | {rv:.0f} V | {pw:.0f} W |')
-    if a>{'INPUT':.5,'SEND':19.5,'RETURN':.5,'OUTPUT':21.5}[j] or b>19.5: bad.append(f'48 V an {j}: {a:.1f} V und {b:.1f} V an den Geraeten, mehr als erlaubt')
+    if a>SCHALT['spitze_48v'][j] or b>SCHALT['spitze_48v_ausgang']: bad.append(f'48 V an {j}: {a:.1f} V und {b:.1f} V an den Geraeten, mehr als erlaubt')
 say(f'\nAusgewertete Simulationen: {len(R)-miss} von {len(R)}.')
 if miss: bad.append(f'{miss} Simulationen ohne Ergebnis')
 say('\n## Ergebnis\n\n'+('Alle Prüfungen bestanden.' if not bad else 'Auffällig:\n\n'+'\n'.join('- '+b for b in bad)))

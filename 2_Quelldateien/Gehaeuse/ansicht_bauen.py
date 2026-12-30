@@ -55,11 +55,11 @@ for n,s in m['parts'].items():
         R=lambda a,g:cq.Location(cq.Vector(),cq.Vector(*a),g)
         T=(cq.Location(cq.Vector(*t))*R(ax,w)*R((0,0,1),rz)).wrapped.Transformation(); M=[T.Value(i,j) for j in range(1,5) for i in(1,2,3)]
     else:
-        key=n; L=m['farbe'].get(n) or [(s,{'Pl':'platine','Ge':'gehaeuse','De':'gehaeuse'}.get(n[:2],'stahl'))]; gruppe(key,[(f,c) for q,c in L for f in q.faces().vals()],.03); M=None
+        key=n; L=m['farbe'].get(n) or [(s,{'Pl':'platine','Ge':'gehaeuse','De':'gehaeuse','Ab':'gehaeuse'}.get(n[:2],'stahl'))]; gruppe(key,[(f,c) for q,c in L for f in q.faces().vals()],.03); M=None
     teile.append([n,key,M and [round(x,5) for x in M]])
 uri=lambda b,t:f'data:image/{t};base64,'+base64.b64encode(b).decode()
 im=Image.open(PNG).convert('RGB'); w=round(im.height*54/64); bild={}
 for k,b in (('platine_vorn',(0,0,w,im.height)),('platine_hinten',(im.width-w,0,im.width,im.height))): o=io.BytesIO(); im.crop(b).resize((1296,1536),Image.LANCZOS).save(o,'JPEG',quality=86); bild[k]=uri(o.getvalue(),'jpeg')
 subprocess.run([sys.executable,H+'/beschriftung.py',tmp],check=True)
-for k in ('vorne','oben','unten','links'): bild[k]=uri(subprocess.run(['rsvg-convert','-w','1980' if k=='links' else '1800',f'{tmp}/{k}.svg'],check=True,capture_output=True).stdout,'png')
+for k in ('vorne','oben','unten','links','rechts'): bild[k]=uri(subprocess.run(['rsvg-convert','-w','1980' if k in('links','rechts') else '1800',f'{tmp}/{k}.svg'],check=True,capture_output=True).stdout,'png')
 open(AUS,'w').write('// erzeugt von ansicht_bauen.py: Punkte in 1/250 mm\n'+''.join(f'const {a}={json.dumps(b)};\n' for a,b in (('GEO',geo),('TEILE',teile),('BILD',bild)))); print(tri,'Dreiecke',len(teile),'Teile',os.path.getsize(AUS)//1024,'KB')

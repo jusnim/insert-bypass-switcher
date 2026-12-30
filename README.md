@@ -36,24 +36,41 @@ Ist DRY plötzlich viel leiser, SEND auf OFF stellen. Wird es wieder laut, hat d
 
 ## Wichtig
 
-- **Keine Phantomspeisung (48 V)** an den angeschlossenen Geräten einschalten. Kondensatormikrofone gehen nur mit einem [externen Speisegerät](3_Dokumentation/5_Schutzkonzept.md#48-v-phantomspeisung) vor INPUT. An manchen Mischpulten gilt der 48-V-Schalter für mehrere Kanäle gemeinsam.
-- **Keine Endstufen-Ausgänge (NO POWER AMP OUTPUTS)** an INPUT oder RETURN: nie den Ausgang anschließen, an dem ein Lautsprecher ohne eigenen Verstärker hängt. Line-Ausgänge sind erlaubt, auch wenn sie sonst zu Aktivboxen führen. In Stellung 0 dB können ab etwa 17 V Spitze die Schutzdioden durchbrennen und heiß werden, und die Spannung erreicht die Geräte an SEND und OUTPUT.
-- **OUTPUT nur an symmetrische Eingänge** (XLR oder Stereoklinke TRS). Insert-Buchsen am Mischpult sind trotz Stereoklinke unsymmetrisch und nicht geeignet. An einem unsymmetrischen Eingang wirken −34 dB und FINE kaum, und es kann brummen.
-- **SEND und OUTPUT nicht an einen Stereo-Eingang (links/rechts) anschließen**, zum Beispiel an PC oder Recorder: In Mono verschwindet der Ton.
-- **An SEND und an OUTPUT jeweils nur eine Buchse benutzen**, XLR oder Klinke. Beide sind direkt verbunden, 48 V von einem Gerät kämen sonst beim anderen an.
-- An SEND und OUTPUT nur Stereo-Klinkenkabel (TRS) verwenden. Für Pedale siehe [Geräte](3_Dokumentation/3_Geraete.md#pedale).
-- **INPUT und RETURN: keinen Stereo-Ausgang** (links/rechts, zum Beispiel PC, Handy oder Kopfhörer) mit einem Stereokabel anschließen, sonst verschwinden mittige Signale wie Gesang. Einen Adapter nehmen, der beide Kanäle zu Mono mischt oder sie in zwei Stecker trennt, und dann nur einen Kanal anschließen. Einen Mono-Stecker nicht direkt in die Stereo-Buchse stecken, er schließt den rechten Kanal kurz.
-- **RETURN:** Gitarrenpedale immer mit COARSE −20 dB, sonst brummt es und der Ton wird leiser und dünner. Wie Mikrofon, Interface und Pedal zusammen angeschlossen werden, steht unter [Geräte](3_Dokumentation/3_Geraete.md#mikrofon-interface-und-pedal-zusammen). Line-Geräte mit −20 dB, wenn OUTPUT an einem Mikrofoneingang hängt. An einem Line-Eingang COARSE 0 dB und FINE weit rechts.
-- Pin 1 von SEND und RETURN darf ein Metallgehäuse nicht berühren, sonst ist der Ground Loop Breaker überbrückt. Deshalb an diesen Buchsen den Gehäusekontakt (G) nicht mit Pin 1 verbinden und Kabel verwenden, deren Steckergehäuse nicht mit Pin 1 verbunden ist.
-- Der Schutzleiter am Netzstecker bleibt immer angeschlossen. Die Box schützt nicht vor einem Stromschlag.
+Die wichtigsten Regeln stehen auch auf der Box: Warnungen an den Buchsen und eine Kurzanleitung auf der rechten Seite.
+
+### Damit nichts kaputtgeht
+
+| Grund | Nicht machen | Stattdessen |
+|---|---|---|
+| **48 V können angeschlossene Geräte beschädigen.** Sie kommen meist aus Mischpult oder Interface an SEND und OUTPUT | Phantomspeisung (48 V) an einem angeschlossenen Gerät einschalten. An manchen Mischpulten gilt der Schalter für mehrere Kanäle | Kondensatormikrofone mit einem [externen Speisegerät](3_Dokumentation/5_Schutzkonzept.md#48-v-phantomspeisung) vor INPUT betreiben |
+| **Die Schutzdioden können durchbrennen und heiß werden**, ab etwa 17 V Spitze in Stellung 0 dB. Die Spannung erreicht dann die Geräte an SEND und OUTPUT | Endstufen-Ausgänge an INPUT oder RETURN anschließen (NO POWER AMP OUTPUTS), also Ausgänge für Lautsprecher ohne eigenen Verstärker | Line-Ausgänge benutzen, auch solche, die sonst zu Aktivboxen führen |
+| **48 V kommen von einer Buchse zur anderen**, weil XLR und Klinke direkt verbunden sind | an SEND oder an OUTPUT XLR und Klinke gleichzeitig benutzen | jeweils nur eine Buchse benutzen |
+| **Stromschlag.** Die Box schützt nicht davor | den Schutzleiter am Netzstecker abkleben oder abtrennen | der Schutzleiter bleibt immer angeschlossen, auch wenn es brummt |
+
+### Damit der Ton stimmt
+
+| Grund | Nicht machen | Stattdessen |
+|---|---|---|
+| **Gesang verschwindet.** Was links und rechts gleich ist, löscht sich aus | an INPUT oder RETURN einen Stereo-Ausgang (links/rechts, zum Beispiel PC, Handy oder Kopfhörer) mit einem Stereokabel anschließen | einen Adapter nehmen, der beide Kanäle zu Mono mischt oder in zwei Stecker trennt, und dann nur einen Kanal anschließen. Einen Mono-Stecker nicht direkt in die Stereo-Buchse des Geräts stecken, er schließt den rechten Kanal kurz |
+| **Der Ton verschwindet in Mono** | SEND oder OUTPUT an einen Stereo-Eingang (links/rechts) anschließen, zum Beispiel an PC oder Recorder | an einen Mono-Eingang anschließen |
+| **Der Ton wird leiser und dünner, und es brummt** | ein Gitarrenpedal an RETURN mit COARSE 0 dB betreiben | Gitarrenpedale immer mit COARSE −20 dB, siehe [Mikrofon, Interface und Pedal zusammen](3_Dokumentation/3_Geraete.md#mikrofon-interface-und-pedal-zusammen) |
+| **Der Eingang übersteuert oder das Signal ist zu leise** | COARSE nach Gefühl einstellen | Line-Geräte mit −20 dB, wenn OUTPUT an einem Mikrofoneingang hängt. An einem Line-Eingang COARSE 0 dB und FINE weit rechts |
+
+### Damit es nicht brummt
+
+| Grund | Nicht machen | Stattdessen |
+|---|---|---|
+| **−34 dB und FINE wirken kaum, und es kann brummen** | OUTPUT an unsymmetrische Eingänge anschließen. Auch Insert-Buchsen am Mischpult sind trotz Stereoklinke unsymmetrisch | OUTPUT nur an symmetrische Eingänge, mit XLR oder Stereoklinke (TRS) |
+| **Eine Mono-Klinke legt eine der beiden Leitungen auf Masse** | Mono-Klinkenkabel (TS) an SEND oder OUTPUT benutzen | nur Stereo-Klinkenkabel (TRS). Für Pedale siehe [Geräte](3_Dokumentation/3_Geraete.md#pedale) |
+| **Die Trennung der Massen (Ground Loop Breaker) wird überbrückt** | Kabel an SEND oder RETURN benutzen, deren Steckergehäuse mit Pin 1 verbunden ist | Kabel, bei denen das Steckergehäuse frei ist. Pin 1 von SEND und RETURN darf das Metallgehäuse nicht berühren, beim Einbau bleibt dort der Kontakt G frei |
 
 ## Dateien
 
 | Ordner | Inhalt |
 |---|---|
-| [`1_Bestellung`](1_Bestellung/README.md) | was wo gekauft wird, dazu ein Ordner je Händler: Platine (JLCPCB), Druckdateien des Testgehäuses (JLC3DP), Einkaufslisten (Mouser, Thomann) |
-| [`2_Quelldateien`](2_Quelldateien/README.md) | KiCad-Platine und Gehäuse (3D-Modell, [Bohrschablone 1:1](2_Quelldateien/Gehaeuse/bohrschablone_1zu1.pdf), Beschriftung), dazu die Programme zum Erzeugen |
-| [`3_Dokumentation`](3_Dokumentation/README.md) | [Anforderungen](3_Dokumentation/1_Anforderungen.md), [Schaltung](3_Dokumentation/2_Schaltung.md), [Geräte](3_Dokumentation/3_Geraete.md), [Gehäuse](3_Dokumentation/4_Gehaeuse.md), [Alternativen](3_Dokumentation/6_Alternativen.md) |
+| [`1_Bestellung`](1_Bestellung/README.md) | was wo gekauft wird, dazu ein Ordner je Händler: Platine (JLCPCB), Metallgehäuse (JLCCNC), Einkaufslisten (Mouser, Thomann) |
+| [`2_Quelldateien`](2_Quelldateien/README.md) | KiCad-Platine und Gehäuse (3D-Modell, Beschriftung), dazu die Programme zum Erzeugen |
+| [`3_Dokumentation`](3_Dokumentation/README.md) | [Anforderungen](3_Dokumentation/1_Anforderungen.md), [Schaltung](3_Dokumentation/2_Schaltung.md), [Geräte](3_Dokumentation/3_Geraete.md), [Gehäuse](3_Dokumentation/4_Gehaeuse.md), [Alternativen](3_Dokumentation/6_Alternativen.md), [Nachbauen](3_Dokumentation/7_Nachbauen.md) |
 | [`5_Schutzkonzept.md`](3_Dokumentation/5_Schutzkonzept.md) | was kaputtgehen kann und was dagegen hilft |
 | [`4_Bilder`](4_Bilder) | Front, Gehäuse, Platine, Schaltplan |
 | [`5_Tests`](5_Tests/README.md) | Prüfprogramme und Ergebnisse, mit Erklärung jeder Datei |
@@ -72,80 +89,12 @@ Die Platine ist 54 × 64 mm groß, das [Gehäuse](4_Bilder/gehaeuse.png) 60 × 7
 
 ## Nachbauen
 
-### 1. Bestellen
-
-Was wo gekauft wird, steht mit Stückzahlen und Bestellanleitung unter [Bestellung](1_Bestellung/README.md): Platine und Testgehäuse bei JLCPCB und JLC3DP, Buchsen, Knopf und Schrauben einzeln.
-
-### 2. Elkos prüfen
-
-Reihenfolge: erst die Elkos ansehen und messen, dann die Kabel zu den Buchsen anlöten.
-
-**Polung der Elkos ansehen:** Der dunkle Balken auf dem Elko ist Minus. Er muss bei C2 und C3 rechts und bei C4 und C5 oben liegen. Sonst die Platine nicht benutzen und bei JLCPCB reklamieren.
-
-**Elkos messen, wichtig gegen Brummen:** C2 und C3 sollen gleich sein, der genaue Wert ist egal. Das geht mit einem Kapazitätsmessgerät direkt auf der bestückten Platine, solange keine Kabel angeschlossen sind.
-
-1. C2 und C3 jeweils an den beiden Lötstellen des Elkos messen, danach C4 und C5. Ihre Namen sind vom Elko verdeckt: C2 (oben) und C3 (unten) liegen übereinander am rechten Rand, C4 (links) und C5 (rechts) nebeneinander über SEND, siehe [Bild der Platine](4_Bilder/platine.png).
-2. Höchstens 4 % Unterschied (bei 22 µF etwa 0,9 µF): nichts tun.
-3. Mehr Unterschied: Die Box funktioniert, kann aber etwas mehr brummen, in WET und bei SEND ON auch in DRY. Eine andere Platine nehmen oder einen der beiden Elkos tauschen.
-
-### 3. In das Gehäuse einbauen
-
-Zum Anpassen zuerst das [Testgehäuse](1_Bestellung/JLC3DP) in Kunststoff drucken. Die [Bohrschablone](2_Quelldateien/Gehaeuse/bohrschablone_1zu1.pdf) mit 100 % drucken und den Maßstab nachmessen.
-
-**Welches Kabel an welchen Kontakt?** Die Zahlen 1, 2 und 3 stehen auf der Platine und an den XLR-Kontakten.
-
-| Platine | Bedeutung | XLR NC3MD-L-1 | Klinke NMJ6HFD2 | Kombi NCJ6FI-S |
-|---|---|---|---|---|
-| 1 | Masse | 1 | S | 1 und S |
-| 2 | Ton + | 2 | T | 2 und T |
-| 3 | Ton − | 3 | R | 3 und R |
-
-- INPUT und RETURN: je eine Kombibuchse. SEND und OUTPUT: von der Platine zur XLR-Buchse und von dort weiter zur Klinke.
-- **TN, RN und SN an der Klinke bleiben frei.** Das sind Schaltkontakte, die sich beim Einstecken öffnen. Dort angelötet bleibt die Buchse stumm, obwohl sie ohne Stecker Durchgang hat.
-- **So liegen die Kontakte der Klinke**, wenn sie eingebaut ist (Stifte zur Front) und du von hinten hineinschaust: **rechts** von unten nach oben S, R, T. Links liegen SN, RN, TN. Vor dem Löten nachmessen: Stereostecker einstecken, dann hat T Durchgang zur Spitze, R zum Ring und S zum Schaft.
-- **G (Gehäuse) an SEND und RETURN bleibt frei.**
-
-1. **Kabel an die Platine löten**, etwa 12 cm lang, Litze 0,25 bis 0,5 mm². Von hinten durchstecken, vorne verlöten. Sind Löcher beim Bestücken mit Zinn zugelaufen, vorher absaugen.
-2. **Platine** von hinten einsetzen, alle vier Schrauben erst ansetzen, dann festziehen. Jetzt den Knopf aufstecken und die Platine dabei von hinten abstützen. Sind die Kombibuchsen drin, passt sie nicht mehr hindurch.
-3. **Vor dem Kleben prüfen:** Bewegen sich alle vier Schalter und der Knopf frei? Danach kommt die Platine nur noch schwer heraus. Dann die **Muttern für die XLR-Buchsen innen festkleben**, solange noch Platz ist: Schraube von außen durchstecken, Mutter innen aufdrehen, mit einem Tropfen Kleber am Rand sichern, Schraube wieder heraus. Später kommt man an die beiden vorderen Muttern nicht mehr heran.
-4. **XLR-Buchsen:** Kabel durch das große Loch nach außen ziehen, anlöten. Gleich drei weitere Kabel, etwa 10 cm lang, für die Klinke mit anlöten und nach innen führen. **Jetzt, vor dem Einsetzen,** Pin 1, 2 und 3 gegen die Lötpunkte der Platine messen (Abschnitt 4, erste Zeile), danach verdeckt die Buchse sie. Dann die Buchse von außen einsetzen und anschrauben, der Riegel zeigt zur Front. Löst sich eine Mutter vom Kleber, mit einer Spitzzange halten.
-5. **Klinkenbuchsen** verdrahten und von innen einsetzen, die Stifte zeigen zur Front. Ihre Mitte liegt 57,5 mm hinter der Front. Die Kunststoffmuttern haben Schlüsselweite 15 mm und werden handfest angezogen. Zwischen Stiften und hinterer XLR-Schraube sind nur etwa 0,5 mm Platz: Stifte mit Schrumpfschlauch isolieren, **auch den freien Stift SN**, der liegt am nächsten. Keine längeren Schrauben nehmen.
-6. **Kombibuchsen** verdrahten. **Jetzt, vor dem Einsetzen,** beide genauso gegen die Lötpunkte der Platine messen, danach kommt man kaum noch heran. Dann von innen einsetzen, die PUSH-Taste zeigt nach hinten: etwa 30° neigen, zuerst die PUSH-Taste durch das Loch schieben, dann gerade stellen und von oben anschrauben.
-7. **Restliche Messungen** aus Abschnitt 4, danach den Deckel gerade von hinten aufschieben und seitlich anschrauben. Der breite Steg gehört nach oben.
-
-- **Testgehäuse aus Kunststoff:** Die vier Abstandshalter sind schon mitgedruckt. Die Schrauben schneiden sich ihr Gewinde selbst, also nur handfest anziehen. Ist ein Loch zu eng, aufbohren: Pfosten innen 2,1 mm, Schraublöcher der Buchsen 3,2 mm, Löcher der Schalterhebel 5,8 mm (klemmt ein Hebel trotzdem: bis 6 mm), Loch von FINE 8 mm. Pulverreste vom Druck vorher aus den Pfosten entfernen. Das gedruckte Gehäuse ist nicht beschriftet, die Bedeutung der Schalter zeigt das [Bild der Front](4_Bilder/front.png).
-- **Metallgehäuse:** Abstandshalter **10 mm lang, rund, höchstens 5 mm Durchmesser**, sonst stößt der bei H4 an C2. Am Schraubloch oben links (H1, blanker Ring, hinten mit CHASSIS beschriftet) einen **aus Metall**, er verbindet GND mit dem Gehäuse. Die Kontaktstelle muss blank sein. An den drei anderen Löchern Abstandshalter und Schrauben **aus Kunststoff**.
-- Das Poti wird nicht mit der Front verschraubt. Das Gewinde steckt nur im 8-mm-Loch.
-- Knopf FINE: die flache Seite der Bohrung auf die flache Seite der Achse stecken und aufdrücken. Er passt nur in einer Stellung und soll **etwa 1 mm Abstand zur Front** behalten (beim Metallgehäuse 1,5 mm). Das Gewinde des Potis steht etwas vor der Front, der Knopf darf es nicht berühren. Schleift er, etwas weiter herausziehen. Am linken Anschlag zeigt der Strich auf „−37 dB“, am rechten auf „−3 dB“.
-- Kabel an der Platine gegen Zug sichern.
-- **Aufstellen:** SEND und OUTPUT gehen nach unten heraus. Mit eingesteckten Kabeln die Box auf die Rückseite legen, Front nach oben, und die Kabel gegen Zug sichern. Winkelstecker an den Klinken zur Seite drehen, nicht nach hinten.
-- **Reparatur:** Zum Ausbauen der Platine den Knopf abziehen, dann Kombi-, Klinken- und XLR-Buchsen herausnehmen (Kabel ablöten) und die beiden vorderen geklebten XLR-Muttern lösen, die hinteren können bleiben. Vorher lässt sich die Platine nur wenige Millimeter bewegen. Nicht mit Gewalt ziehen, sonst reißen Lötstellen.
-
-### 4. Vor dem ersten Anschließen messen
-
-Mit dem Multimeter, ohne angeschlossene Geräte.
-
-| Messung | Stellung | Soll |
-|---|---|---|
-| Jede Buchse, Pin 1, 2 und 3 gegen Lötpunkt 1, 2 und 3 auf der Platine, **jeweils vor dem Einsetzen** (Abschnitt 3, Schritt 4 und 6) | beliebig | 0 Ω, richtig zugeordnet |
-| INPUT und RETURN: Klinkenkontakte S, T und R gegen Pin 1, 2 und 3 derselben Buchse, **vor dem Einsetzen** (Abschnitt 3, Schritt 6) | beliebig | 0 Ω: S an 1, T an 2, R an 3 |
-| Pin 1 RETURN gegen Pin 1 INPUT | beliebig | 100 Ω |
-| Nur beim Metallgehäuse: Pin 1 SEND gegen Gehäuse | beliebig | 100 Ω, nicht 0 Ω |
-| Klinke SEND und OUTPUT **mit eingestecktem Stereokabel**: Spitze, Ring, Schaft am freien Kabelende gegen XLR Pin 2, 3, 1 derselben Buchse | beliebig | 0 Ω. Sonst sind TN, RN, SN statt T, R, S angelötet |
-| SEND und OUTPUT, Pin 1, 2 und 3 untereinander | beliebig | kein dauerhafter Durchgang |
-| Alle vier Buchsen, Pin 1, 2 und 3, jede Buchse gegen jede andere, außer Pin 1 gegen Pin 1 | DRY, SEND ON | überall über 1 kΩ. Weniger bedeutet eine Lötbrücke |
-| INPUT Pin 2 gegen Pin 1 | INPUT 0 dB, DRY | 7,2 kΩ |
-| INPUT Pin 2 gegen Pin 1 | INPUT 0 dB, WET | 13,0 kΩ |
-| INPUT Pin 2 gegen Pin 3 | INPUT −34 dB | 9,6 kΩ |
-| RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, WET, FINE rechts | 28,7 kΩ (±2 kΩ) |
-| RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, WET, FINE links | 20,6 kΩ |
-| RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, WET, FINE Mitte | etwa 22 kΩ. Bei etwa 25 kΩ ist es ein lineares Poti (B103), also das falsche |
+[**Anleitung zum Nachbauen**](3_Dokumentation/7_Nachbauen.md): bestellen, Elkos prüfen, einbauen, messen. Was wo gekauft wird, steht unter [Bestellung](1_Bestellung/README.md).
 
 ## Offen
 
 - [ ] Vor dem Bestellen den [Lagerbestand bei JLCPCB](1_Bestellung/README.md#platine-bei-jlcpcb) prüfen
 - [ ] Am ersten Aufbau nach Gehör prüfen, ob FINE bei COARSE 0 dB unter −15 dB fein genug regelt
-- [ ] Platine in Originalgröße ausdrucken und mit echten Teilen vergleichen
+- [ ] Platine und Gehäusezeichnung in Originalgröße ausdrucken und mit echten Teilen vergleichen
 - [ ] Einen Kanal bauen und messen
-- [ ] Testgehäuse in 3D drucken und alle Teile probeweise einsetzen
-- [ ] JLCCNC nach mehrfarbigem Druck auf gebogenem Blech fragen
+- [ ] Bei JLCCNC die [vier Punkte zum Gehäuse](1_Bestellung/README.md#gehäuse-bei-jlccnc) bestätigen lassen

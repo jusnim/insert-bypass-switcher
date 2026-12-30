@@ -34,13 +34,12 @@ kicad-cli pcb export drill -o build/gerber/ --format excellon --excellon-separat
 
 | Datei in [`Gehaeuse`](Gehaeuse) | Aufgabe |
 |---|---|
-| `gehaeuse.step`, `deckel.step` | Gehäuse und Deckel als 3D-Modell, zum Weiterbearbeiten |
 | `box_komplett.step` | die ganze Box mit allen Teilen |
-| `bohrschablone_1zu1.pdf` | Bohrschablone, mit 100 % drucken |
-| `beschriftung/` | Aufdruck aller Seiten als Vektorgrafik |
+| `gehaeuse.stl`, `deckel.stl` | Gehäuse mit Abstandshaltern und Deckel, nur zum Ansehen und für die Tests |
+| `beschriftung/` | Aufdruck aller Seiten als Vektorgrafik, rechts die Kurzanleitung |
 | `platine_lesen.py` | schreibt die Bauteilpositionen der Platine als JSON für die anderen Programme |
-| `gehaeuse_modell.py` | erzeugt das 3D-Modell (STEP, STL) und meldet Kollisionen |
-| `bohrschablone.py` | zeichnet die Bohrschablone |
+| `gehaeuse_modell.py` | erzeugt das 3D-Modell (STEP, STL) und meldet Kollisionen. Alle Maße des Gehäuses stehen hier |
+| `zeichnung.py` | zeichnet aus dem Modell die Fertigungszeichnungen und die Druckvorlage |
 | `beschriftung.py` | zeichnet die Beschriftung und die Bilder von Front und Gehäuse |
 | `modelle_laden.sh` | lädt die 3D-Modelle der Hersteller. Sie gehören Neutrik und liegen deshalb nicht im Repository |
 | `ansicht_bauen.py`, `ansicht.html` | drehbare 3D-Ansicht im Browser |
@@ -52,11 +51,11 @@ P=2_Quelldateien/Platine/insert_bypass_switcher_v22.kicad_pcb
 mkdir -p build/beschriftung
 python3 2_Quelldateien/Gehaeuse/platine_lesen.py $P build/platine.json
 python3 2_Quelldateien/Gehaeuse/gehaeuse_modell.py build/platine.json build/gehaeuse
-python3 2_Quelldateien/Gehaeuse/bohrschablone.py build/bohrschablone.svg
+python3 2_Quelldateien/Gehaeuse/zeichnung.py build/platine.json 1_Bestellung/JLCCNC
 python3 2_Quelldateien/Gehaeuse/beschriftung.py build/beschriftung
 ```
 
-Danach die STEP-Dateien nach `2_Quelldateien/Gehaeuse` und die STL-Dateien nach `1_Bestellung/JLC3DP` kopieren.
+Danach `gehaeuse.step` und `deckel.step` nach `1_Bestellung/JLCCNC` kopieren, die STL-Dateien und `box_komplett.step` nach `2_Quelldateien/Gehaeuse`, die Beschriftung nach `2_Quelldateien/Gehaeuse/beschriftung`.
 
 3D-Ansicht mit den Originalmodellen. Danach `build/ansicht.html` öffnen, sie lädt `modell.js` aus demselben Ordner und braucht Internet:
 
@@ -66,4 +65,4 @@ python3 2_Quelldateien/Gehaeuse/ansicht_bauen.py build/platine.json 4_Bilder/pla
 cp 2_Quelldateien/Gehaeuse/ansicht.html build/
 ```
 
-Nötig sind `cadquery`, `trimesh`, `pillow`, `curl` und `rsvg-convert` (Paket librsvg2-bin).
+Nötig sind `cadquery`, `trimesh`, `pillow`, `curl`, `rsvg-convert` (Paket librsvg2-bin) sowie `pdftocairo` und `pdfunite` (Paket poppler-utils).

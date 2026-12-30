@@ -6,10 +6,10 @@ import sys,json,itertools,os
 import cadquery as cq
 D=json.load(open(sys.argv[1])); OUT=sys.argv[2]; OLD='--wie-gezeichnet' in sys.argv; os.makedirs(OUT,exist_ok=True)
 MOD=next((a.split('=',1)[1] for a in sys.argv if a.startswith('--modelle=')),None)
-CW,CH,CD=60,70,68; T=2.0        # Aussenmasse, Wand (3D-Druck)
+CW,CH,CD=60,70,68; T=2.0        # Aussenmasse, Blech 5052 2 mm
 GAP=8.7 if OLD else 10.0; PCB=1.6 # Abstandshalter, Platine
-DR=next((float(a.split('=')[1]) for a in sys.argv if a.startswith('--druck=')),0)   # so viel mm groesser oder kleiner druckt der Drucker (Durchmesser, Spalt)
-LB,LH,LK,LF=(12.25+DR/2,2.9+DR/2,5.75+DR/2,.4+DR/2)   # Lochradien: Kombi- und XLR-Buchsen, Schalterhebel (schraeg 2,63), Klinke; Luft der Deckelfuehrung
+DR=next((float(a.split('=')[1]) for a in sys.argv if a.startswith('--toleranz=')),0)   # so viel mm groesser oder kleiner fertigt der Hersteller (Durchmesser, Spalt)
+LB,LH,LK,LF=(12.25+DR/2,2.9+DR/2,5.75+DR/2,.3+DR/2)   # Lochradien: Kombi- und XLR-Buchsen, Schalterhebel (schraeg 2,63), Klinke; Luft zwischen Gehaeuse und Deckel
 TOPY=39.1                       # Mitte Kombibuchsen ab Front
 XLRY=31.9; JACKY=55.0 if OLD else 57.5
 XS=(15.9,43.9) if OLD else (16,44); M=-1 if OLD else 1   # M=-1: Schraubloecher gespiegelt wie im Bild
@@ -115,26 +115,38 @@ for n,X in zip(('SEND','OUTPUT'),XS):
     for i,a in enumerate((1,-1)):
         Q='INPUT' if n=='SEND' else 'RETURN'; parts[f'Schraube {Q} {i+1}']=Cz(X-10*a*M,TOPY+11.5*a,zi,CH+2,1.24).union(Cz(X-10*a*M,TOPY+11.5*a,CH,CH+2,2.75).faces('>Z').edges().chamfer(.5).cut(kreuz(X-10*a*M,TOPY+11.5*a,CH+2)))
 # ---------------------------------------------------------------- GEHAEUSE
-body=B(0,CW,0,CD-T,0,CH).edges('|Y').fillet(2).cut(B(T,CW-T,T,CD,T,CH-T))
+# Zwei Blechteile, innen Biegeradius RI: Gehaeuse = Front, Ober- und Unterseite; Deckel = Seiten und Rueckseite
+RI=1.7; RA=RI+T; RL=1.5; SP=LF; GX0,GX1=T+SP,CW-T-SP; DZ0,DZ1=T+SP,CH-T-SP   # RL: Breite der Entlastungsschnitte neben den Laschen
+def rohr(a,b,ax,sel):    # Kasten a..b mit gerundeten Kanten minus Innenraum: gebogenes Blech laengs der Achse ax
+    q=B(a[0],b[0],a[1],b[1],a[2],b[2]).edges('|'+ax).edges(sel).fillet(RA); k={'X':(0,T,T),'Z':(T,T,0)}[ax]
+    return q.cut(B(a[0]+k[0],b[0]-k[0],a[1]+k[1],b[1]-k[1],a[2]+k[2],b[2]-k[2]).edges('|'+ax).edges(sel).fillet(RI))
+ZL,YL=(17.1,24.1),10.0        # Laschen links und rechts an der Front: Hoehe von bis, Tiefe
+body=rohr((GX0,0,0),(GX1,CD+20,CH),'X','<Y').cut(B(-1,CW+1,CD,CD+30,-1,CH+1))
+for x0,x1 in ((GX0-1,GX0+RA+.2),(GX1-RA-.2,GX1+1)): body=body.cut(B(x0,x1,-1,T+1,ZL[0]-RL,ZL[1]+RL))
+body=body.union(rohr((GX0,0,ZL[0]),(GX1,YL+20,ZL[1]),'Z','<Y').cut(B(-1,CW+1,YL,YL+30,-1,CH+1)))
 for ref,(X,Z) in SWP.items(): body=body.cut(Cy(X,Z,-1,T+1,LH))
 body=body.cut(Cy(SX,SZ,-1,T+1,4.0+DR/2))
 for X in XS:
     body=body.cut(Cz(X,TOPY,zi-1,CH+1,LB)).cut(Cz(X,XLRY,-1,T+1,LB)).cut(Cz(X,JACKY,-1,T+1,LK))
     for a in (1,-1): body=body.cut(Cz(X-10*a*M,TOPY+11.5*a,zi-1,CH+1,1.6)).cut(Cz(X-9.5*a*M,XLRY-12*a,-1,T+1,1.6))
-for i,h in enumerate(D['holes']):
-    X,Z=PX(h[0]),PZ(h[1]); post=Cy(X,Z,T-.5,Y0,2.5).cut(Cy(X,Z,Y0-6,Y0+1,1.05))   # Bohrung 6 mm tief, damit beim Nylondruck kein Pulver darin bleibt
-    body=body.union(post)
-    parts[f'Schraube Platine {i+1}']=Cy(X,Z,Y1,Y1+1.7,2.4).union(Cy(X,Z,Y0-4.4,Y1,1.0))
-lid=B(0,CW,CD-T,CD,0,CH).edges('|Y').fillet(2); LZ=(33,)
-for z0,z1,x0,x1 in ((CH-T-2,CH-T-LF,12,48),(T+LF,T+2.2,26.5,33.5)): lid=lid.union(B(x0,x1,CD-T-3,CD-T+.5,z0,z1))   # Stege fuehren den Deckel oben und zwischen den Klinkenbuchsen
-for X0,X1,s in ((T+LF,T+3.6,-1),(CW-T-3.6,CW-T-LF,1)):
-    tab=B(X0,X1,CD-T-9,CD-T+.5,LZ[0]-6,LZ[0]+6); hx=0 if s<0 else CW
-    hole=cq.Workplane('YZ').center(CD-T-5,LZ[0]).circle(1.05).extrude(8).translate((X0-1,0,0)); lid=lid.union(tab.cut(hole))
-    body=body.cut(cq.Workplane('YZ').center(CD-T-5,LZ[0]).circle(1.45).extrude(6).translate((-1 if s<0 else CW-5,0,0)))
-for X0,s in ((0,-1),(CW,1)):             # Deckelschrauben von der Seite
-    Cx=lambda a,b,r:cq.Workplane('YZ').center(CD-T-5,LZ[0]).circle(r).extrude(b-a).translate((a,0,0))
-    k,g=((X0-1.6,X0),(X0,X0+5.2)) if s<0 else ((X0,X0+1.6),(X0-5.2,X0))
-    parts['Schraube Deckel '+('links' if s<0 else 'rechts')]=Cx(*k,2.4).faces('<X' if s<0 else '>X').edges().chamfer(.5).union(Cx(*g,1.04)).cut(kreuz(0,0,0).rotate((0,0,0),(0,1,0),90).translate((X0+s*1.6,CD-T-5,LZ[0])))
+for i,h in enumerate(D['holes']):         # Einpress-Abstandshalter M2,5 blind, buendig in der Front, 10 mm hoch ueber dem Blech
+    X,Z=PX(h[0]),PZ(h[1]); body=body.cut(Cy(X,Z,-1,T+1,2.11))
+    parts[f'Abstandshalter {i+1}']=Cy(X,Z,0,Y0,2.1).cut(Cy(X,Z,Y0-7,Y0+1,1.05))
+    parts[f'Schraube Platine {i+1}']=Cy(X,Z,Y1,Y1+1.7,2.4).union(Cy(X,Z,Y0-3.4,Y1,1.0))
+YH=61.5; XO=(5.2,54.8); XU=(26.5,33.5); LS=((8,CH),(52,CH),(30,0))   # Laschen des Deckels oben und unten, Schrauben (x, z) bei Tiefe YH
+lid=rohr((0,-20,0),(CW,CD,CH),'Z','>Y').cut(B(-1,CW+1,-30,0,-1,CH+1)).intersect(B(0,CW,0,CD+9,0,CH).edges('|X').edges('<Y').fillet(RA))   # Seiten vorn gerundet wie die Biegung der Front
+for z0,z1 in ((-1,DZ0),(DZ1,CH+1)): lid=lid.cut(B(-1,CW+1,CD-RA-.5,CD+1,z0,z1))
+for (x0,x1),z0,z1 in ((XO,DZ1-RA-.2,CH+1),(XU,-1,DZ0+RA+.2)):
+    lid=lid.cut(B(x0-RL,x1+RL,CD-T-1,CD+1,z0,z1)); lid=lid.union(rohr((x0,30,DZ0),(x1,CD,DZ1),'X','>Y').cut(B(-1,CW+1,20,CD-11,-1,CH+1)).cut(B(-1,CW+1,20,CD+1,*((-1,CH/2) if z1>CH else (CH/2,CH+1)))))
+ZS=sum(ZL)/2; YS=6.5                      # Deckelschrauben links und rechts, vorn in die Laschen der Front; rechts zwischen C2 und C3, deshalb nur 5 mm lang
+Cx=lambda x,a,b,r:cq.Workplane('YZ').center(x[0],x[1]).circle(r).extrude(b-a).translate((a,0,0))
+def dschraube(n,q): parts['Schraube Deckel '+n]=q
+for X0,s,n in ((0,-1,'links'),(CW,1,'rechts')):
+    lid=lid.cut(Cx((YS,ZS),X0-3,X0+3,1.5+DR/2)); body=body.cut(Cx((YS,ZS),*sorted((X0-s*2.1,X0-s*7)),1.05))
+    dschraube(n,Cx((YS,ZS),*sorted((X0,X0+s*1.6)),2.4).union(Cx((YS,ZS),*sorted((X0,X0-s*5)),1.04)).cut(kreuz(0,0,0).rotate((0,0,0),(0,1,0),90).translate((X0+s*1.6,YS,ZS))))
+for (X,Z),n in zip(LS,('oben 1','oben 2','unten')):
+    s=1 if Z else -1; body=body.cut(Cz(X,YH,Z-3,Z+3,1.5+DR/2)); lid=lid.cut(Cz(X,YH,*sorted((Z-s*2.1,Z-s*7)),1.05))
+    dschraube(n,Cz(X,YH,*sorted((Z,Z+s*1.6)),2.4).union(Cz(X,YH,*sorted((Z,Z-s*5)),1.04)).cut(kreuz(X,YH,Z+s*1.6)))
 parts['Gehaeuse']=body; parts['Deckel']=lid
 # ---------------------------------------------------------------- PRUEFUNG
 near=lambda a,b,g:all(getattr(a,k+'min')-g<getattr(b,k+'max') and getattr(b,k+'min')-g<getattr(a,k+'max') for k in 'xyz')
@@ -142,6 +154,7 @@ bb={n:s.val().BoundingBox() for n,s in parts.items()}; hits=[]; tight=[]
 def ok(a,b):   # gewollte Beruehrung: Schraube in ihrem Loch, Stift in seinem Loch
     s={a,b}
     if any(x.startswith('Schraube') for x in s) and ('Gehaeuse' in s or 'Platine' in s or 'Deckel' in s): return True
+    if any(x.startswith('Abst') for x in s) and (s&{'Gehaeuse','Platine'} or any(x.startswith('Schraube Pl') for x in s)): return True
     if 'Platine' in s and any(x[:2] in('SW','RV') for x in s): return True
     if any(x.startswith('Ring') for x in s) and any(x.startswith(('Klinke','Scheibe')) for x in s): return True   # verschraubt
     if any(x.startswith('Schraube XLR') for x in s) and any(x.startswith(('XLR','Mutter')) for x in s): return True
@@ -160,18 +173,22 @@ print('Luft Kombibuchse -> Klinkenbuchse: %.1f mm'%parts['Buchse INPUT'].val().d
 print('Luft Kombibuchse -> XLR: %.1f mm'%parts['Buchse INPUT'].val().distance(parts['XLR SEND'].val()))
 print('Luft Platine -> Kombibuchse: %.1f mm, -> XLR: %.1f mm'%(parts['Platine'].val().distance(parts['Buchse INPUT'].val()),parts['Platine'].val().distance(parts['XLR SEND'].val())))
 print('Hebel steht vor der Front: %.1f mm, Potiachse: %.1f mm'%(18-GAP-T,20-GAP-T))
-for a,b in [('Platine','Gehaeuse'),('Deckel','Gehaeuse')]+[(n,'Gehaeuse') for n in parts if n.startswith(('Buchse','XLR','Klinke'))]:   # Sitz: liegt auf
+for a,b in [('Platine',f'Abstandshalter {i}') for i in (1,2,3,4)]+[(f'Abstandshalter {i}','Gehaeuse') for i in (1,2,3,4)]+[(n,'Gehaeuse') for n in parts if n.startswith(('Buchse','XLR','Klinke'))]:   # Sitz: liegt auf
     d=parts[a].val().distance(parts[b].val()); assert d<.02 or OLD,f'{a} liegt nicht auf: {d:.2f} mm'
 v=sum(q.Volume() for q in kn.intersect(parts['RV1']).vals()); assert v<.01,f'Knopf klemmt auf der Achse: {v:.2f} mm3'
 print('Knopf auf der Achse: %.1f mm tief'%(KU-(SH-12.5)))
-print('Sitz: Platine, Deckel und alle Buchsen liegen auf')
+print('Sitz: Platine und alle Buchsen liegen auf')
+d=body.val().distance(lid.val()); print('Spalt Deckel -> Gehaeuse: %.2f mm'%d); assert OLD or abs(d-SP)<.02,'Spalt zwischen Deckel und Gehaeuse stimmt nicht'
+for q in (body,lid): assert len(q.solids().vals())==1 and q.val().isValid(),'Blechteil haengt nicht zusammen'
 assert all(parts['Gehaeuse'].val().distance(parts[r].val())>.3 for r in SWP),'Schalter streift das Gehaeuse'
 # Montage: Platine und Buchsen muessen durch die offene Rueckseite passen
 print('Platine passt durch die Rueckseite:',54<CW-2*T and 64<CH-2*T)
 asm=cq.Assembly()
 for n,s in parts.items(): asm.add(s,name=n.replace(' ','_'))
 if not OLD and not MOD:
-    cq.exporters.export(body,OUT+'/gehaeuse.step'); cq.exporters.export(lid,OUT+'/deckel.step'); cq.exporters.export(body,OUT+'/gehaeuse.stl',tolerance=.05); cq.exporters.export(lid,OUT+'/deckel.stl',tolerance=.05); asm.export(OUT+'/box_komplett.step')
+    cq.exporters.export(body,OUT+'/gehaeuse.step'); cq.exporters.export(lid,OUT+'/deckel.step'); asm.export(OUT+'/box_komplett.step')
+    mitpf=cq.Workplane(cq.Compound.makeCompound([body.val()]+[parts[f'Abstandshalter {i}'].val() for i in (1,2,3,4)]))   # STL nur zum Ansehen und Pruefen
+    cq.exporters.export(mitpf,OUT+'/gehaeuse.stl',tolerance=.05); cq.exporters.export(lid,OUT+'/deckel.stl',tolerance=.05)
     os.makedirs(OUT+'/teile',exist_ok=True)
     for n,s in parts.items(): cq.exporters.export(s,f"{OUT}/teile/{n.replace(' ','_')}.stl",tolerance=.05,angularTolerance=.2)
 if __name__=='__main__': sys.exit(bool(hits) and not OLD)

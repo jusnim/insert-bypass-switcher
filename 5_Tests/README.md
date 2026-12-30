@@ -20,13 +20,15 @@ Alles wird gerechnet oder am 3D-Modell geprüft, gemessen ist noch nichts. Die P
 | `szenarien_testen.py` | rechnet alle Schalterstellungen mit allen Gerätearten und prüft, ob das Multimeter Aufbaufehler findet |
 | `bestelldaten_testen.py` | vergleicht Gerber, Stückliste und Bestückung mit der Platine |
 | `ende_zu_ende_testen.py` | baut aus den Bestelldateien am Rechner eine Box, misst und benutzt sie. Schreibt auf Wunsch Hörproben |
-| `ende_zu_ende_daten.json` | Werte und Maße der Bauteile mit Quelle, gehört zu `ende_zu_ende_testen.py` |
+| `ende_zu_ende_daten.json` | Werte und Maße der Bauteile laut Hersteller, mit Quelle |
+| `sollwerte.json` | Toleranzen und verlangte Grenzwerte für Gehäuse, Schaltung und Platine, Kennlinien des Potis |
+| `gemeinsam.py` | liest Sollwerte aus Doku, Stückliste, Platine und den beiden JSON-Dateien, damit so wenig Zahlen wie möglich in den Tests selbst stehen |
 
 ### Gehäuse und Einbau
 
 | Datei | Aufgabe |
 |---|---|
-| `passung_testen.py` | prüft Maße und Toleranzen und vergleicht Modell, Doku, Druckdateien und Bohrschablone |
+| `passung_testen.py` | prüft Maße und Toleranzen und vergleicht Modell, Doku, Bestelldateien und Zeichnungen |
 | `einbau_testen.py` | schiebt alle Teile am 3D-Modell hinein: Lässt sich die Box zusammenbauen? |
 
 ### Passen alle Dateien zusammen?
@@ -36,7 +38,7 @@ Alles wird gerechnet oder am 3D-Modell geprüft, gemessen ist noch nichts. Die P
 | `lieferstand_luecken.py` | Aufdruck, Gerber, Stückliste, Bilder, Schaltplanwerte und Links |
 | `lieferstand_zahlen.py` | rechnet die Zahlen aus README und Doku nach |
 | `lieferstand_texte.py` | wichtige Warnungen und Einbausätze sind vorhanden, Berichte sind aktuell |
-| `lieferstand_mechanik.py` | Druckdateien, Gesamtmodell und Bohrschablone |
+| `lieferstand_mechanik.py` | Bestelldateien des Gehäuses, Gesamtmodell und Zeichnung als Bild gemessen |
 
 ## Starten
 

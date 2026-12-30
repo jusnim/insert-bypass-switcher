@@ -4,6 +4,7 @@ import sys,re,math,os,pcbnew as p,numpy as np
 R=os.path.abspath(sys.argv[1] if len(sys.argv)>1 else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); nf=0
 def ck(ok,t,x=''): global nf; nf+=not ok; print(('ok     ' if ok else 'FEHLER ')+t,x,flush=True)
 rd=lambda f:open(R+'/'+f,encoding='utf8').read(); z=lambda s:float(s.replace('−','-').replace(',','.').replace('–','-'))
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from gemeinsam import KURVE,SCHALT,POTI
 b=p.LoadBoard(R+'/2_Quelldateien/Platine/insert_bypass_switcher_v22.kicad_pcb'); F={f.GetReference():f for f in b.GetFootprints()}; mm=p.ToMM
 N=lambda r,k:[q for q in F[r].Pads() if q.GetNumber()==k][0].GetNetname(); pos=lambda r,k:(lambda v:(mm(v.x),mm(v.y)))([q for q in F[r].Pads() if q.GetNumber()==k][0].GetPosition())
 val=lambda s:float(re.sub('[kR]','.',s).rstrip('.'))*(1e3 if 'k' in s else 1)
@@ -13,10 +14,10 @@ def kontakt(sw,richtung):   # richtung: Hebel zeigt nach (dx,dy); geschlossen is
     for m,e in (('2',('1','3')),('5',('4','6'))): c=pos(sw,m); k=max(e,key=lambda q:-(pos(sw,q)[0]-c[0])*richtung[0]-(pos(sw,q)[1]-c[1])*richtung[1]); o.append((N(sw,m),N(sw,k)))
     return o
 OBEN,UNTEN,LINKS,RECHTS=(0,-1),(0,1),(-1,0),(1,0)
-KU=((0,0),(5,0),(12,1.1),(15,1.4),(18,1.7),(20,2),(22,2.6),(25,3.8),(28,5.2),(30,6.3),(33,7.3),(36,8.5),(40,10),(45,12.1),(50,15),(55,17.7),(60,22.5),(65,28.3),(70,38.5),(75,50.4),(80,63),(85,74.8),(90,87),(95,100),(100,100))
-def netz(inp,co,send,out,fine,rest=10,res=None):
+KU=KURVE[.15]
+def netz(inp,co,send,out,fine,rest=POTI['rest'],res=None):
     r={**RES,**(res or {})}; o=[(N(k,'1'),N(k,'2'),1/v) for k,v in r.items()]; t=np.interp(fine,*zip(*KU))/100
-    o+=[(N('RV1','1'),N('RV1','2'),1/max(rest,1e4*t)),(N('RV1','2'),N('RV1','3'),1/max(.01,1e4*(1-t)))]
+    o+=[(N('RV1','1'),N('RV1','2'),1/max(rest,POTI['wert']*t)),(N('RV1','2'),N('RV1','3'),1/max(.01,POTI['wert']*(1-t)))]
     for s,d in (('SW5',inp),('SW4',co),('SW3',send),('SW1',out)): o+=[(a,c,50.) for a,c in kontakt(s,d)]
     return o
 C={c:(N(c,'1'),N(c,'2'),22e-6) for c in ('C2','C3','C4','C5')}
@@ -43,7 +44,7 @@ def ohm(L,a,c): V=loes(L,[(a,c,1.,1.)],0); d=(V(a)-V(c)).real; return d/(1-d)
 def lastR(co,x,res=None): V=loes(netz(OBEN,co,OBEN,RECHTS,x,rest=.01,res=res)+last('OUTPUT',3000)+last('SEND',3000),[(jn('RETURN','2'),jn('RETURN','3'),1.,1.)]+q('INPUT',0),1000); d=abs(V(jn('RETURN','2'))-V(jn('RETURN','3'))); return d/(1-d)
 nah=lambda a,c,t,s,e='dB': ck(abs(a-c)<=t,s,f'gerechnet {a:.2f}, Doku {c:g} {e}')
 # Multimeter-Tabelle der README
-rm=rd('README.md'); i2,i1,i3,r2,r3=jn('INPUT','2'),jn('INPUT','1'),jn('INPUT','3'),jn('RETURN','2'),jn('RETURN','3'); w=lambda pat:z(re.search(pat,rm)[1])
+rm=rd('README.md')+rd('3_Dokumentation/7_Nachbauen.md'); i2,i1,i3,r2,r3=jn('INPUT','2'),jn('INPUT','1'),jn('INPUT','3'),jn('RETURN','2'),jn('RETURN','3'); w=lambda pat:z(re.search(pat,rm)[1])
 for se,sn in ((OBEN,'SEND ON'),(UNTEN,'SEND OFF')):
     for co in (OBEN,UNTEN):
         nah(ohm(netz(OBEN,co,se,LINKS,50),i2,i1)/1e3,w(r'INPUT 0 dB, DRY \| ([\d,]+) kΩ'),.06,f'README INPUT 2-1 DRY, {sn}','kΩ'); nah(ohm(netz(OBEN,co,se,RECHTS,50),i2,i1)/1e3,w(r'INPUT 0 dB, WET \| ([\d,]+) kΩ'),.06,f'README INPUT 2-1 WET, {sn}','kΩ')
@@ -58,17 +59,18 @@ for co,n in ((OBEN,'0 dB'),(UNTEN,'−20 dB')):
     for x,v in zip((0,25,50,100),m.groups()): nah(ret(co,x),z(v),.75,f'Schaltungsdoku COARSE {n}, FINE {x} %')
     m=re.search(r'^\| COARSE '+n+r' \| '+' \\| '.join([r'(−[\d,]+)']*7)+r' \|',d2,re.M)
     for x,v in zip((0,5,10,25,50,75,100),m.groups()): nah(ret(co,x),z(v),.35,f'Schaltungsdoku Regelweg COARSE {n}, FINE {x} %')
-nah(ret(OBEN,100,10000),-1.3,.15,'Schaltungsdoku Line 10 kΩ, COARSE 0 dB'); nah(ret(UNTEN,100,10000),-15,.5,'Schaltungsdoku Line 10 kΩ, COARSE -20 dB')
-nah(dry(OBEN),-1.1,.06,'DRY, SEND ON'); nah(dry(UNTEN),-34,.5,'DRY -34 dB'); nah(dry(OBEN)-ret(OBEN,100),1.5,.15,'WET ganz rechts leiser als DRY')
+dz=lambda pat,t=None:(lambda m:z(m[1]) if m else ck(False,'Doku-Stelle fehlt: '+pat) or float('nan'))(re.search(pat,t or d2))   # Zahl aus der Doku
+nah(ret(OBEN,100,10000),dz(r'Line-Eingang mit 10 kΩ sind es ganz rechts etwa (−[\d,]+) dB'),.15,'Schaltungsdoku Line 10 kΩ, COARSE 0 dB'); nah(ret(UNTEN,100,10000),dz(r'ganz rechts etwa −[\d,]+ dB und (−[\d,]+) dB'),.5,'Schaltungsdoku Line 10 kΩ, COARSE -20 dB')
+nah(dry(OBEN),-1.1,.06,'DRY, SEND ON'); nah(dry(UNTEN),dz(r'INPUT: 0 dB oder (−\d+) dB'),.5,'DRY -34 dB'); nah(dry(OBEN)-ret(OBEN,100),dz(r'etwa ([\d,]+) dB leiser als DRY',rd('3_Dokumentation/1_Anforderungen.md')),.15,'WET ganz rechts leiser als DRY')
 L=[(x,ret(OBEN,x)) for x in np.arange(5,100,.25)]; zi=lambda t,co=OBEN:min(np.arange(5,100,.25),key=lambda x:abs(ret(co,x)-t))
-nah(lastR(OBEN,zi(-10)),950,40,'Last bei -10 dB','Ω'); nah(lastR(OBEN,zi(-20)),680,25,'Last bei -20 dB','Ω'); nah(lastR(OBEN,0),600,3,'Last ganz links','Ω'); ck(min(lastR(UNTEN,x) for x in range(0,101,5))>20000,'Last COARSE -20 dB ueber 20 kΩ')
-nah(zi(-20),11,1,'-20 dB bei','%'); nah(zi(-10),26,1,'-10 dB bei','%'); nah(zi(-40,UNTEN),21,1.5,'-40 dB bei COARSE -20','%'); nah(zi(-34,UNTEN),28,1.5,'-34 dB bei COARSE -20','%')
+nah(lastR(OBEN,zi(-10)),dz(r'−10 dB \| etwa (\d+) Ω'),40,'Last bei -10 dB','Ω'); nah(lastR(OBEN,zi(-20)),dz(r'−20 dB \| etwa (\d+) Ω'),25,'Last bei -20 dB','Ω'); nah(lastR(OBEN,0),dz(r'ganz links \| (\d+) Ω'),3,'Last ganz links','Ω'); ck(min(lastR(UNTEN,x) for x in range(0,101,5))>SCHALT['last_ohm']['-20'],'Last COARSE -20 dB ueber 20 kΩ')
+nah(zi(-20),dz(r'nur etwa (\d+) bis \d+ %'),1,'-20 dB bei','%'); nah(zi(-10),dz(r'nur etwa \d+ bis (\d+) %'),1,'-10 dB bei','%'); nah(zi(-40,UNTEN),dz(r'auf etwa (\d+) bis \d+ %'),1.5,'-40 dB bei COARSE -20','%'); nah(zi(-34,UNTEN),dz(r'auf etwa \d+ bis (\d+) %'),1.5,'-34 dB bei COARSE -20','%')
 v=[dry(OBEN,UNTEN,r)-dry(OBEN,OBEN,r) for r in (150,300,600)]; ck(.3<v[0]<1.3 and v[2]<2.5,'Zusatzverlust SEND ON 150/300/600 Ω',str([round(x,2) for x in v])); v=max(dry(OBEN,UNTEN,r,zs=1500)-dry(OBEN,OBEN,r,zs=1500) for r in (150,200)); ck(v<1.3+.05,'Anforderungen: Mikrofon hoechstens 1,3 dB',f'{v:.2f}'); v=dry(OBEN,UNTEN,600,zs=1500)-dry(OBEN,OBEN,600,zs=1500); ck(v<=2.45,'Anforderungen: 600 Ω an 1,5-kΩ-Eingang hoechstens 2,4 dB',f'{v:.2f}')
 d6=rd('3_Dokumentation/6_Alternativen.md')
-for r,a,l in ((300,-2.6,600),(220,-2.1,440),(68,-1.1,136)): e={'R18':r,'R19':r}; nah(ret(OBEN,100,res=e),a,.06,f'Alternativen R18 {r} Ω rechts'); nah(lastR(OBEN,0,e),l,3,f'Alternativen R18 {r} Ω Last','Ω')
+for r,a,l in [(int(m[1]),z(m[2]),int(m[3])) for m in re.finditer(r'^\| \**(\d+) Ω[^|]*\| (−[\d,]+) dB \| (\d+) Ω',d6,re.M)]: e={'R18':r,'R19':r}; nah(ret(OBEN,100,res=e),a,.06,f'Alternativen R18 {r} Ω rechts'); nah(lastR(OBEN,0,e),l,3,f'Alternativen R18 {r} Ω Last','Ω')
 nah((28/9620)**2*4700,.04,.002,'Schutz Nr. 5: Leistung R7 bei 28 V','W'); nah(1e3/(2*math.pi*50*22e-3),145,1,'C2 bei 50 Hz','Ω'); nah(1/(2*math.pi*1e6*1e-8),16,.2,'C1 bei 1 MHz','Ω'); nah(115*2*math.pi*50*4.4e-9*1e3,.16,.005,'Strom ohne Schutzleiter','mA'); nah(.7746*10**(24/20)*2**.5/2,8.7,.05,'+24 dBu Spitze je Leitung','V')
 # Ansicht: Formel gegen Rechnung, alle Knopfstellungen
-an=rd('2_Quelldateien/Gehaeuse/ansicht.html'); K=eval(re.search(r'const KURVE=(\[\[.*?\]\]);',an)[1]); ck([tuple(a) for a in K]==[tuple(a) for a in KU],'Ansicht: Kennlinie 15A'); ab=0
+an=rd('2_Quelldateien/Gehaeuse/ansicht.html'); K=eval(re.search(r'const KURVE=(\[\[.*?\]\]);',an)[1]); ck(tuple(map(tuple,K))==KU,'Ansicht: Kennlinie 15A'); ab=0
 for co,add in ((OBEN,0),(UNTEN,2e4)):
     for x in range(0,101,2): rv=max(10,100*np.interp(x,*zip(*K))); P=1/(1/rv+1/2808); ab=max(ab,abs(db(P/(P+750+add))-ret(co,x)))
 ck('p/(p+750+(stand.SW4?2e4:0))' in an and ab<.6,'Ansicht: Pegelformel weicht von der Rechnung hoechstens ab um',f'{ab:.2f} dB')

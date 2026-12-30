@@ -27,9 +27,13 @@ bom={x:r for r in csv.DictReader(open(g('stueck*.csv'))) for x in r['Designator'
 ck('Stueckliste = Bestueckung',set(bom)==set(cpl),f'{len(bom)} Bauteile')
 smd={r for r,f in F.items() if any(q.GetAttribute()==p.PAD_ATTRIB_SMD for q in f.Pads()) and r!='JP1'}; SWI={'SW1','SW3','SW4','SW5'}; POT={'RV1'}
 ck('alle SMD-Teile, Schalter und Poti enthalten',smd|SWI|POT==set(bom))
-# JLCPCB-Nummern, einzeln im Katalog nachgesehen: Wert, Bauform, Nummer.
-NR={'R1 R2':'C136889','R18 R19':'C17887','R4':'C17901','R7 R8':'C17936','R9':'C17957','R10 R11 R12 R13':'C25830','R14 R15 R16 R17':'C4064522','C1':'C1846','C2 C3 C4 C5':'C344075','D1 D2 D3 D4':'C48928301','D5 D6 D7 D8':'C123803','SW1 SW3 SW4 SW5':'C2921532','RV1':'C18213420'}
-ck('JLCPCB-Nummern',{r:n for k,n in NR.items() for r in k.split()}=={r:x['JLCPCB Part #'] for r,x in bom.items()})
+# Hinter jeder Bestellnummer muss laut Herstellerdaten das Teil stehen, das die Platine verlangt
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from gemeinsam import HERST,JLC,ohmwert,farad
+TEILE={r:HERST['teile'].get(x['JLCPCB Part #']) for r,x in bom.items()}
+def passt(r):
+    t,w=TEILE[r],F[r].GetValue()
+    return bool(t) and (t['art']=='R' and abs(t['wert']-ohmwert(w))<1e-6 if re.fullmatch(r'R\d+',r) else t['art'] in('C','ELKO') and abs(t['wert']/farad(w)-1)<1e-6 if r[0]=='C' else t['typ'] in w or w in t['typ'] or t['typ'].split('-A103')[0] in w)
+fx=[r for r in bom if not passt(r)]; ck('JLCPCB-Nummern: Wert und Typ wie auf der Platine',not fx,f'{len(bom)} Teile'+(f', falsch: {fx}' if fx else ''))
 # Lochbild ATE2D: 2,54 x 2,54, Reihe 1-2-3 neben 4-5-6
 R=lambda r,k:(lambda q:(round(mm(q.x),2),round(mm(q.y),2)))(F[r].FindPadByNumber(k).GetPosition()); ab=lambda r,k,l:round(sum((u-w)**2 for u,w in zip(R(r,k),R(r,l)))**.5,2)
 ck('Schalter: Raster 2,54 mm, Löcher 1,0 mm',all('ATE2D-2M3-10-Z' in bom[r]['Comment'] and [ab(r,*k) for k in('12','23','45','56','14','25','36')]==[2.54]*7 and all(abs(mm(q.GetDrillSize().x)-1)<.001 for q in F[r].Pads()) for r in SWI))
@@ -37,25 +41,24 @@ q=F['RV1'].GetPosition(); q=(mm(q.x),mm(q.y)); L_=sorted((round(mm(t.GetPosition
 ck('Poti: Lochbild R09542N0, Laschen 9,5 und Stifte 2,5 mm auseinander, 7,5 mm unter der Achse','R09542N0' in bom['RV1']['Comment'] and [tuple(round(u-w,2) for u,w in zip(R('RV1',k),q)) for k in '123']==[(-2.5,7.5),(0,7.5),(2.5,7.5)] and [x[:2] for x in L_]==[(-4.75,0),(4.75,0)] and all(2.4<=x[2]<=2.6 and 1.2<=x[3]<=1.3 for x in L_))
 T=[f for r,f in F.items() if r in('D5','D6','D7','D8')]; ck('Schutzdioden: Lötflächen 1,2 x 1,2, Mitten 3,2 mm auseinander',all(ab(f.GetReference(),'1','2')==3.2 and all(abs(mm(q.GetSize().x)-1.2)+abs(mm(q.GetSize().y)-1.2)<.001 for q in f.Pads()) for f in T))
 # Fertigungsgrenzen von JLCPCB, mit Abstand
-ring=min([min(mm(q.GetSize().x-q.GetDrillSize().x),mm(q.GetSize().y-q.GetDrillSize().y))/2 for f in F.values() for q in f.Pads() if q.GetAttribute()==p.PAD_ATTRIB_PTH]+[mm(v.GetWidth()-v.GetDrill())/2 for v in b.GetTracks() if v.GetClass()=='PCB_VIA']); ck('Kupferring um jedes Loch',ring>=.199,f'mindestens {ring:.2f} mm')
+ring=min([min(mm(q.GetSize().x-q.GetDrillSize().x),mm(q.GetSize().y-q.GetDrillSize().y))/2 for f in F.values() for q in f.Pads() if q.GetAttribute()==p.PAD_ATTRIB_PTH]+[mm(v.GetWidth()-v.GetDrill())/2 for v in b.GetTracks() if v.GetClass()=='PCB_VIA']); ck('Kupferring um jedes Loch',ring>=JLC['kupferring_min']-.001,f'mindestens {ring:.2f} mm')
 H_=[(mm(q.GetPosition().x),mm(q.GetPosition().y),mm(max(q.GetDrillSize().x,q.GetDrillSize().y))/2) for f in F.values() for q in f.Pads() if q.GetDrillSize().x]+[(mm(v.GetPosition().x),mm(v.GetPosition().y),mm(v.GetDrill())/2) for v in b.GetTracks() if v.GetClass()=='PCB_VIA']
-dl=min(((u[0]-w[0])**2+(u[1]-w[1])**2)**.5-u[2]-w[2] for i,u in enumerate(H_) for w in H_[:i]); ck('Abstand von Loch zu Loch',dl>=.5,f'mindestens {dl:.2f} mm')
-br=min(mm(t.GetWidth()) for t in b.GetTracks() if t.GetClass()!='PCB_VIA'); ck('Leiterbahnbreite',br>=.2,f'mindestens {br:.2f} mm'); lg=min(mm(t.GetWidth()) for t in b.GetTracks() if t.GetClass()!='PCB_VIA' and t.GetNetname() in('LOOP_GND','GLB_A','GLB_B')); ck('Leiterbahn fuer Fehlerstrom (LOOP_GND, D1 bis D4) 1,2 mm',lg>=1.2-1e-6,f'mindestens {lg:.2f} mm'); bb=b.GetBoardEdgesBoundingBox(); ck('Platinenmaß 54 x 64 mm',abs(mm(bb.GetWidth())-54.1)<.02 and abs(mm(bb.GetHeight())-64.1)<.02)
+dl=min(((u[0]-w[0])**2+(u[1]-w[1])**2)**.5-u[2]-w[2] for i,u in enumerate(H_) for w in H_[:i]); ck('Abstand von Loch zu Loch',dl>=JLC['loch_abstand_min'],f'mindestens {dl:.2f} mm')
+br=min(mm(t.GetWidth()) for t in b.GetTracks() if t.GetClass()!='PCB_VIA'); ck('Leiterbahnbreite',br>=JLC['leiterbahn_min'],f'mindestens {br:.2f} mm'); lg=min(mm(t.GetWidth()) for t in b.GetTracks() if t.GetClass()!='PCB_VIA' and t.GetNetname() in('LOOP_GND','GLB_A','GLB_B')); ck('Leiterbahn fuer Fehlerstrom (LOOP_GND, D1 bis D4) 1,2 mm',lg>=JLC['leiterbahn_fehlerstrom_min']-1e-6,f'mindestens {lg:.2f} mm'); bb=b.GetBoardEdgesBoundingBox(); ck('Platinenmaß 54 x 64 mm',abs(mm(bb.GetWidth())-54.1)<.02 and abs(mm(bb.GetHeight())-64.1)<.02)
 N=lambda r,k:F[r].FindPadByNumber(k).GetNetname(); ck('Richtung D1 bis D4 (1 = Strich)',N('D1','2')=='LOOP_GND' and N('D1','1')==N('D2','2') and N('D2','1')=='GND' and N('D3','2')=='GND' and N('D3','1')==N('D4','2') and N('D4','1')=='LOOP_GND')
 b.BuildConnectivity(); k=b.GetConnectivity().GetUnconnectedCount(False); ck('Leiterbahnen vollstaendig',k==0,f'{k} offen')
 fl=lambda s:float(s[:-2]); ck('Positionen',all(abs(fl(r['Mid X'])-mm(F[k].GetPosition().x))<.01 and abs(-fl(r['Mid Y'])-mm(F[k].GetPosition().y)-(3.75 if k=='RV1' else 0))<.01 for k,r in cpl.items()))
 # Stiftlage der JLCPCB-Bauteilbibliothek (EasyEDA) je Bestellnummer, bei Drehung 0, in mm, y nach unten. Gedreht und auf die CPL-Position gesetzt muss jeder Stift auf dem gleichnamigen Pad liegen.
-zwei=lambda a:{'1':(-a,0),'2':(a,0)}
-LIB={**{c:zwei(1.48) for c in 'C17936 C136889 C17887 C17901 C17957 C25830 C4064522'.split()},'C1846':zwei(1.59),'C48928301':zwei(2.4),'C123803':zwei(1.7),'C344075':zwei(2.67),
-  'C2921532':{str(3*r+i+1):(2.54*(i-1),1.27*(2*r-1)) for r in (0,1) for i in range(3)},'C18213420':{'1':(-2.5,3.75),'2':(0,3.75),'3':(2.5,3.75)}}
+LIB={n_:{q[0]:(q[1],-q[2]) for q in t['pins']} for n_,t in HERST['teile'].items()}   # Herstellerdaten: y nach oben
 def stifte(k):
     r=cpl[k]; w=math.radians(float(r['Rotation'])); nr=next(v for v in bom[k].values() if v in LIB); o=[]
-    for n_,(x,y) in LIB[nr].items(): q=F[k].FindPadByNumber(n_).GetPosition(); o.append(math.hypot(fl(r['Mid X'])+x*math.cos(w)+y*math.sin(w)-mm(q.x),-fl(r['Mid Y'])-x*math.sin(w)+y*math.cos(w)-mm(q.y)))
+    for n_,(x,y) in LIB[nr].items():
+        if not F[k].FindPadByNumber(n_): continue   # Haltelaschen des Potis heissen auf der Platine MP
+        q=F[k].FindPadByNumber(n_).GetPosition(); o.append(math.hypot(fl(r['Mid X'])+x*math.cos(w)+y*math.sin(w)-mm(q.x),-fl(r['Mid Y'])-x*math.sin(w)+y*math.cos(w)-mm(q.y)))
     return max(o)
-fal=[k for k in cpl if stifte(k)>.6]; ck('Drehung und Polung: jeder Stift der JLCPCB-Bibliothek auf seinem Pad',not fal,f'{len(cpl)} Teile'+(f', falsch: {fal}' if fal else ''))
+fal=[k for k in cpl if stifte(k)>JLC['stift_auf_pad']]; ck('Drehung und Polung: jeder Stift der JLCPCB-Bibliothek auf seinem Pad',not fal,f'{len(cpl)} Teile'+(f', falsch: {fal}' if fal else ''))
 W=lambda s:float(re.match(r'([\d.]+)',s)[1])*({'k':1e3}.get(re.match(r'[\d.]+(k?)',s)[1],1))
-V=lambda s:(lambda m:float(m[1]+('.'+m[3] if m[3] else ''))*(1e3 if m[2]=='k' else 1))(re.match(r'(\d+)([kR])(\d*)',s))
-ck('Widerstandswerte',all(abs(W(bom[k]['Comment'])-V(F[k].GetValue()))<1e-6 for k in bom if k[0]=='R'))
+ck('Widerstandswerte',all(abs(W(bom[k]['Comment'])-ohmwert(F[k].GetValue()))<1e-6 for k in bom if k[0]=='R'))
 plus=all(F[c].FindPadByNumber('1').GetNetname()[2]=='J' for c in('C2','C3','C4','C5')); ck('Pluspol der Elkos an den Buchsen',plus)
 # Alle Lagen und Bohrdateien frisch aus der Platine exportieren und Zeile fuer Zeile vergleichen (ohne Datum)
 t=tempfile.mkdtemp(); L_='F.Cu,B.Cu,F.Mask,B.Mask,F.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts'

@@ -2,15 +2,15 @@
 
 Der Test tut so, als würde jemand die Box mit den Dateien aus diesem Projekt bestellen, zusammenbauen und anschließen. Jede Stufe arbeitet nur mit dem Ergebnis der vorigen. Die KiCad-Datei, der Schaltplan und die Programme zum Erzeugen werden nicht benutzt. Ein Fehler dort kann sich also nicht selbst bestätigen.
 
-**Ergebnis am 30.12.2026: 126 Prüfungen, 0 Fehler. Alle 20 absichtlich eingebauten Fehler wurden in der richtigen Stufe gefunden.** Das ist eine Rechnung. Eine Messung am echten Aufbau ersetzt sie nicht.
+**Ergebnis am 30.12.2026: 127 Prüfungen, 0 Fehler. Alle 20 absichtlich eingebauten Fehler wurden in der richtigen Stufe gefunden.** Das ist eine Rechnung. Eine Messung am echten Aufbau ersetzt sie nicht.
 
 | Stufe | Was passiert | Ergebnis |
 |---|---|---|
 | 1 Fertigen | Aus Gerber- und Bohrdateien entsteht das Kupfer beider Seiten als Bild. Geprüft wird, welche Flächen verbunden sind | 30 Leitungen vollständig, kein Kurzschluss |
 | 2 Bestücken | Jedes Teil wird nach Stückliste und Positionsdatei aufgesetzt. Der Wert kommt von der Bestellnummer | 34 Teile, 87 Anschlüsse sitzen, Polung stimmt |
 | 3 Verdrahten | Der Test liest den Aufdruck der Platine und die Kabeltabelle der README | alle vier Buchsen richtig, zwei getrennte Massen |
-| 4 Gehäuse | Platine und Buchsen werden in die 3D-Druckdateien gesetzt | Löcher, Hebel, Knopf und Stecker passen. Jede Aufschrift stimmt mit der Funktion überein |
-| 5 Messen | Die Multimeter-Tabelle der README wird Zeile für Zeile nachgemessen | alle 13 Zeilen stimmen |
+| 4 Gehäuse | Platine und Buchsen werden in das 3D-Modell der Blechteile gesetzt | Löcher, Hebel, Knopf und Stecker passen. Jede Aufschrift stimmt mit der Funktion überein |
+| 5 Messen | Die Multimeter-Tabelle der README wird Zeile für Zeile nachgemessen | alle 14 Zeilen stimmen |
 | 6 Benutzen | 18 typische Aufbauten mit künstlicher Sprache, Musik und Gleitton, dazu Brummen, alle 16 Schalterstellungen und ein Unfall mit 48 V | siehe unten |
 | 7 Gegenprobe | 20 eingebaute Fehler, zum Beispiel eine fehlende Leiterbahn, ein verdrehter Elko oder ein gespiegeltes Gehäuse | alle gefunden |
 
