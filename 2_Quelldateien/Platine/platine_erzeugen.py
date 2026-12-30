@@ -54,11 +54,11 @@ def dpdt(ref,X,Y,n,typ=GOLD):
     rect(X-2.6,Y-4.85,X+2.6,Y+4.85)
 D2=lambda *a: dict(zip('123456',a))
 x,y=E(9.5,21); dpdt('SW5',x,y,D2('INR2','IN2','PI2','INR3','IN3','PI3')); silk(b,'SW5 INPUT',x+3,y-6.8,.8); silk(b,'0 dB',x+4.7,y-3,.8); silk(b,'-34 dB',x+5.3,y+3,.8); silk(b,'LINE > MIC',x,y+6.4,.8); 
-x,y=E(50.5,21); dpdt('SW4',x,y,D2('RTN2','A2','B2','RTN3','A3','B3')); silk(b,'SW4 COARSE',x-3.7,y-6.8,.8); silk(b,'0 dB',x-4.7,y-3,.8); silk(b,'-20 dB',x-5.3,y+3,.8)
+x,y=E(50.5,21); dpdt('SW4',x,y,D2('RTN2','A2','B2','RTN3','A3','B3')); silk(b,'SW4 COARSE',x-3.7,y-6.8,.8); silk(b,'0 dB',x-4.7,y-3,.8); silk(b,'-20 dB',x-5.3,y+3,.8); silk(b,'PEDALS',x,y+6.4,.8)
 # SW1 lies on its side: lever left = INPUT, so the INPUT contacts are on the right
 x,y=E(39,49); f=fp('SW1',GOLD,x,y)
 for k,px,py,t in (('3',-1.27,-2.54,'RO2'),('2',-1.27,0,'OUT2'),('1',-1.27,2.54,'IN2'),('6',1.27,-2.54,'RO3'),('5',1.27,0,'OUT3'),('4',1.27,2.54,'IN3')): pad(f,k,x+py,y-px,1.6,1.6,1,1,t)
-rect(x-4.85,y-2.6,x+4.85,y+2.6); silk(b,'SW1 OUTPUT SOURCE',x,y+3.7,.8); silk(b,'INPUT',x-3,y-3.7,.8); silk(b,'RETURN',x+2.4,y-3.7,.8)
+rect(x-4.85,y-2.6,x+4.85,y+2.6); silk(b,'SW1',x,y+3.7,.8); silk(b,'DRY',x-3,y-3.7,.8); silk(b,'WET',x+3,y-3.7,.8)
 # SW3: lever up = ON
 x,y=E(12,59.5); f=fp('SW3',GOLD,x,y)
 for k,px,py,t in (('3',-1.27,-2.54,'LOOP_GND'),('2',-1.27,0,'SND2'),('1',-1.27,2.54,'IN2'),('6',1.27,-2.54,'LOOP_GND'),('5',1.27,0,'SND3'),('4',1.27,2.54,'IN3')): pad(f,k,x+px,y+py,1.6,1.6,1,1,t)

@@ -19,7 +19,7 @@ Auf der Front zeigen farbige Linien denselben Weg: grün von INPUT zu SEND, oran
 
 ![Schaltplan](../4_Bilder/schaltplan.png)
 
-Gezeichnet sind SW5 auf 0 dB, SEND ON, SW1 auf DRY und SW4 auf −20 dB. Leitungen, die sich ohne Punkt kreuzen, sind nicht verbunden. Der Aufdruck der Platine nennt SW1 „OUTPUT SOURCE“ mit INPUT (= DRY) und RETURN (= WET).
+Gezeichnet sind SW5 auf 0 dB, SEND ON, SW1 auf DRY und SW4 auf −20 dB. Leitungen, die sich ohne Punkt kreuzen, sind nicht verbunden.
 
 ## Anschlüsse
 

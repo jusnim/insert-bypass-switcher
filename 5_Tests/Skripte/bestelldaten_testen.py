@@ -77,7 +77,7 @@ def seite(s,k,t):   # Hebel zeigt vom geschlossenen Kontakt weg, der Aufdruck mu
     c=F[s].GetPosition(); c=(mm(c.x),mm(c.y)); q=next((x for x in F[s].Pads() if x.GetNetname()==k),None); i=0 if s=='SW1' else 1
     if q is None: return False
     return (near(t,*c)[1+i]-c[i])*((mm(q.GetPosition().x),mm(q.GetPosition().y))[i]-c[i])<0
-ck('Aufdruck passt zur Hebelrichtung',all(seite(*x) for x in (('SW5','INR2','0 dB'),('SW5','PI2','-34 dB'),('SW4','RTN2','0 dB'),('SW4','B2','-20 dB'),('SW3','IN2','ON'),('SW3','LOOP_GND','OFF'),('SW1','IN2','INPUT'),('SW1','RO2','RETURN'))))
+ck('Aufdruck passt zur Hebelrichtung',all(seite(*x) for x in (('SW5','INR2','0 dB'),('SW5','PI2','-34 dB'),('SW4','RTN2','0 dB'),('SW4','B2','-20 dB'),('SW3','IN2','ON'),('SW3','LOOP_GND','OFF'),('SW1','IN2','DRY'),('SW1','RO2','WET'))))
 ck('Ziffern und Namen an den Loetpunkten',all(near(k,*R(j,k),l)[0]<2.5 for j in('J1','J2','J3','J4') for k in '123' for l in(p.F_SilkS,p.B_SilkS)) and all(near(s,*R(j,'2'))[0]<3 for j,s in(('J1','INPUT'),('J2','SEND'),('J3','RETURN'),('J4','OUTPUT'))))
 rp=t+'/drc.rpt'; p.WriteDRCReport(b,rp,p.EDA_UNITS_MILLIMETRES,True); arg={k for k in re.findall(r'^\[(\w+)\]',open(rp).read(),re.M)}-{'lib_footprint_issues','silk_over_copper'}; ck('DRC: kein Kurzschluss, kein zu kleiner Abstand',not arg,' '.join(sorted(arg)))
 print('ERGEBNIS:','alles in Ordnung' if not bad else f'{bad} Fehler'); sys.exit(bool(bad))

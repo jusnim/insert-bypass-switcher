@@ -4,10 +4,8 @@ Diese passive Box schaltet ein Audiosignal zwischen Original (INPUT) und bearbei
 
 Entstanden ist sie für Mikrofone, sie funktioniert aber auch mit Line-Geräten wie Keyboards, Effektgeräten und Mischpulten.
 
-> **Stand V22 (30.12.2026):** am Rechner geprüft, aber noch nicht gebaut und nicht gemessen. Die Schaltung ist auf möglichst wenig Brummen ausgelegt. Dafür endet FINE rechts bei −3 dB statt 0 dB, und C2 bis C5 werden nach der Lieferung kurz nachgemessen.
-
 <p>
-  <img src="4_Bilder/front.png" alt="Frontplatte mit Schaltern, Regler und farbigem Signalweg" width="380">
+  <img src="4_Bilder/box_zu.png" alt="3D-Modell der fertigen Box" width="420">
 </p>
 
 ## Signalweg
@@ -22,17 +20,20 @@ flowchart LR
 
 ## Bedienung
 
-| Element | Stellungen | Aufgabe |
+| Element | Stellung | Aufgabe |
 |---|---|---|
-| INPUT (SW5) | 0 dB, −34 dB LINE → MIC | **0 dB:** Signal geht unverändert durch, für Mikrofon → Mikrofoneingang und Line → Line-Eingang. **−34 dB:** nur wenn ein Line-Gerät an INPUT hängt, OUTPUT und SEND aber an Mikrofoneingängen |
-| Umschalter (SW1) | DRY, WET | wählt, was am OUTPUT ankommt: DRY ist das Original von INPUT, WET das bearbeitete Signal von RETURN. Auf der Platine heißt er OUTPUT SOURCE mit INPUT und RETURN |
-| SEND (SW3) | ON, OFF | ON gibt das Original dauerhaft aus, egal ob DRY oder WET gewählt ist. OFF legt SEND auf Masse |
-| RETURN LEVEL COARSE (SW4) | 0 dB, −20 dB | senkt RETURN zusätzlich um etwa 20 dB |
-| RETURN LEVEL FINE (RV1) | stufenlos | Pegel von RETURN fein, von −3 dB (rechts) bis etwa −37 dB (links), immer zusätzlich zu COARSE |
+| **INPUT** (SW5) | 0 dB | Signal geht unverändert durch: Mikrofon → Mikrofoneingang, Line → Line-Eingang |
+| | −34 dB LINE → MIC | macht ein Line-Gerät an INPUT leise genug für Mikrofoneingänge an OUTPUT und SEND |
+| **Umschalter** (SW1) | DRY | OUTPUT bekommt das Original von INPUT |
+| | WET | OUTPUT bekommt das bearbeitete Signal von RETURN |
+| **SEND** (SW3) | ON | gibt das Original dauerhaft aus, bei DRY und WET |
+| | OFF | SEND ist stumm |
+| **RETURN LEVEL COARSE** (SW4) | 0 dB | RETURN wird nicht zusätzlich gesenkt |
+| | −20 dB | senkt RETURN um etwa 20 dB |
+| **RETURN LEVEL FINE** (RV1) | rechts | −3 dB, lauteste Stellung |
+| | links | etwa −37 dB, dazwischen stufenlos, immer zusätzlich zu COARSE |
 
-In Stellung WET mit SEND OFF kommt kein Ton, weil die Bearbeitung dann kein Signal erhält.
-
-Ist DRY plötzlich viel leiser, SEND auf OFF stellen. Wird es wieder laut, hat das Kabel oder das Gerät an SEND einen Kurzschluss.
+**Notiz:** In Stellung WET mit SEND OFF kommt kein Ton, weil die Bearbeitung dann kein Signal erhält.
 
 ## Wichtig
 
@@ -42,27 +43,28 @@ Die wichtigsten Regeln stehen auch auf der Box: Warnungen an den Buchsen und ein
 
 | Grund | Nicht machen | Stattdessen |
 |---|---|---|
-| **48 V können angeschlossene Geräte beschädigen.** Sie kommen meist aus Mischpult oder Interface an SEND und OUTPUT | Phantomspeisung (48 V) an einem angeschlossenen Gerät einschalten. An manchen Mischpulten gilt der Schalter für mehrere Kanäle | Kondensatormikrofone mit einem [externen Speisegerät](3_Dokumentation/5_Schutzkonzept.md#48-v-phantomspeisung) vor INPUT betreiben |
-| **Die Schutzdioden können durchbrennen und heiß werden**, ab etwa 17 V Spitze in Stellung 0 dB. Die Spannung erreicht dann die Geräte an SEND und OUTPUT | Endstufen-Ausgänge an INPUT oder RETURN anschließen (NO POWER AMP OUTPUTS), also Ausgänge für Lautsprecher ohne eigenen Verstärker | Line-Ausgänge benutzen, auch solche, die sonst zu Aktivboxen führen |
-| **48 V kommen von einer Buchse zur anderen**, weil XLR und Klinke direkt verbunden sind | an SEND oder an OUTPUT XLR und Klinke gleichzeitig benutzen | jeweils nur eine Buchse benutzen |
-| **Stromschlag.** Die Box schützt nicht davor | den Schutzleiter am Netzstecker abkleben oder abtrennen | der Schutzleiter bleibt immer angeschlossen, auch wenn es brummt |
+| **48 V beschädigen Geräte** | Phantomspeisung an einem angeschlossenen Mischpult oder Interface einschalten. Der Schalter gilt oft für mehrere Kanäle | Kondensatormikrofone mit [externem Speisegerät](3_Dokumentation/5_Schutzkonzept.md#48-v-phantomspeisung) vor INPUT |
+| **48 V wandern weiter** | an SEND oder OUTPUT XLR und Klinke gleichzeitig benutzen, sie sind direkt verbunden | jeweils nur eine Buchse benutzen |
+| **Dioden brennen durch** | Endstufen-Ausgänge an INPUT oder RETURN anschließen (NO POWER AMP OUTPUTS), also Ausgänge für passive Lautsprecher | Line-Ausgänge, auch solche für Aktivboxen |
+| **Stromschlag** | den Schutzleiter am Netzstecker abkleben oder abtrennen, auch nicht gegen Brummen | Schutzleiter immer angeschlossen lassen |
 
 ### Damit der Ton stimmt
 
 | Grund | Nicht machen | Stattdessen |
 |---|---|---|
-| **Gesang verschwindet.** Was links und rechts gleich ist, löscht sich aus | an INPUT oder RETURN einen Stereo-Ausgang (links/rechts, zum Beispiel PC, Handy oder Kopfhörer) mit einem Stereokabel anschließen | einen Adapter nehmen, der beide Kanäle zu Mono mischt oder in zwei Stecker trennt, und dann nur einen Kanal anschließen. Einen Mono-Stecker nicht direkt in die Stereo-Buchse des Geräts stecken, er schließt den rechten Kanal kurz |
-| **Der Ton verschwindet in Mono** | SEND oder OUTPUT an einen Stereo-Eingang (links/rechts) anschließen, zum Beispiel an PC oder Recorder | an einen Mono-Eingang anschließen |
-| **Der Ton wird leiser und dünner, und es brummt** | ein Gitarrenpedal an RETURN mit COARSE 0 dB betreiben | Gitarrenpedale immer mit COARSE −20 dB, siehe [Mikrofon, Interface und Pedal zusammen](3_Dokumentation/3_Geraete.md#mikrofon-interface-und-pedal-zusammen) |
-| **Der Eingang übersteuert oder das Signal ist zu leise** | COARSE nach Gefühl einstellen | Line-Geräte mit −20 dB, wenn OUTPUT an einem Mikrofoneingang hängt. An einem Line-Eingang COARSE 0 dB und FINE weit rechts |
+| **Gesang verschwindet** | an INPUT oder RETURN einen Stereo-Ausgang (links/rechts, zum Beispiel PC oder Handy) mit Stereokabel anschließen | Adapter, der zu Mono mischt, oder [nur einen Kanal](3_Dokumentation/3_Geraete.md) anschließen |
+| **Ton fehlt in Mono** | SEND oder OUTPUT an einen Stereo-Eingang (links/rechts) anschließen | Mono-Eingang benutzen |
+| **Dünner Ton, Brummen** | ein Gitarrenpedal an RETURN mit COARSE 0 dB betreiben | Gitarrenpedale immer mit COARSE −20 dB, siehe [Pedale](3_Dokumentation/3_Geraete.md#pedale) |
+| **Zu laut oder zu leise** | COARSE nach Gefühl einstellen | Line-Geräte mit −20 dB, wenn OUTPUT an einem Mikrofoneingang hängt. An einem Line-Eingang COARSE 0 dB und FINE weit rechts |
+| **DRY plötzlich viel leiser** | weiterspielen, ohne SEND zu prüfen | SEND auf OFF stellen. Wird es wieder laut, hat das Kabel oder Gerät an SEND einen Kurzschluss |
 
 ### Damit es nicht brummt
 
 | Grund | Nicht machen | Stattdessen |
 |---|---|---|
-| **−34 dB und FINE wirken kaum, und es kann brummen** | OUTPUT an unsymmetrische Eingänge anschließen. Auch Insert-Buchsen am Mischpult sind trotz Stereoklinke unsymmetrisch | OUTPUT nur an symmetrische Eingänge, mit XLR oder Stereoklinke (TRS) |
-| **Eine Mono-Klinke legt eine der beiden Leitungen auf Masse** | Mono-Klinkenkabel (TS) an SEND oder OUTPUT benutzen | nur Stereo-Klinkenkabel (TRS). Für Pedale siehe [Geräte](3_Dokumentation/3_Geraete.md#pedale) |
-| **Die Trennung der Massen (Ground Loop Breaker) wird überbrückt** | Kabel an SEND oder RETURN benutzen, deren Steckergehäuse mit Pin 1 verbunden ist | Kabel, bei denen das Steckergehäuse frei ist. Pin 1 von SEND und RETURN darf das Metallgehäuse nicht berühren, beim Einbau bleibt dort der Kontakt G frei |
+| **Unsymmetrischer Eingang** | OUTPUT an Cinch, Mono-Klinke oder Insert-Buchsen anschließen, −34 dB und FINE wirken dort kaum | symmetrische Eingänge mit XLR oder Stereoklinke (TRS) |
+| **Leitung liegt auf Masse** | Mono-Klinkenkabel (TS) an SEND oder OUTPUT benutzen | Stereo-Klinkenkabel (TRS), Ausnahme siehe [Pedale](3_Dokumentation/3_Geraete.md#pedale) |
+| **Massen verbunden** | an SEND oder RETURN Kabel benutzen, deren Steckergehäuse mit Pin 1 verbunden ist | Kabel mit freiem Steckergehäuse |
 
 ## Dateien
 
@@ -98,3 +100,5 @@ Die Platine ist 54 × 64 mm groß, das [Gehäuse](4_Bilder/gehaeuse.png) 60 × 7
 - [ ] Platine und Gehäusezeichnung in Originalgröße ausdrucken und mit echten Teilen vergleichen
 - [ ] Einen Kanal bauen und messen
 - [ ] Bei JLCCNC die [vier Punkte zum Gehäuse](1_Bestellung/README.md#gehäuse-bei-jlccnc) bestätigen lassen
+
+**Stand V22 (30.12.2026):** am Rechner geprüft, aber noch nicht gebaut und nicht gemessen.
