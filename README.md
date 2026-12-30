@@ -35,8 +35,6 @@ flowchart LR
 
 Welche Stellung zu welchem Gerät passt, steht unter [Geräte](3_Dokumentation/3_Geraete.md).
 
-**Notiz:** In Stellung WET mit SEND OFF kommt kein Ton, weil die Bearbeitung dann kein Signal erhält.
-
 ## Wichtig
 
 Die wichtigsten Regeln stehen auch auf der Box: Warnungen an den Buchsen und eine Kurzanleitung auf der rechten Seite.
@@ -59,8 +57,6 @@ Die wichtigsten Regeln stehen auch auf der Box: Warnungen an den Buchsen und ein
 | Ein Gitarrenpedal an RETURN mit COARSE 0 dB betreiben | Gitarrenpedale immer mit COARSE −20 dB, siehe [Pedale](3_Dokumentation/3_Geraete.md#pedale) | **Dünner Ton, Brummen** |
 | COARSE nach Gefühl einstellen | Stellung [passend zum Gerät](3_Dokumentation/3_Geraete.md#an-return) wählen | **Zu laut oder zu leise** |
 
-**DRY plötzlich viel leiser?** SEND auf OFF stellen. Wird es wieder laut, hat das Kabel oder Gerät an SEND einen Kurzschluss.
-
 ### Damit es nicht brummt
 
 | Nicht machen | Stattdessen | Sonst |
@@ -68,6 +64,18 @@ Die wichtigsten Regeln stehen auch auf der Box: Warnungen an den Buchsen und ein
 | OUTPUT an Cinch, Mono-Klinke oder Insert-Buchsen anschließen | Symmetrische Eingänge mit XLR oder Stereoklinke (TRS) | **Es brummt, −34 dB und FINE wirken kaum** |
 | Mono-Klinkenkabel (TS) an SEND oder OUTPUT benutzen | Stereo-Klinkenkabel (TRS), Ausnahme siehe [Pedale](3_Dokumentation/3_Geraete.md#pedale) | **Es brummt, eine Leitung liegt auf Masse** |
 | An SEND oder RETURN Kabel benutzen, deren Steckergehäuse mit Pin 1 verbunden ist | Kabel mit freiem Steckergehäuse | **Brummschutz wirkt nicht mehr** |
+
+## Wenn etwas nicht stimmt
+
+| Wenn | Dann | Grund |
+|---|---|---|
+| In WET kommt kein Ton | SEND auf ON stellen, Gerät an SEND und RETURN prüfen | Bei SEND OFF erhält die Bearbeitung kein Signal |
+| DRY ist plötzlich viel leiser | SEND auf OFF stellen. Wird es wieder laut, Kabel und Gerät an SEND prüfen | Kurzschluss an SEND |
+| WET bleibt leiser als DRY, auch mit FINE ganz rechts | FINE nach links, COARSE auf 0 dB und [neu angleichen](3_Dokumentation/8_Pegel.md#wet-so-laut-machen-wie-dry). Reicht das nicht, das Gerät an RETURN lauter stellen. Pedale bleiben auf −20 dB | Die Box kann nicht verstärken |
+| Der Ton ist verzerrt | Line-Gerät an INPUT und Mikrofoneingänge an OUTPUT und SEND: INPUT auf −34 dB. Nur WET verzerrt: Pegel an der Bearbeitung senken | Zu viel Pegel am nächsten Gerät |
+| In WET pfeift es | [Rückkopplung](3_Dokumentation/3_Geraete.md#an-return) am Interface oder Mischpult suchen | OUTPUT gelangt wieder auf RETURN |
+| Es brummt trotz richtiger Kabel | Pedale mit Batterie betreiben, sonst Line-Übertrager, siehe [Brummen](3_Dokumentation/9_Brummen.md#was-trotzdem-brummen-kann) | Störung über Netzteile oder Schutzleiter |
+| 48 V waren versehentlich an | Vor dem Umstecken [entladen](3_Dokumentation/5_Schutzkonzept.md#48-v-phantomspeisung) | Die Kondensatoren bleiben geladen, das nächste Gerät bekommt einen Stoß |
 
 ## Dateien
 
