@@ -28,7 +28,12 @@ Der Rest kommt fast nur von C2 und C3: Bei 50 Hz wirkt jeder wie etwa 145 Ω, be
 - **C1 (10 nF)** verbindet die Schirme für Funkfrequenzen, bei 50 Hz wirkt er praktisch nicht.
 - **D1 bis D4** leiten erst ab etwa 1,2 V und begrenzen die Spannung bei einem Fehler.
 
-Einen Schalter (Ground Lift) braucht es dafür nicht. Wird Pin 1 von SEND oder RETURN mit dem Metallgehäuse verbunden, ist der Ground Loop Breaker überbrückt und wirkungslos.
+**Geht dabei Bass verloren?** Nein. Der Ton läuft über Pin 2 und 3, R4 liegt nur in der Masse (Pin 1). Gebremst wird also nur der Störstrom in den Kabelschirmen, nicht der Ton.
+
+Einen Schalter (Ground Lift) braucht es dafür nicht.
+
+> [!WARNING]
+> **Pin 1 von SEND und RETURN darf das Metallgehäuse nicht berühren.** Sonst ist der Ground Loop Breaker überbrückt und wirkungslos, und es kann brummen. Beim Einbau bleibt deshalb der [Kontakt G](7_Nachbauen.md#3-in-das-gehäuse-einbauen) frei.
 
 | Fall | Wirksames Bauteil | Ergebnis |
 |---|---|---|
