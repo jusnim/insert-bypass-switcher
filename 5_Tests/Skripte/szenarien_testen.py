@@ -1,5 +1,5 @@
 """Rechnet alle Schalterstellungen mit allen Geraetearten durch und prueft, ob das Multimeter Aufbaufehler findet.
-python3 szenarien_testen.py platine.kicad_pcb bericht.md     (braucht pcbnew, numpy, ngspice)"""
+python3 szenarien_testen.py ordner_mit_platinen bericht.md     (braucht pcbnew, numpy, ngspice)"""
 import sys,os,itertools,subprocess,tempfile,re,collections
 from concurrent.futures import ProcessPoolExecutor,ThreadPoolExecutor
 H=os.path.dirname(os.path.abspath(__file__)); q=open(H+'/schaltung_testen.py').read(); exec(q[:q.index('out=[]; bad=[]')])   # gleiche Schaltung, gleicher Rechenkern
@@ -8,7 +8,7 @@ say=lambda s='':out.append(s)
 def check(n,ok,t): out.append(f"| {n} | {t} | {'ok' if ok else '**FEHLER**'} |"); ok or bad.append(n+': '+t)
 def info(n,t): out.append(f'| {n} | {t} | Info |')
 de=lambda s:re.sub(r'(?<![\w])-(?=\d)','−',re.sub(r'(?<=\d)\.(?=\d)',',',str(s)))
-CTVS=1e-9; CSW=2e-12          # Annahmen: Schutzdiode 1 nF, offener Schaltkontakt und Leiterbahnen 2 pF
+CTVS=1e-9; CSW=2e-12          # Annahmen: Schutzdiode 1 nF, offener Schaltkontakt, Leiterbahnen und Folienkabel zusammen 2 pF
 def rest(st):                # was der Grundtest weglaesst: Kapazitaeten von Dioden, Schaltern und benachbarten Leitungen
     o=[('Ct'+d,'C',P[d]['1'],P[d]['2'],CTVS) for d in ('D5','D6','D7','D8')]
     for s,k in st.items():

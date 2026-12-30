@@ -1,64 +1,34 @@
-# Konzept V23: Box ohne Löten
+# Warum V23 zwei Platinen hat
 
-> **Stand 30.12.2026: Entwurf.** Geprüft ist nur, ob alles in die Box passt. Platinen, Gehäuse und Bestelldateien gibt es noch nicht. Bestellbar ist nur V22.
-
-**Ziel:** JLCPCB lötet auch alle Buchsen. Von Hand wird nur noch gesteckt und geschraubt. Die Schaltung bleibt gleich.
-
-![Seitenansicht mit vier Platinen](../4_Bilder/v23_konzept.png)
+**Ziel:** Gelötet wird bei JLCPCB, auch die Buchsen. Von Hand wird nur noch gesteckt und geschraubt ([Anforderung R12](1_Anforderungen.md#anforderungen)). Die Schaltung ist dieselbe wie bei V22.
 
 ## Welche Aufteilung?
 
 Gebühren laut [Preisliste von JLCPCB](https://jlcpcb.com/help/article/pcb-assembly-price) (Einrichtung, Schablone, weitere Platinen, Halterungen), **umgelegt auf 1 Gerät** bei der Mindestmenge von 2 Stück. Buchsen und Kabel kommen dazu.
 
-| Aufteilung | Box (B × H × T) | Gebühren pro Gerät |
-|---|---|---|
-| V22 zum Vergleich: 1 Platine, Buchsen selbst löten | 60 × 70 × 68 mm | ca. 5 $ |
-| 1 Platine, Schalter vorne und Buchsen hinten | etwa 94 × 70 × 50 mm | ca. 42 $ |
-| **2 Platinen: vorne Schalter, dahinter alle Buchsen (Favorit)** | etwa 94 × 70 × 54 mm | **ca. 9 $** |
-| 4 Platinen | 60 × 70 × 72 mm | ca. 17 $ |
+| Aufteilung | Box (B × H × T) | Gebühren pro Gerät | Ergebnis |
+|---|---|---|---|
+| V22: 1 Platine, Buchsen selbst löten | 60 × 70 × 68 mm | ca. 5 $ | 36 Lötstellen von Hand |
+| 1 Platine, Schalter vorne und Buchsen hinten | etwa 94 × 70 × 50 mm | ca. 42 $ | teuer, weil beide Seiten bestückt werden. Lässt sich nicht einsetzen, weil Hebel und Buchsen in verschiedene Richtungen zeigen |
+| **2 Platinen: vorne Schalter, dahinter alle Buchsen** | 96 × 70 × 62 mm | **ca. 9 $** | **gewählt** |
+| 4 Platinen: Schalter, Kombi, XLR, Klinken | 60 × 70 × 72 mm | ca. 17 $ | kleiner, aber mehr Kabel und umständlicher Einbau |
 
-- **1 Platine ist am teuersten.** Sie muss auf beiden Seiten bestückt werden, und das geht nur mit „Standard“. Außerdem ließe sie sich nicht in ein Gehäuse aus zwei Teilen einsetzen, weil Hebel und Buchsen in verschiedene Richtungen zeigen.
-- **2 Platinen** werden nur auf einer Seite bestückt. Unten sitzen dann Klinke, XLR, XLR, Klinke nebeneinander.
-- **Gehäuse für 2 Platinen (Idee):** ein U aus Front, Boden und Rückseite, darüber ein U aus Oberseite und Seiten. Die Löcher der Kombibuchsen brauchen dafür hinten eine Aussparung für die PUSH-Taste.
-- **Geprüft** ist für die breite Box nur, dass die sechs Buchsen nebeneinander passen (Modelle von Neutrik). Gehäuse und Einbau sind noch nicht geprüft.
+## Verbindung der Platinen
 
-## Variante mit 4 Platinen
+Zwei flache Folienkabel mit je 16 Adern. Sie werden gesteckt, nicht gelötet ([Einbau](7_Nachbauen.md#3-in-das-gehäuse-einbauen)).
 
-Diese Variante ist bisher am genauesten geprüft.
-
-
-| Platine | Darauf | Buchsen |
-|---|---|---|
-| Hauptplatine | Schalter, Poti und Schaltung wie bei V22, statt der Lötstellen für Kabel zwei Steckverbinder | – |
-| Kombi-Platine | INPUT und RETURN | 2 × Neutrik NCJ6FI-H |
-| XLR-Platine | SEND und OUTPUT | 2 × Neutrik NC3MAH |
-| Klinken-Platine | SEND und OUTPUT | 2 × Neutrik NMJ6HFD2-AU |
-
-Lagerbestand und Preise stehen unter [Alternativen](6_Alternativen.md#buchsen-die-jlcpcb-bestückt).
-
-**Warum nicht alles auf eine Platine?** Oben und unten stecken die Buchsen im Blech, vorne die Schalterhebel. Als ein starres Teil lässt sich das nicht einsetzen.
-
-### Was sich am Gehäuse ändert
-
-- **Tiefe:** 72 statt 68 mm.
-- **Oben:** Die Löcher bleiben gleich.
-- **Unten:** Die XLR-Buchse braucht mindestens 22 mm Durchmesser (gerechnet mit 22,5) und Schraublöcher im Abstand 19,8 × 19,8 mm. Sie sitzt innen, 33 mm hinter der Front. Die Klinken sitzen 55 mm hinter der Front.
-
-### Geprüft mit den 3D-Modellen von Neutrik
-
-| Frage | Ergebnis |
+| Kabel | Leitungen, von vorn gesehen von links |
 |---|---|
-| Stoßen Teile aneinander? | Nein. Am engsten ist es zwischen Kombibuchse und Deckel: 0,5 mm |
-| Lässt sich die Kombi-Platine einsetzen? | Ja, sie muss dabei bis etwa 40° gekippt werden |
-| Lassen sich XLR- und Klinken-Platine einsetzen? | Ja, fast gerade. Reihenfolge: Hauptplatine, Kombi, XLR, Klinke |
+| J1, TOP | GND, INPUT +, INPUT −, GND, LOOP_GND, RETURN +, RETURN −, LOOP_GND |
+| J2, BOTTOM | LOOP_GND, SEND +, SEND −, LOOP_GND, GND, OUTPUT +, OUTPUT −, GND |
 
-Noch nicht dabei sind Steckverbinder und Kabel.
+- **Jede Leitung benutzt zwei Adern.** Hat eine keinen Kontakt, läuft der Ton trotzdem.
+- **Masse links und rechts neben jedem Tonpaar** schirmt INPUT gegen RETURN ab. Die Masse neben RETURN ist nur auf der Buchsenplatine angeschlossen, damit über sie kein Strom fließt.
+- **Der [Ground Loop Breaker](9_Brummen.md#masse-ground-loop-breaker) sitzt auf der Buchsenplatine.** So läuft ein Fehlerstrom zwischen den Geräten über breites Kupfer direkt von Buchse zu Buchse und nicht durch die dünnen Folienkabel.
+- **Übersprechen:** überschlagen höchstens 1 pF zwischen INPUT und RETURN. Der [Szenarientest](../5_Tests/Ergebnisse/ergebnis_szenarien.md) rechnet mit 2 pF, also ungünstiger.
 
-## Noch offen
+## Was noch unsicher ist
 
-- [ ] Variante festlegen, bei 2 Platinen Gehäuse und Einbau am 3D-Modell prüfen
-- [ ] Steckkabel aussuchen: fertig zu kaufen, nicht verpolbar, und flach genug für die 10 mm zwischen Hauptplatine und Front
-- [ ] Bei JLCPCB klären, ob Buchsen über den Rand der Platine stehen dürfen. Eine veröffentlichte Regel wurde nicht gefunden
-- [ ] Platinen zeichnen und Leiterbahnen legen
-- [ ] Gehäuse, Aufdruck und Zeichnungen anpassen
-- [ ] Brummen, Übersprechen in den Kabeln und Einbau neu prüfen
+- **Buchsen über dem Platinenrand:** Dazu nennt JLCPCB keine Regel, deshalb vor dem Bestellen [nachfragen](../1_Bestellung/README.md#platinen-bei-jlcpcb).
+- **Genauigkeit:** Alle sechs Buchsen sitzen fest auf einer Platine und müssen zusammen in die Löcher passen. Am 3D-Modell ist Luft dafür eingeplant, gebaut ist noch nichts.
+- **Folienkabel:** Sie sind nicht geschirmt. Das Metallgehäuse und die Masseadern übernehmen das, gemessen ist es nicht.

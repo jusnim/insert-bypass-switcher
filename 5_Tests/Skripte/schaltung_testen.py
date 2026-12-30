@@ -1,15 +1,9 @@
-"""Prueft die Schaltung so, wie sie in der KiCad-Platine steht.
-python3 schaltung_testen.py platine.kicad_pcb bericht.md     (braucht pcbnew, numpy, ngspice)"""
+"""Prueft die Schaltung so, wie sie in den beiden KiCad-Platinen steht, verbunden durch die Folienkabel.
+python3 schaltung_testen.py ordner_mit_platinen bericht.md     (braucht pcbnew, numpy, ngspice)"""
 import sys,itertools,subprocess,re,os,tempfile,numpy as np
 from concurrent.futures import ThreadPoolExecutor
-import pcbnew
-P={}; WERT={}
-for f in pcbnew.LoadBoard(sys.argv[1]).GetFootprints():
-    WERT[f.GetReference()]=f.GetValue()
-    for q in f.Pads():
-        if q.GetNumber(): P.setdefault(f.GetReference(),{})[q.GetNumber()]=q.GetNetname()
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from gemeinsam import SCHALT,POTI,KURVE,widerstaende,kondensatoren,bestellt,regelweg
-VAL=widerstaende(WERT); CAP=kondensatoren(WERT); POT=POTI['wert']; ESR=SCHALT['elko_innenwiderstand']; REST=POTI['rest']; TEILE=bestellt()   # Werte aus der Platine, Toleranz und Restwiderstand vom Hersteller
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from gemeinsam import platinen,BUCHSE,SCHALT,POTI,KURVE,widerstaende,kondensatoren,bestellt,regelweg
+P,WERT=platinen(sys.argv[1]); VAL=widerstaende(WERT); CAP=kondensatoren(WERT); POT=POTI['wert']; ESR=SCHALT['elko_innenwiderstand']; REST=POTI['rest']; TEILE=bestellt()   # Werte aus der Platine, Toleranz und Restwiderstand vom Hersteller
 ELKO=[c for c in CAP if TEILE[c]['art']=='ELKO']; TOL={**{r:TEILE[r]['tol'] for r in VAL},'RV':POTI['tol'],**{c:TEILE[c]['tol'] for c in CAP},**{c:SCHALT['elko_paar_toleranz'] for c in ELKO}}   # Elkos gemessen und hoechstens 4 % auseinander
 def taper(k,mitte=.15):   # mitte = Wert bei halber Drehung, dazwischen wird gemittelt
     m=sorted(KURVE); w=[np.interp(100*k,*zip(*KURVE[a]))/100 for a in m]; return float(np.interp(mitte,m,w))
@@ -26,7 +20,7 @@ def parts(st,fine=1.,v=None,skip=()):
     for s,k in st.items():
         for i,(a,b) in enumerate(SW[s][k]): o.append((s+'ab'[i],'R',P[s][a],P[s][b],SCHALT['kontakt_ohm']))
     return [z for z in o if z[0] not in skip]
-J={n:P[j] for n,j in (('INPUT','J1'),('SEND','J2'),('RETURN','J3'),('OUTPUT','J4'))}
+J={n:P[n] for n in ('INPUT','SEND','RETURN','OUTPUT')}
 def solve(pt,src,f,extra=()):   # src: Liste (Knoten+, Knoten-, Spannung, Innenwiderstand); gibt Knotenspannungen gegen GND
     pt=list(pt)+list(extra); N=sorted({n for z in pt for n in z[2:4]}|{n for s in src for n in s[:2]}-{'GND'}); N=[n for n in N if n!='GND']; ix={n:i for i,n in enumerate(N)}
     Y=np.eye(len(N),dtype=complex)*1e-11; I=np.zeros(len(N),complex)

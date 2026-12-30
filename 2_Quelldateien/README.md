@@ -1,6 +1,6 @@
 # Quelldateien
 
-Alles, woraus Platine und Gehäuse entstehen. Fertige Dateien zum Bestellen liegen unter [Bestellung](../1_Bestellung/README.md).
+Alles, woraus Platinen und Gehäuse entstehen. Fertige Dateien zum Bestellen liegen unter [Bestellung](../1_Bestellung/README.md).
 
 ## Einrichten
 
@@ -18,35 +18,33 @@ pip install -r requirements.txt
 
 Die Python-Pakete stehen in [`requirements.txt`](../requirements.txt). In einem neuen Terminal die Umgebung wieder mit `. build/venv/bin/activate` einschalten.
 
-## Platine
+## Platinen
 
 | Datei in [`Platine`](Platine) | Aufgabe |
 |---|---|
-| `insert_bypass_switcher_v22.kicad_pcb` | die Platine, mit KiCad zu öffnen |
-| `platine_erzeugen.py` | erzeugt die Platine und die Bestückungsdatei (CPL) |
-| `platine_bild.py` | zeichnet das Bild der Platine |
+| `schalterplatine_v23.kicad_pcb` | vordere Platine mit Schaltern, Poti und Schaltung, mit KiCad zu öffnen |
+| `buchsenplatine_v23.kicad_pcb` | hintere Platine mit allen Buchsen und dem Brummschutz |
+| `platine_erzeugen.py` | erzeugt beide Platinen und ihre Bestückungsdateien (CPL) |
+| `platine_bild.py` | zeichnet das Bild einer Platine |
 | `schaltplan_bild.py` | zeichnet den Schaltplan |
 
-### Platine neu erzeugen
+### Platinen neu erzeugen
 
 ```bash
 # In den Hauptordner des Projekts wechseln, egal in welchem Unterordner man gerade ist
 cd "$(git rev-parse --show-toplevel)"
-mkdir -p build && cd build
-python3 ../2_Quelldateien/Platine/platine_erzeugen.py
-cd ..
+for P in schalter buchsen; do
+  mkdir -p build/$P/gerber && cd build/$P
+  python3 ../../2_Quelldateien/Platine/platine_erzeugen.py $P
+  kicad-cli pcb export gerbers -o gerber/ --subtract-soldermask -l F.Cu,B.Cu,F.Mask,B.Mask,F.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts ${P}platine_v23.kicad_pcb
+  kicad-cli pcb export drill -o gerber/ --format excellon --excellon-separate-th ${P}platine_v23.kicad_pcb
+  cd ../..
+done
 ```
 
-Es schreibt die KiCad-Platine, `bestueckung_cpl_v22.csv` und den Prüfbericht `drc.rpt` in den aktuellen Ordner. Nach Änderungen an Bauteilen sucht `--suche` neue Leiterbahnen, das dauert mehrere Minuten. `platine_bild.py <platine> <bild.png>` erzeugt das Bild der Platine, `schaltplan_bild.py <bild.svg>` den Schaltplan. Danach die Gerber-Dateien neu exportieren und alle Dateien aus `gerber` außer `.gbrjob` als `gerber_v22.zip` packen. Platine, ZIP und CPL gehören immer zusammen, sonst meldet der [Test der Bestelldaten](../5_Tests/README.md) einen Fehler:
+In `build/schalter` und `build/buchsen` liegen danach je die KiCad-Platine, `bestueckung_cpl_v23.csv`, der Prüfbericht (`…_drc.rpt`) und die Gerber-Dateien. Alle Dateien aus `gerber` außer `.gbrjob` als `gerber_v23.zip` packen und mit der CPL in den passenden Ordner unter `1_Bestellung/JLCPCB` legen. Platine, ZIP und CPL gehören immer zusammen, sonst meldet der [Test der Bestelldaten](../5_Tests/README.md) einen Fehler.
 
-```bash
-# In den Hauptordner des Projekts wechseln, egal in welchem Unterordner man gerade ist
-cd "$(git rev-parse --show-toplevel)"
-P=build/insert_bypass_switcher_v22.kicad_pcb
-mkdir -p build/gerber
-kicad-cli pcb export gerbers -o build/gerber/ --subtract-soldermask -l F.Cu,B.Cu,F.Mask,B.Mask,F.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts $P
-kicad-cli pcb export drill -o build/gerber/ --format excellon --excellon-separate-th $P
-```
+Nach Änderungen an Bauteilen sucht `--suche` neue Leiterbahnen, das dauert mehrere Minuten. `platine_bild.py <platine> <bild.png>` erzeugt das Bild einer Platine, `schaltplan_bild.py <bild.svg>` den Schaltplan.
 
 ## Gehäuse
 
@@ -55,7 +53,7 @@ kicad-cli pcb export drill -o build/gerber/ --format excellon --excellon-separat
 | `box_komplett.step` | die ganze Box mit allen Teilen |
 | `gehaeuse.stl`, `deckel.stl` | Gehäuse mit Abstandshaltern und Deckel, nur zum Ansehen und für die Tests |
 | `beschriftung/` | Aufdruck aller Seiten als Vektorgrafik, rechts die Kurzanleitung |
-| `platine_lesen.py` | schreibt die Bauteilpositionen der Platine als JSON für die anderen Programme |
+| `platine_lesen.py` | schreibt die Bauteilpositionen beider Platinen als JSON für die anderen Programme |
 | `gehaeuse_modell.py` | erzeugt das 3D-Modell (STEP, STL) und meldet Kollisionen. Alle Maße des Gehäuses stehen hier |
 | `zeichnung.py` | zeichnet aus dem Modell die Fertigungszeichnungen und die Druckvorlage |
 | `beschriftung.py` | zeichnet die Beschriftung und die Bilder von Front und Gehäuse |
@@ -67,9 +65,9 @@ kicad-cli pcb export drill -o build/gerber/ --format excellon --excellon-separat
 ```bash
 # In den Hauptordner des Projekts wechseln, egal in welchem Unterordner man gerade ist
 cd "$(git rev-parse --show-toplevel)"
-P=2_Quelldateien/Platine/insert_bypass_switcher_v22.kicad_pcb
+P=2_Quelldateien/Platine
 mkdir -p build/beschriftung
-python3 2_Quelldateien/Gehaeuse/platine_lesen.py $P build/platine.json
+python3 2_Quelldateien/Gehaeuse/platine_lesen.py $P/schalterplatine_v23.kicad_pcb $P/buchsenplatine_v23.kicad_pcb build/platine.json
 python3 2_Quelldateien/Gehaeuse/gehaeuse_modell.py build/platine.json build/gehaeuse
 python3 2_Quelldateien/Gehaeuse/zeichnung.py build/platine.json 1_Bestellung/JLCCNC
 python3 2_Quelldateien/Gehaeuse/beschriftung.py build/beschriftung
@@ -83,6 +81,6 @@ Danach `gehaeuse.step` und `deckel.step` nach `1_Bestellung/JLCCNC` kopieren, di
 # In den Hauptordner des Projekts wechseln, egal in welchem Unterordner man gerade ist
 cd "$(git rev-parse --show-toplevel)"
 sh 2_Quelldateien/Gehaeuse/modelle_laden.sh build/modelle
-python3 2_Quelldateien/Gehaeuse/ansicht_bauen.py build/platine.json 4_Bilder/platine.png build/modelle build/modell.js
+python3 2_Quelldateien/Gehaeuse/ansicht_bauen.py build/platine.json 4_Bilder build/modelle build/modell.js
 cp 2_Quelldateien/Gehaeuse/ansicht.html build/
 ```

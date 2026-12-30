@@ -1,53 +1,58 @@
-"""Laesst sich die Box zusammenbauen? Schiebt alle Teile am 3D-Modell hinein.   (braucht cadquery)
-python einbau_testen.py platine.json modellordner [--toleranz=-0.3]   (Modelle aus modelle_laden.sh; --toleranz: Loecher und Spalte so viel enger)"""
-import cadquery as cq,numpy as np,math,heapq,sys,os,time
+"""Laesst sich die Box zusammenbauen? Schiebt alle Teile am 3D-Modell in der Reihenfolge der Anleitung hinein.   (braucht cadquery)
+python einbau_testen.py platine.json [--modelle=ordner] [--toleranz=-0.3]
+--modelle: Originalmodelle aus modelle_laden.sh statt vereinfachter Koerper; --toleranz: Loecher und Spalte so viel enger"""
+import cadquery as cq,numpy as np,sys
 from gemeinsam import *
-PJ,MO=sys.argv[1:3]; bau=lambda *o:modell(PJ,*o,*sys.argv[3:]); melde=Pruefer()
-# 1. gerade eingeschobene Teile
-g=bau(); P=g['parts']; drin={'Gehaeuse'}|{n for n in P if n.startswith('Abst')}; bb=lambda s:s.val().BoundingBox()
-def schieb(t,namen,weg):
-    bad=set()
-    for d in weg:
-        for a in namen:
-            s=P[a].translate(d); u=bb(s)
-            for b in drin:
-                v=bb(P[b])
-                if all(getattr(u,k+'min')<getattr(v,k+'max')-.01 and getattr(v,k+'min')<getattr(u,k+'max')-.01 for k in 'xyz') and sum(o.Volume() for o in s.intersect(P[b]).vals())>.05: bad.add((a,b,d))
-    melde(not bad,t+(' %s'%sorted(bad)[:3] if bad else '')); drin.update(namen)
-schieb('Platine von hinten',[n for n in P if n=='Platine' or n[:2] in('SW','RV')],[(0,d,0) for d in (0,.5,1,2,3,4,5,6,7,8,10,12,15,20)])
-schieb('XLR-Buchsen von aussen',[n for n in P if n.startswith('XLR')],[(0,0,-d) for d in range(0,27,2)])
-drin|={n for n in P if n.startswith('Mutter')}
-schieb('Klinkenbuchsen von innen',[n for n in P if n.startswith('Klinke')],[(0,0,d) for d in (0,1,3,5,7,9)]+[(0,d,9) for d in (2,5,10,15,20,25)])
-drin|={n for n in P if n.startswith(('Buchse','Ring'))}
-schieb('Deckel von hinten, alles eingebaut',['Deckel'],[(0,d,0) for d in (0,.5,1,2,4,6,8,10)])
-# 2. Kombibuchse: Weg mit Verschieben und Neigen suchen (0,5 mm und 2 Grad)
-P=bau('--modelle='+MO)['parts']; D=2*g['LB']; T,CH,CD,CW=(g[k] for k in ('T','CH','CD','CW')); X0,Y0_=g['XS'][0],g['TOPY']; PH=g['Y1']+2   # PH: dahinter ist Platz, 2 mm fuer Loetstellen
-def pts(sh,d):
-    o=[]
-    v,f=sh.val().tessellate(.1,.3); v=np.array([p.toTuple() for p in v]); f=np.array(f); A=v[f[:,0]];B=v[f[:,1]];C=v[f[:,2]]
-    ar=np.linalg.norm(np.cross(B-A,C-A),axis=1)/2; r=np.random.default_rng(1); n=np.maximum(1,np.ceil(ar/d**2)).astype(int); i=np.repeat(np.arange(len(f)),n); a,b=r.random(len(i)),r.random(len(i)); m=a+b>1; a[m]=1-a[m]; b[m]=1-b[m]
-    return np.vstack([v,A[i]+(B-A)[i]*a[:,None]+(C-A)[i]*b[:,None]])
-K=pts(P['Buchse INPUT'],.7); K=K[np.unique(np.floor(K/.45).astype(int),axis=0,return_index=True)[1]]
-hind=[bb(P[n]) for n in ('XLR SEND','XLR OUTPUT','Klinke SEND','Klinke OUTPUT','Mutter XLR SEND 1','Mutter XLR SEND 2')]
-tol=.06; piv=np.array([Y0_,CH+2.])
-def frei(st):
-    y,z,w=st[0]*.5,st[1]*.5,math.radians(st[2]*2); c,sn=math.cos(w),math.sin(w); a=K[:,1]-piv[0]; b=K[:,2]-piv[1]; Y=piv[0]+a*c-b*sn+y; Z=piv[1]+a*sn+b*c+z; X=K[:,0]
-    wand=(Z>CH-T+tol)&(Z<CH-tol)&(Y<CD-tol)&(X>g['GX0']+tol)&(np.hypot(X-X0,Y-Y0_)>D/2+tol)
-    if wand.any(): return False
-    inn=Z<CH-T/2
-    if (inn&(Y<PH)).any() or (inn&(Z<T-tol)&(Y<CD)).any(): return False
-    for h in hind:
-        if ((X>h.xmin)&(X<h.xmax)&(Y>h.ymin)&(Y<h.ymax)&(Z>h.zmin)&(Z<h.zmax)).any(): return False
-    return True
-start=(0,0,0); melde(frei(start),'Kombibuchse passt in die Endlage'); Q=[(0,start)]; seen={start:None}; ziel=None; best=0
-while Q and len(seen)<400000:   # Schritte statt Zeit, damit ein langsamer Rechner nichts aendert
-    _,u=heapq.heappop(Q)
-    if u[0]*.5>CD-T-4: ziel=u; break          # ganz hinten heraus
-    for d in ((1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1),(1,-1,0),(-1,-1,0),(0,-1,1),(0,-1,-1),(1,-1,1),(1,-1,-1),(-1,-1,1),(-1,-1,-1)):
-        v=tuple(a+b for a,b in zip(u,d))
-        if v in seen or abs(v[2])>45 or v[1]>4 or v[1]<-140 or not -40<=v[0]<=130: continue
-        if frei(v): seen[v]=u; heapq.heappush(Q,(-(v[0]*.5)+max(-22,v[1]*.5)*1.0+.05*abs(v[2]),v))
-w=[]; u=ziel
-while u: w.append(u); u=seen[u]
-melde(bool(ziel),'Kombibuchse von innen durch %.1f mm'%D+(', groesste Neigung %d Grad'%max(abs(a[2])*2 for a in w) if w else ': kein Weg gefunden'))
+melde=Pruefer(); g=modell(sys.argv[1],*sys.argv[2:]); P=g['parts']; bb=lambda s:s.val().BoundingBox(); drin={'Gehaeuse'}|{n for n in P if n.startswith('Abst')}
+def vol(s,b):
+    u,v=bb(s),bb(P[b])
+    if not all(getattr(u,k+'min')<getattr(v,k+'max')-.01 and getattr(v,k+'min')<getattr(u,k+'max')-.01 for k in 'xyz'): return 0
+    return sum(o.Volume() for o in s.intersect(P[b]).vals())
+ZELLE=.15; _hoehe={}
+def hoehe(n,achse,oben,ver=(0,0,0),bis=1e9):
+    """Hoechster oder tiefster Punkt des Teils je Gitterzelle quer zur Achse, aus dicht verteilten Punkten der Oberflaeche"""
+    k=(n,achse,oben,ver,bis)
+    if k in _hoehe: return _hoehe[k]
+    v,f=P[n].val().tessellate(.03,.2); v=np.array([p.toTuple() for p in v]); f=np.array(f); A,E1,E2=v[f[:,0]],v[f[:,1]]-v[f[:,0]],v[f[:,2]]-v[f[:,0]]; fl=np.linalg.norm(np.cross(E1,E2),axis=1)/2
+    z=np.ceil(fl/(ZELLE*.6)**2).astype(int)+3; r=np.random.default_rng(1); i=np.repeat(np.arange(len(f)),z); a,b=r.random((2,len(i))); m=a+b>1; a[m]=1-a[m]; b[m]=1-b[m]; q=np.vstack([v,A[i]+E1[i]*a[:,None]+E2[i]*b[:,None]])+ver; q=q[q[:,achse]<bis]
+    u,w=[x for x in range(3) if x!=achse]; H=np.full((1200,1200),-1e9 if oben else 1e9); (np.maximum if oben else np.minimum).at(H,(((q[:,u]+20)/ZELLE).astype(int),((q[:,w]+20)/ZELLE).astype(int)),q[:,achse]); _hoehe[k]=H; return H
+def schieb(t,namen,achse,ver=(0,0,0),weg=None):
+    """Teile kommen geradeaus herein, von hinten (Achse 1) oder von oben (Achse 2). Frei ist der ganze Weg, wenn in keiner Zelle etwas Eingebautes hoeher liegt als die Unterseite des neuen Teils.
+    Gemeldet wird ab 3 x 3 Zellen, das sind 0,45 mm. Kleinere Beruehrungen in der Endlage prueft gehaeuse_modell.py genau.
+    ver: Lage beginnt um so viel verschoben; weg: nur so weit wird geschoben"""
+    assert namen; bad=[]
+    for a in namen:
+        U=hoehe(a,achse,False,ver); ende=1e9 if weg is None else getattr(bb(P[a]),'xyz'[achse]+'max')+weg
+        for b in drin:
+            feder=.9 if g['MOD'] and a.startswith('XLR') and b=='Gehaeuse' else .1   # Massefeder der XLR-Buchse drueckt aufs Blech
+            K=hoehe(b,achse,True,bis=ende)>U+feder; K3=np.lib.stride_tricks.sliding_window_view(K,(3,3)).all((2,3)) if K.any() else K
+            if K3.any(): bad.append((a,b,f'{int(K3.sum())} Zellen'))
+    melde(not bad,t+(f' {bad[:4]}' if bad else f' ({len(namen)} Teile gegen {len(drin)})')); drin.update(namen)
+vorn=[n for n in P if n=='Platine' or n in g['D']['pos']]; hinten=[n for n in P if n not in vorn and (n=='Buchsenplatine' or n in g['DB']['pos'] or n.endswith(' hinten') or n.startswith(('Buchse ','XLR','Klinke')))]
+ZUR=20   # so weit hinter der Endlage wird die Schalterplatine von oben hineingesenkt, die Lasche hinten unten ist sonst im Weg
+schieb('Schalterplatine senkrecht von oben hineinsenken',vorn,2,(0,ZUR,0)); drin-=set(vorn); schieb(f'Schalterplatine {ZUR} mm nach vorn schieben',vorn,1,weg=ZUR)
+drin.update(n for n in P if n.startswith('Schraube Platine'))
+HUB=50   # so viel hoeher kommt die Buchsenplatine von hinten herein, damit die Klinken ueber die seitlichen Laschen gehen
+schieb(f'Buchsenplatine mit allen sechs Buchsen {HUB} mm hoeher von hinten',hinten,1,(0,0,HUB)); drin-=set(hinten); schieb('Buchsenplatine gerade nach unten senken',hinten,2)
+KA=HERST['kabel']; zf=lambda y:g['PZ'](y)
+for k,r in enumerate(('J1','J2')):   # beide Folienkabel stecken dabei schon: vorderer Stecker, um den Rand, gerade zum Schlitz, hinterer Stecker
+    (_,y0),(_,y1)=g['DB']['schlitze'][k]; rand=zf(0) if k==0 else zf(64); zs=zf((y0+y1)/2); f=abs(zf(g['D']['pos'][r][1])-rand); h=abs(zs-zf(g['DB']['pos'][r][1])); lg=max(f+4+np.hypot(zs+d-rand,g['YC0']-g['Y1'])+4+h for d in (0,HUB))
+    melde(KA['laenge']-lg>=GRENZ['kabel_reserve'],f'Folienkabel {r} bleibt beim Einsetzen gesteckt: braucht hoechstens {lg:.0f} von {KA["laenge"]} mm')
+drin.update(k for k in P if k.startswith(('Ring','Scheibe')))
+drin.update(n for n in P if n.startswith('Schraube XLR'))
+schieb('Deckel gerade von oben ueber die Kombibuchsen',['Deckel'],2)
+# Werkzeug: gerader Schraubendreher (6 mm) vor jedem Schraubenkopf, Steckschluessel fuer die Klinkenmuttern
+drin.update(P); SD=3.0
+def frei(name,s,ohne): return [(name,b) for b in P if b not in ohne and vol(s,b)>.05]
+zu=[]
+for n in P:
+    if not n.startswith('Schraube'): continue
+    b=bb(P[n]); c=b.center
+    if n.startswith('Schraube Platine'): s=g['Cy'](c.x,c.z,b.ymax,b.ymax+60,SD); ohne=set(hinten)|{'Deckel',n}|{k for k in P if k.startswith(('Schraube Deckel','Schraube INPUT','Schraube RETURN','Schraube XLR'))}   # vor der Buchsenplatine angeschraubt
+    elif n.startswith('Schraube XLR'): s=g['Cz'](c.x,c.y,b.zmin-60,b.zmin,SD); ohne={n}
+    elif n.startswith('Schraube Deckel hinten'): s=g['Cy'](c.x,c.z,b.ymax,b.ymax+60,SD); ohne={n}
+    else: s=g['Cz'](c.x,c.y,b.zmax,b.zmax+60,SD); ohne={n}
+    zu+=frei(n,s,ohne)
+melde(not zu,'an jede Schraube kommt ein gerader Schraubendreher heran'+(f' {zu[:4]}' if zu else ''))
+ab=min(P['Ring Klinke '+n].val().distance(P[k].val()) for n in ('SEND','OUTPUT') for k in P if k.startswith(('XLR','Schraube XLR'))); melde(ab>=GRENZ['schluessel_klinke'],f'Klinkenmuttern: {ab:.1f} mm Platz fuer einen Steckschluessel')
 melde.ende('laesst sich zusammenbauen')

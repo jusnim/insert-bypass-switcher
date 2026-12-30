@@ -84,8 +84,8 @@ Die wichtigsten Regeln stehen auch auf der Box: Warnungen an den Buchsen und ein
 
 | Ordner | Inhalt |
 |---|---|
-| [`1_Bestellung`](1_Bestellung/README.md) | was wo gekauft wird, dazu ein Ordner je Händler: Platine (JLCPCB), Metallgehäuse (JLCCNC), Einkaufsliste (Mouser) |
-| [`2_Quelldateien`](2_Quelldateien/README.md) | KiCad-Platine und Gehäuse (3D-Modell, Beschriftung), dazu die Programme zum Erzeugen |
+| [`1_Bestellung`](1_Bestellung/README.md) | was wo gekauft wird, dazu ein Ordner je Händler: Platinen (JLCPCB), Metallgehäuse (JLCCNC), Einkaufsliste (Mouser) |
+| [`2_Quelldateien`](2_Quelldateien/README.md) | KiCad-Platinen und Gehäuse (3D-Modell, Beschriftung), dazu die Programme zum Erzeugen |
 | [`3_Dokumentation`](3_Dokumentation/README.md) | Anforderungen, Schaltung, Geräte, Gehäuse, Schutz, Nachbauen und mehr |
 | [`4_Bilder`](4_Bilder) | Front, Gehäuse, Platine, Schaltplan |
 | [`5_Tests`](5_Tests/README.md) | Prüfprogramme und Ergebnisse, mit Erklärung jeder Datei |
@@ -94,23 +94,29 @@ Die wichtigsten Regeln stehen auch auf der Box: Warnungen an den Buchsen und ein
 
 ![Schaltplan](4_Bilder/schaltplan.png)
 
-![Platine, Vorder- und Rückseite](4_Bilder/platine.png)
+**Schalterplatine**, hinter der Front:
+
+![Schalterplatine, Vorder- und Rückseite](4_Bilder/schalterplatine.png)
+
+**Buchsenplatine**, dahinter, mit allen Buchsen und dem Brummschutz:
+
+![Buchsenplatine, Vorder- und Rückseite](4_Bilder/buchsenplatine.png)
 
 ![3D-Modell, auseinandergezogen](4_Bilder/box_explosion.png)
 
 ## Nachbauen
 
-[**Anleitung zum Nachbauen**](3_Dokumentation/7_Nachbauen.md), von der Bestellung bis zur ersten Messung.
+[**Anleitung zum Nachbauen**](3_Dokumentation/7_Nachbauen.md), von der Bestellung bis zur ersten Messung. Löten ist nicht nötig, nur stecken und schrauben.
 
 ## Offen
 
-- [ ] Gehäuse seitlich aneinander stecken oder ineinander schieben können, für mehrere Kanäle nebeneinander. Die Schrauben an den Seiten stehen dabei noch im Weg
+- [ ] Gehäuse seitlich aneinander stecken oder ineinander schieben können, für mehrere Kanäle nebeneinander. Die Seiten sind bei V23 glatt, dort steht nichts mehr im Weg
 - [ ] Mini-Schalter prüfen, mit dem auch Stereo-Geräte direkt passen, siehe [Idee](3_Dokumentation/6_Alternativen.md#idee-schalter-für-stereo-geräte)
-- [ ] Weniger selbst löten ([Anforderung R12](3_Dokumentation/1_Anforderungen.md#anforderungen)): V23 mit fertig bestückten Buchsen fertig entwerfen, siehe [Konzept V23](3_Dokumentation/10_Konzept_V23.md)
-- [ ] Vor dem Bestellen den [Lagerbestand bei JLCPCB](1_Bestellung/README.md#platine-bei-jlcpcb) prüfen
+- [ ] **Vor dem Bestellen** bei JLCPCB [nachfragen](1_Bestellung/README.md#platinen-bei-jlcpcb), ob Buchsen über den Platinenrand stehen dürfen und ob die Muttern der Klinkenbuchsen mitkommen, dann den Lagerbestand prüfen
+- [ ] Folienkabel: Bezugsquelle festlegen, Mouser ist nicht bestätigt
 - [ ] Am ersten Aufbau nach Gehör prüfen, ob FINE bei COARSE 0 dB unter −15 dB fein genug regelt
-- [ ] Platine und Gehäusezeichnung in Originalgröße ausdrucken und mit echten Teilen vergleichen
+- [ ] Platinen und Gehäusezeichnung in Originalgröße ausdrucken und mit echten Teilen vergleichen
 - [ ] Einen Kanal bauen und messen
 - [ ] Bei JLCCNC die [vier Punkte zum Gehäuse](1_Bestellung/README.md#gehäuse-bei-jlccnc) bestätigen lassen
 
-**Stand V22 (30.12.2026):** am Rechner geprüft, aber noch nicht gebaut und nicht gemessen.
+**Stand V23 (30.12.2026):** am Rechner geprüft, aber noch nicht gebaut und nicht gemessen.

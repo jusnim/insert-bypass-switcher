@@ -1,6 +1,5 @@
 Hersteller,Herstellernummer,Anzahl pro Box,Verwendung
+Würth Elektronik,687616100002,2,Folienkabel zwischen den Platinen
 Same Sky,SPK-010A,1,Drehknopf FINE
-Neutrik,NMJ6HFD2,2,Klinkenbuchse SEND und OUTPUT
-Neutrik,A-SCREW-1-8,4,Blechschraube 2.9 x 8 mm für die Kombibuchsen
-Neutrik,NCJ6FI-S,2,Kombibuchse INPUT und RETURN
-Neutrik,NC3MD-L-1,2,XLR-Buchse SEND und OUTPUT
+Neutrik,A-SCREW-1-8,8,Blechschraube 2.9 x 8 mm für Kombi- und XLR-Buchsen
+Neutrik,NRJ-NUT-B,2,Mutter für die Klinkenbuchsen (nur falls JLCPCB keine mitliefert)

@@ -2,19 +2,19 @@
 import sys,subprocess,os,tempfile
 import numpy as np
 from PIL import Image
-src,out=sys.argv[1:3]; D=700; t=tempfile.mkdtemp()
+import pcbnew as p
+src,out=sys.argv[1:3]; b=p.LoadBoard(src); D=700; BX=b.GetBoardEdgesBoundingBox(); BW,BH=round(p.ToMM(BX.GetWidth())),round(p.ToMM(BX.GetHeight())); t=tempfile.mkdtemp()
 def lay(l):
     f=f'{t}/{l}'; subprocess.run(['kicad-cli','pcb','export','pdf','-l',l,'--black-and-white','-o',f+'.pdf',src],check=True,capture_output=True)
     s=D/25.4
-    subprocess.run(['pdftoppm','-r',str(D),'-gray','-singlefile','-x',str(round(100*s)),'-y',str(round(60*s)),'-W',str(round(54*s)),'-H',str(round(64*s)),f+'.pdf',f],check=True)
+    subprocess.run(['pdftoppm','-r',str(D),'-gray','-singlefile','-x',str(round(100*s)),'-y',str(round(60*s)),'-W',str(round(BW*s)),'-H',str(round(BH*s)),f+'.pdf',f],check=True)
     return 1-np.asarray(Image.open(f+'.pgm'),float)[...,None]/255
 def side(c):
     cu,mask,silk,paste=(lay(f'{c}.{x}') for x in ('Cu','Mask','SilkS','Paste'))
     im=np.ones_like(cu)*np.array([66,115,64.]); mix=lambda im,a,col: im*(1-a)+np.array(col,float)*a
     im=mix(im,cu,(50,99,50)); im=mix(im,mask*cu,(204,204,204)); im=mix(im,paste*mask*cu,(155,155,155)); im=mix(im,silk*(1-mask),(238,238,238))
     return im
-import pcbnew as p
-b=p.LoadBoard(src); holes=[]
+holes=[]
 for f in b.GetFootprints():
     for q in f.Pads():
         d=q.GetDrillSize()

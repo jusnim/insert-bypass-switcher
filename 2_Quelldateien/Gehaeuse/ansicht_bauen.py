@@ -1,4 +1,4 @@
-"""Baut modell.js fuer die 3D-Ansicht: python ansicht_bauen.py platine.json platine.png modellordner modell.js   (braucht cadquery, trimesh, pillow)"""
+"""Baut modell.js fuer die 3D-Ansicht: python ansicht_bauen.py platine.json bilderordner modellordner modell.js   (bilderordner: schalterplatine.png, buchsenplatine.png aus platine_bild.py; braucht cadquery, trimesh, pillow)"""
 import sys,os,io,json,base64,runpy,subprocess,math,tempfile
 import numpy as np,trimesh,cadquery as cq
 from PIL import Image
@@ -22,12 +22,8 @@ def flaechen(f):       # Flaechen eines STEP mit ihrer Farbe
             for fa in so.Faces(): yield fa,g(fa) or g(so) or g(S)
 def material(key,fa,c):
     b=fa.BoundingBox(); x,y=(b.xmin+b.xmax)/2,(b.ymin+b.ymax)/2; r=math.hypot(x,y)
-    if key=='combo': return 'silber' if b.zmin<-24.1 else 'stahl' if b.zmin>7.4 and y>7 else 'schwarz'
-    if key=='xlr':
-        pin=any(math.hypot(x-a,y-e)<.6 for a,e in((-4,0),(4,0),(0,-4),(-3.8,0),(3.8,0),(0,-3.8))) and b.xmax-b.xmin<3.4
-        if pin or b.zmax<-16.4: return 'silber'
-        if abs(b.zmin+2.8)<.03 and b.zmax<-2.7: return 'schwarz'   # Isolierkoerper
-        return 'schwarz' if b.zmax<-9 and max(abs(b.xmin),abs(b.xmax),abs(b.ymin),abs(b.ymax))<8.3 or b.zmax<-16.2 else 'nickel'
+    if key=='combo': return 'silber' if b.ymax<-14.8 else 'stahl' if b.zmin>5.9 and y>9 else 'schwarz'
+    if key=='xlr': return 'silber' if b.ymax<-12.4 or b.xmax-b.xmin<3.4 and any(math.hypot(x-a,y-e)<.6 for a,e in((-3.8,0),(3.8,0),(0,-3.8),(0,3.8))) else 'schwarz'
     s=sum(c)/3 if c else .5
     if key=='CP': return 'elko' if s>.3 else 'schwarz'
     if key=='C': return 'zinn' if s>.3 else 'keramik'
@@ -50,16 +46,23 @@ def gruppe(key,L,tol):
     for ma,fs in g.items(): k,p,q=netz(fs,tol); tri+=k; geo[key].append([ma,p,q])
 for n,s in m['parts'].items():
     if n in m['src']:
-        key,t,ax,w,rz=m['src'][n]
+        key,t,ax,w,rz,*rest=m['src'][n]
         if key not in geo: gruppe(key,[(f,material(key,f,c)) for f,c in flaechen(f'{MO}/{key}.step')],.03)
         R=lambda a,g:cq.Location(cq.Vector(),cq.Vector(*a),g)
-        T=(cq.Location(cq.Vector(*t))*R(ax,w)*R((0,0,1),rz)).wrapped.Transformation(); M=[T.Value(i,j) for j in range(1,5) for i in(1,2,3)]
+        T=(cq.Location(cq.Vector(*t))*(R((0,0,1),rest[0]) if rest else R(ax,0))*R(ax,w)*R((0,0,1),rz)).wrapped.Transformation(); M=[T.Value(i,j) for j in range(1,5) for i in(1,2,3)]
     else:
-        key=n; L=m['farbe'].get(n) or [(s,{'Pl':'platine','Ge':'gehaeuse','De':'gehaeuse','Ab':'gehaeuse'}.get(n[:2],'stahl'))]; gruppe(key,[(f,c) for q,c in L for f in q.faces().vals()],.03); M=None
+        key=n; L=m['farbe'].get(n) or [(s,{'Pl':'platine','Bu':'platine','J1':'schalter','J2':'schalter','Ge':'gehaeuse','De':'gehaeuse','Ab':'gehaeuse'}.get(n[:2],'stahl'))]; gruppe(key,[(f,c) for q,c in L for f in q.faces().vals()],.03); M=None
     teile.append([n,key,M and [round(x,5) for x in M]])
 uri=lambda b,t:f'data:image/{t};base64,'+base64.b64encode(b).decode()
-im=Image.open(PNG).convert('RGB'); w=round(im.height*54/64); bild={}
-for k,b in (('platine_vorn',(0,0,w,im.height)),('platine_hinten',(im.width-w,0,im.width,im.height))): o=io.BytesIO(); im.crop(b).resize((1296,1536),Image.LANCZOS).save(o,'JPEG',quality=86); bild[k]=uri(o.getvalue(),'jpeg')
+bild={}
+for n in ('schalter','buchsen'):
+    im=Image.open(f'{PNG}/{n}platine.png').convert('RGB'); bw,bh=(m['D'] if n=='schalter' else m['DB'])['groesse']; w=round(im.height*bw/bh)
+    for k,b in ((n+'_vorn',(0,0,w,im.height)),(n+'_hinten',(im.width-w,0,im.width,im.height))): o=io.BytesIO(); im.crop(b).resize((24*bw,24*bh),Image.LANCZOS).save(o,'JPEG',quality=86); bild[k]=uri(o.getvalue(),'jpeg')
 subprocess.run([sys.executable,H+'/beschriftung.py',tmp],check=True)
-for k in ('vorne','oben','unten','links','rechts'): bild[k]=uri(subprocess.run(['rsvg-convert','-w','1980' if k in('links','rechts') else '1800',f'{tmp}/{k}.svg'],check=True,capture_output=True).stdout,'png')
-open(AUS,'w').write('// erzeugt von ansicht_bauen.py: Punkte in 1/250 mm\n'+''.join(f'const {a}={json.dumps(b)};\n' for a,b in (('GEO',geo),('TEILE',teile),('BILD',bild)))); print(tri,'Dreiecke',len(teile),'Teile',os.path.getsize(AUS)//1024,'KB')
+for k in ('vorne','oben','unten','links','rechts'): bild[k]=uri(subprocess.run(['rsvg-convert','-w','1800' if k in('links','rechts') else '2600',f'{tmp}/{k}.svg'],check=True,capture_output=True).stdout,'png')
+def kabel(i,r):   # Weg des Folienkabels als Punkte (y,z): Stecker vorn, um den Rand, zwischen den Platinen, Schlitz, Schlaufe, Stecker hinten
+    a,b=m['DB']['schlitze'][i]; zs=m['PZ']((a[1]+b[1])/2); v=1-2*i; zf,zb=m['PZ'](m['D']['pos'][r][1]),m['PZ'](m['DB']['pos'][r][1]); rand=m['PZ'](0 if i==0 else 64); y0,y1,c0,c1=m['Y0'],m['Y1'],m['YC0'],m['YC1']; mi=(y1+c0)/2
+    return [(y0-1,zf+v*1),(y0-1,rand-v*3),(y0+.3,rand-v*1),(y1+.8,rand-v*1.2),(mi,rand-v*6),(mi,zs+v*6),(c0-.6,zs+v*.4),(c1+2,zs),(c1+12,zs-v*.5),(c1+21,zs-v*4),(c1+20,zs-v*8),(c1+12,zs-v*7),(c1+5,zs-v*3),(c1+1.6,zs-v*2.6),(c1+1,zb+v*1)]
+MASS=dict(B=m['CW'],H=m['CH'],T=m['CD'],spalt=m['CH']-m['ZT'],hebel={n:[*map(lambda v:round(v,3),p),'z' if n=='SW1' else 'x'] for n,p in m['SWP'].items()},knopf=[m['SX'],m['SZ']],push=[[X,m['TOPY']+13.4] for X in m['XK']],
+ platinen=[['schalter','Platine',*m['D']['groesse'],m['Y0'],m['Y1'],0],['buchsen','Buchsenplatine',*m['DB']['groesse'],m['YC0'],m['YC1'],1]],kabel=[kabel(0,'J1'),kabel(1,'J2')],kabelbreite=8.5)
+open(AUS,'w').write('// erzeugt von ansicht_bauen.py: Punkte in 1/250 mm\n'+''.join(f'const {a}={json.dumps(b)};\n' for a,b in (('MASS',MASS),('GEO',geo),('TEILE',teile),('BILD',bild)))); print(tri,'Dreiecke',len(teile),'Teile',os.path.getsize(AUS)//1024,'KB')

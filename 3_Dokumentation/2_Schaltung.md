@@ -30,8 +30,10 @@ Gezeichnet sind SW5 auf 0 dB, SEND ON, SW1 auf DRY und SW4 auf −20 dB. Leitung
 | SEND | XLR male und Klinke, unten | LOOP_GND | Ton + | Ton − |
 | OUTPUT | XLR male und Klinke, unten | GND | Ton + | Ton − |
 
-- **XLR und Klinke** liegen an jedem Anschluss parallel und führen dasselbe Signal. Welcher Kontakt wohin gehört, steht unter [Einbau](7_Nachbauen.md#3-in-das-gehäuse-einbauen).
-- **SEND-Klinke:** Ihr Schaft liegt auf LOOP_GND und darf ein Metallgehäuse nicht berühren. Deshalb wird die Neutrik NMJ6HFD2 verwendet: Gewinde, Scheibe und Mutter sind aus Kunststoff. Ein Metallring wie bei der NMJ6HCD2 kann Kontakt zum Schaft haben und den Ground Loop Breaker überbrücken, dann kann es brummen. OUTPUT bekommt denselben Typ, damit man nichts vertauschen kann. Nötig ist es dort nicht, weil GND ohnehin am Gehäuse liegt.
+- **XLR und Klinke** liegen an jedem Anschluss parallel und führen dasselbe Signal. Schaft ist Pin 1, Spitze ist Pin 2, Ring ist Pin 3. Die Schaltkontakte der Klinken bleiben frei.
+- **Zwei Platinen:** Die Schaltung sitzt auf der Schalterplatine, Buchsen, D1 bis D4, R4, C1 und JP1 auf der Buchsenplatine, siehe [Aufteilung](10_Konzept_V23.md).
+- **SEND-Klinke:** Ihr Schaft liegt auf LOOP_GND und darf ein Metallgehäuse nicht berühren. Deshalb wird die Neutrik NMJ6HFD2-AU verwendet: Gewinde, Scheibe und Mutter sind aus Kunststoff. Ein Metallring wie bei der NMJ6HCD2 kann Kontakt zum Schaft haben und den Ground Loop Breaker überbrücken, dann kann es brummen. OUTPUT bekommt denselben Typ. Nötig ist es dort nicht, weil GND ohnehin am Gehäuse liegt.
+- **Gehäusekontakt G** der XLR- und Kombibuchsen: bei INPUT und OUTPUT mit GND verbunden, bei SEND und RETURN frei.
 
 ## Bauteile
 

@@ -69,28 +69,23 @@ R18 und R19 bestimmen, wie laut FINE ganz rechts ist und wie viel Last das Gerä
 
 ## Weniger löten
 
-Noch nicht entschieden. Stand der Suche: 30.12.2026.
+Gewählt sind Buchsen auf der Platine, von JLCPCB bestückt. Warum zwei Platinen, steht unter [Aufteilung V23](10_Konzept_V23.md).
 
-| Lösung | Lötstellen von Hand | Haken |
+| Verworfen | Lötstellen von Hand | Grund |
 |---|---|---|
-| **Jetzt:** Kabel an Platine und Buchsen | 36 | – |
-| XLR-Buchsen mit Schraubklemmen ([NC3MD-S-1-B](https://www.neutrik.com/en/product/nc3md-s-1-b)) | 30 | Platz im Gehäuse noch nicht geprüft |
-| Steckverbinder auf der Platine, Kabel mit fertigem Stecker | 24 | an den Buchsen wird weiter gelötet. Zwischen Platine und Front sind nur 10 mm Platz |
-| Beides zusammen | 18 | Kombi- und Klinkenbuchsen mit Klemmen wurden nicht gefunden |
-| Buchsen direkt auf Platinen, von JLCPCB bestückt | 0 | größerer Umbau: neue Platine, neue Löcher im Gehäuse, alles neu prüfen |
+| Kabel an Platine und Buchsen (V22) | 36 | viel Handarbeit, Fehler beim Verdrahten möglich |
+| XLR-Buchsen mit Schraubklemmen ([NC3MD-S-1-B](https://www.neutrik.com/en/product/nc3md-s-1-b)) | 30 | spart wenig |
+| Steckverbinder auf der Platine, Kabel mit fertigem Stecker | 24 | an den Buchsen wird weiter gelötet |
 
 ### Buchsen, die JLCPCB bestückt
 
-JLCPCB führt passende Buchsen als bestückbar („Wave Soldering“, Bestückung „Economic“ und „Standard“). Stand 30.12.2026, Preis pro Stück:
+Stand 30.12.2026, Preis pro Stück:
 
 | Anschluss | Typ | Lager | Preis |
 |---|---|---|---|
 | INPUT, RETURN | Neutrik NCJ6FI-H ([C368484](https://jlcpcb.com/partdetail/C368484)) | 30 | 5,17 $ |
 | SEND, OUTPUT, XLR | Neutrik NC3MAH ([C5154126](https://jlcpcb.com/partdetail/C5154126)), Kunststoffgehäuse, Kontakt G getrennt von Pin 1 | 1892 | 2,05 $ |
-| SEND, OUTPUT, Klinke | Neutrik NMJ6HFD2-AU ([C368491](https://jlcpcb.com/partdetail/C368491)), dieselbe Buchse wie jetzt, nur vergoldet | 87 | 3,72 $ |
-
-- **Idee:** Kombi- und XLR-Buchsen sitzen hinten auf der Hauptplatine, die Klinkenbuchsen auf einer kleinen zweiten Platine dahinter. Ein fertiges Steckkabel verbindet beide.
-- **Zu klären:** ob alles in die Box passt, ob JLCPCB über den Rand stehende Buchsen annimmt, und die Kosten. Bestückung auf beiden Seiten geht nur mit „Standard“, das verlangt mindestens 70 × 70 mm, also Randstreifen.
+| SEND, OUTPUT, Klinke | Neutrik NMJ6HFD2-AU ([C368491](https://jlcpcb.com/partdetail/C368491)) | 87 | 3,72 $ |
 
 ## Idee: Schalter für Stereo-Geräte
 

@@ -4,8 +4,9 @@ import sys,re,math,os,pcbnew as p,numpy as np
 R=os.path.abspath(sys.argv[1] if len(sys.argv)>1 else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); nf=0
 def ck(ok,t,x=''): global nf; nf+=not ok; print(('ok     ' if ok else 'FEHLER ')+t,x,flush=True)
 rd=lambda f:open(R+'/'+f,encoding='utf8').read(); z=lambda s:float(s.replace('−','-').replace(',','.').replace('–','-'))
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from gemeinsam import KURVE,SCHALT,POTI
-b=p.LoadBoard(R+'/2_Quelldateien/Platine/insert_bypass_switcher_v22.kicad_pcb'); F={f.GetReference():f for f in b.GetFootprints()}; mm=p.ToMM
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from gemeinsam import KURVE,SCHALT,POTI,PLATINEN,BUCHSE,AUSSEN,platinen
+platinen(R+'/2_Quelldateien/Platine')   # prueft, dass die Folienkabel gleiche Netze verbinden
+PB={n:p.LoadBoard(R+f'/2_Quelldateien/Platine/{n.lower()}_v23.kicad_pcb') for n in PLATINEN}; F={f.GetReference():f for b in PB.values() for f in b.GetFootprints() if f.GetReference() not in ('J1','J2')}; mm=p.ToMM
 N=lambda r,k:[q for q in F[r].Pads() if q.GetNumber()==k][0].GetNetname(); pos=lambda r,k:(lambda v:(mm(v.x),mm(v.y)))([q for q in F[r].Pads() if q.GetNumber()==k][0].GetPosition())
 val=lambda s:float(re.sub('[kR]','.',s).rstrip('.'))*(1e3 if 'k' in s else 1)
 RES={r:val(f.GetValue()) for r,f in F.items() if re.fullmatch(r'R\d+',r)}
@@ -36,7 +37,7 @@ def loes(L,src,f):
         if a!='GND': I[ix[a]]+=v/r
         if c!='GND': I[ix[c]]-=v/r
     V=np.linalg.solve(Y,I); return lambda n:0 if n=='GND' else V[ix[n]]
-J={'INPUT':'J1','SEND':'J2','RETURN':'J3','OUTPUT':'J4'}; jn=lambda j,k:N(J[j],k); last=lambda j,r:[(jn(j,'2'),jn(j,'1'),2/r),(jn(j,'3'),jn(j,'1'),2/r)]; q=lambda j,v,r=150:[(jn(j,'2'),jn(j,'1'),v/2,r/2),(jn(j,'3'),jn(j,'1'),-v/2,r/2)]
+J={n:x for n,(x,_) in BUCHSE.items()}; jn=lambda j,k:N(J[j],k); last=lambda j,r:[(jn(j,'2'),jn(j,'1'),2/r),(jn(j,'3'),jn(j,'1'),2/r)]; q=lambda j,v,r=150:[(jn(j,'2'),jn(j,'1'),v/2,r/2),(jn(j,'3'),jn(j,'1'),-v/2,r/2)]
 db=lambda x:20*math.log10(max(abs(x),1e-12))
 def ret(co,x,zl=3000,rs=150,send=OBEN,res=None): V=loes(netz(OBEN,co,send,RECHTS,x,res=res)+last('OUTPUT',zl)+last('SEND',3000),q('RETURN',1,rs)+q('INPUT',0),1000); return db(V(jn('OUTPUT','2'))-V(jn('OUTPUT','3')))
 def dry(inp,send=OBEN,rs=150,zl=3000,zs=3000): V=loes(netz(inp,OBEN,send,LINKS,100)+last('OUTPUT',zl)+last('SEND',zs),q('INPUT',1,rs)+q('RETURN',0),1000); return db(V(jn('OUTPUT','2'))-V(jn('OUTPUT','3')))
@@ -77,7 +78,7 @@ ck('p/(p+750+(stand.SW4?2e4:0))' in an and ab<.6,'Ansicht: Pegelformel weicht vo
 ck("SW5:['0 dB','−34 dB, LINE → MIC'],SW4:['0 dB','−20 dB'],SW3:['ON','OFF'],SW1:['DRY','WET']" in an,'Ansicht: Stellungsnamen (0 = Hebel oben oder links)')
 # Beschriftung der Front gegen Kontakte
 v=rd('2_Quelldateien/Gehaeuse/beschriftung/vorne.svg'); T=[(m[3],float(m[1]),float(m[2])) for m in re.finditer(r'<text x="([\d.]+)" y="([\d.]+)"[^>]*>([^<]+)</text>',v)]
-S={r:(mm(F[r].GetPosition().x)-100+3,mm(F[r].GetPosition().y)-60+3) for r in ('SW1','SW3','SW4','SW5','RV1')}
+SB=PB[PLATINEN[0]].GetBoardEdgesBoundingBox(); S={r:(mm(F[r].GetPosition().x-SB.GetCenter().x)+AUSSEN['B']/2,mm(F[r].GetPosition().y)-60+3) for r in ('SW1','SW3','SW4','SW5','RV1')}
 def ri(sw,txt): c=S[sw]; t=min((t for t in T if t[0]==txt),key=lambda t:math.dist(t[1:],c)); y=t[2]-1; return (LINKS if t[1]<c[0] else RECHTS) if sw=='SW1' else (OBEN if y<c[1] else UNTEN)
 for sw,txt,a in (('SW5','0 dB',{('IN2','INR2'),('IN3','INR3')}),('SW5','−34 dB',{('IN2','PI2'),('IN3','PI3')}),('SW4','0 dB',{('A2','RTN2'),('A3','RTN3')}),('SW4','−20 dB',{('A2','B2'),('A3','B3')}),('SW3','ON',{('SND2','IN2'),('SND3','IN3')}),('SW3','OFF',{('SND2','LOOP_GND'),('SND3','LOOP_GND')}),('SW1','DRY',{('OUT2','IN2'),('OUT3','IN3')}),('SW1','WET',{('OUT2','RO2'),('OUT3','RO3')})): ck(set(kontakt(sw,ri(sw,txt)))==a,f'Front: Hebel auf {txt} ({sw}) schliesst {sorted(a)}')
 l=[t for t in T if t[0]=='−37 dB'][0]; r=[t for t in T if t[0]=='−3 dB'][0]; ck(l[1]<S['RV1'][0]<r[1] and N('RV1','1')=='RO3' and pos('RV1','1')[0]<pos('RV1','3')[0],'Front: FINE links leise, rechts laut')

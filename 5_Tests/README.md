@@ -16,9 +16,9 @@ Alles wird gerechnet oder am 3D-Modell geprüft, gemessen ist noch nichts. Die P
 
 | Datei | Aufgabe |
 |---|---|
-| `schaltung_testen.py` | rechnet die Schaltung so durch, wie sie in der KiCad-Platine steht, auch den Unfall mit 48 V |
+| `schaltung_testen.py` | rechnet die Schaltung so durch, wie sie in beiden KiCad-Platinen und den Folienkabeln steht, auch den Unfall mit 48 V |
 | `szenarien_testen.py` | rechnet alle Schalterstellungen mit allen Gerätearten und prüft, ob das Multimeter Aufbaufehler findet |
-| `bestelldaten_testen.py` | vergleicht Gerber, Stückliste und Bestückung mit der Platine |
+| `bestelldaten_testen.py` | vergleicht Gerber, Stückliste und Bestückung mit der Platine, einmal je Platine |
 | `ende_zu_ende_testen.py` | baut aus den Bestelldateien am Rechner eine Box, misst und benutzt sie. Schreibt auf Wunsch Hörproben |
 | `ende_zu_ende_daten.json` | Werte und Maße der Bauteile laut Hersteller, mit Quelle |
 | `sollwerte.json` | Toleranzen und verlangte Grenzwerte für Gehäuse, Schaltung und Platine, Kennlinien des Potis |
@@ -47,11 +47,12 @@ Vorher einmal [einrichten](../2_Quelldateien/README.md#einrichten). Ein Programm
 ```bash
 # In den Hauptordner des Projekts wechseln, egal in welchem Unterordner man gerade ist
 cd "$(git rev-parse --show-toplevel)"
-P=2_Quelldateien/Platine/insert_bypass_switcher_v22.kicad_pcb
+P=2_Quelldateien/Platine
 mkdir -p build
 python3 5_Tests/Skripte/schaltung_testen.py $P build/bericht.md
 python3 5_Tests/Skripte/szenarien_testen.py $P build/szenarien.md
-python3 5_Tests/Skripte/bestelldaten_testen.py $P 1_Bestellung/JLCPCB
+python3 5_Tests/Skripte/bestelldaten_testen.py $P/schalterplatine_v23.kicad_pcb 1_Bestellung/JLCPCB/Schalterplatine
+python3 5_Tests/Skripte/bestelldaten_testen.py $P/buchsenplatine_v23.kicad_pcb 1_Bestellung/JLCPCB/Buchsenplatine
 python3 5_Tests/Skripte/ende_zu_ende_testen.py . --wav=build
 python3 5_Tests/Skripte/lieferstand_luecken.py
 python3 5_Tests/Skripte/lieferstand_zahlen.py
@@ -63,8 +64,8 @@ Gehäuse. Die ersten beiden Befehle erzeugen das Modell mit den [Gehäuseprogram
 ```bash
 # In den Hauptordner des Projekts wechseln, egal in welchem Unterordner man gerade ist
 cd "$(git rev-parse --show-toplevel)"
-P=2_Quelldateien/Platine/insert_bypass_switcher_v22.kicad_pcb
-python3 2_Quelldateien/Gehaeuse/platine_lesen.py $P build/platine.json
+P=2_Quelldateien/Platine
+python3 2_Quelldateien/Gehaeuse/platine_lesen.py $P/schalterplatine_v23.kicad_pcb $P/buchsenplatine_v23.kicad_pcb build/platine.json
 python3 2_Quelldateien/Gehaeuse/gehaeuse_modell.py build/platine.json build/gehaeuse
 python3 5_Tests/Skripte/passung_testen.py build/platine.json
 python3 5_Tests/Skripte/lieferstand_mechanik.py
@@ -76,5 +77,5 @@ Einbautest mit den Originalmodellen der Hersteller:
 # In den Hauptordner des Projekts wechseln, egal in welchem Unterordner man gerade ist
 cd "$(git rev-parse --show-toplevel)"
 sh 2_Quelldateien/Gehaeuse/modelle_laden.sh build/modelle
-python3 5_Tests/Skripte/einbau_testen.py build/platine.json build/modelle
+python3 5_Tests/Skripte/einbau_testen.py build/platine.json --modelle=build/modelle
 ```

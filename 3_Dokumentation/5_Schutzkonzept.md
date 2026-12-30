@@ -6,12 +6,12 @@ Alle Werte sind gerechnet oder mit ngspice simuliert, nicht gemessen.
 |---|---|---|---|---|
 | 1 | 48 V liegen an OUTPUT oder SEND, dann berühren Pin 2 und 3 Masse (Kabel stecken, falscher Stecker) | C2 bis C5 entladen sich nach innen: kurz bis ca. −48 V am Gerät an INPUT oder RETURN | **A:** D5 bis D8 und R14 bis R17 begrenzen die Spitze auf ca. −18 bis −21 V | – |
 | 2 | 48 V kommen durch falsche Verkabelung an INPUT oder RETURN | C2 bis C5 werden falsch herum geladen und können ausfallen | D5 bis D8 begrenzen die Spannung auf ca. 17 bis 19 V | **B:** falsche Polung bleibt möglich |
-| 3 | Netzfehler oder großer Ausgleichsstrom zwischen den Geräten an SEND/RETURN und INPUT/OUTPUT | Strom läuft durch D1 bis D4. Brennen sie oder die Leiterbahn durch, fehlt die Begrenzung auf ca. 1,2 bis 2,2 V | **C:** S3MA (3 A) statt M7 (1 A), Leiterbahn 1,2 mm | echter Netzkurzschluss |
+| 3 | Netzfehler oder großer Ausgleichsstrom zwischen den Geräten an SEND/RETURN und INPUT/OUTPUT | Strom läuft durch D1 bis D4. Brennen sie oder die Leiterbahn durch, fehlt die Begrenzung auf ca. 1,2 bis 2,2 V | **C:** S3MA (3 A) statt M7 (1 A), Leiterbahn 1,2 mm, alles auf der Buchsenplatine | echter Netzkurzschluss |
 | 4 | Endstufen-Ausgang (Lautsprecherausgang) an INPUT, Stellung 0 dB | volle Spannung geht an die Geräte an SEND und OUTPUT. Ab ca. 17 V Spitze leiten D5 bis D8 dauerhaft, werden heiß und können durchbrennen. Gilt auch für RETURN bei COARSE 0 dB | **D:** Aufdruck auf Gehäuse und Platine, Hinweis in der Anleitung | **G:** keine Sicherung |
 | 5 | Endstufen-Ausgang (Lautsprecherausgang) an INPUT, Stellung −34 dB | bei 28 V nur ca. 0,04 W in R7 und R8. Trotzdem nicht machen: Bei Brückenendstufen schließt Pin 1 den Ausgang kurz | R7, R8, **D:** Aufdruck | – |
-| 6 | Pin 1 von SEND oder RETURN berührt das Metallgehäuse, auch über Kontakt G oder das Steckergehäuse eines Kabels | Ground Loop Breaker überbrückt, es kann brummen; kein Schaden | SEND-Klinke NMJ6HFD2 mit Kunststoffgewinde, G frei lassen | messen: 100 Ω zwischen Pin 1 SEND und Gehäuse |
-| 7 | Metallgehäuse hat keine festgelegte Verbindung zu GND | Schirmung wirkt schlecht. Über Schrauben und Lack entsteht Kontakt nur zufällig | **E:** blanker GND-Ring an H1 | – |
-| 8 | Zug an Kabeln oder Schlag auf einen Hebel | Lötstellen reißen, denn die Schalter sind nicht mit der Front verschraubt | vier Abstandshalter | **F:** Zugentlastung |
+| 6 | Pin 1 von SEND oder RETURN berührt das Metallgehäuse, auch über Kontakt G oder das Steckergehäuse eines Kabels | Ground Loop Breaker überbrückt, es kann brummen; kein Schaden | SEND-Klinke NMJ6HFD2-AU mit Kunststoffgewinde, G ist bei SEND und RETURN nicht angeschlossen | messen: 100 Ω zwischen Pin 1 SEND und Gehäuse |
+| 7 | Metallgehäuse hat keine festgelegte Verbindung zu GND | Schirmung wirkt schlecht. Über Schrauben und Lack entsteht Kontakt nur zufällig | **E:** blanker GND-Ring an H1, dazu Kontakt G an INPUT und OUTPUT | – |
+| 8 | Zug an Steckern oder Schlag auf einen Hebel | Lötstellen reißen | **F:** alle Buchsen sind mit dem Blech verschraubt, die Schalterplatine hängt an vier Abstandshaltern | – |
 | 9 | Elkos altern | Bässe werden dünner, beide Leitungen ungleich | 63 V, 105 °C | bei Verdacht C2 bis C5 tauschen |
 | 10 | C2 und C3 weichen voneinander ab (±20 %) und das Bearbeitungsgerät hat keinen Schutzleiter | Brummen auf RETURN wird schlechter unterdrückt, gerechnet ca. 0,4 mV statt ca. 0,04 mV | Ground Loop Breaker, C2 und C3 nachgemessen | – |
 | 11 | Sehr lauter Line-Pegel dauerhaft an RETURN, COARSE 0 dB, FINE weit links | die Bahn des Potis FINE kann verschleißen, siehe [höchster Pegel](8_Pegel.md#höchster-pegel-an-return). Ab etwa +20 dBu ist die Grenze des Datenblatts (25 mW) erreicht. R18 und R19 halten | COARSE −20 dB verwenden | Endstufen siehe Nr. 4 |
@@ -48,7 +48,7 @@ Hinweise auf Gehäuse und Platine, siehe [Gehäuse](4_Gehaeuse.md#bauweise).
 
 ### E: Gehäusekontakt
 
-Feste Verbindung zu GND nur an H1, siehe [Gehäuse](4_Gehaeuse.md#bauweise).
+Drei Stellen verbinden GND mit dem Gehäuse, siehe [Gehäuse](4_Gehaeuse.md#bauweise). Zwei davon liegen direkt an den Buchsen: Berührt das Gehäuse ein fehlerhaftes Gerät, muss der Strom nicht durch die Folienkabel.
 
 ### G: Sicherung gegen Lautsprecherausgänge
 
@@ -56,7 +56,7 @@ Nicht umgesetzt. Eine selbstrückstellende Sicherung (PTC) oder Schmelzsicherung
 
 ### F: Mechanik
 
-Kabel an der Platine sichern, siehe [Einbau](7_Nachbauen.md#3-in-das-gehäuse-einbauen). Einen Schutzbügel für den Umschalter DRY / WET gibt es bewusst nicht.
+Kräfte an den Steckern gehen über die Schrauben der Buchsen ins Blech. Einen Schutzbügel für den Umschalter DRY / WET gibt es bewusst nicht.
 
 ## 48 V Phantomspeisung
 

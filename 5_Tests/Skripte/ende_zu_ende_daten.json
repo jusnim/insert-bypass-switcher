@@ -7,7 +7,9 @@
   "schalter": "Nidec ATE2D-2M3: Hebel nach links verbindet 2-3, nach rechts 2-1, von der Beschriftungsseite gesehen liegt 3 rechts: der Hebel verbindet also die Mitte mit dem GEGENUEBERLIEGENDEN Stift (Datenblatt)",
   "poti": "CTR R09542N0 FB12.5 A103 15A: Anteil Anschluss 1-2 in % ueber Drehweg in %, aus dem Diagramm abgelesen; Rechtsdrehung geht von 1 nach 3; Restwiderstand am Anschlag hoechstens 10 Ohm; Achse liegt auf der Linie der beiden Haltelaschen; flache Achsseite steht am linken Anschlag 30 Grad rechts von oben",
   "buchsen": "Neutrik: Huellmasse und Schraubloecher, an den 3D-Modellen selbst gemessen. Lokale Achsen: x rechts, y nach hinten, w nach aussen (0 = Auflageflaeche)",
-  "stecker": "typische groesste Durchmesser: XLR-Kabelstecker 20 mm, Klinke 15 mm"
+  "kabel": "Wuerth 687616100002: FFC 16 Adern, Raster 0,5 mm, 100 mm, Type 1 = Kontakte an beiden Enden auf derselben Seite, 8,5 mm breit",
+  "stecker": "typische groesste Durchmesser: XLR-Kabelstecker 20 mm, Klinke 15 mm",
+  "einbaulage": "oeffnung: Seite, zu der sich Buchse oder Kabelstecker oeffnet; flansch: Mitte der Auflageflaeche; achshoehe: Buchsenmitte ueber der Platine. Alles in den Achsen der Pin-Lage, an den Neutrik-Modellen gemessen. kontakt: Seite, auf der der Stecker (Hirose FH12, untere Kontakte) das Kabel beruehrt"
  },
  "teile": {
   "C17936": {
@@ -482,11 +484,380 @@
    "achse_l": 12.5,
    "flach_links": 30,
    "stift": 1.0
+  },
+  "C596731": {
+   "typ": "FH12-16S-0.5SH(55)",
+   "art": "FFC",
+   "wert": 0,
+   "tol": 0,
+   "pins": [
+    [
+     "1",
+     -3.748,
+     1.598,
+     0.3,
+     0.9,
+     "SMD"
+    ],
+    [
+     "2",
+     -3.248,
+     1.598,
+     0.3,
+     0.9,
+     "SMD"
+    ],
+    [
+     "3",
+     -2.748,
+     1.598,
+     0.3,
+     0.9,
+     "SMD"
+    ],
+    [
+     "4",
+     -2.248,
+     1.598,
+     0.3,
+     0.9,
+     "SMD"
+    ],
+    [
+     "5",
+     -1.748,
+     1.598,
+     0.3,
+     0.9,
+     "SMD"
+    ],
+    [
+     "6",
+     -1.248,
+     1.598,
+     0.3,
+     0.9,
+     "SMD"
+    ],
+    [
+     "7",
+     -0.748,
+     1.598,
+     0.3,
+     0.9,
+     "SMD"
+    ],
+    [
+     "8",
+     -0.248,
+     1.598,
+     0.3,
+     0.9,
+     "SMD"
+    ],
+    [
+     "9",
+     0.252,
+     1.598,
+     0.3,
+     0.9,
+     "SMD"
+    ],
+    [
+     "10",
+     0.752,
+     1.598,
+     0.3,
+     0.9,
+     "SMD"
+    ],
+    [
+     "11",
+     1.252,
+     1.598,
+     0.3,
+     0.9,
+     "SMD"
+    ],
+    [
+     "12",
+     1.752,
+     1.598,
+     0.3,
+     0.9,
+     "SMD"
+    ],
+    [
+     "13",
+     2.252,
+     1.598,
+     0.3,
+     0.9,
+     "SMD"
+    ],
+    [
+     "14",
+     2.752,
+     1.598,
+     0.3,
+     0.9,
+     "SMD"
+    ],
+    [
+     "15",
+     3.252,
+     1.598,
+     0.3,
+     0.9,
+     "SMD"
+    ],
+    [
+     "16",
+     3.752,
+     1.598,
+     0.3,
+     0.9,
+     "SMD"
+    ],
+    [
+     "MP1",
+     5.729,
+     -1.598,
+     1.35,
+     2.2,
+     "SMD"
+    ],
+    [
+     "MP2",
+     -5.729,
+     -1.598,
+     1.35,
+     2.2,
+     "SMD"
+    ]
+   ],
+   "hoehe": 2.0,
+   "oeffnung": [
+    0,
+    -1
+   ],
+   "kontakt": "Platine"
+  },
+  "C368484": {
+   "typ": "NCJ6FI-H",
+   "art": "KOMBI",
+   "wert": 0,
+   "tol": 0,
+   "pins": [
+    [
+     "N1",
+     5.55,
+     -11.05,
+     2.03,
+     2.03,
+     "NPTH"
+    ],
+    [
+     "T",
+     -7.65,
+     6.95,
+     2.0,
+     2.0,
+     "THT"
+    ],
+    [
+     "S",
+     -3.65,
+     -6.95,
+     2.0,
+     2.0,
+     "THT"
+    ],
+    [
+     "G",
+     1.55,
+     -6.95,
+     2.0,
+     2.0,
+     "THT"
+    ],
+    [
+     "R",
+     6.75,
+     -3.55,
+     2.0,
+     2.0,
+     "THT"
+    ],
+    [
+     "3",
+     1.55,
+     0.35,
+     2.0,
+     2.0,
+     "THT"
+    ],
+    [
+     "2",
+     -4.55,
+     0.35,
+     2.0,
+     2.0,
+     "THT"
+    ],
+    [
+     "1",
+     7.65,
+     0.35,
+     2.0,
+     2.0,
+     "THT"
+    ]
+   ],
+   "oeffnung": [
+    0,
+    -1
+   ],
+   "flansch": [
+    1.55,
+    -18.05
+   ],
+   "achshoehe": 15.0
+  },
+  "C5154126": {
+   "typ": "NC3MAH",
+   "art": "XLR",
+   "wert": 0,
+   "tol": 0,
+   "pins": [
+    [
+     "N1",
+     -3.81,
+     6.985,
+     2.0,
+     2.0,
+     "NPTH"
+    ],
+    [
+     "2",
+     -3.81,
+     -6.985,
+     2.4,
+     2.4,
+     "THT"
+    ],
+    [
+     "N2",
+     3.81,
+     1.905,
+     2.0,
+     2.0,
+     "NPTH"
+    ],
+    [
+     "1",
+     3.81,
+     -6.985,
+     2.5,
+     2.5,
+     "THT"
+    ],
+    [
+     "3",
+     0.0,
+     -6.985,
+     2.0,
+     2.0,
+     "THT"
+    ],
+    [
+     "G",
+     0.0,
+     -1.905,
+     1.9,
+     1.9,
+     "THT"
+    ]
+   ],
+   "oeffnung": [
+    0,
+    1
+   ],
+   "flansch": [
+    0,
+    10.8
+   ],
+   "achshoehe": 12.5
+  },
+  "C368491": {
+   "typ": "NMJ6HFD2-AU",
+   "art": "KLINKE",
+   "wert": 0,
+   "tol": 0,
+   "pins": [
+    [
+     "SN",
+     -6.35,
+     8.115,
+     2.5,
+     2.5,
+     "THT"
+    ],
+    [
+     "RN",
+     0.0,
+     8.115,
+     2.5,
+     2.5,
+     "THT"
+    ],
+    [
+     "TN",
+     6.35,
+     8.115,
+     2.5,
+     2.5,
+     "THT"
+    ],
+    [
+     "S",
+     -6.35,
+     -8.115,
+     2.5,
+     2.5,
+     "THT"
+    ],
+    [
+     "R",
+     0.0,
+     -8.115,
+     2.5,
+     2.5,
+     "THT"
+    ],
+    [
+     "T",
+     6.35,
+     -8.115,
+     2.5,
+     2.5,
+     "THT"
+    ]
+   ],
+   "oeffnung": [
+    -1,
+    0
+   ],
+   "flansch": [
+    -10.7,
+    0
+   ],
+   "achshoehe": 8.29
   }
  },
  "buchsen": {
   "KOMBI": {
-   "typ": "NCJ6FI-S",
+   "typ": "NCJ6FI-H",
    "auflage": "innen",
    "loch_min": 23.8,
    "schrauben": [
@@ -510,19 +881,19 @@
    "stecker_d": 20,
    "huelle": [
     [
-     -8.5,
-     8.5,
-     -12.8,
-     7.8,
-     -28.5,
-     -24
+     -11.7,
+     11.7,
+     -15,
+     12.5,
+     -25.6,
+     -7
     ],
     [
      -13.5,
      13.5,
-     -16.5,
+     -15,
      15,
-     -24,
+     -7,
      0
     ],
     [
@@ -530,7 +901,7 @@
      5,
      9.4,
      16.1,
-     7,
+     6,
      11.2
     ]
    ],
@@ -540,20 +911,21 @@
      0,
      7
     ]
-   ]
+   ],
+   "stift": 3.5
   },
   "XLR": {
-   "typ": "NC3MD-L-1",
-   "auflage": "aussen",
-   "loch_min": 23.6,
+   "typ": "NC3MAH",
+   "auflage": "innen",
+   "loch_min": 22,
    "schrauben": [
     [
-     9.5,
-     12
+     9.9,
+     9.9
     ],
     [
-     -9.5,
-     -12
+     -9.9,
+     -9.9
     ]
    ],
    "kontakte": [
@@ -564,29 +936,33 @@
    "stecker_d": 20,
    "huelle": [
     [
-     -13,
-     13,
-     -15.5,
-     15.5,
-     0,
-     4.7
+     -12.5,
+     12.5,
+     -12.5,
+     12.8,
+     -3.5,
+     0
+    ],
+    [
+     -11,
+     11,
+     -12.5,
+     11.2,
+     -19,
+     -3.5
     ]
    ],
    "zylinder": [
     [
-     8.4,
-     -21.8,
-     -17
-    ],
-    [
-     11.8,
-     -17,
-     0
+     10.95,
+     0,
+     2.7
     ]
-   ]
+   ],
+   "stift": 3.6
   },
   "KLINKE": {
-   "typ": "NMJ6HFD2",
+   "typ": "NMJ6HFD2-AU",
    "auflage": "innen",
    "loch_min": 11.2,
    "schrauben": [],
@@ -611,7 +987,7 @@
     [
      -9.1,
      9.1,
-     -12.3,
+     -8.3,
      7.5,
      -22,
      0
@@ -631,7 +1007,8 @@
      0,
      2
     ]
-   ]
+   ],
+   "stift": 3.95
   }
  },
  "norm": {
@@ -646,6 +1023,13 @@
    "Ton +": "T",
    "Ton −": "R"
   }
+ },
+ "kabel": {
+  "typ": "687616100002",
+  "adern": 16,
+  "laenge": 100,
+  "breite": 8.5,
+  "kontakte": "gleiche Seite"
  },
  "knopf": {
   "typ": "SPK-010A",
@@ -1096,6 +1480,116 @@
     [
      0,
      0.1
+    ]
+   ]
+  ],
+  "B": [
+   [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0.333,
+     1
+    ],
+    [
+     0.429,
+     0.952
+    ],
+    [
+     0.476,
+     0.905
+    ],
+    [
+     0.524,
+     0.81
+    ],
+    [
+     0.524,
+     0.714
+    ],
+    [
+     0.476,
+     0.619
+    ],
+    [
+     0.429,
+     0.571
+    ],
+    [
+     0.333,
+     0.524
+    ],
+    [
+     0,
+     0.524
+    ]
+   ],
+   [
+    [
+     0.333,
+     0.524
+    ],
+    [
+     0.476,
+     0.476
+    ],
+    [
+     0.524,
+     0.429
+    ],
+    [
+     0.571,
+     0.333
+    ],
+    [
+     0.571,
+     0.19
+    ],
+    [
+     0.524,
+     0.095
+    ],
+    [
+     0.476,
+     0.048
+    ],
+    [
+     0.381,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ]
+  ],
+  "M": [
+   [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0.333,
+     0.286
+    ],
+    [
+     0.667,
+     1
+    ],
+    [
+     0.667,
+     0
     ]
    ]
   ]

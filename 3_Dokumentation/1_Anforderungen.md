@@ -45,10 +45,10 @@ R1 bis R11 sind gezeichnet und gerechnet, R12 ist nur teilweise erfüllt. Bestä
 | R6 | Auch Geräte mit Mikrofonpegel an RETURN | COARSE 0 dB und FINE ganz rechts |
 | R7 | Brummunterdrückung der symmetrischen Leitung erhalten | gleiche Bauteile auf Pin 2 und 3, FINE quer dazwischen, siehe [Brummen](9_Brummen.md#fine-und-brummen) |
 | R8 | Kein Brummen durch Masseschleifen: Sind die Geräte an SEND/RETURN und an INPUT/OUTPUT auch über das Stromnetz verbunden, darf über die Kabelschirme kaum Strom fließen. Das soll ohne Schalter funktionieren, den man falsch stellen kann | getrennte Massen, siehe [Ground Loop Breaker](9_Brummen.md#masse-ground-loop-breaker) |
-| R9 | Kanäle einzeln baubar und nebeneinander stellbar | eine Platine und ein Gehäuse pro Kanal |
-| R10 | Bei JLCPCB bestellbar | fertige Dateien, siehe [Bestellung](../1_Bestellung/README.md#platine-bei-jlcpcb) |
+| R9 | Kanäle einzeln baubar und nebeneinander stellbar | eine Box pro Kanal |
+| R10 | Bei JLCPCB bestellbar | fertige Dateien, siehe [Bestellung](../1_Bestellung/README.md#platinen-bei-jlcpcb) |
 | R11 | Mikrofone und Line-Geräte am INPUT | SW5 (INPUT) |
-| R12 | So wenig selbst löten wie möglich | JLCPCB lötet alle Bauteile der Platine, auch Schalter und Poti. Von Hand bleiben die Kabel zu den Buchsen: 36 Lötstellen, 12 an der Platine und 24 an den Buchsen. Wie es weniger werden könnte, steht unter [Alternativen](6_Alternativen.md#weniger-löten) |
+| R12 | So wenig selbst löten wie möglich | nichts mehr: JLCPCB lötet alle Bauteile und Buchsen, zwei Folienkabel verbinden die Platinen, siehe [Aufteilung](10_Konzept_V23.md) |
 
 ## Bekannte Grenzen
 
