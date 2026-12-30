@@ -54,8 +54,8 @@ Die wichtigsten Regeln stehen auch auf der Box: Warnungen an den Buchsen und ein
 
 | Nicht machen | Stattdessen | Sonst |
 |---|---|---|
-| An INPUT oder RETURN einen Stereo-Ausgang (links/rechts, zum Beispiel PC oder Handy) mit Stereokabel anschließen | Adapter, der zu Mono mischt, oder nur einen Kanal, siehe [Stereo-Ausgänge](3_Dokumentation/3_Geraete.md#stereo-ausgänge) | **Gesang verschwindet** |
-| SEND oder OUTPUT an einen Stereo-Eingang (links/rechts) anschließen | Mono-Eingang benutzen | **Ton fehlt in Mono** |
+| An INPUT oder RETURN einen Stereo-Ausgang (links/rechts, zum Beispiel PC oder Handy) mit Stereokabel anschließen | Adapter, der zu Mono mischt, oder nur einen Kanal, siehe [Stereo-Ausgänge](3_Dokumentation/3_Geraete.md#stereo-ausgänge) | **Alles, was links und rechts gleich ist, verschwindet**, meist Gesang und Bass |
+| SEND oder OUTPUT an einen Stereo-Eingang (links/rechts) anschließen | Mono-Eingang benutzen | **Klingt hohl, und in Mono abgespielt ist der ganze Ton weg** |
 | Ein Gitarrenpedal an RETURN mit COARSE 0 dB betreiben | Gitarrenpedale immer mit COARSE −20 dB, siehe [Pedale](3_Dokumentation/3_Geraete.md#pedale) | **Dünner Ton, Brummen** |
 | COARSE nach Gefühl einstellen | Stellung [passend zum Gerät](3_Dokumentation/3_Geraete.md#an-return) wählen | **Zu laut oder zu leise** |
 
