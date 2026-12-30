@@ -19,37 +19,37 @@ FINE ist ein **einfaches Poti quer zwischen Pin 2 und Pin 3**. Beide Leitungen w
 ```mermaid
 flowchart LR
     RET[RETURN] --> SW4["SW4 COARSE<br/>0 dB: direkt<br/>−20 dB: 10 kΩ je Leitung"]
-    SW4 --> RS["R18, R19<br/>150 Ω je Leitung"] --> RV1["RV1 FINE<br/>5 kΩ log, quer<br/>zwischen Pin 2 und 3"]
+    SW4 --> RS["R18, R19<br/>300 Ω je Leitung"] --> RV1["RV1 FINE<br/>10 kΩ log, quer<br/>zwischen Pin 2 und 3"]
     RV1 --> SW1["SW1 WET"] --> C["C2, C3<br/>nachgemessen"] --> OUT[OUTPUT]
 ```
 
 | Bauteil | V21 | V22 | Warum |
 |---|---|---|---|
-| RV1 | 2 × 10 kΩ linear | 1 × 5 kΩ logarithmisch | Gleichlauf spielt keine Rolle mehr. 5 kΩ verteilt den Regelweg besser als 10 kΩ |
+| RV1 | 2 × 10 kΩ linear | 1 × 10 kΩ logarithmisch | Gleichlauf spielt keine Rolle mehr. 10 kΩ gibt es fertig bestückt, 300 Ω an R18 und R19 gleichen den Regelweg bei COARSE 0 dB aus |
 | R1, R2 | 3,3 kΩ | 10 kΩ, 0,1 % | COARSE −20 dB, RETURN sieht dort mindestens 20 kΩ |
 | R3, R5 | 220 Ω, 1 kΩ | entfallen | |
-| R18, R19 | – | 150 Ω, 1 %, Bauform 1206 | nötig, damit FINE wirken kann. 1206 wegen der Wärme bei lautem Line-Pegel |
+| R18, R19 | – | 300 Ω, 1 %, Bauform 1206 | nötig, damit FINE wirken kann. 1206 wegen der Wärme bei lautem Line-Pegel |
 | C2 bis C5 | 22 µF ±20 % | 22 µF, höchstens 4 % auseinander | wichtigster Schritt gegen Brummen bei COARSE 0 dB |
 
 ## Front
 
-Wie V21, nur die Enden von FINE heißen −26 dB und −2 dB.
+Wie V21, nur die Enden von FINE heißen −37 dB und −3 dB.
 
 <img src="../2_Bilder/front.png" width="420" alt="Front V22">
 
 ## Pegel
 
-Mikrofoneingang (3 kΩ) an OUTPUT, Kennlinie und 20 Ω Restwiderstand laut Alpha-Datenblatt. Ist der Restwiderstand kleiner, wird es ganz links leiser.
+Mikrofoneingang (3 kΩ) an OUTPUT, Kennlinie und 10 Ω Restwiderstand laut CTR-Datenblatt. Ist der Restwiderstand kleiner, wird es ganz links leiser.
 
 | Drehweg FINE | 0 % | 5 % | 10 % | 25 % | 50 % | 75 % | 100 % |
 |---|---|---|---|---|---|---|---|
-| COARSE 0 dB | −27,5 | −27,5 | −16,4 | −8,1 | −5,0 | −2,4 | −2,0 |
-| COARSE −20 dB | −60,3 | −60,3 | −48,1 | −36,9 | −31,1 | −23,5 | −21,9 |
+| COARSE 0 dB | −37,7 | −37,7 | −15,3 | −7,6 | −5,0 | −2,9 | −2,6 |
+| COARSE −20 dB | −66,4 | −66,4 | −42,5 | −32,0 | −27,0 | −21,4 | −20,4 |
 
-- **Line-Gerät an Mikrofoneingang** (etwa −34 bis −40 dB nötig): COARSE −20 dB, FINE bei etwa 15 bis 35 %. Gut einstellbar.
+- **Line-Gerät an Mikrofoneingang** (etwa −34 bis −40 dB nötig): COARSE −20 dB, FINE bei etwa 12 bis 21 %. Höchstens 2,8 dB je 2° Drehung, also mit ruhiger Hand einstellbar.
 - **Schwachstelle:** Werte zwischen etwa −10 und −20 dB liegen bei COARSE 0 dB auf den ersten 15 % des Drehwegs und sind nur grob einstellbar. V21 ist hier besser.
-- An einem Line-Eingang mit 10 kΩ liefert COARSE −20 dB ganz rechts etwa −18 dB.
-- WET ist ganz rechts etwa 1 dB leiser als DRY (−1,1 dB). Ausgleich am Ausgangsregler des Geräts an RETURN.
+- An einem Line-Eingang mit 10 kΩ liefert COARSE −20 dB ganz rechts etwa −15 dB.
+- WET ist ganz rechts etwa 1,5 dB leiser als DRY (−1,1 dB). Ausgleich am Ausgangsregler des Geräts an RETURN.
 
 ## Brummen
 
@@ -66,7 +66,7 @@ Bei einem Gerät ohne Schutzleiter ist die Störung etwa 16-mal so groß. Kabel,
 
 ## Pedale
 
-**An RETURN:** COARSE immer auf −20 dB. Bei COARSE 0 dB und FINE ganz links sieht das Pedal nur etwa 300 Ω und verliert Bass und Pegel.
+**An RETURN:** COARSE immer auf −20 dB. Bei COARSE 0 dB und FINE ganz links sieht das Pedal nur etwa 600 Ω und verliert Bass und Pegel.
 
 **An SEND:** Hier liegt die größte Brummquelle, und V21 hat sie genauso. Eine Mono-Klinke verbindet Pin 3 mit der Masse von SEND. Dadurch wird auch DRY unsymmetrisch:
 
@@ -93,8 +93,8 @@ Der offene Ring schützt nur DRY. Am Eingang des Pedals bleibt die volle Störun
 
 ## Beim Umsetzen entschieden
 
-- **Poti:** Alpha RD901F-40-15R1-A5K, laut Suche am 30.12.2026 bei Tayda gelistet, vor der Platine kaufen. Lochbild, Schulter und Achslänge passen zum Platz des alten Doppelpotis.
-- **Kein zusätzlicher 3-Ω-Widerstand:** Das Poti hat selbst bis zu 20 Ω Restwiderstand.
+- **Poti:** CTR R09542N0-FB12.5A7.0-A103-005 (C18213420), am 30.12.2026 bei JLCPCB 105 auf Lager und dort bestückbar. Zuerst war das Alpha RD901F mit 5 kΩ geplant, das Lochbild ist gleich.
+- **Kein zusätzlicher 3-Ω-Widerstand:** Das Poti hat selbst bis zu 10 Ω Restwiderstand.
 - **Elkos:** gepolt, von JLCPCB bestückt und danach auf der Platine nachgemessen. Ungeprüft (±20 %) wären es bis ca. 27 µV bei COARSE 0 dB und ca. 4 µV bei −20 dB. Bipolare mit 22 µF und 63 V fanden sich nicht, siehe [Schutzkonzept](5_Schutzkonzept.md#b-bipolare-elkos).
 - **Regelweg:** statt auf dem Steckbrett mit den Grenzkurven des Datenblatts (10 bis 25 % bei halber Drehung) gerechnet: höchstens 1,8 dB je 2° Drehung.
 - **Schutz:** 48-V-Spitzen wie bei V21, siehe [Schutzkonzept](5_Schutzkonzept.md).

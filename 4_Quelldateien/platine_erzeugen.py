@@ -63,14 +63,14 @@ rect(x-4.85,y-2.6,x+4.85,y+2.6); silk(b,'SW1 OUTPUT SOURCE',x,y+3.7,.8); silk(b,
 x,y=E(12,59.5); f=fp('SW3',GOLD,x,y)
 for k,px,py,t in (('3',-1.27,-2.54,'LOOP_GND'),('2',-1.27,0,'SND2'),('1',-1.27,2.54,'IN2'),('6',1.27,-2.54,'LOOP_GND'),('5',1.27,0,'SND3'),('4',1.27,2.54,'IN3')): pad(f,k,x+px,y+py,1.5,1.5,.9,.9,t)
 rect(x-2.6,y-4.85,x+2.6,y+4.85); silk(b,'SW3 SEND',x,y-5.8,.8); silk(b,'ON',x+4.1,y-3,.8); silk(b,'OFF',x+4.4,y+3,.8)
-# FINE: Alpha RD901F-40 (single 5k log) across pin 2 and 3. Drawing seen from the shaft side: pins below the shaft, 1 = left end, 2 = wiper, 3 = right end
-x,y=E(36,21); f=fp('RV1','5k log (RD901F-40-15R1-A5K)',x,y)
-for k,dx,n in (('1',-2.5,'RO3'),('2',0,'RO2'),('3',2.5,'RO2')):   # 3 joins the wiper: a bad wiper contact leaves 5k instead of an open circuit
+# FINE: CTR R09542N0 (single 10k log, shoulder 7.5, shaft 12.5) across pin 2 and 3. Drawing seen from the shaft side: pins below the shaft, 1 = left end, 2 = wiper, 3 = right end
+x,y=E(36,21); f=fp('RV1','10k log (R09542N0-FB12.5A7.0-A103-005)',x,y)
+for k,dx,n in (('1',-2.5,'RO3'),('2',0,'RO2'),('3',2.5,'RO2')):   # 3 joins the wiper: a bad wiper contact leaves 10k instead of an open circuit
     pad(f,k,x+dx,y+7.5,1.6,1.6,1.1,1.1,n,p.PAD_SHAPE_RECT if k=='1' else p.PAD_SHAPE_CIRCLE)
 for d in (-4.75,4.75): pad(f,'MP',x+d,y,3.2,2.5,1.9,1.2,'GND')
 line(x-4.75,y-4.85,x+4.75,y-4.85); line(x-4.75,y+6.5,x+4.75,y+6.5)
 for u in (-4.75,4.75): line(x+u,y-4.85,x+u,y-1.6); line(x+u,y+1.6,x+u,y+6.5)
-circ(x,y,2.4); silk(b,'RETURN LEVEL FINE',x-.5,y-8.4,.8); silk(b,'RV1',x,y,.8); silk(b,'5k LOG',x-.5,y-6.7,.8); silk(b,'-26 dB',x-7.6,y+5.2,.8); silk(b,'-2 dB',x+7.3,y+5.2,.8)
+circ(x,y,2.4); silk(b,'RETURN LEVEL FINE',x-.5,y-8.4,.8); silk(b,'RV1',x,y,.8); silk(b,'10k LOG',x-.5,y-6.7,.8); silk(b,'-37 dB',x-7.6,y+5.2,.8); silk(b,'-3 dB',x+7.3,y+5.2,.8)
 def lib(l,n,ref,val,x,y,rot,ns):
     f=p.FootprintLoad(L+l+'.pretty',n); f.SetReference(ref); f.SetValue(val); b.Add(f); f.SetPosition(V(x,y)); f.SetOrientationDegrees(rot)
     f.Value().SetVisible(False); f.Reference().SetVisible(False)
@@ -80,10 +80,10 @@ def lib(l,n,ref,val,x,y,rot,ns):
 
 R='R_1206_3216Metric_Pad1.30x1.75mm_HandSolder'; A='Resistor_SMD'
 YR=31.2
-for ref,v,X,n1,n2 in (('R7','4k7',3.4,'INR2','PI2'),('R8','4k7',7,'INR3','PI3'),('R9','220R',10.6,'PI2','PI3'),('R19','150R',37.9,'A3','RO3'),
+for ref,v,X,n1,n2 in (('R7','4k7',3.4,'INR2','PI2'),('R8','4k7',7,'INR3','PI3'),('R9','220R',10.6,'PI2','PI3'),('R19','300R',37.9,'A3','RO3'),
                       ('R1','10k',42,'RTN2','B2'),('R2','10k',48,'RTN3','B3')):
     lib(A,R,ref,v,X,YR,-90,{'1':n1,'2':n2}); silk(b,ref,X,YR-3.3,.8)
-lib(A,R,'R18','150R',33,32.2,-90,{'1':'A2','2':'RO2'}); silk(b,'R18',35.1,32.2,.8)   # R18 and R19 let the shunt pot work
+lib(A,R,'R18','300R',33,32.2,-90,{'1':'A2','2':'RO2'}); silk(b,'R18',35.1,32.2,.8)   # R18 and R19 let the shunt pot work
 D='D_SMA'
 # phantom blocking: + towards OUTPUT / SEND jack, bleeders hold the inner side at 0 V
 for ref,X,Y,rot,a,c in (('C2',48.6,42.5,0,'OUJ2','OC2'),('C3',48.6,50.2,0,'OUJ3','OC3'),('C4',17.4,45.8,90,'SNJ2','SC2'),('C5',25.1,45.8,90,'SNJ3','SC3')):
@@ -290,9 +290,10 @@ print('unrouted',b.GetConnectivity().GetUnconnectedCount(True) if hasattr(b.GetC
 
 
 for f in sorted(b.GetFootprints(),key=lambda f:f.GetReference()): print(f.GetReference(),{q.GetNumber():q.GetNetname() for q in f.Pads()})
-S=['R1','R2','R4','R7','R8','R9','R10','R11','R12','R13','C1','D1','D2','D3','D4','R14','R15','R16','R17','R18','R19','C2','C3','C4','C5','SW1','SW3','SW4','SW5','D5','D6','D7','D8']; M={f.GetReference():f for f in b.GetFootprints()}
+S=['R1','R2','R4','R7','R8','R9','R10','R11','R12','R13','C1','D1','D2','D3','D4','R14','R15','R16','R17','R18','R19','C2','C3','C4','C5','SW1','SW3','SW4','SW5','RV1','D5','D6','D7','D8']; M={f.GetReference():f for f in b.GetFootprints()}
 with open('bestueckung_cpl_v22.csv','w') as o:
     o.write('Designator,Mid X,Mid Y,Layer,Rotation\n')
     for r in S:
         # JLCPCB's models are turned against these footprints: electrolytics 180, switches 90 (SW1 lies on its side: 180)
-        c=M[r].GetPosition(); o.write('%s,%.2fmm,%.2fmm,Top,%d\n'%(r,p.ToMM(c.x),-p.ToMM(c.y),(M[r].GetOrientationDegrees()+{'C2':180,'C3':180,'C4':180,'C5':180,'SW1':180,'SW3':90,'SW4':90,'SW5':90}.get(r,0))%360))
+        c=M[r].GetPosition(); dy=3.75 if r=='RV1' else 0   # the pot's JLCPCB model is centred between lugs and pins
+        o.write('%s,%.2fmm,%.2fmm,Top,%d\n'%(r,p.ToMM(c.x),-p.ToMM(c.y)-dy,(M[r].GetOrientationDegrees()+{'C2':180,'C3':180,'C4':180,'C5':180,'SW1':180,'SW3':90,'SW4':90,'SW5':90}.get(r,0))%360))

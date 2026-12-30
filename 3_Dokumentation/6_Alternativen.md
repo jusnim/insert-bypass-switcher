@@ -21,7 +21,7 @@ Gewählt ist ein einfaches Poti quer zwischen Pin 2 und 3, weil möglichst wenig
 
 | Lösung | Brummen | Stufenlos | Echte 0 dB | Nachteile |
 |---|---|---|---|---|
-| **Einfaches Poti quer (V22)** | sehr gering | ja | nein, −2 dB | Bereich um −10 bis −20 dB nur grob einstellbar |
+| **Einfaches Poti quer (V22)** | sehr gering | ja | nein, −3 dB | Bereich um −10 bis −20 dB nur grob einstellbar |
 | Querpoti mit Schalter FINE ON / OFF | sehr gering | ja | ja, bei OFF | dreipoliger Schalter, mehr Platz, nur etwa 1,5 dB Gewinn |
 | Doppelpoti (V21), Hälften ausgesucht | gering | ja | ja | jedes Poti ausmessen, etwa das Zwei- bis Siebenfache an Brummrest |
 | Einfaches Poti in nur einer Leitung | stark | ja | fast | macht die Leitungen ungleich |
@@ -47,7 +47,10 @@ Gewählt ist ein einfaches Poti quer zwischen Pin 2 und 3, weil möglichst wenig
 | Große Kippschalter mit Silberkontakten (bis V15) | Silber kann bei Mikrofonpegel mit der Zeit knacken, größer und höher |
 | Goldschalter Multicomp Pro 2MD1T2B2M2RE (bis V21) | gut, bei JLCPCB am 30.12.2026 aber mit Bestand 0, müsste man selbst einlöten |
 | Ultraminiatur Dailywell 2UD1T1A1M2RES | auf Lager, aber nur 10,8 mm hoch: Der Hebel reicht nicht durch die Front |
-| Poti Bourns PTV09A-4020F-A502 (C5848780), von JLCPCB bestückt | 5 kΩ logarithmisch, am 30.12.2026 aber Bestand 0, nur per Vorbestellung ab 10 Stück. Braucht ein anderes Lochbild und spart fünf Lötstellen pro Box |
+| Poti Bourns PTV09A-4020F-A502 (C5848780), von JLCPCB bestückt | 5 kΩ logarithmisch, am 30.12.2026 aber Bestand 0, nur per Vorbestellung ab 10 Stück |
+| Poti Alpha RD901F-40-15R1-A5K mit R18 und R19 150 Ω | regelt bei COARSE −20 dB etwas feiner und endet rechts bei −2 dB, müsste man aber selbst kaufen und einlöten. Passt weiterhin auf die Platine |
+| Doppelpoti ALPS RK09L12D0A1T (C470488), beide Hälften parallel | elektrisch wie 5 kΩ logarithmisch, 1.116 auf Lager. Braucht aber ein 9,5-mm-Loch und einen Schlitz in der Front, die Achse steht 18 mm heraus |
+| Lineare 5-kΩ-Potis (ALPS RK09K, auf Lager) | fast der ganze Regelbereich liegt auf dem ersten Zehntel des Drehwegs |
 | Kein Schutz gegen 48 V (bis V13) | ein Kondensatormikrofon auf einem anderen Kanal setzt alle vier Kanäle unter Spannung |
 | Kondensatoren nur an RETURN (V14) | schützen nur dieses Gerät, das Umschalten knallt weiter |
 | Schalter vertieft einbauen | mit dem Finger schwer zu bedienen, aus Blech aufwendig |
@@ -62,7 +65,7 @@ Gewählt ist ein einfaches Poti quer zwischen Pin 2 und 3, weil möglichst wenig
 | V19 | Drehung der Elkos in der Bestückungsdatei korrigiert, stoßfeste Widerstände R14 bis R17, Gehäusemodell und Tests |
 | V20 | INPUT und RETURN LEVEL weiter auseinander, neue Front mit DRY und WET |
 | V21 | FINE wirkt immer, stufenlos von 0 bis −40 dB (Doppelpoti), INPUT neu beschriftet, Gehäuse 68 statt 66 mm tief |
-| V22 | FINE als einfaches Poti quer zwischen den Leitungen (−2 bis −26 dB), R1 und R2 10 kΩ, R18 und R19 neu, R3 und R5 entfallen, C2 bis C5 werden nachgemessen, kleinere Goldschalter, die JLCPCB bestückt |
+| V22 | FINE als einfaches Poti quer zwischen den Leitungen (−3 bis −37 dB), R1 und R2 10 kΩ, R18 und R19 neu, R3 und R5 entfallen, C2 bis C5 werden nachgemessen, kleinere Goldschalter und ein Poti, die JLCPCB bestückt |
 
 ## Idee: Gitarreneingang mit Strom
 

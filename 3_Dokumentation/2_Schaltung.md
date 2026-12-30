@@ -9,7 +9,7 @@ flowchart LR
     IN[INPUT] --> SW5["SW5 INPUT<br/>0 dB / −34 dB"]
     SW5 --> SW3["SW3 SEND<br/>ON / OFF"] --> SEND[SEND] --> FX[Externe Bearbeitung]
     SW5 -->|DRY| SW1["SW1<br/>DRY / WET"]
-    FX --> RET[RETURN] --> SW4["SW4 COARSE<br/>0 dB / −20 dB"] --> RV1["RV1 FINE<br/>−2 bis −26 dB"]
+    FX --> RET[RETURN] --> SW4["SW4 COARSE<br/>0 dB / −20 dB"] --> RV1["RV1 FINE<br/>−3 bis −37 dB"]
     RV1 -->|WET| SW1 --> OUT[OUTPUT]
 ```
 
@@ -43,8 +43,8 @@ Gezeichnet sind SW5 auf 0 dB, SEND ON, SW1 auf INPUT (DRY) und SW4 auf −20 dB.
 | SW3 | wie SW1 | SEND an oder auf Masse | Masse statt offen, damit der Eingang der Bearbeitung ruhig bleibt |
 | SW4 | wie SW1 | COARSE: 0 dB oder −20 dB | bei 0 dB liegt nur der Schalter im Weg |
 | SW5 | wie SW1 | INPUT: 0 dB oder −34 dB | sitzt vor der Aufteilung, damit SEND und OUTPUT denselben Pegel bekommen |
-| RV1 | 5 kΩ logarithmisch (Alpha RD901F-40-15R1-A5K) | FINE: stellt RETURN stufenlos ein | liegt quer zwischen Pin 2 und 3, dadurch bleiben beide Leitungen gleich, siehe [FINE und Brummen](#fine-und-brummen). Der Schleifer ist mit dem rechten Ende verbunden: Verliert er kurz Kontakt, wird es lauter, aber keine Leitung ist offen |
-| R18, R19 | 150 Ω, 1 % | Vorwiderstände für FINE | ohne sie könnte FINE nichts absenken. Größer hieße mehr Verlust ganz rechts, kleiner mehr Last für das Gerät an RETURN |
+| RV1 | 10 kΩ logarithmisch (CTR R09542N0-FB12.5A7.0-A103-005) | FINE: stellt RETURN stufenlos ein | liegt quer zwischen Pin 2 und 3, dadurch bleiben beide Leitungen gleich, siehe [FINE und Brummen](#fine-und-brummen). Der Schleifer ist mit dem rechten Ende verbunden: Verliert er kurz Kontakt, wird es lauter, aber keine Leitung ist offen |
+| R18, R19 | 300 Ω, 1 % | Vorwiderstände für FINE | ohne sie könnte FINE nichts absenken. Größer hieße mehr Verlust ganz rechts, kleiner mehr Last für das Gerät an RETURN |
 | R1, R2 | 10 kΩ, 0,1 % | dämpfen RETURN bei COARSE −20 dB | RETURN sieht dort mindestens 20 kΩ, das vertragen auch Pedale |
 | R7, R8 | 4,7 kΩ, 1 % | dämpfen INPUT bei −34 dB | belasten Line-Geräte nur mit etwa 10 kΩ |
 | R9 | 220 Ω, 1 % | bildet mit R7 und R8 den Spannungsteiler | macht aus Line etwa Mikrofonpegel und verhält sich am Ausgang ähnlich wie ein Mikrofon |
@@ -67,8 +67,8 @@ Gerechnet mit 150 Ω Quellwiderstand, Mikrofoneingängen mit 3 kΩ und der Kennl
 
 | COARSE | FINE links | FINE Viertel | FINE Mitte | FINE rechts | Für |
 |---|---|---|---|---|---|
-| 0 dB | −26 dB oder leiser | −8 dB | −5 dB | −2,0 dB | Geräte mit Mikrofonpegel, Line durchleiten |
-| −20 dB | −60 dB oder leiser | −37 dB | −31 dB | −21,9 dB | Pedale und Line-Geräte, OUTPUT an einem Mikrofoneingang |
+| 0 dB | −37 dB oder leiser | −8 dB | −5 dB | −2,6 dB | Geräte mit Mikrofonpegel, Line durchleiten |
+| −20 dB | −66 dB oder leiser | −32 dB | −27 dB | −20,4 dB | Pedale und Line-Geräte, OUTPUT an einem Mikrofoneingang |
 
 An einem Line-Eingang mit 10 kΩ sind es ganz rechts etwa −1 dB und −18 dB.
 
@@ -80,7 +80,7 @@ RETURN LEVEL hat nur eine Aufgabe: RETURN so laut machen wie INPUT.
 
 FINE hat keine Rasten. In der rechten Hälfte ändert sich der Pegel am feinsten, ganz links am gröbsten: im nutzbaren Bereich höchstens etwa 1,8 dB je 2° Drehung, auch mit der ungünstigsten Kennlinie laut Datenblatt. Die ersten und letzten etwa 5 % des Drehwegs ändern nichts. Muss RETURN bei COARSE 0 dB um mehr als etwa 15 dB leiser werden, besser am Ausgangsregler des Geräts absenken.
 
-**Last:** RETURN sieht bei COARSE −20 dB mindestens 20 kΩ. Bei COARSE 0 dB und FINE ganz links sind es nur etwa 300 Ω. Deshalb Pedale, Cinch-Ausgänge und Röhrengeräte immer mit COARSE −20 dB betreiben.
+**Last:** RETURN sieht bei COARSE −20 dB mindestens 20 kΩ. Bei COARSE 0 dB und FINE ganz links sind es nur etwa 600 Ω. Deshalb Pedale, Cinch-Ausgänge und Röhrengeräte immer mit COARSE −20 dB betreiben.
 
 **Höchster Pegel:** Bei COARSE 0 dB und FINE in der linken Hälfte nicht dauerhaft lauter als +4 dBu (üblicher Profi-Line-Pegel). Weit links fließt der Strom nur durch einen kleinen Teil der Widerstandsbahn, sie kann sonst verschleißen. Kurze Spitzen und COARSE −20 dB sind unkritisch.
 

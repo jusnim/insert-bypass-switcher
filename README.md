@@ -4,7 +4,7 @@ Diese passive Box schaltet ein Audiosignal zwischen Original (INPUT) und bearbei
 
 Entstanden ist sie für Mikrofone, sie funktioniert aber auch mit Line-Geräten wie Keyboards, Effektgeräten und Mischpulten.
 
-> **Stand V22 (30.12.2026):** am Rechner geprüft, aber noch nicht gebaut und nicht gemessen. **V22 ersetzt V21** und unterdrückt Brummen im WET-Weg deutlich besser: FINE ist jetzt ein einfaches Poti quer zwischen beiden Leitungen. Dafür endet FINE rechts bei −2 dB statt 0 dB, und C2 bis C5 werden nach der Lieferung kurz nachgemessen. Nicht mit Dateien älterer Versionen mischen.
+> **Stand V22 (30.12.2026):** am Rechner geprüft, aber noch nicht gebaut und nicht gemessen. **V22 ersetzt V21** und unterdrückt Brummen im WET-Weg deutlich besser: FINE ist jetzt ein einfaches Poti quer zwischen beiden Leitungen. Dafür endet FINE rechts bei −3 dB statt 0 dB, und C2 bis C5 werden nach der Lieferung kurz nachgemessen. Nicht mit Dateien älterer Versionen mischen.
 
 <p>
   <img src="2_Bilder/front.png" alt="Frontplatte mit Schaltern, Regler und farbigem Signalweg" width="380">
@@ -28,7 +28,7 @@ flowchart LR
 | Umschalter (SW1) | DRY, WET | wählt, was am OUTPUT ankommt: DRY ist das Original von INPUT, WET das bearbeitete Signal von RETURN. Auf Platine und Schaltplan heißt er OUTPUT SOURCE mit INPUT und RETURN |
 | SEND (SW3) | ON, OFF | ON gibt das Original dauerhaft aus, egal ob DRY oder WET gewählt ist. OFF legt SEND auf Masse |
 | RETURN LEVEL COARSE (SW4) | 0 dB, −20 dB | senkt RETURN zusätzlich um etwa 20 dB |
-| RETURN LEVEL FINE (RV1) | stufenlos | Pegel von RETURN fein, von −2 dB (rechts) bis mindestens −26 dB (links), immer zusätzlich zu COARSE |
+| RETURN LEVEL FINE (RV1) | stufenlos | Pegel von RETURN fein, von −3 dB (rechts) bis mindestens −37 dB (links), immer zusätzlich zu COARSE |
 
 In Stellung WET mit SEND OFF kommt kein Ton, weil die Bearbeitung dann kein Signal erhält.
 
@@ -69,27 +69,25 @@ Die Platine ist 54 × 64 mm groß, das [Gehäuse](2_Bilder/gehaeuse.png) 60 × 7
 
 ### 1. Platine bei JLCPCB bestellen
 
-JLCPCB bestückt alles außer Poti und Buchsen.
+JLCPCB bestückt alles außer den Buchsen.
 
-1. **Poti zuerst kaufen** und auf einen Ausdruck der Platine in Originalgröße legen. Die Platine passt nur zu dieser Poti-Familie.
-2. **Lagerbestand der Schalter prüfen:** C2921532 (Nidec ATE2D-2M3-10-Z), vier Stück pro Platine. Am 30.12.2026 waren es 26. Andere Schalter passen nicht auf die Platine.
-3. `gerber_v22.zip` hochladen, nicht entpacken.
-4. Bestückung wählen, dann `stueckliste_bom_v22.csv` und `bestueckung_cpl_v22.csv` hochladen. **Keinen automatisch vorgeschlagenen Ersatz annehmen.**
-5. In der Vorschau prüfen: Strich von D1 bis D4 und Plus von C2 bis C5 müssen zur Markierung auf der Platine passen. Die Schalter müssen in ihren Rechtecken liegen.
-6. Zuerst die kleinste Menge bestellen.
+1. **Lagerbestand prüfen:** C2921532 (Schalter Nidec ATE2D-2M3-10-Z, vier pro Platine, am 30.12.2026 waren es 26) und C18213420 (Poti CTR R09542N0, eins pro Platine, 105). Andere Schalter passen nicht auf die Platine.
+2. `gerber_v22.zip` hochladen, nicht entpacken.
+3. Bestückung wählen, dann `stueckliste_bom_v22.csv` und `bestueckung_cpl_v22.csv` hochladen. **Keinen automatisch vorgeschlagenen Ersatz annehmen.**
+4. In der Vorschau prüfen: Strich von D1 bis D4 und Plus von C2 bis C5 müssen zur Markierung auf der Platine passen. Schalter und Poti müssen in ihren Rechtecken liegen, die drei Stifte des Potis unten.
+5. Zuerst die kleinste Menge bestellen.
 
 ### 2. Von Hand löten (pro Box)
 
 | Anzahl | Teil | Typ |
 |---|---|---|
-| 1 | Poti 5 kΩ **logarithmisch (A)**, ohne Mittelraste | Alpha RD901F-40-15R1-A5K (Tayda): 9 mm, stehend, runde Achse 6,35 mm (1/4 Zoll), 15 mm lang. Bei JLCPCB ist kein passendes auf Lager, siehe [Alternativen](3_Dokumentation/6_Alternativen.md) |
-| 1 | Knopf für FINE | für runde 6,35-mm-Achse (1/4 Zoll) mit Madenschraube, höchstens 12 mm Durchmesser |
+| 1 | Knopf für FINE | für 6-mm-Achse mit flacher Seite (D), höchstens 12 mm Durchmesser. Die Achse steht 8 mm vor der Front |
 | 2 | Kombibuchse für INPUT und RETURN | Neutrik NCJ6FI-S |
 | 2 | XLR-Buchse für SEND und OUTPUT | Neutrik NC3MD-L-1 |
 | 1 | Klinkenbuchse für OUTPUT | Neutrik NMJ6HCD2 |
 | 1 | Klinkenbuchse für SEND | Metallgehäuse: mit Kunststoffring, Typ noch offen. Kunststoffgehäuse: NMJ6HCD2 |
 
-Reihenfolge: Elkos prüfen, Poti, zuletzt die Kabel zu den Buchsen. Das Poti erst nur einstecken, die Platine im Gehäuse festschrauben und dann von hinten löten. Es liegt innen an der Front an und sitzt so ohne Spannung. Das Poti höchstens 3 Sekunden je Stift bei 350 °C löten.
+Reihenfolge: erst die Elkos prüfen, dann die Kabel zu den Buchsen anlöten.
 
 **Elkos prüfen, wichtig gegen Brummen:** C2 und C3 sollen gleich sein, der genaue Wert ist egal. Das geht mit einem Kapazitätsmessgerät direkt auf der bestückten Platine, solange keine Kabel angeschlossen sind.
 
@@ -108,8 +106,8 @@ Zum Anpassen zuerst `6_Gehaeuse/gehaeuse.stl` und `deckel.stl` in Kunststoff dru
 - Abstandshalter: **10 mm lang, rund, höchstens 5 mm Durchmesser**, sonst stößt der bei H4 an C2.
 - Am Schraubloch oben links (H1, blanker Ring, hinten mit CHASSIS beschriftet) einen **Abstandshalter aus Metall** verwenden. Er verbindet GND mit dem Metallgehäuse. Die Kontaktstelle am Gehäuse muss blank sein.
 - An den drei anderen Löchern **Abstandshalter und Schrauben aus Kunststoff** verwenden oder isolieren.
-- Poti FINE: ganz auf die Platine drücken und erst dann löten. Hat es vorne eine kleine Nase neben dem Gewinde, diese abbrechen. Es wird nicht mit der Front verschraubt.
-- Knopf FINE: Achse bis zum linken Anschlag drehen, den Strich des Knopfs auf die Markierung bei „−26 dB“ stellen und festschrauben. Rechts muss er dann auf der Markierung bei „−2 dB“ stehen.
+- Das Poti wird nicht mit der Front verschraubt. Das Gewinde steckt nur im 8-mm-Loch.
+- Knopf FINE: Achse bis zum linken Anschlag drehen, den Strich des Knopfs auf die Markierung bei „−37 dB“ stellen und festschrauben. Rechts muss er dann auf der Markierung bei „−3 dB“ stehen.
 - Kabel an der Platine gegen Zug sichern.
 
 ### 4. Vor dem ersten Anschließen messen
@@ -123,9 +121,9 @@ Mit dem Multimeter, ohne angeschlossene Geräte.
 | INPUT Pin 2 gegen Pin 1 | INPUT 0 dB, DRY | 7,2 kΩ |
 | INPUT Pin 2 gegen Pin 1 | INPUT 0 dB, WET | 13,0 kΩ |
 | INPUT Pin 2 gegen Pin 3 | INPUT −34 dB | 9,6 kΩ |
-| RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, WET, FINE rechts | 24,8 kΩ (±1 kΩ) |
-| RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, WET, FINE links | 20,3 kΩ |
-| RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, WET, FINE Mitte | etwa 21 kΩ. Bei 22,7 kΩ ist es ein lineares Poti (B5K), also das falsche |
+| RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, WET, FINE rechts | 28,7 kΩ (±2 kΩ) |
+| RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, WET, FINE links | 20,6 kΩ |
+| RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, WET, FINE Mitte | etwa 22 kΩ. Bei etwa 25 kΩ ist es ein lineares Poti (B103), also das falsche |
 
 ## Platine neu erzeugen
 
@@ -164,13 +162,12 @@ Die Herstellermodelle gehören Neutrik und liegen deshalb nicht im Repository.
 ## Offen
 
 - [ ] Bei digitaler Bearbeitung die Verzögerung mit dem eigenen Gerät testen, bevor Platinen bestellt werden
-- [ ] Vor dem Bestellen den Lagerbestand von C17917 (R18, R19), C136889 (R1, R2), C344075 (C2 bis C5) und C2921532 (Schalter, vier pro Platine) bei JLCPCB prüfen
+- [ ] Vor dem Bestellen den Lagerbestand von C17887 (R18, R19), C136889 (R1, R2), C344075 (C2 bis C5), C2921532 (Schalter, vier pro Platine) und C18213420 (Poti) bei JLCPCB prüfen
 - [ ] Am ersten Aufbau nach Gehör prüfen, ob FINE bei COARSE 0 dB zwischen −10 und −20 dB fein genug regelt
 - [ ] Platine in Originalgröße ausdrucken und mit echten Teilen vergleichen
 - [ ] Klinkenbuchse mit Kunststoffring für SEND aussuchen
 - [ ] Einen Kanal bauen und messen
 - [ ] Testgehäuse in 3D drucken und alle Teile probeweise einsetzen
-- [ ] **Vor der Platine** das Poti kaufen, dabei auf „A5K“ achten und bestätigen lassen, dass es keine Mittelraste hat
 - [ ] 48 V Phantomspeisung diskutieren und entscheiden, siehe [Überlegungen](3_Dokumentation/5_Schutzkonzept.md#offene-diskussion-48-v-phantomspeisung)
 - [ ] Entscheiden, ob der Umschalter DRY / WET einen Schutzbügel bekommt
 - [ ] JLCCNC nach mehrfarbigem Druck auf gebogenem Blech fragen

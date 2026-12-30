@@ -144,3 +144,4 @@ Stift 3 liegt mit am Schleifer. Verliert der Schleifer kurz den Kontakt, bleiben
 - **Neu geprüft:** Leistung im Poti, höchstens 20 mW laut Datenblatt.
 - **C2 bis C5 werden doch von JLCPCB bestückt** und danach auf der Platine nachgemessen. Der Auftraggeber möchte so viel Bestückung wie möglich. Dafür wurden auch die Schalter gewechselt: Nidec ATE2D-2M3-10-Z (C2921532) statt Multicomp Pro, mit neuem Lochbild und neuen Leiterbahnen.
 - **Unabhängige Prüfung am Ende:** keine kritischen Fehler. Grenze für das Poti auf +4 dBu gesenkt, Regel für Line-Geräte an RETURN berichtigt, Reihenfolge beim Löten ergänzt, Tests um Dioden, Teilenummern und Leiterbahnen erweitert.
+- **Poti nachträglich gewechselt:** CTR R09542N0 mit 10 kΩ statt Alpha mit 5 kΩ, damit JLCPCB auch das Poti bestückt. Dazu R18 und R19 300 Ω statt 150 Ω (C17887), Skala −37 und −3 dB. Ältere Zahlen in diesem Plan gelten für das Alpha.

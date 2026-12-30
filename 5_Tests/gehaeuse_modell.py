@@ -51,17 +51,17 @@ for ref in ('SW1','SW3','SW4','SW5'):       # Nidec ATE2D-2M3: 5 x 9.5 x 8, Buch
     fuss=None
     for a,b in D['pads'][ref]: q=d(B(-.15,.15,Y0-.4,Y0+3.3,-.3,.3).translate((X,0,Z))).translate((PX(a)-X,0,PZ(b)-Z)); fuss=q if fuss is None else fuss.union(q)
     put(ref,(case,'schalter'),(blech,'stahl'),(buchse,'nickel'),(hebel,'chrom'),(fuss,'silber')); SWP[ref]=(X,Z)
-SX,SZ=PX(D['shaft'][0]),PZ(D['shaft'][1])   # Alpha RD901F-40-15R1: 9.5 x 11.35, Schulter 10 vor der Platine, Buchse M7 x 5, Achse 15 ab Schulter
-SH=Y0-10
-geh=B(SX-4.75,SX+4.75,SH,Y0-.9,SZ-6.5,SZ+4.85).edges('|Y').chamfer(.5); trag=B(SX-4.7,SX+4.7,Y0-.9,Y0,SZ-4.6,SZ+4.8); stift=None
-for a in (1,-1): geh=geh.union(B(SX+a*5.3-.7,SX+a*5.3+.7,Y0-1.2,Y0-.3,SZ-1.2,SZ+1.2)).union(B(SX+a*4.75-.8,SX+a*4.75+.8,Y0-1.2,Y0+3.5,SZ-.4,SZ+.4))
+SX,SZ=PX(D['shaft'][0]),PZ(D['shaft'][1])   # CTR R09542N0: 10.6 x 10.8, Schulter 7.5 vor der Platine, Buchse M7 x 5, Achse d 6 mit Flaeche, 12.5 ab Schulter
+SH=Y0-7.5
+geh=B(SX-5.3,SX+5.3,SH,Y0-3,SZ-6,SZ+4.8).edges('|Y').chamfer(.5).union(B(SX-1,SX+1,SH-.8,SH,SZ-6.4,SZ-5.6)); trag=B(SX-4.8,SX+4.8,Y0-3,Y0,SZ-5.6,SZ+4.8); stift=None
+for a in (1,-1): geh=geh.union(B(SX+a*5.55-.5,SX+a*5.55+.5,Y0-3.6,Y0-.3,SZ-1.5,SZ+1.5)).union(B(SX+a*4.75-.75,SX+a*4.75+.75,Y0-.6,Y0+3.5,SZ-.5,SZ+.5))
 for a in (-2.5,0,2.5):                      # eine Stiftreihe, 7,5 mm unter der Achse
-        t0,z=2.7,-7.5; q=B(SX+a-.9,SX+a+.9,Y0-t0-.4,Y0-t0,SZ+z-.2,SZ-6.4).union(B(SX+a-.45,SX+a+.45,Y0-t0,Y0+3.5,SZ+z-.2,SZ+z+.2)); stift=q if stift is None else stift.union(q)
+        t0,z=2.7,-7.5; q=B(SX+a-.85,SX+a+.85,Y0-t0-.4,Y0-t0,SZ+z-.2,SZ-5.5).union(B(SX+a-.4,SX+a+.4,Y0-t0,Y0+3.5,SZ+z-.2,SZ+z+.2)); stift=q if stift is None else stift.union(q)
 gew=Cy(SX,SZ,SH-5,SH,3.5)
-achse=Cy(SX,SZ,SH-15,SH-5,3.175)            # runde Achse 6,35 mm (1/4 Zoll)
+achse=Cy(SX,SZ,SH-12.5,SH-5,3).cut(B(SX-4,SX+4,SH-13,SH-5.5,SZ-4,SZ-1.5))
 put('RV1',(geh,'nickel'),(trag,'pertinax'),(stift,'silber'),(gew,'stahl'),(achse,'alu'))
 KU=SH-5.4; KO=KU-11.5                       # Knopf 11 mm Durchmesser, sitzt vor der Gewindebuchse
-kn=Cy(SX,SZ,KO+2.8,KU,5.5).union(cq.Workplane('XZ',origin=(SX,KO+2.8,SZ)).circle(5.5).workplane(offset=2.8).circle(4.45).loft()).cut(Cy(SX,SZ,SH-15.2,1,3.225))
+kn=Cy(SX,SZ,KO+2.8,KU,5.5).union(cq.Workplane('XZ',origin=(SX,KO+2.8,SZ)).circle(5.5).workplane(offset=2.8).circle(4.45).loft()).cut(Cy(SX,SZ,SH-12.7,1,3.05))
 for k in range(24): kn=kn.cut(Cy(SX+5.75*sin(k*pi/12),SZ+5.75*cos(k*pi/12),KO+3,KU-.8,.42)) if MOD else kn
 strich=B(SX-.5,SX+.5,KO-.06,KO+.1,SZ+1.8,SZ+4.35); put('Knopf',(kn,'knopf'),(strich,'strich'))
 zi=CH-T
@@ -145,7 +145,7 @@ print('Enger als 0,8 mm:'); [print('  %.2f mm  %s <-> %s'%t) for t in sorted(tig
 print('Luft Kombibuchse -> Klinkenbuchse: %.1f mm'%parts['Buchse INPUT'].val().distance(parts['Klinke SEND'].val()))
 print('Luft Kombibuchse -> XLR: %.1f mm'%parts['Buchse INPUT'].val().distance(parts['XLR SEND'].val()))
 print('Luft Platine -> Kombibuchse: %.1f mm, -> XLR: %.1f mm'%(parts['Platine'].val().distance(parts['Buchse INPUT'].val()),parts['Platine'].val().distance(parts['XLR SEND'].val())))
-print('Hebel steht vor der Front: %.1f mm, Potiachse: %.1f mm'%(18-GAP-T,25-GAP-T))
+print('Hebel steht vor der Front: %.1f mm, Potiachse: %.1f mm'%(18-GAP-T,20-GAP-T))
 assert all(parts['Gehaeuse'].val().distance(parts[r].val())>.3 for r in SWP),'Schalter streift das Gehaeuse'
 # Montage: Platine und Buchsen muessen durch die offene Rueckseite passen
 print('Platine passt durch die Rueckseite:',54<CW-2*T and 64<CH-2*T)

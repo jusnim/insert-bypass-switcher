@@ -13,7 +13,7 @@ Zuerst kommt ein Testgehäuse aus dem 3D-Drucker, danach die endgültige Version
 - **Zwei Teile aus Blech:** Oberseite, Front und Unterseite aus einem gebogenen Blech, Seiten und Rückseite als Deckel. So liegen die großen Buchsenlöcher nicht an einer Biegekante. Gezeichnet ist bisher nur das Testgehäuse.
 - **Blanke Stellen innen:** Pulverbeschichtung leitet nicht. Beide Teile brauchen eine unbeschichtete Kontaktstelle, sonst schirmt der Deckel nicht mit ab. Auch die Stelle am Abstandshalter H1 muss blank sein.
 - **Farbige Linien:** Dafür ist mehrfarbiger UV-Druck nötig. Ob JLCCNC das bei gebogenem Blech anbietet, ist offen. Alternative ist eine bedruckte Platine als Frontplatte.
-- **Platine:** hängt an vier M2,5-Abstandshaltern, 10 mm lang, hinter der Front. So schließt die Hülse der Schalter bündig mit der Front ab und der Hebel steht 6 mm heraus. Kürzer geht nicht, denn das Poti liegt dann schon innen an der Front an. Schalter und Poti werden nicht mit der Front verschraubt und tragen die Platine nicht.
+- **Platine:** hängt an vier M2,5-Abstandshaltern, 10 mm lang, hinter der Front. So schließt die Hülse der Schalter bündig mit der Front ab und der Hebel steht 6 mm heraus. Das Poti hat innen 2,5 mm Luft zur Front. Schalter und Poti werden nicht mit der Front verschraubt und tragen die Platine nicht.
 
 ## Bohrmaße
 
@@ -43,15 +43,14 @@ Lochmitten in mm, von außen gesehen. Vor dem Bohren mit den echten Teilen prüf
 ## Poti und Knopf
 
 - Das Poti ragt mit Gewinde etwa 2 mm und mit der Achse 12 mm aus der Front des Testgehäuses. Bei 1,5 mm Blech ist es 0,5 mm mehr.
-- Der Knopf ist mit 11 mm Durchmesser und 11,5 mm Höhe gezeichnet. Die Achse ist rund und 6,35 mm (1/4 Zoll) dick, der Knopf braucht die passende Bohrung. Er sitzt vor dem Gewinde und verdeckt das 8-mm-Loch.
+- Der Knopf ist mit 11 mm Durchmesser und 11,5 mm Höhe gezeichnet. Die Achse ist 6 mm dick, hat eine flache Seite (D) und steht 8 mm vor der Front. Der Knopf braucht die passende Bohrung. Er sitzt vor dem Gewinde und verdeckt das 8-mm-Loch.
 - Der Drehweg ist 300°. Die beiden Striche auf der Front markieren die Enden.
 
 ## Einkauf
 
 | Quelle | Teile |
 |---|---|
-| JLCPCB | Platine mit allen Widerständen, Kondensatoren und Dioden und den vier Goldschaltern |
-| Tayda | Poti Alpha RD901F-40-15R1-A5K. Lieferbarkeit und „ohne Mittelraste“ vorher bestätigen lassen |
+| JLCPCB | Platine mit allen Widerständen, Kondensatoren und Dioden sowie den vier Goldschaltern und dem Poti |
 | Thomann | Neutrik-Buchsen |
 
 Die vollständige Liste mit Stückzahlen steht in der [README des Projekts](../README.md#2-von-hand-löten-pro-box).
