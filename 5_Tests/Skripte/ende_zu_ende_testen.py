@@ -157,7 +157,7 @@ def fertigen(F,S):
     k=[o[1] for o in gerber(N['Edge_Cuts.gm1'].decode())[0]]; P=[q for s in k for q in ((s[1],s[2]),(s[3],s[4]))]
     p.x0,p.y0=min(x for x,_ in P),min(y for _,y in P); p.x1,p.y1=max(x for x,_ in P),max(y for _,y in P)
     zu=all(c==2 for c in Counter((round(x,3),round(y,3)) for x,y in P).values())
-    m=re.search(r'Platine ist (\d+) × (\d+) mm',F['README.md'].decode()); S(zu and abs(p.x1-p.x0-int(m[1]))<.01 and abs(p.y1-p.y0-int(m[2]))<.01,f'Umriss ist geschlossen, {p.x1-p.x0:.0f} x {p.y1-p.y0:.0f} mm wie in der README')
+    m=re.search(r'2 Lagen, (\d+) × (\d+) mm',F['1_Bestellung/README.md'].decode()); S(zu and abs(p.x1-p.x0-int(m[1]))<.01 and abs(p.y1-p.y0-int(m[2]))<.01,f'Umriss ist geschlossen, {p.x1-p.x0:.0f} x {p.y1-p.y0:.0f} mm wie in der README')
     r=(p.x0,p.y0,p.x1,p.y1); lagen=[lage(N[n],r) for n in('F_Cu.gtl','B_Cu.gbl')]; p.netz=Bund(); p.lagen=lagen
     def insel(l,x,y):
         B,L,_=lagen[l]; i,j=B.px(x,y); v=L[j,i] if 0<=j<B.ny and 0<=i<B.nx else 0; return (l,int(v)) if v else None
@@ -447,8 +447,8 @@ def messbox(p,st,fine,rq=150,last=3000):
     return k.ac(N['INPUT','1'],[(N['OUTPUT','2'],N['OUTPUT','3']),(N['SEND','2'],N['SEND','3'])],[1000])[0]
 def gehaeuse(F,S,p,D):
     V=stl(F['2_Quelldateien/Gehaeuse/gehaeuse.stl']); L=stl(F['2_Quelldateien/Gehaeuse/deckel.stl']); A=np.concatenate([V,L]).reshape(-1,3); T=A.max(0)-A.min(0)
-    m=re.search(r'\[Gehäuse\]\([^)]*\) (\d+) × (\d+) × (\d+) mm',F['README.md'].decode()); S(np.allclose(T,[int(m[1]),int(m[3]),int(m[2])],atol=.05),f'STL-Teile ergeben {T[0]:.0f} x {T[2]:.0f} x {T[1]:.0f} mm wie in der README')
-    w_=float(re.search(r'Aluminiumblech, ([\d,]+) mm dick',F['1_Bestellung/README.md'].decode())[1].replace(',','.')); lp=float(re.search(r'Abstandshalter sind \*\*([\d,]+) mm lang',F['3_Dokumentation/7_Nachbauen.md'].decode())[1].replace(',','.')); mi=w_/2+.013; tp=w_+lp*.7+.013   # Blechdicke, Pfostenlaenge, Schnitt mitten im Blech und durch die Gewinde der Pfosten
+    m=re.search(r'Gehäuse ist (\d+) × (\d+) × (\d+) mm',F['3_Dokumentation/4_Gehaeuse.md'].decode()); S(np.allclose(T,[int(m[1]),int(m[3]),int(m[2])],atol=.05),f'STL-Teile ergeben {T[0]:.0f} x {T[2]:.0f} x {T[1]:.0f} mm wie in der README')
+    w_=float(re.search(r'Dicke \*\*([\d,]+) mm',F['1_Bestellung/README.md'].decode())[1].replace(',','.')); lp=float(re.search(r'Abstandshalter sind \*\*([\d,]+) mm lang',F['3_Dokumentation/4_Gehaeuse.md'].decode())[1].replace(',','.')); mi=w_/2+.013; tp=w_+lp*.7+.013   # Blechdicke, Pfostenlaenge, Schnitt mitten im Blech und durch die Gewinde der Pfosten
     B,H,Tf=T[0],T[2],T[1]; vorne=kreise(schnitt(V,1,mi)); oben=kreise(schnitt(V,2,H-mi)); unten=kreise(schnitt(V,2,mi)); pf=[c for c in kreise(schnitt(V,1,tp)) if 2<c[2]<3]
     lo=[q for _,q in p.npth]+[p.chassis[1]]; ok=len(pf)==4
     if ok:
@@ -624,9 +624,9 @@ def spanne(t):
     f=.001 if m[3]=='mV' else 1; a=zahl(m[1])*f; return a,zahl(m[2])*f if m[2] else a
 def faelle(F,S):
     """Aufbauten und Schalterstellungen aus dem Text der Dokumentation"""
-    ge=F['3_Dokumentation/3_Geraete.md'].decode(); rd=F['README.md'].decode(); T=tabelle(ge,'Typischer Pegel'); g=lambda m:m[1] if m else None
+    ge=F['3_Dokumentation/3_Geraete.md'].decode(); T=tabelle(ge,'Typischer Pegel'); g=lambda m:m[1] if m else None
     zei=lambda n:next((z for z in T if n in z['Gerät']),{'INPUT':'?','Typischer Pegel':'','Geht?':'?'})
-    ped=g(re.search(r'\*\*Pedale immer mit COARSE (−?\d+ dB)',ge)); lm=g(re.search(r'Line-Geräte mit (−?\d+ dB), wenn OUTPUT an einem Mikrofoneingang',rd)); ll=g(re.search(r'An einem Line-Eingang COARSE (−?\d+ dB) und FINE weit rechts',rd)); cl=g(re.search(r'Hängt OUTPUT an einem Line-Eingang, COARSE (−?\d+ dB) und FINE ganz rechts',ge)); cm=g(re.search(r'\*\*Cinch-Ausgänge und Röhrengeräte\*\* mit (−?\d+ dB), wenn OUTPUT an einem Mikrofon',ge)); li=g(re.search(r'Bei Line-Eingängen immer (−?\d+ dB) nehmen',ge)); mp=re.search(r'1\. INPUT auf (−?\d+ dB), SEND auf (ON|OFF), COARSE auf (−?\d+ dB)',ge); m0=g(re.search(r'\| (−?\d+ dB) \|[^\n]*Geräte mit Mikrofonpegel',F['3_Dokumentation/2_Schaltung.md'].decode())); dn=g(re.search(r'direkt an SEND\*\* geht nur mit Line-Pegel und INPUT (−?\d+ dB)',ge)); dl=re.search(r'DRY ist dann je nach Quelle etwa (\d+) bis (\d+) dB lauter',ge); dl=dl and tuple(map(float,dl.groups()))
+    ped=g(re.search(r'\*\*Pedale immer mit COARSE (−?\d+ dB)',ge)); lm=g(re.search(r'Line-Geräte mit (−?\d+ dB), wenn OUTPUT an einem Mikrofoneingang',ge)); ll=g(re.search(r'An einem Line-Eingang COARSE (−?\d+ dB) und FINE weit rechts',ge)); cl=g(re.search(r'Hängt OUTPUT an einem Line-Eingang, COARSE (−?\d+ dB) und FINE ganz rechts',ge)); cm=g(re.search(r'\*\*Cinch-Ausgänge und Röhrengeräte\*\* mit (−?\d+ dB), wenn OUTPUT an einem Mikrofon',ge)); li=g(re.search(r'Bei Line-Eingängen immer (−?\d+ dB) nehmen',ge)); mp=re.search(r'1\. INPUT auf (−?\d+ dB), SEND auf (ON|OFF), COARSE auf (−?\d+ dB)',ge); m0=g(re.search(r'\| (−?\d+ dB) \|[^\n]*Geräte mit Mikrofonpegel',F['3_Dokumentation/8_Pegel.md'].decode())); dn=g(re.search(r'direkt an SEND\*\* geht nur mit Line-Pegel und INPUT (−?\d+ dB)',ge)); dl=re.search(r'DRY ist dann je nach Quelle etwa (\d+) bis (\d+) dB lauter',ge); dl=dl and tuple(map(float,dl.groups()))
     if not S(all((ped,lm,ll,cl,cm,li,mp,m0,dn,dl)),'alle Regeln fuer INPUT und COARSE im Text der Dokumentation gefunden'): return []
     mic=dict(r=150,sym=True); pro=dict(r=100,sym=True,erde=True); key=dict(r=600,sym=False,c=22e-6); cin=dict(r=1000,sym=False,c=10e-6); pc=dict(r=100,sym=False,c=100e-6); bas=dict(r=1000,sym=False,c=10e-6)
     ifc=dict(r=100,sym=True,u=.3); pdl=dict(r=1000,sym=False,c=1e-6,u=.2); roe=dict(r=1000,sym=False,c=2.2e-6,u=.3); L=[]
@@ -821,7 +821,7 @@ def sabotagen():
      (3,'Aufdruck SEND und OUTPUT vertauscht',zipp('F_Silkscreen.gto',druck)),(3,'README: Pin 2 und 3 der XLR-Buchse vertauscht',lambda F,D:(ers('3_Dokumentation/7_Nachbauen.md','| 2 | Ton + | 2 |','| 2 | Ton + | 3 |')(F,D),ers('3_Dokumentation/7_Nachbauen.md','| 3 | Ton − | 3 |','| 3 | Ton − | 2 |')(F,D))),(3,'README: Schaltkontakt TN statt T',ers('3_Dokumentation/7_Nachbauen.md','| 2 | Ton + | 2 | T |','| 2 | Ton + | 2 | TN |')),
      (4,'Gehaeuse gespiegelt',spiegel),(4,'Aufschrift DRY und WET vertauscht',tausch(VO,'>DRY<','>WET<')),(4,'Aufschrift ON und OFF vertauscht',tausch(VO,'>ON<','>OFF<')),(4,'R7/R8 und R18/R19 in BOM samt Nummer vertauscht',werte),
      (5,'README: 12,0 statt 9,6 kΩ',ers('3_Dokumentation/7_Nachbauen.md','9,6 kΩ','12,0 kΩ')),(5,'lineares statt logarithmisches Poti geliefert',linear),
-     (6,'Dokument: Mikrofon mit INPUT −34 dB',ers(GE,'| 1 bis 10 mV | 0 dB |','| 1 bis 10 mV | −34 dB |')),(6,'Dokument: Pedal mit COARSE 0 dB',ers(GE,'SEND auf ON, COARSE auf −20 dB','SEND auf ON, COARSE auf 0 dB')),(6,'README: Line-Eingang mit COARSE −20 dB',ers('README.md','An einem Line-Eingang COARSE 0 dB','An einem Line-Eingang COARSE −20 dB')),(6,'Schutzdioden D5 bis D8 fehlen in BOM und CPL',ohne)]
+     (6,'Dokument: Mikrofon mit INPUT −34 dB',ers(GE,'| 1 bis 10 mV | 0 dB |','| 1 bis 10 mV | −34 dB |')),(6,'Dokument: Pedal mit COARSE 0 dB',ers(GE,'SEND auf ON, COARSE auf −20 dB','SEND auf ON, COARSE auf 0 dB')),(6,'Dokument: Line-Eingang mit COARSE −20 dB',ers(GE,'An einem Line-Eingang COARSE 0 dB','An einem Line-Eingang COARSE −20 dB')),(6,'Schutzdioden D5 bis D8 fehlen in BOM und CPL',ohne)]
 MESS={'br':[],'g':[],'re':[],'sp':[],'st':[]}
 def main():
     t0=time.time(); D=json.load(open(HIER+'/ende_zu_ende_daten.json',encoding='utf-8')); F=Dateien(); ordner=OPT.get('--wav')

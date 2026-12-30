@@ -53,7 +53,7 @@ for inp in (OBEN,UNTEN):
     for x,pa,t in ((100,r'FINE rechts \| ([\d,]+) kΩ',.06),(0,r'FINE links \| ([\d,]+) kΩ',.06),(50,r'FINE Mitte \| etwa ([\d,]+) kΩ',.3)): nah(ohm(netz(inp,UNTEN,OBEN,RECHTS,x),r2,r3)/1e3,w(pa),t,f'README RETURN 2-3, FINE {x} %','kΩ')
 nah(ohm(netz(OBEN,OBEN,OBEN,LINKS,50),jn('RETURN','1'),i1),100,1,'README Pin 1 RETURN gegen INPUT','Ω')
 # Pegeltabellen
-d2=rd('3_Dokumentation/2_Schaltung.md')
+d2=rd('3_Dokumentation/2_Schaltung.md')+rd('3_Dokumentation/8_Pegel.md')
 for co,n in ((OBEN,'0 dB'),(UNTEN,'−20 dB')):
     m=re.search(r'^\| '+n+r' \| (−\d+) dB oder leiser \| (−\d+) dB \| (−\d+) dB \| (−[\d,]+) dB',d2,re.M)
     for x,v in zip((0,25,50,100),m.groups()): nah(ret(co,x),z(v),.75,f'Schaltungsdoku COARSE {n}, FINE {x} %')
@@ -61,7 +61,7 @@ for co,n in ((OBEN,'0 dB'),(UNTEN,'−20 dB')):
     for x,v in zip((0,5,10,25,50,75,100),m.groups()): nah(ret(co,x),z(v),.35,f'Schaltungsdoku Regelweg COARSE {n}, FINE {x} %')
 dz=lambda pat,t=None:(lambda m:z(m[1]) if m else ck(False,'Doku-Stelle fehlt: '+pat) or float('nan'))(re.search(pat,t or d2))   # Zahl aus der Doku
 nah(ret(OBEN,100,10000),dz(r'Line-Eingang mit 10 kΩ sind es ganz rechts etwa (−[\d,]+) dB'),.15,'Schaltungsdoku Line 10 kΩ, COARSE 0 dB'); nah(ret(UNTEN,100,10000),dz(r'ganz rechts etwa −[\d,]+ dB und (−[\d,]+) dB'),.5,'Schaltungsdoku Line 10 kΩ, COARSE -20 dB')
-nah(dry(OBEN),-1.1,.06,'DRY, SEND ON'); nah(dry(UNTEN),dz(r'INPUT: 0 dB oder (−\d+) dB'),.5,'DRY -34 dB'); nah(dry(OBEN)-ret(OBEN,100),dz(r'etwa ([\d,]+) dB leiser als DRY',rd('3_Dokumentation/1_Anforderungen.md')),.15,'WET ganz rechts leiser als DRY')
+nah(dry(OBEN),-1.1,.06,'DRY, SEND ON'); nah(dry(UNTEN),dz(r'INPUT: 0 dB oder (−\d+) dB'),.5,'DRY -34 dB'); nah(dry(OBEN)-ret(OBEN,100),dz(r'etwa ([\d,]+) dB leiser als DRY'),.15,'WET ganz rechts leiser als DRY')
 L=[(x,ret(OBEN,x)) for x in np.arange(5,100,.25)]; zi=lambda t,co=OBEN:min(np.arange(5,100,.25),key=lambda x:abs(ret(co,x)-t))
 nah(lastR(OBEN,zi(-10)),dz(r'−10 dB \| etwa (\d+) Ω'),40,'Last bei -10 dB','Ω'); nah(lastR(OBEN,zi(-20)),dz(r'−20 dB \| etwa (\d+) Ω'),25,'Last bei -20 dB','Ω'); nah(lastR(OBEN,0),dz(r'ganz links \| (\d+) Ω'),3,'Last ganz links','Ω'); ck(min(lastR(UNTEN,x) for x in range(0,101,5))>SCHALT['last_ohm']['-20'],'Last COARSE -20 dB ueber 20 kΩ')
 nah(zi(-20),dz(r'nur etwa (\d+) bis \d+ %'),1,'-20 dB bei','%'); nah(zi(-10),dz(r'nur etwa \d+ bis (\d+) %'),1,'-10 dB bei','%'); nah(zi(-40,UNTEN),dz(r'auf etwa (\d+) bis \d+ %'),1.5,'-40 dB bei COARSE -20','%'); nah(zi(-34,UNTEN),dz(r'auf etwa \d+ bis (\d+) %'),1.5,'-34 dB bei COARSE -20','%')
@@ -83,11 +83,11 @@ for sw,txt,a in (('SW5','0 dB',{('IN2','INR2'),('IN3','INR3')}),('SW5','−34 dB
 l=[t for t in T if t[0]=='−37 dB'][0]; r=[t for t in T if t[0]=='−3 dB'][0]; ck(l[1]<S['RV1'][0]<r[1] and N('RV1','1')=='RO3' and pos('RV1','1')[0]<pos('RV1','3')[0],'Front: FINE links leise, rechts laut')
 o=rd('2_Quelldateien/Gehaeuse/beschriftung/oben.svg'); ck('MIC / LINE LEVEL ONLY' in o and 'NO POWER AMP OUTPUTS · NO 48V' in o,'Warnung auf der Oberseite')
 # Brummen: 1 mV / 50 Hz zwischen den Geraetemassen, unsymmetrisches Geraet an RETURN (Ring auf Schaft)
-d3,d1=rd('3_Dokumentation/3_Geraete.md'),rd('3_Dokumentation/1_Anforderungen.md')
+d9=rd('3_Dokumentation/9_Brummen.md')
 def brumm(co,zl,rs): V=loes(netz(OBEN,co,OBEN,RECHTS,100)+last('OUTPUT',zl)+last('SEND',3000)+[(jn('RETURN','2'),jn('RETURN','1'),1/rs),(jn('RETURN','3'),jn('RETURN','1'),1e3)],q('INPUT',0)+[(jn('RETURN','1'),'GND',1e-3,.01)],50); return abs(V(jn('OUTPUT','2'))-V(jn('OUTPUT','3')))*1e6
-m=re.search(r'etwa (\d+) µV bei 0 dB',d3); nah(brumm(OBEN,3000,1000),z(m[1]) if m else 0,15,'Geraete: Brummen Pedal, COARSE 0 dB','µV')
-m=re.search(r'und (\d+) µV bei −20 dB',d3); nah(brumm(UNTEN,3000,1000),z(m[1]) if m else 0,1,'Geraete: Brummen Pedal, COARSE -20 dB','µV')
-m=re.search(r'am Line-Eingang gerechnet etwa (\d+) bis (\d+) µV je 1 mV',d1); nah(brumm(OBEN,20000,1000),z(m[1]) if m else 0,12,'Anforderungen: Cinch, Line-Eingang 20 kΩ','µV'); nah(brumm(OBEN,10000,1000),z(m[2]) if m else 0,12,'Anforderungen: Cinch, Line-Eingang 10 kΩ','µV')
+m=re.search(r'Mono-Klinke \| ca\. (\d+) µV',d9); nah(brumm(OBEN,3000,1000),z(m[1]) if m else 0,15,'Geraete: Brummen Pedal, COARSE 0 dB','µV')
+m=re.search(r'Mono-Klinke \| ca\. \d+ µV \| ca\. (\d+) µV',d9); nah(brumm(UNTEN,3000,1000),z(m[1]) if m else 0,1,'Geraete: Brummen Pedal, COARSE -20 dB','µV')
+m=re.search(r'am Line-Eingang gerechnet etwa (\d+) bis (\d+) µV je 1 mV',d9); nah(brumm(OBEN,20000,1000),z(m[1]) if m else 0,12,'Anforderungen: Cinch, Line-Eingang 20 kΩ','µV'); nah(brumm(OBEN,10000,1000),z(m[2]) if m else 0,12,'Anforderungen: Cinch, Line-Eingang 10 kΩ','µV')
 # Stereo-Eingang (Spitze = links, Ring = rechts, je 10 kOhm gegen Schaft) mit Stereokabel an SEND oder OUTPUT
 d3=rd('3_Dokumentation/3_Geraete.md')
 for j in ('SEND','OUTPUT'):

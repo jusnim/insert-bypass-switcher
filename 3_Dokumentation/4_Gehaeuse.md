@@ -9,14 +9,15 @@ Es besteht aus zwei gebogenen Teilen aus Aluminiumblech, 2 mm dick. Metall schir
 ## Bauweise
 
 - **Gehäuse:** Front, Ober- und Unterseite sind ein Blech. So liegen die großen Buchsenlöcher nicht an einer Biegekante.
-- **Deckel:** Seiten und Rückseite sind das zweite Blech. Es wird von hinten aufgeschoben und mit fünf Schrauben M2,5 befestigt. Zwischen beiden Teilen sind rundum 0,3 mm Luft, weil gebogenes Blech um bis zu 0,3 mm abweichen kann.
+- **Deckel:** Seiten und Rückseite sind das zweite Blech. Es wird von hinten aufgeschoben und mit fünf [Schrauben](../1_Bestellung/README.md#weitere-teile-pro-box) befestigt. Zwischen beiden Teilen sind rundum 0,3 mm Luft, weil gebogenes Blech um bis zu 0,3 mm abweichen kann.
 - **Laschen:** Vorn hat das Gehäuse links und rechts je eine Lasche mit Gewinde. Daneben sind auf der Front kurze Schlitze zu sehen, die das Blech beim Biegen braucht. Der Deckel hat oben und unten je eine Lasche.
 - **2 mm Blech:** steif genug für die Stecker, und die Gewinde M2,5 halten direkt im Blech.
-- **Platine:** hängt an vier Metall-Abstandshaltern M2,5, 10 mm lang, hinter der Front. Sie werden von innen ins Blech gepresst und schließen außen bündig ab, es gibt **keine Schrauben auf der Front**. Unter dem Lack kann man sie schwach sehen. Schalter und Poti werden nicht mit der Front verschraubt und tragen die Platine nicht. Die Hülse der Schalter schließt bündig mit der Front ab, der Hebel steht 6 mm heraus. Das Poti hat innen 2,5 mm Luft zur Front.
-- **Masse:** Nur H1 verbindet GND mit dem Gehäuse. An H2 bis H4 hält das Kupfer der Platine Abstand, deshalb dürfen auch sie aus Metall sein.
+- **Platine:** hängt an vier Abstandshaltern M2,5 aus Metall hinter der Front. Die Abstandshalter sind **10 mm lang**, werden von innen ins Blech gepresst und schließen außen bündig ab, es gibt **keine Schrauben auf der Front**. Unter dem Lack kann man sie schwach sehen. Schalter und Poti werden nicht mit der Front verschraubt und tragen die Platine nicht. Die Hülse der Schalter schließt bündig mit der Front ab, der Hebel steht 6 mm heraus. Das Poti hat innen 2,5 mm Luft zur Front.
+- **Masse:** Nur H1 (Schraubloch oben links, hinten mit CHASSIS beschriftet) verbindet GND mit dem Gehäuse, über einen blanken Ring. An H2 bis H4 hält das Kupfer 3 mm Abstand zur Lochmitte, deshalb dürfen auch sie aus Metall sein. Auch die Haltelaschen des Potis liegen auf GND. Berührt sein Metall die Front, schadet das nicht.
 - **Blanke Stellen:** Pulverbeschichtung leitet nicht. Die Laschen und die Stirnseiten der Abstandshalter bleiben unbeschichtet, sonst schirmt der Deckel nicht mit ab.
 - **Aufdruck:** Gebogene Kanten lassen sich nicht bedrucken. Die farbigen Linien enden deshalb 4 mm vor der Kante und gehen auf der anderen Seite an derselben Stelle weiter.
 - **Hinweise auf der Box:** Wer die Doku nicht kennt, soll die wichtigsten Regeln trotzdem einhalten. Deshalb steht jeder Hinweis dort, wo der Fehler passiert: „NO 48V“ auch bei SEND und OUTPUT, weil 48 V von dort kommen, „XLR OR JACK, NOT BOTH“ zwischen den Buchsen und „PEDALS“ bei COARSE −20 dB. Auf der rechten Seite steht eine Kurzanleitung mit Regel und Grund, auf Englisch wie alle Aufschriften.
+- **„NO POWER AMP OUTPUTS“ statt „Speaker“:** Auch ein erlaubter Line-Ausgang führt oft zu einem Lautsprecher, nämlich zu einer Aktivbox. „Power amp“ meint nur die Endstufe. Der Hinweis steht auch auf der Rückseite der Platine.
 
 ## Lochmaße
 
@@ -54,5 +55,5 @@ Die großen Löcher haben absichtlich etwas Luft: Neutrik nennt für die Kombibu
 ## Poti und Knopf
 
 - Das Poti ragt mit dem Gewinde etwa 0,5 mm und mit der Achse 8 mm aus der Front.
-- Drehknopf: [Same Sky SPK-010A](https://www.sameskydevices.com/product/motion-and-control/motion-and-control-accessories/knobs/spk-010a), 11 mm Durchmesser, 13,5 mm hoch, für eine 6-mm-Achse mit flacher Seite (4,5 mm). Sein weißer Strich liegt gegenüber der flachen Seite und passt damit zu den Markierungen auf der Front. Er sitzt etwa 1 mm vor der Front, damit er nicht am Gewinde des Potis schleift, und verdeckt das 8-mm-Loch.
+- Drehknopf: [SPK-010A](https://www.sameskydevices.com/product/motion-and-control/motion-and-control-accessories/knobs/spk-010a), 11 mm Durchmesser, 13,5 mm hoch, für eine 6-mm-Achse mit flacher Seite (4,5 mm). Sein weißer Strich liegt gegenüber der flachen Seite und passt damit zu den Markierungen auf der Front. Er verdeckt das 8-mm-Loch.
 - Der Drehweg ist 300°. Die beiden Striche auf der Front markieren die Enden.

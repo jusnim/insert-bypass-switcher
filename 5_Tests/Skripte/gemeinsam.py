@@ -34,8 +34,8 @@ def bestellt():
     """Referenz -> Herstellerdaten des bestellten Teils"""
     import csv,glob; return {r:HERST['teile'][z['JLCPCB Part #']] for z in csv.DictReader(open(glob.glob(R+'/1_Bestellung/JLCPCB/stueck*.csv')[0])) for r in z['Designator'].split(',')}
 def regelweg():
-    """Schaltungsdoku: COARSE -> ((FINE in %, Pegel in dB), ...)"""
-    T=[[c.strip() for c in z.strip('| ').split('|')] for z in rd('3_Dokumentation/2_Schaltung.md').splitlines() if z.startswith('|')]; i=next(i for i,z in enumerate(T) if z[0]=='COARSE 0 dB' and len(z)==8)
+    """Pegeldoku: COARSE -> ((FINE in %, Pegel in dB), ...)"""
+    T=[[c.strip() for c in z.strip('| ').split('|')] for z in rd('3_Dokumentation/8_Pegel.md').splitlines() if z.startswith('|')]; i=next(i for i,z in enumerate(T) if z[0]=='COARSE 0 dB' and len(z)==8)
     x=[zahl(re.search(r'\d+',c)[0]) for c in T[i-2][1:]]; return {z[0].split()[1].replace('−','-'):tuple(zip(x,map(zahl,z[1:]))) for z in T[i:i+2]}
 def modell(pj,*opt):
     """fuehrt gehaeuse_modell.py bis vor die Pruefungen aus und gibt alle Namen zurueck (braucht cadquery)"""

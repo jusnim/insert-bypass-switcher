@@ -24,7 +24,7 @@ JLCPCB bestückt alles außer den Buchsen.
 
 ## Gehäuse bei JLCCNC
 
-Aluminiumblech, 2 mm dick, in zwei Teilen. Unter „Sheet Metal Fabrication“ bestellen. JLCCNC prüft die Dateien, bezahlt wird erst danach.
+Zwei Teile, siehe [Gehäuse](../3_Dokumentation/4_Gehaeuse.md). Unter „Sheet Metal Fabrication“ bestellen. JLCCNC prüft die Dateien, bezahlt wird erst danach.
 
 | Datei | Wofür |
 |---|---|
@@ -46,10 +46,10 @@ Lehnt JLCCNC den Farbdruck ab, einfarbig weiß drucken lassen. Die Box funktioni
 
 | Anzahl | Teil | Typ | Wo |
 |---|---|---|---|
-| 1 | Drehknopf für FINE | Same Sky **SPK-010A**, schwarz mit weißem Strich, 11 × 13,5 mm | Mouser |
+| 1 | Drehknopf für FINE | Same Sky **SPK-010A**, schwarz mit weißem Strich | Mouser |
 | 2 | Kombibuchse für INPUT und RETURN | Neutrik NCJ6FI-S | Thomann |
 | 2 | XLR-Buchse für SEND und OUTPUT | Neutrik NC3MD-L-1 | Thomann |
-| 2 | Klinkenbuchse für SEND und OUTPUT | Neutrik NMJ6HFD2, vorne ganz aus Kunststoff. SEND darf das Metallgehäuse nicht berühren, deshalb keine Buchse mit Metallring nehmen | Mouser |
+| 2 | Klinkenbuchse für SEND und OUTPUT | Neutrik NMJ6HFD2, vorne ganz aus Kunststoff. Keine mit Metallring, [Grund](../3_Dokumentation/2_Schaltung.md#anschlüsse) | Mouser |
 | 4 | Schraube für die Kombibuchsen | Blechschraube 2,9 × 8 mm, Linsenkopf (kein Senkkopf), zum Beispiel Neutrik A-SCREW-1-8. Keine M3-Schraube | Mouser |
 | 4 + 4 | Schraube und Mutter für die XLR-Buchsen | M3 × 8 mm Senkkopf, Mutter M3. Nicht länger | Schraubenhändler oder Baumarkt |
 | 4 | Schraube für die Platine | M2,5 × 5 mm, Linsen- oder Zylinderkopf, kein Senkkopf | Schraubenhändler oder Baumarkt |

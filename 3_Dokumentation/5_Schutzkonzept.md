@@ -14,7 +14,7 @@ Alle Werte sind gerechnet oder mit ngspice simuliert, nicht gemessen.
 | 8 | Zug an Kabeln oder Schlag auf einen Hebel | Lötstellen reißen, denn die Schalter sind nicht mit der Front verschraubt | vier Abstandshalter | **F:** Zugentlastung |
 | 9 | Elkos altern | Bässe werden dünner, beide Leitungen ungleich | 63 V, 105 °C | bei Verdacht C2 bis C5 tauschen |
 | 10 | C2 und C3 weichen voneinander ab (±20 %) und das Bearbeitungsgerät hat keinen Schutzleiter | Brummen auf RETURN wird schlechter unterdrückt, gerechnet ca. 0,4 mV statt ca. 0,04 mV | Ground Loop Breaker, C2 und C3 nachgemessen | – |
-| 11 | Sehr lauter Line-Pegel dauerhaft an RETURN, COARSE 0 dB, FINE weit links | über +4 dBu kann die Bahn des Potis FINE verschleißen, ab etwa +20 dBu ist die Grenze des Datenblatts (25 mW) erreicht. R18 und R19 halten | COARSE −20 dB verwenden | Endstufen siehe Nr. 4 |
+| 11 | Sehr lauter Line-Pegel dauerhaft an RETURN, COARSE 0 dB, FINE weit links | die Bahn des Potis FINE kann verschleißen, siehe [höchster Pegel](8_Pegel.md#höchster-pegel-an-return). Ab etwa +20 dBu ist die Grenze des Datenblatts (25 mW) erreicht. R18 und R19 halten | COARSE −20 dB verwenden | Endstufen siehe Nr. 4 |
 
 ## Einzelheiten
 
@@ -44,16 +44,11 @@ S3MA hat dasselbe Gehäuse wie M7. Einen Netzkurzschluss mit über 100 A hält a
 
 ### D: Aufdruck
 
-Auf der Oberseite hinter INPUT und RETURN und auf der Rückseite der Platine steht:
-
-> **MIC / LINE LEVEL ONLY**
-> **NO POWER AMP OUTPUTS · NO 48V**
-
-Das Wort „Speaker“ fehlt absichtlich: Auch ein erlaubter Line-Ausgang führt oft zu einem Lautsprecher, nämlich zu einer Aktivbox. „Power amp“ meint nur die Endstufe.
+Hinweise auf Gehäuse und Platine, siehe [Gehäuse](4_Gehaeuse.md#bauweise).
 
 ### E: Gehäusekontakt
 
-H1 hat einen blanken GND-Ring. An den anderen drei Löchern hält die Massefläche 3 mm Abstand zur Lochmitte. Auch die Haltelaschen des Potis liegen auf GND: Berührt sein Metall die Front, ist das eine zweite Verbindung. Sie schadet nicht, denn beide führen zu GND.
+Feste Verbindung zu GND nur an H1, siehe [Gehäuse](4_Gehaeuse.md#bauweise).
 
 ### G: Sicherung gegen Lautsprecherausgänge
 
@@ -61,7 +56,7 @@ Nicht umgesetzt. Eine selbstrückstellende Sicherung (PTC) oder Schmelzsicherung
 
 ### F: Mechanik
 
-Kabel an der Platine mit Kabelbinder oder Heißkleber sichern. Einen Schutzbügel für den Umschalter DRY / WET gibt es bewusst nicht.
+Kabel an der Platine sichern, siehe [Einbau](7_Nachbauen.md#3-in-das-gehäuse-einbauen). Einen Schutzbügel für den Umschalter DRY / WET gibt es bewusst nicht.
 
 ## 48 V Phantomspeisung
 

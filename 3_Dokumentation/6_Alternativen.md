@@ -8,7 +8,7 @@
 |---|---|
 | Lautstärke nur am Bearbeitungsgerät einstellen | hängt vom Gerät ab, bei Software mehr Rauschen |
 | Einfaches Poti nur hinter COARSE −20 dB | FINE hätte bei COARSE 0 dB keine Wirkung, zwischen 0 und −20 dB gäbe es keine Zwischenwerte |
-| Doppelpoti 2 × 10 kΩ, je ein Regler pro Leitung | echte 0 dB und gleichmäßiger Regelweg, aber die Hälften sind nie gleich: bis ca. 70 µV Brummrest statt ca. 3 µV |
+| Doppelpoti 2 × 10 kΩ, je ein Regler pro Leitung | echte 0 dB und gleichmäßiger Regelweg, aber die Hälften sind nie gleich und es [brummt mehr](9_Brummen.md#fine-und-brummen) |
 | Doppelpoti mit 2 × 5 kΩ | etwas feiner einstellbar, in dieser Bauform aber nicht im Handel gefunden |
 | Aktiver Verstärker | braucht Strom, DRY bei Stromausfall wäre aufwendiger |
 | PAD-Schalter an den angeschlossenen Geräten statt SW5 | zwei Schalter pro Gerätewechsel, danach RETURN LEVEL neu einstellen |
@@ -18,15 +18,7 @@
 
 ### FINE: wie der Pegel eingestellt wird
 
-Gewählt ist ein einfaches Poti quer zwischen Pin 2 und 3, weil möglichst wenig Brummen wichtiger ist als exakt 0 dB. Beide Leitungen werden damit immer gleich behandelt. Ein Doppelpoti hat dagegen zwei Hälften, die nie ganz gleich sind. Fest vorgegeben waren: passiv, FINE stufenlos, kein zusätzlicher Schalter, Pedale müssen gehen.
-
-Brummrest bei WET für 1 mV Störung, ungünstigste Stellung:
-
-| Lösung | COARSE 0 dB | COARSE −20 dB |
-|---|---|---|
-| Doppelpoti, wie geliefert | ca. 70 µV | ca. 30 µV |
-| Doppelpoti, Hälften und Elkos auf 2 % ausgesucht | ca. 7 µV | ca. 3 µV |
-| **Einfaches Poti quer (gewählt)** | **ca. 3 µV** | **ca. 0,4 µV** |
+Gewählt ist ein einfaches Poti quer zwischen Pin 2 und 3, weil möglichst wenig Brummen wichtiger ist als exakt 0 dB. Den Vergleich in Zahlen zeigt [Brummen](9_Brummen.md#fine-und-brummen). Fest vorgegeben waren: passiv, FINE stufenlos, kein zusätzlicher Schalter, Pedale müssen gehen.
 
 | Lösung | Brummen | Stufenlos | Echte 0 dB | Nachteile |
 |---|---|---|---|---|
@@ -85,7 +77,7 @@ Noch nicht gezeichnet. Mikrofon und Line bleiben passiv, nur der Gitarreneingang
 - **Umschaltung:** zwischen INPUT und Gitarreneingang. Ohne Strom funktioniert INPUT unverändert.
 - **Strom:** 9-V-Netzteil über Hohlstecker 5,5 × 2,1 mm, mit isoliertem Ausgang pro Box gegen Masseschleifen. Eine Batterie ist wegen des Platzes nicht vorgesehen.
 - **Kosten:** geschätzt 4 bis 6 € pro Box zusätzlich, ohne Netzteil.
-- **Gehäuse:** wird größer als 60 × 70 × 68 mm.
+- **Gehäuse:** wird größer als jetzt.
 - **Nicht enthalten:** Kopfhörerausgang. Er bräuchte einen eigenen Verstärker mit mehr Strom.
 
 Ein passiver Übertrager wäre die Lösung ohne Strom, ist aber zu teuer und zu groß.
