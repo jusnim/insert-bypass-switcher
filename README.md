@@ -106,7 +106,7 @@ Die wichtigsten Regeln stehen auch auf der Box: Warnungen an den Buchsen und ein
 
 - [ ] Gehäuse seitlich aneinander stecken oder ineinander schieben können, für mehrere Kanäle nebeneinander. Die Schrauben an den Seiten stehen dabei noch im Weg
 - [ ] Mini-Schalter prüfen, mit dem auch Stereo-Geräte direkt passen, siehe [Idee](3_Dokumentation/6_Alternativen.md#idee-schalter-für-stereo-geräte)
-- [ ] Weniger selbst löten ([Anforderung R12](3_Dokumentation/1_Anforderungen.md#anforderungen)): Platine V23 mit fertig bestückten Buchsen entwerfen, siehe [Alternativen](3_Dokumentation/6_Alternativen.md#weniger-löten)
+- [ ] Weniger selbst löten ([Anforderung R12](3_Dokumentation/1_Anforderungen.md#anforderungen)): V23 mit fertig bestückten Buchsen fertig entwerfen, siehe [Konzept V23](3_Dokumentation/10_Konzept_V23.md)
 - [ ] Vor dem Bestellen den [Lagerbestand bei JLCPCB](1_Bestellung/README.md#platine-bei-jlcpcb) prüfen
 - [ ] Am ersten Aufbau nach Gehör prüfen, ob FINE bei COARSE 0 dB unter −15 dB fein genug regelt
 - [ ] Platine und Gehäusezeichnung in Originalgröße ausdrucken und mit echten Teilen vergleichen
