@@ -89,8 +89,22 @@ SEND kann auch ohne RETURN benutzt werden, zum Beispiel für eine Aufnahme.
 |---|---|---|
 | Mikrofoneingang, zum Beispiel an Mischpult oder Interface | INPUT passend zur Quelle, RETURN LEVEL so, dass WET gleich laut ist wie DRY | ja |
 | Line-Eingang, Quelle liefert Line-Pegel | INPUT auf 0 dB, das Signal läuft fast ungedämpft durch. RETURN LEVEL so, dass WET gleich laut ist wie DRY | ja, über die Klinkenbuchse |
-| Unsymmetrischer Eingang (Cinch, Mono-Klinke) an OUTPUT | – | **nein**, −34 dB und FINE wirken kaum. Line-Übertrager 1:1 (symmetrisch auf unsymmetrisch) dazwischen, keine DI-Box |
+| Unsymmetrischer Eingang (Cinch, Mono-Klinke) an OUTPUT | – | **nein**, siehe [Eine oder zwei Tonleitungen](#eine-oder-zwei-tonleitungen). Line-Übertrager 1:1 (symmetrisch auf unsymmetrisch) dazwischen, keine DI-Box |
 | Line-Eingang, Quelle ist ein Mikrofon | – | nein, zu leise |
 | Unsymmetrischer Eingang (Cinch, Mono-Klinke) an SEND | – | ja, mit dem Kabel mit offenem Ring wie bei [Pedalen](#pedale). Sonst kann es auch in DRY brummen |
 | Stereo-Eingang (links/rechts) von PC, Recorder oder Kamera, an SEND oder OUTPUT | – | **nein**, links und rechts kommen gegenphasig an, in Mono verschwindet der Ton. Line-Übertrager 1:1 dazwischen |
 | Kopfhörer | – | nein, braucht einen Verstärker |
+
+### Eine oder zwei Tonleitungen
+
+| Eingang | Leitungen | Beispiele |
+|---|---|---|
+| symmetrisch (balanced) | **zwei** für den Ton, dazu Masse | XLR, viele Klinkeneingänge an Mischpult und Interface |
+| unsymmetrisch (unbalanced) | **eine** für den Ton, dazu Masse | Cinch, Mono-Klinke, Gitarreneingang |
+
+Die Box braucht an OUTPUT einen Eingang mit zwei Tonleitungen:
+
+- **Leiser machen:** INPUT −34 dB und FINE verkleinern den Unterschied zwischen den beiden Leitungen. Ein Eingang mit nur einer Leitung hört diesen Unterschied nicht und bleibt deshalb fast gleich laut.
+- **Brummen:** Es trifft beide Leitungen gleich und hebt sich nur auf, wenn der Eingang beide vergleicht.
+
+**Achtung Insert-Buchse:** Sie sieht aus wie eine Stereoklinke. Ihre zwei Kontakte sind aber ein Ausgang und ein Eingang mit je nur einer Tonleitung.

@@ -61,7 +61,7 @@ Die wichtigsten Regeln stehen auch auf der Box: Warnungen an den Buchsen und ein
 
 | Nicht machen | Stattdessen | Sonst |
 |---|---|---|
-| OUTPUT an Cinch, Mono-Klinke oder Insert-Buchsen anschließen | Symmetrische Eingänge mit XLR oder Stereoklinke (TRS) | **Es brummt, −34 dB und FINE wirken kaum** |
+| OUTPUT an einen Eingang mit nur einer Tonleitung anschließen: Cinch, Mono-Klinke, Insert-Buchse am Mischpult | Einen Eingang mit zwei Tonleitungen nehmen: XLR oder eine Klinkenbuchse mit der Aufschrift „BAL“ oder „BALANCED“. [Warum?](3_Dokumentation/3_Geraete.md#eine-oder-zwei-tonleitungen) | **Es brummt, und die Regler (−34 dB, FINE) machen kaum leiser** |
 | Mono-Klinkenkabel (TS) an SEND oder OUTPUT benutzen | Stereo-Klinkenkabel (TRS), Ausnahme siehe [Pedale](3_Dokumentation/3_Geraete.md#pedale) | **Es brummt, eine Leitung liegt auf Masse** |
 | An SEND oder RETURN Kabel benutzen, deren Steckergehäuse mit Pin 1 verbunden ist | Kabel mit freiem Steckergehäuse | **Brummschutz wirkt nicht mehr** |
 
