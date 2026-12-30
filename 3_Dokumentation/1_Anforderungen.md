@@ -48,7 +48,7 @@ R1 bis R11 sind gezeichnet und gerechnet, R12 ist nur teilweise erfüllt. Bestä
 | R9 | Kanäle einzeln baubar und nebeneinander stellbar | eine Platine und ein Gehäuse pro Kanal |
 | R10 | Bei JLCPCB bestellbar | fertige Dateien, siehe [Bestellung](../1_Bestellung/README.md#platine-bei-jlcpcb) |
 | R11 | Mikrofone und Line-Geräte am INPUT | SW5 (INPUT) |
-| R12 | So wenig selbst löten wie möglich | JLCPCB lötet alle Bauteile der Platine, auch Schalter und Poti. Von Hand bleiben die Kabel zu den Buchsen: 36 Lötstellen, 12 an der Platine und 24 an den Buchsen. Steckverbinder könnten das weiter verringern, siehe [Offen](../README.md#offen) |
+| R12 | So wenig selbst löten wie möglich | JLCPCB lötet alle Bauteile der Platine, auch Schalter und Poti. Von Hand bleiben die Kabel zu den Buchsen: 36 Lötstellen, 12 an der Platine und 24 an den Buchsen. Wie es weniger werden könnte, steht unter [Alternativen](6_Alternativen.md#weniger-löten) |
 
 ## Bekannte Grenzen
 

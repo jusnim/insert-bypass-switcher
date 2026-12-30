@@ -67,6 +67,18 @@ R18 und R19 bestimmen, wie laut FINE ganz rechts ist und wie viel Last das Gerä
 | Schalter vertieft einbauen | mit dem Finger schwer zu bedienen, aus Blech aufwendig |
 | Schiebeschalter | Stellung schlechter zu sehen |
 
+## Weniger löten
+
+Noch nicht entschieden. Stand der Suche: 30.12.2026.
+
+| Lösung | Lötstellen von Hand | Haken |
+|---|---|---|
+| **Jetzt:** Kabel an Platine und Buchsen | 36 | – |
+| XLR-Buchsen mit Schraubklemmen ([NC3MD-S-1-B](https://www.neutrik.com/en/product/nc3md-s-1-b)) | 30 | Platz im Gehäuse noch nicht geprüft |
+| Steckverbinder auf der Platine, Kabel mit fertigem Stecker | 24 | an den Buchsen wird weiter gelötet. Zwischen Platine und Front sind nur 10 mm Platz |
+| Beides zusammen | 18 | Kombi- und Klinkenbuchsen mit Klemmen wurden nicht gefunden |
+| Buchsen zum Einlöten auf eigenen kleinen Platinen, von JLCPCB bestückt, mit Steckkabeln verbunden | 0 | größerer Umbau: neue Platinen, andere Buchsen, Gehäuse neu prüfen. Ob JLCPCB die Buchsen bestückt, ist nicht bestätigt |
+
 ## Idee: Gitarreneingang mit Strom
 
 Noch nicht gezeichnet. Mikrofon und Line bleiben passiv, nur der Gitarreneingang braucht Strom.
