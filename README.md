@@ -43,30 +43,31 @@ Die wichtigsten Regeln stehen auch auf der Box: Warnungen an den Buchsen und ein
 
 ### Damit nichts kaputtgeht
 
-| Grund | Nicht machen | Stattdessen |
+| Nicht machen | Stattdessen | Sonst |
 |---|---|---|
-| **48 V beschädigen Geräte** | Phantomspeisung an einem angeschlossenen Mischpult oder Interface einschalten. Der Schalter gilt oft für mehrere Kanäle | Kondensatormikrofone mit [externem Speisegerät](3_Dokumentation/5_Schutzkonzept.md#48-v-phantomspeisung) vor INPUT |
-| **48 V wandern weiter** | an SEND oder OUTPUT XLR und Klinke gleichzeitig benutzen, sie sind direkt verbunden | jeweils nur eine Buchse benutzen. Ohne 48 V geht nichts kaputt, es kann aber brummen und leiser werden |
-| **Dioden brennen durch** | Endstufen-Ausgänge an INPUT oder RETURN anschließen (NO POWER AMP OUTPUTS), also Ausgänge für passive Lautsprecher | Line-Ausgänge, auch solche für Aktivboxen |
-| **Stromschlag** | den Schutzleiter am Netzstecker abkleben oder abtrennen, auch nicht gegen Brummen | Schutzleiter immer angeschlossen lassen |
+| Phantomspeisung an einem angeschlossenen Mischpult oder Interface einschalten. Der Schalter gilt oft für mehrere Kanäle | Kondensatormikrofone mit [externem Speisegerät](3_Dokumentation/5_Schutzkonzept.md#48-v-phantomspeisung) vor INPUT | **48 V beschädigen Geräte** |
+| An SEND oder OUTPUT XLR und Klinke gleichzeitig benutzen, sie sind direkt verbunden | Jeweils nur eine Buchse benutzen. Ohne 48 V geht nichts kaputt, es kann aber brummen und leiser werden | **48 V wandern weiter** |
+| Endstufen-Ausgänge an INPUT oder RETURN anschließen (NO POWER AMP OUTPUTS), also Ausgänge für passive Lautsprecher | Line-Ausgänge, auch solche für Aktivboxen | **Dioden brennen durch** |
+| Den Schutzleiter am Netzstecker abkleben oder abtrennen, auch nicht gegen Brummen | Schutzleiter immer angeschlossen lassen | **Stromschlag** |
 
 ### Damit der Ton stimmt
 
-| Grund | Nicht machen | Stattdessen |
+| Nicht machen | Stattdessen | Sonst |
 |---|---|---|
-| **Gesang verschwindet** | an INPUT oder RETURN einen Stereo-Ausgang (links/rechts, zum Beispiel PC oder Handy) mit Stereokabel anschließen | Adapter, der zu Mono mischt, oder nur einen Kanal, siehe [Stereo-Ausgänge](3_Dokumentation/3_Geraete.md#stereo-ausgänge) |
-| **Ton fehlt in Mono** | SEND oder OUTPUT an einen Stereo-Eingang (links/rechts) anschließen | Mono-Eingang benutzen |
-| **Dünner Ton, Brummen** | ein Gitarrenpedal an RETURN mit COARSE 0 dB betreiben | Gitarrenpedale immer mit COARSE −20 dB, siehe [Pedale](3_Dokumentation/3_Geraete.md#pedale) |
-| **Zu laut oder zu leise** | COARSE nach Gefühl einstellen | Stellung [passend zum Gerät](3_Dokumentation/3_Geraete.md#an-return) wählen |
-| **DRY plötzlich viel leiser** | weiterspielen, ohne SEND zu prüfen | SEND auf OFF stellen. Wird es wieder laut, hat das Kabel oder Gerät an SEND einen Kurzschluss |
+| An INPUT oder RETURN einen Stereo-Ausgang (links/rechts, zum Beispiel PC oder Handy) mit Stereokabel anschließen | Adapter, der zu Mono mischt, oder nur einen Kanal, siehe [Stereo-Ausgänge](3_Dokumentation/3_Geraete.md#stereo-ausgänge) | **Gesang verschwindet** |
+| SEND oder OUTPUT an einen Stereo-Eingang (links/rechts) anschließen | Mono-Eingang benutzen | **Ton fehlt in Mono** |
+| Ein Gitarrenpedal an RETURN mit COARSE 0 dB betreiben | Gitarrenpedale immer mit COARSE −20 dB, siehe [Pedale](3_Dokumentation/3_Geraete.md#pedale) | **Dünner Ton, Brummen** |
+| COARSE nach Gefühl einstellen | Stellung [passend zum Gerät](3_Dokumentation/3_Geraete.md#an-return) wählen | **Zu laut oder zu leise** |
+
+**DRY plötzlich viel leiser?** SEND auf OFF stellen. Wird es wieder laut, hat das Kabel oder Gerät an SEND einen Kurzschluss.
 
 ### Damit es nicht brummt
 
-| Grund | Nicht machen | Stattdessen |
+| Nicht machen | Stattdessen | Sonst |
 |---|---|---|
-| **Unsymmetrischer Eingang** | OUTPUT an Cinch, Mono-Klinke oder Insert-Buchsen anschließen, −34 dB und FINE wirken dort kaum | symmetrische Eingänge mit XLR oder Stereoklinke (TRS) |
-| **Leitung liegt auf Masse** | Mono-Klinkenkabel (TS) an SEND oder OUTPUT benutzen | Stereo-Klinkenkabel (TRS), Ausnahme siehe [Pedale](3_Dokumentation/3_Geraete.md#pedale) |
-| **Massen verbunden** | an SEND oder RETURN Kabel benutzen, deren Steckergehäuse mit Pin 1 verbunden ist | Kabel mit freiem Steckergehäuse |
+| OUTPUT an Cinch, Mono-Klinke oder Insert-Buchsen anschließen | Symmetrische Eingänge mit XLR oder Stereoklinke (TRS) | **Es brummt, −34 dB und FINE wirken kaum** |
+| Mono-Klinkenkabel (TS) an SEND oder OUTPUT benutzen | Stereo-Klinkenkabel (TRS), Ausnahme siehe [Pedale](3_Dokumentation/3_Geraete.md#pedale) | **Es brummt, eine Leitung liegt auf Masse** |
+| An SEND oder RETURN Kabel benutzen, deren Steckergehäuse mit Pin 1 verbunden ist | Kabel mit freiem Steckergehäuse | **Brummschutz wirkt nicht mehr** |
 
 ## Dateien
 
