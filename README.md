@@ -84,8 +84,7 @@ JLCPCB bestückt alles außer den Buchsen.
 | 1 | Knopf für FINE | für 6-mm-Achse mit flacher Seite (D), höchstens 12 mm Durchmesser. Die Achse steht 8 mm vor der Front |
 | 2 | Kombibuchse für INPUT und RETURN | Neutrik NCJ6FI-S |
 | 2 | XLR-Buchse für SEND und OUTPUT | Neutrik NC3MD-L-1 |
-| 1 | Klinkenbuchse für OUTPUT | Neutrik NMJ6HCD2 |
-| 1 | Klinkenbuchse für SEND | Metallgehäuse: mit Kunststoffring, Typ noch offen. Kunststoffgehäuse: NMJ6HCD2 |
+| 2 | Klinkenbuchse für SEND und OUTPUT | Neutrik NMJ6HFD2, vorne ganz aus Kunststoff. SEND darf das Metallgehäuse nicht berühren, deshalb keine Buchse mit Metallring nehmen |
 
 Reihenfolge: erst die Elkos prüfen, dann die Kabel zu den Buchsen anlöten.
 
@@ -102,6 +101,7 @@ Zum Anpassen zuerst `6_Gehaeuse/gehaeuse.stl` und `deckel.stl` in Kunststoff dru
 1. **Zuerst die Platine** von hinten einsetzen und anschrauben. Sind die Kombibuchsen drin, passt sie nicht mehr hindurch.
 2. Danach die Buchsen einsetzen und verdrahten. Die Kabel vorher an der Platine anlöten.
 3. Die Stifte der Klinkenbuchsen zeigen zur Front. Die Mitte der Klinkenbuchsen liegt 57,5 mm hinter der Front.
+4. Die Kunststoffmuttern der Klinkenbuchsen haben Schlüsselweite 15 mm und werden handfest angezogen.
 
 - Abstandshalter: **10 mm lang, rund, höchstens 5 mm Durchmesser**, sonst stößt der bei H4 an C2.
 - Am Schraubloch oben links (H1, blanker Ring, hinten mit CHASSIS beschriftet) einen **Abstandshalter aus Metall** verwenden. Er verbindet GND mit dem Metallgehäuse. Die Kontaktstelle am Gehäuse muss blank sein.
@@ -165,7 +165,6 @@ Die Herstellermodelle gehören Neutrik und liegen deshalb nicht im Repository.
 - [ ] Vor dem Bestellen den Lagerbestand von C17887 (R18, R19), C136889 (R1, R2), C344075 (C2 bis C5), C2921532 (Schalter, vier pro Platine) und C18213420 (Poti) bei JLCPCB prüfen
 - [ ] Am ersten Aufbau nach Gehör prüfen, ob FINE bei COARSE 0 dB zwischen −10 und −20 dB fein genug regelt
 - [ ] Platine in Originalgröße ausdrucken und mit echten Teilen vergleichen
-- [ ] Klinkenbuchse mit Kunststoffring für SEND aussuchen
 - [ ] Einen Kanal bauen und messen
 - [ ] Testgehäuse in 3D drucken und alle Teile probeweise einsetzen
 - [ ] 48 V Phantomspeisung diskutieren und entscheiden, siehe [Überlegungen](3_Dokumentation/5_Schutzkonzept.md#offene-diskussion-48-v-phantomspeisung)

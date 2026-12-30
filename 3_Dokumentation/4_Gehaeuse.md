@@ -40,6 +40,8 @@ Lochmitten in mm, von außen gesehen. Vor dem Bohren mit den echten Teilen prüf
 | XLR SEND und OUTPUT, unten | 16 und 44 | 31,9 | 23,8 | Abstand 19 × 24, diagonal |
 | Klinke SEND und OUTPUT, unten | 16 und 44 | 57,5 | 11,4 | – |
 
+Für die Klinkenbuchsen NMJ6HFD2 nennt Neutrik 11,2 mm und höchstens 3 mm Wandstärke. Das Gewinde misst im 3D-Modell 11,1 mm, bei 11,4 mm hat es also etwas Spiel. Scheibe und Mutter verdecken das Loch.
+
 ## Poti und Knopf
 
 - Das Poti ragt mit Gewinde etwa 2 mm und mit der Achse 12 mm aus der Front des Testgehäuses. Bei 1,5 mm Blech ist es 0,5 mm mehr.
@@ -51,6 +53,7 @@ Lochmitten in mm, von außen gesehen. Vor dem Bohren mit den echten Teilen prüf
 | Quelle | Teile |
 |---|---|
 | JLCPCB | Platine mit allen Widerständen, Kondensatoren und Dioden sowie den vier Goldschaltern und dem Poti |
-| Thomann | Neutrik-Buchsen |
+| Thomann | Neutrik-Buchsen NCJ6FI-S und NC3MD-L-1 |
+| Mouser oder ein anderer Elektronikhändler | Neutrik NMJ6HFD2 für SEND und OUTPUT, etwa 1 € pro Stück. Die NMJ6HFD2-AU mit vergoldeten Kontakten passt auch |
 
 Die vollständige Liste mit Stückzahlen steht in der [README des Projekts](../README.md#2-von-hand-löten-pro-box).

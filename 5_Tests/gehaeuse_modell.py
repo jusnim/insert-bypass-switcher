@@ -77,7 +77,7 @@ def xlr(X):                                   # Neutrik NC3MD-L-1, von aussen mo
     for a,b in ((-3.8,0),(3.8,0),(0,3.8)): s=s.union(Cz(X+a,y+b,16.3,21.5,1.3))
     for a in (1,-1): s=s.cut(Cz(X-9.5*a*M,y-12*a,-3,1,1.6))
     return s
-def jack(X):                                  # Neutrik NMJ6HCD2, Stifte zur Front (alt: nach hinten)
+def jack(X):                                  # nur fuer --wie-gezeichnet: Neutrik NMJ6HCD2 mit Metallring
     y,d=JACKY,(1 if OLD else -1); lo,hi=sorted((y+8.14*d,y-7.53*d))
     s=B(X-9.1,X+9.1,lo,hi,T,T+20.61).union(Cz(X,y,T+20.61,T+23.5,5.5)).union(Cz(X,y,-1.2,T,5.6)).union(Cz(X,y,-1.2-3.74,0,7.85).cut(Cz(X,y,-9,1,3.2)))
     for sx in (-8.115,8.115):
@@ -86,18 +86,27 @@ def jack(X):                                  # Neutrik NMJ6HCD2, Stifte zur Fro
 for n,X in zip(('INPUT','RETURN'),XS):
     if MOD: orig('Buchse '+n,'combo',(X,TOPY,zi))
     else: parts['Buchse '+n]=combo(X)
-def ring(X):                                  # verchromte Einschraubbuchse der NMJ6HCD2 mit einer 1,2-mm-Scheibe, Schluesselweite 11
-    k=cq.Workplane('XY').polygon(6,11/cos(pi/6)).extrude(2.6).translate((X,JACKY,-4.94)).intersect(cq.Workplane('XY').circle(6.1).extrude(2.6).faces('<Z').chamfer(.5).translate((X,JACKY,-4.94)))
-    k=k.union(cq.Workplane('XY').circle(5.9).workplane(offset=1.14).circle(7.85).loft().translate((X,JACKY,-2.34))).union(Cz(X,JACKY,-1.21,2.5,4.1))
-    return k.cut(Cz(X,JACKY,-6,3,3.2)).cut(cq.Workplane('XY').circle(4.1).workplane(offset=1.0).circle(3.2).loft().translate((X,JACKY,-4.95)))
+def mutter(X):                                # Kunststoffmutter der NMJ6HFD2: Schluesselweite 15, 4,75 hoch, sitzt auf der 1,2-mm-Scheibe
+    k=cq.Workplane('XY').polygon(6,15/cos(pi/6)).extrude(4.75).intersect(cq.Workplane('XY').circle(8.4).extrude(4.75).faces('<Z').chamfer(.6)).union(Cz(0,0,3.65,4.75,8.73))
+    return k.cut(Cz(0,0,-1,6,5.56)).translate((X,JACKY,-5.95))
+def jack_k(X):                                # Neutrik NMJ6HFD2: wie jack, aber Gewindenase aus Kunststoff statt Metallring
+    y=JACKY; s=B(X-9.1,X+9.1,y-8.29,y+7.55,T,T+21).union(Cz(X,y,T+21,T+24,5.5)).union(Cz(X,y,T-7.4,T,5.55)).union(Cz(X,y,T-8.85,T-7.4,4.45)).cut(Cz(X,y,T-9,T+20,3.27))
+    for sx in (-8.115,8.115):
+        for k in (4.35,10.7,17.05): s=s.union(B(X+sx-.4,X+sx+.4,y-12.24,y-8.2,T+k-.6,T+k+.6))
+    return s
+def jack_o(X):                                # Originalmodell; die Mutter ist dort mit dem Gewinde verschmolzen und wird abgeschnitten
+    q=[cq.Workplane(o) for o in cq.importers.importStep(f'{MOD}/klinke.step').solids().vals()]; Cx=lambda a,b,r:cq.Workplane('YZ').circle(r).extrude(b-a).translate((a,0,0))
+    q[0]=q[0].intersect(Cx(-30,0,20).union(Cx(-1,10,5.55))); return [(p.rotate((0,0,0),(0,1,0),90).translate((X,JACKY,T)),'silber' if i else 'schwarz') for i,p in enumerate(q)]
 kreuz=lambda x,y,z:B(x-1.3,x+1.3,y-.3,y+.3,z-.9,z+.9).union(B(x-.3,x+.3,y-1.3,y+1.3,z-.9,z+.9))
 for n,X in zip(('SEND','OUTPUT'),XS):
     
     if MOD:
-        orig('XLR '+n,'xlr',(X,XLRY,-.1),(1,0,0),180); orig('Klinke '+n,'klinke',(X,JACKY-8.14,T),(0,1,0),180)
-        put('Ring Klinke '+n,(ring(X),'chrom')); put('Scheibe Klinke '+n,(Cz(X,JACKY,-1.2,0,7.85).cut(Cz(X,JACKY,-2,1,5.75)),'gummi'))
+        orig('XLR '+n,'xlr',(X,XLRY,-.1),(1,0,0),180); 
+        put('Klinke '+n,*jack_o(X))
+        put('Ring Klinke '+n,(mutter(X),'schwarz')); put('Scheibe Klinke '+n,(Cz(X,JACKY,-1.2,0,7.85).cut(Cz(X,JACKY,-2,1,5.75)),'gummi'))
         for i,a in enumerate((1,-1)):
             x,y=X-9.5*a,XLRY-12*a; put(f'Schraube XLR {n} {i+1}',(cq.Workplane('XY').circle(2.9).workplane(offset=1.5).circle(1.45).loft().translate((x,y,-1.95)).union(Cz(x,y,-.5,T+4,1.45)).cut(kreuz(x,y,-1.95)),'stahl'))
+    elif not OLD: parts['XLR '+n]=xlr(X); parts['Klinke '+n]=jack_k(X); parts['Ring Klinke '+n]=mutter(X).union(Cz(X,JACKY,-1.2,0,7.85).cut(Cz(X,JACKY,-2,1,5.75)))
     else: parts['XLR '+n]=xlr(X); parts['Klinke '+n]=jack(X)
     for i,a in enumerate((1,-1)): parts[f'Mutter XLR {n} {i+1}']=cq.Workplane('XY').polygon(6,6.35).extrude(2.4).translate((X-9.5*a*M,XLRY-12*a,T)).cut(Cz(X-9.5*a*M,XLRY-12*a,T-1,T+3,1.5)) if MOD else Cz(X-9.5*a*M,XLRY-12*a,T,T+2.4,3.1).union(Cz(X-9.5*a*M,XLRY-12*a,T+2.4,T+3.2,1.5))
     for i,a in enumerate((1,-1)):

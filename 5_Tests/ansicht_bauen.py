@@ -23,7 +23,6 @@ def flaechen(f):       # Flaechen eines STEP mit ihrer Farbe
 def material(key,fa,c):
     b=fa.BoundingBox(); x,y=(b.xmin+b.xmax)/2,(b.ymin+b.ymax)/2; r=math.hypot(x,y)
     if key=='combo': return 'silber' if b.zmin<-24.1 else 'stahl' if b.zmin>7.4 and y>7 else 'schwarz'
-    if key=='klinke': return 'silber' if y<.1 and b.ymin<-1 or (b.xmax-b.xmin<1.2 and abs(x)>7 and b.ymax<5) else 'schwarz'
     if key=='xlr':
         pin=any(math.hypot(x-a,y-e)<.6 for a,e in((-4,0),(4,0),(0,-4),(-3.8,0),(3.8,0),(0,-3.8))) and b.xmax-b.xmin<3.4
         if pin or b.zmax<-16.4: return 'silber'
