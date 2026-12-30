@@ -35,7 +35,26 @@ Pedale haben Mono-Klinken und sind unsymmetrisch. Damit es nicht brummt:
 1. **Batterie oder isoliertes Netzteil** verwenden. Ohne Masseschleife gibt es keine Störung, das wirkt am stärksten.
 2. **Von SEND zum Pedal:** ein Kabel mit Stereoklinke an der Box, deren Ring nicht angeschlossen ist: Spitze auf Spitze, Schaft auf Schaft. Ein normales Mono-Kabel legt Pin 3 auf Masse, dann kann auch DRY brummen (gerechnet 95 bis 415 µV je 1 mV Störung statt unter 1 µV). Mit offenem Ring bekommt das Pedal etwa 6 dB weniger Pegel.
 3. **Vom Pedal zu RETURN:** ein normales Mono-Kabel, COARSE auf −20 dB.
-4. **Quelle:** Line-Pegel passt gut. Mikrofone sind für Pedale zu leise und rauschen dann deutlich, davor gehört ein Vorverstärker.
+4. **Quelle:** Line-Pegel geht, bei Bedarf an der Quelle leiser stellen. Mikrofone sind für Pedale zu leise und rauschen dann deutlich, davor gehört ein Vorverstärker oder ein Interface.
+
+**Warum COARSE −20 dB?** Bei 0 dB verliert ein Pedal Pegel und Bass, siehe [Last an RETURN](2_Schaltung.md#return-level-coarse-und-fine). Außerdem brummt es viel stärker, in jeder Stellung von FINE: Die Mono-Klinke macht die beiden Leitungen ungleich, und nur R1 und R2 (je 10 kΩ) gleichen das weitgehend aus. Gerechnet je 1 mV Störung sind es etwa 280 µV bei 0 dB und 8 µV bei −20 dB.
+
+**Typische Spannungen:** Mikrofon 1 bis 20 mV, E-Gitarre 0,1 bis 0,3 V, Pedal 0,1 bis 1 V, Profi-Line 1,2 V. Die 9 V eines Pedals sind nur seine Stromversorgung.
+
+### Mikrofon, Interface und Pedal zusammen
+
+OUTPUT geht hier in einen Mikrofoneingang. Das Interface verstärkt das Mikrofon für das Pedal.
+
+| Weg | Aufbau | Merkmale |
+|---|---|---|
+| **A: Pedal direkt an RETURN** | SEND → Mikrofoneingang des Interfaces, Line-Ausgang des Interfaces → Pedal → RETURN | wenig Anschlüsse nötig |
+| **B: Pedal am Interface** | SEND → Interface → Pedal → Instrumenteneingang (Hi-Z) des Interfaces, dessen Line-Ausgang → RETURN | kräftigerer Ausgang an RETURN, mit symmetrischem Ausgang weniger Brummen, Pegel am Interface regelbar. Braucht einen Ausgang und einen Eingang mehr |
+
+1. INPUT auf 0 dB, SEND auf ON, COARSE auf −20 dB.
+2. Den Ausgang des Interfaces zum Pedal leise beginnen und auf etwa 0,1 bis 0,3 V bringen. Voll aufgedreht verzerrt das Pedal ungewollt.
+3. Mit FINE angleichen, bis WET so laut ist wie DRY.
+4. 48 V an Interface und Mischpult ausgeschaltet lassen, also nur Mikrofone verwenden, die keine 48 V brauchen.
+5. Läuft das Signal durch einen Rechner, kommt es verzögert an. Vorher testen, ob das stört.
 
 ## An SEND und OUTPUT
 

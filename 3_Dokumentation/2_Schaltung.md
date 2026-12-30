@@ -70,7 +70,7 @@ Gerechnet mit 150 Ω Quellwiderstand, Mikrofoneingängen mit 3 kΩ und der Kennl
 | 0 dB | −37 dB oder leiser | −8 dB | −5 dB | −2,6 dB | Geräte mit Mikrofonpegel, Line durchleiten |
 | −20 dB | −66 dB oder leiser | −32 dB | −27 dB | −20,4 dB | Pedale und Line-Geräte, OUTPUT an einem Mikrofoneingang |
 
-An einem Line-Eingang mit 10 kΩ sind es ganz rechts etwa −1 dB und −18 dB.
+An einem Line-Eingang mit 10 kΩ sind es ganz rechts etwa −1,3 dB und −15 dB.
 
 RETURN LEVEL hat nur eine Aufgabe: RETURN so laut machen wie INPUT.
 
@@ -78,9 +78,19 @@ RETURN LEVEL hat nur eine Aufgabe: RETURN so laut machen wie INPUT.
 2. FINE nach rechts drehen, bis WET so laut ist wie DRY.
 3. Reicht es ganz rechts nicht, FINE wieder nach links drehen, COARSE auf 0 dB stellen und neu angleichen.
 
-FINE hat keine Rasten. In der rechten Hälfte ändert sich der Pegel am feinsten, ganz links am gröbsten: im nutzbaren Bereich höchstens etwa 1,8 dB je 2° Drehung, auch mit der ungünstigsten Kennlinie laut Datenblatt. Die ersten und letzten etwa 5 % des Drehwegs ändern nichts. Muss RETURN bei COARSE 0 dB um mehr als etwa 15 dB leiser werden, besser am Ausgangsregler des Geräts absenken.
+FINE hat keine Rasten. In der rechten Hälfte ändert sich der Pegel am feinsten, ganz links am gröbsten: im nutzbaren Bereich höchstens etwa 2,5 dB (COARSE 0 dB) und 2,8 dB (COARSE −20 dB) je 2° Drehung, auch mit der ungünstigsten Kennlinie laut Datenblatt. Die ersten und letzten etwa 5 % des Drehwegs ändern nichts. Muss RETURN bei COARSE 0 dB um mehr als etwa 15 dB leiser werden, besser am Ausgangsregler des Geräts absenken.
 
-**Last:** RETURN sieht bei COARSE −20 dB mindestens 20 kΩ. Bei COARSE 0 dB und FINE ganz links sind es nur etwa 600 Ω. Deshalb Pedale, Cinch-Ausgänge und Röhrengeräte immer mit COARSE −20 dB betreiben.
+**Last (Impedanz) an RETURN:** Sie sagt, wie viel Strom das angeschlossene Gerät liefern muss. Weniger Ohm heißt mehr Arbeit für das Gerät. Wird es zu viel, wird der Ton leiser, dünner oder verzerrt. FINE nach links **senkt** die Impedanz, COARSE −20 dB hebt sie stark an.
+
+| COARSE | FINE | Impedanz (gerechnet) |
+|---|---|---|
+| 0 dB | −10 dB | etwa 950 Ω |
+| 0 dB | −20 dB | etwa 680 Ω |
+| 0 dB | ganz links | 600 Ω, tiefer geht es nicht |
+| −20 dB | beliebig | über 20 kΩ |
+
+- **Line-Geräte und Interfaces**, die für 600 Ω ausgelegt sind, lassen sich mit FINE über den ganzen Weg regeln, auch bei COARSE 0 dB. Braucht ein Gerät laut Datenblatt mehr, COARSE −20 dB nehmen.
+- **Pedale, Cinch-Ausgänge und Röhrengeräte** immer mit COARSE −20 dB betreiben. Ihr Innenwiderstand liegt oft bei 1 kΩ und mehr. An 600 Ω gehen dann über 8 dB und der Bass verloren.
 
 **Höchster Pegel:** Bei COARSE 0 dB und FINE in der linken Hälfte nicht dauerhaft lauter als +4 dBu (üblicher Profi-Line-Pegel). Weit links fließt der Strom nur durch einen kleinen Teil der Widerstandsbahn, sie kann sonst verschleißen. Kurze Spitzen und COARSE −20 dB sind unkritisch.
 

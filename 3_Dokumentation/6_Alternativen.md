@@ -13,6 +13,7 @@
 | Aktiver Verstärker | braucht Strom, DRY bei Stromausfall wäre aufwendiger |
 | PAD-Schalter an den angeschlossenen Geräten statt SW5 | zwei Schalter pro Gerätewechsel, danach RETURN LEVEL neu einstellen |
 | Dritte Stufe MID (bis V8.1) | unnötig, brauchte einen schwer erhältlichen Schalter |
+| COARSE mit 0 / −10 / −20 dB (geprüft für V22) | feiner zwischen −10 und −20 dB. R1 und R2 müssten aber auf etwa 3 kΩ sinken: Bei −20 dB steigt das Brummen mit Pedal von etwa 8 auf 13 µV, ohne Pedal von 0,35 auf 0,9 µV. Der passende Schalter mit Goldkontakten (Nidec ATE2E-2M3-10-Z, C2921533) war am 30.12.2026 nicht auf Lager |
 | COARSE oben mit −4 dB (V14, V15) | ein Gerät ohne Verstärkung wäre immer zu leise |
 
 ### FINE: wie der Pegel eingestellt wird
@@ -28,6 +29,16 @@ Gewählt ist ein einfaches Poti quer zwischen Pin 2 und 3, weil möglichst wenig
 | Stufenschalter mit festen Widerständen | sehr gering | nein | ja | groß, viele Widerstände |
 | Aktive Schaltung | sehr gering | ja | ja | braucht Strom |
 | Übertrager an SEND und RETURN | am geringsten, trennt die Masse | ja | fast | teuer und groß, lässt sich aber extern dazustecken |
+
+R18 und R19 bestimmen, wie laut FINE ganz rechts ist und wie viel Last das Gerät an RETURN ganz links sieht. Das Brummen ändert sich kaum. Gerechnet bei COARSE 0 dB:
+
+| R18, R19 | FINE rechts | Kleinste Last | Unter 600 Ω | Brummen |
+|---|---|---|---|---|
+| **300 Ω (gewählt)** | −2,6 dB | 600 Ω | nie | 2,3 µV |
+| 220 Ω | −2,1 dB | 440 Ω | leiser als etwa −13 dB | 2,4 µV |
+| 68 Ω | −1,1 dB | 136 Ω | leiser als etwa −4 dB | 2,6 µV |
+
+300 Ω, weil FINE dann ohne Einschränkung von rechts bis −20 dB und weiter benutzt werden kann.
 
 ### Masse
 
