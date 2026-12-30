@@ -69,29 +69,27 @@ Die Platine ist 54 × 64 mm groß, das [Gehäuse](2_Bilder/gehaeuse.png) 60 × 7
 
 ### 1. Platine bei JLCPCB bestellen
 
-JLCPCB bestückt alle Widerstände, Dioden und Kondensatoren und auf Wunsch die vier Schalter.
+JLCPCB bestückt alles außer Poti und Buchsen.
 
 1. **Poti zuerst kaufen** und auf einen Ausdruck der Platine in Originalgröße legen. Die Platine passt nur zu dieser Poti-Familie.
-2. **Schalter vorbestellen:** im JLCPCB-Konto unter „Global Sourcing Parts“ nach `2MD1T2B2M2RES` (Dailywell) suchen. Das dauert etwa 9 bis 20 Tage, Schalter können eine Prüfgebühr von 20 $ kosten, und eine Stornierung ist nicht möglich. Gibt es ihn dort nicht oder ist er zu teuer: selbst kaufen und einlöten.
+2. **Lagerbestand der Schalter prüfen:** C2921532 (Nidec ATE2D-2M3-10-Z), vier Stück pro Platine. Am 30.12.2026 waren es 26. Andere Schalter passen nicht auf die Platine.
 3. `gerber_v22.zip` hochladen, nicht entpacken.
-4. Bestückung wählen, dann `stueckliste_bom_v22.csv` und `bestueckung_cpl_v22.csv` hochladen.
-5. SW1, SW3, SW4 und SW5 haben keine JLCPCB-Nummer. Den vorbestellten Schalter zuweisen oder die Zeile abwählen. **Keinen automatisch vorgeschlagenen Ersatz annehmen.**
-6. In der Vorschau prüfen: Strich von D1 bis D4 und Plus von C2 bis C5 müssen zur Markierung auf der Platine passen.
-7. Zuerst die kleinste Menge bestellen.
+4. Bestückung wählen, dann `stueckliste_bom_v22.csv` und `bestueckung_cpl_v22.csv` hochladen. **Keinen automatisch vorgeschlagenen Ersatz annehmen.**
+5. In der Vorschau prüfen: Strich von D1 bis D4 und Plus von C2 bis C5 müssen zur Markierung auf der Platine passen. Die Schalter müssen in ihren Rechtecken liegen.
+6. Zuerst die kleinste Menge bestellen.
 
 ### 2. Von Hand löten (pro Box)
 
 | Anzahl | Teil | Typ |
 |---|---|---|
 | 1 | Poti 5 kΩ **logarithmisch (A)**, ohne Mittelraste | Alpha RD901F-40-15R1-A5K (Tayda): 9 mm, stehend, runde Achse 6,35 mm (1/4 Zoll), 15 mm lang. JLCPCB führt es nicht |
-| 4 | Schalter, falls nicht von JLCPCB bestückt | Dailywell 2MD1T2B2M2RES oder baugleich Multicomp Pro 2MD1T2B2M2RE (Farnell 9472991) |
 | 1 | Knopf für FINE | für runde 6,35-mm-Achse (1/4 Zoll) mit Madenschraube, höchstens 12 mm Durchmesser |
 | 2 | Kombibuchse für INPUT und RETURN | Neutrik NCJ6FI-S |
 | 2 | XLR-Buchse für SEND und OUTPUT | Neutrik NC3MD-L-1 |
 | 1 | Klinkenbuchse für OUTPUT | Neutrik NMJ6HCD2 |
 | 1 | Klinkenbuchse für SEND | Metallgehäuse: mit Kunststoffring, Typ noch offen. Kunststoffgehäuse: NMJ6HCD2 |
 
-Reihenfolge: Elkos prüfen, Schalter, Poti, zuletzt die Kabel zu den Buchsen. Das Poti höchstens 3 Sekunden je Stift bei 350 °C löten. Vor dem Einlöten der Schalter an einem prüfen: Der Hebel zeigt vom geschlossenen Kontakt weg.
+Reihenfolge: Elkos prüfen, Poti, zuletzt die Kabel zu den Buchsen. Das Poti höchstens 3 Sekunden je Stift bei 350 °C löten.
 
 **Elkos prüfen, wichtig gegen Brummen:** C2 und C3 sollen gleich sein, der genaue Wert ist egal. Das geht mit einem Kapazitätsmessgerät direkt auf der bestückten Platine, solange keine Kabel angeschlossen sind.
 
@@ -166,15 +164,13 @@ Die Herstellermodelle gehören Neutrik und liegen deshalb nicht im Repository.
 ## Offen
 
 - [ ] Bei digitaler Bearbeitung die Verzögerung mit dem eigenen Gerät testen, bevor Platinen bestellt werden
-- [ ] Vor dem Bestellen den Lagerbestand von C17917 (R18, R19), C136889 (R1, R2) und C344075 (C2 bis C5) bei JLCPCB prüfen
-- [ ] Preis und Verfügbarkeit der Schalter bei „Global Sourcing Parts“ prüfen
+- [ ] Vor dem Bestellen den Lagerbestand von C17917 (R18, R19), C136889 (R1, R2), C344075 (C2 bis C5) und C2921532 (Schalter, vier pro Platine) bei JLCPCB prüfen
 - [ ] Am ersten Aufbau nach Gehör prüfen, ob FINE bei COARSE 0 dB zwischen −10 und −20 dB fein genug regelt
 - [ ] Platine in Originalgröße ausdrucken und mit echten Teilen vergleichen
 - [ ] Klinkenbuchse mit Kunststoffring für SEND aussuchen
 - [ ] Einen Kanal bauen und messen
 - [ ] Testgehäuse in 3D drucken und alle Teile probeweise einsetzen
 - [ ] **Vor der Platine** das Poti kaufen, dabei auf „A5K“ achten und bestätigen lassen, dass es keine Mittelraste hat
-- [ ] Einen Schalter mit dem Multimeter prüfen
 - [ ] 48 V Phantomspeisung diskutieren und entscheiden, siehe [Überlegungen](3_Dokumentation/5_Schutzkonzept.md#offene-diskussion-48-v-phantomspeisung)
 - [ ] Entscheiden, ob der Umschalter DRY / WET einen Schutzbügel bekommt
 - [ ] JLCCNC nach mehrfarbigem Druck auf gebogenem Blech fragen

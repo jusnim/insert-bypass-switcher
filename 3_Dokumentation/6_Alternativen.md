@@ -45,6 +45,8 @@ Gewählt ist ein einfaches Poti quer zwischen Pin 2 und 3, weil möglichst wenig
 | Alternative | Warum nicht gewählt |
 |---|---|
 | Große Kippschalter mit Silberkontakten (bis V15) | Silber kann bei Mikrofonpegel mit der Zeit knacken, größer und höher |
+| Goldschalter Multicomp Pro 2MD1T2B2M2RE (bis V21) | gut, bei JLCPCB am 30.12.2026 aber mit Bestand 0, müsste man selbst einlöten |
+| Ultraminiatur Dailywell 2UD1T1A1M2RES | auf Lager, aber nur 10,8 mm hoch: Der Hebel reicht nicht durch die Front |
 | Kein Schutz gegen 48 V (bis V13) | ein Kondensatormikrofon auf einem anderen Kanal setzt alle vier Kanäle unter Spannung |
 | Kondensatoren nur an RETURN (V14) | schützen nur dieses Gerät, das Umschalten knallt weiter |
 | Schalter vertieft einbauen | mit dem Finger schwer zu bedienen, aus Blech aufwendig |
@@ -59,7 +61,7 @@ Gewählt ist ein einfaches Poti quer zwischen Pin 2 und 3, weil möglichst wenig
 | V19 | Drehung der Elkos in der Bestückungsdatei korrigiert, stoßfeste Widerstände R14 bis R17, Gehäusemodell und Tests |
 | V20 | INPUT und RETURN LEVEL weiter auseinander, neue Front mit DRY und WET |
 | V21 | FINE wirkt immer, stufenlos von 0 bis −40 dB (Doppelpoti), INPUT neu beschriftet, Gehäuse 68 statt 66 mm tief |
-| V22 | FINE als einfaches Poti quer zwischen den Leitungen (−2 bis −26 dB), R1 und R2 10 kΩ, R18 und R19 neu, R3 und R5 entfallen, C2 bis C5 werden nachgemessen |
+| V22 | FINE als einfaches Poti quer zwischen den Leitungen (−2 bis −26 dB), R1 und R2 10 kΩ, R18 und R19 neu, R3 und R5 entfallen, C2 bis C5 werden nachgemessen, kleinere Goldschalter, die JLCPCB bestückt |
 
 ## Idee: Gitarreneingang mit Strom
 

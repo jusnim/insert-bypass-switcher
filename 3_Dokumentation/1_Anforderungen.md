@@ -44,7 +44,7 @@ Alle elf Anforderungen sind in V22 gezeichnet und gerechnet. Bestätigt sind sie
 | R7 | Brummunterdrückung der symmetrischen Leitung erhalten | gleiche Bauteile auf Pin 2 und 3: Widerstände mit 1 % (R1 und R2 mit 0,1 %), Elkos nachgemessen und höchstens 4 % auseinander. FINE liegt quer zwischen beiden Leitungen und stört das Gleichgewicht nicht, siehe [Schaltung](2_Schaltung.md#fine-und-brummen) |
 | R8 | Kein Brummen durch Masseschleifen: Sind die Geräte an SEND/RETURN und an INPUT/OUTPUT auch über das Stromnetz verbunden, darf über die Kabelschirme kaum Strom fließen. Das soll ohne Schalter funktionieren, den man falsch stellen kann | Die Massen beider Seiten sind getrennt und nur über den Ground Loop Breaker verbunden: 100 Ω bremsen den Brummstrom auf etwa ein Tausendstel, 10 nF leiten Funkstörungen ab, Dioden begrenzen die Spannung bei einem Fehler auf etwa 1,2 V. Siehe [Schaltung](2_Schaltung.md#masse-ground-loop-breaker) |
 | R9 | Kanäle einzeln baubar und nebeneinander stellbar | eine Platine und ein Gehäuse pro Kanal, 60 mm breit |
-| R10 | Bei JLCPCB bestellbar | Gerber, Stückliste und Bestückungsdatei; Schalter per Zukauf über JLCPCB, Poti und Buchsen von Hand |
+| R10 | Bei JLCPCB bestellbar | Gerber, Stückliste und Bestückungsdatei; auch die Schalter. Nur Poti und Buchsen von Hand |
 | R11 | Mikrofone und Line-Geräte am INPUT | SW5 mit 0 dB und −34 dB (LINE → MIC) |
 
 ## Bekannte Grenzen

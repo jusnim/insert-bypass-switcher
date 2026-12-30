@@ -40,16 +40,16 @@ for ref,(x,y,rot,kind) in D['pos'].items():
 SWP={}
 from math import sin,cos,pi
 def dreh(q,X,Z,w): return q.rotate((X,0,Z),(X,1,Z),w)
-for ref in ('SW1','SW3','SW4','SW5'):       # Multicomp B2/T2: 9.14 x 8.13 x 8.64, Buchse 5.59 (4.75 mit Flachseite 4.40), Hebel 5.33
+for ref in ('SW1','SW3','SW4','SW5'):       # Nidec ATE2D-2M3: 5 x 9.5 x 8, Buchse d 4 x 4, Hebel d 2.5 x 6, 26 Grad Weg
     x,y=D['pos'][ref][:2]; X,Z=PX(x),PZ(y); W=90 if ref=='SW1' else 0   # W: Hebel nach links statt nach oben
     d=lambda q: dreh(q,X,Z,-W)
-    case=d(B(X-4.0,X+4.0,Y0-7.6,Y0-.3,Z-4.0,Z+4.0).edges('|Y').chamfer(.4))
-    blech=d(B(X-4.57,X+4.57,Y0-8.13,Y0-7.4,Z-4.065,Z+4.065)).union(d(B(X-4.57,X-4.0,Y0-8.13,Y0-1.2,Z-3.2,Z+3.2))).union(d(B(X+4.0,X+4.57,Y0-8.13,Y0-1.2,Z-3.2,Z+3.2)))
-    buchse=Cy(X,Z,Y0-8.64,Y0-8.13,3.0).union(Cy(X,Z,Y0-14.23,Y0-8.6,2.375).cut(d(B(X-3,X+3,Y0-15,Y0-8.64,Z-4,Z-2.025))).cut(Cy(X,Z,Y0-15,Y0-13.2,1.75)))
-    hebel=cq.Workplane('XZ',origin=(X,Y0-13,Z)).circle(.85).workplane(offset=5.2).circle(1.27).loft().union(cq.Workplane('XY').sphere(1.27).translate((X,Y0-18.2,Z)))
-    hebel=d(hebel.rotate((X,Y0-13,Z),(X+1,Y0-13,Z),-13))
+    case=d(B(X-2.3,X+2.3,Y0-7.4,Y0-.3,Z-4.4,Z+4.4))
+    blech=d(B(X-2.5,X+2.5,Y0-8,Y0-7.4,Z-4.75,Z+4.75)).union(d(B(X-2.5,X+2.5,Y0-8,Y0-1.2,Z-4.75,Z-4.4))).union(d(B(X-2.5,X+2.5,Y0-8,Y0-1.2,Z+4.4,Z+4.75)))
+    buchse=Cy(X,Z,Y0-12,Y0-8,2.0).cut(Cy(X,Z,Y0-13,Y0-11,1.6))
+    hebel=cq.Workplane('XZ',origin=(X,Y0-11,Z)).circle(.8).workplane(offset=5.75).circle(1.25).loft().union(cq.Workplane('XY').sphere(1.25).translate((X,Y0-16.75,Z)))
+    hebel=d(hebel.rotate((X,Y0-11,Z),(X+1,Y0-11,Z),-13))
     fuss=None
-    for a,b in D['pads'][ref]: q=d(B(-.38,.38,Y0-.4,Y0+3.3,-.255,.255).translate((X,0,Z))).translate((PX(a)-X,0,PZ(b)-Z)); fuss=q if fuss is None else fuss.union(q)
+    for a,b in D['pads'][ref]: q=d(B(-.15,.15,Y0-.4,Y0+3.3,-.3,.3).translate((X,0,Z))).translate((PX(a)-X,0,PZ(b)-Z)); fuss=q if fuss is None else fuss.union(q)
     put(ref,(case,'schalter'),(blech,'stahl'),(buchse,'nickel'),(hebel,'chrom'),(fuss,'silber')); SWP[ref]=(X,Z)
 SX,SZ=PX(D['shaft'][0]),PZ(D['shaft'][1])   # Alpha RD901F-40-15R1: 9.5 x 11.35, Schulter 10 vor der Platine, Buchse M7 x 5, Achse 15 ab Schulter
 SH=Y0-10
@@ -104,7 +104,7 @@ for n,X in zip(('SEND','OUTPUT'),XS):
         Q='INPUT' if n=='SEND' else 'RETURN'; parts[f'Schraube {Q} {i+1}']=Cz(X-10*a*M,TOPY+11.5*a,zi,CH+2,1.24).union(Cz(X-10*a*M,TOPY+11.5*a,CH,CH+2,2.75).faces('>Z').edges().chamfer(.5).cut(kreuz(X-10*a*M,TOPY+11.5*a,CH+2)))
 # ---------------------------------------------------------------- GEHAEUSE
 body=B(0,CW,0,CD-T,0,CH).edges('|Y').fillet(2).cut(B(T,CW-T,T,CD,T,CH-T))
-for ref,(X,Z) in SWP.items(): body=body.cut(Cy(X,Z,-1,T+1,2.6))
+for ref,(X,Z) in SWP.items(): body=body.cut(Cy(X,Z,-1,T+1,2.4))
 body=body.cut(Cy(SX,SZ,-1,T+1,4.0))
 for X in XS:
     body=body.cut(Cz(X,TOPY,zi-1,CH+1,11.95)).cut(Cz(X,XLRY,-1,T+1,11.9)).cut(Cz(X,JACKY,-1,T+1,5.75))
@@ -145,7 +145,8 @@ print('Enger als 0,8 mm:'); [print('  %.2f mm  %s <-> %s'%t) for t in sorted(tig
 print('Luft Kombibuchse -> Klinkenbuchse: %.1f mm'%parts['Buchse INPUT'].val().distance(parts['Klinke SEND'].val()))
 print('Luft Kombibuchse -> XLR: %.1f mm'%parts['Buchse INPUT'].val().distance(parts['XLR SEND'].val()))
 print('Luft Platine -> Kombibuchse: %.1f mm, -> XLR: %.1f mm'%(parts['Platine'].val().distance(parts['Buchse INPUT'].val()),parts['Platine'].val().distance(parts['XLR SEND'].val())))
-print('Hebelbuchse steht vor der Front: %.1f mm, Potiachse: %.1f mm'%(8.64+5.59-GAP-T,25-GAP-T))
+print('Hebel steht vor der Front: %.1f mm, Potiachse: %.1f mm'%(18-GAP-T,25-GAP-T))
+assert all(parts['Gehaeuse'].val().distance(parts[r].val())>.3 for r in SWP),'Schalter streift das Gehaeuse'
 # Montage: Platine und Buchsen muessen durch die offene Rueckseite passen
 print('Platine passt durch die Rueckseite:',54<CW-2*T and 64<CH-2*T)
 asm=cq.Assembly()

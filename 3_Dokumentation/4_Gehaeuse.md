@@ -23,11 +23,11 @@ Lochmitten in mm, von außen gesehen. Vor dem Bohren mit den echten Teilen prüf
 
 | Loch | von links | von oben | Durchmesser |
 |---|---|---|---|
-| INPUT (SW5) | 9,5 | 21 | 5,2 |
+| INPUT (SW5) | 9,5 | 21 | 4,8 |
 | FINE (RV1) | 36 | 21 | 8 |
-| COARSE (SW4) | 50,5 | 21 | 5,2 |
-| DRY / WET (SW1) | 39 | 49 | 5,2 |
-| SEND (SW3) | 12 | 59,5 | 5,2 |
+| COARSE (SW4) | 50,5 | 21 | 4,8 |
+| DRY / WET (SW1) | 39 | 49 | 4,8 |
+| SEND (SW3) | 12 | 59,5 | 4,8 |
 | Abstandshalter innen H1 und H2 | 6,4 und 53,6 | 12,6 | M2,5 |
 | Abstandshalter innen H3 | 6,4 | 41 | M2,5 |
 | Abstandshalter innen H4 | 53,6 | 39,2 | M2,5 |
@@ -50,8 +50,7 @@ Lochmitten in mm, von außen gesehen. Vor dem Bohren mit den echten Teilen prüf
 
 | Quelle | Teile |
 |---|---|
-| JLCPCB | Platine mit allen Widerständen, Kondensatoren und Dioden, auf Wunsch mit zugekauften Schaltern (Dailywell 2MD1T2B2M2RES) |
-| Farnell | vier Goldschalter pro Box, Bestellnummer 9472991, falls JLCPCB sie nicht bestückt |
+| JLCPCB | Platine mit allen Widerständen, Kondensatoren und Dioden und den vier Goldschaltern |
 | Tayda | Poti Alpha RD901F-40-15R1-A5K. Lieferbarkeit und „ohne Mittelraste“ vorher bestätigen lassen |
 | Thomann | Neutrik-Buchsen |
 
