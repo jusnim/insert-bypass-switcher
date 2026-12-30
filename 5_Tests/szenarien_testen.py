@@ -151,7 +151,7 @@ if __name__=='__main__':
         say(f'| {n} | {de(p5)} | {de(p4)} dB | '+de(f'{ziel*1000:.0f} mV' if ziel>.01 else f'{ziel*1000:.1f} mV')+f' | {de(t)} | '+de(f'{st:.1f} dB')+f" | {'**FEHLER**' if not ok else 'grob, Quelle an RETURN leiser stellen' if st>1 else 'ok'} |"); ok or bad.append('Aufbau: '+n)
     def sendpegel(p5,o,i,v): st=stell(p5,'-20','ON',o); V=solve(parts(st,1.)+rest(st),ein('INPUT',v,*QI[i])+ein('RETURN',0,*QR['Pedal 1 kΩ']),1000,aus('OUTPUT',3000)+aus('SEND',*ZS['Pedal, Ring offen'])); return abs(V(J['SEND']['2'])-V(J['SEND']['1']))*1e3
     w={(p5,i):[sendpegel(p5,o,i,v) for o in ('INPUT','RETURN')] for p5 in ('0 dB','-34 dB') for i,v in (('Line symmetrisch 100 Ω',1.23),('Keyboard Mono-Klinke 1 kΩ',.316))}
-    say('\n**Pedal direkt an SEND** (DRY / WET): '+de('; '.join(f'{i}, INPUT {p5}: {a:.0f} / {b:.0f} mV' for (p5,i),(a,b) in w.items()))+'. Pedale brauchen etwa 100 bis 1000 mV, deshalb direkt nur bei INPUT 0 dB.')
+    say('\n**Pedal direkt an SEND**, Spannung am Pedal, während die Box auf DRY / WET steht: '+de('; '.join(f'{i}, INPUT {p5}: {a:.0f} / {b:.0f} mV' for (p5,i),(a,b) in w.items()))+'. Pedale brauchen etwa 100 bis 1000 mV, deshalb direkt nur bei INPUT 0 dB.')
     min(min(x) for (p5,i),x in w.items() if p5=='0 dB')>100 or bad.append('Pedal an SEND bei INPUT 0 dB zu leise')
     # 4. Brummen je Kabelart
     say('\n## Brummen je nach Kabel\n\nJe 1 mV Störung zwischen den Massen, alle Bauteile mit zufälliger Abweichung, 95 % der Fälle liegen darunter. OUTPUT an einem Mikrofoneingang.\n\n| SEND | RETURN | DRY | WET, COARSE −20 dB | WET, COARSE 0 dB |\n|---|---|---|---|---|')

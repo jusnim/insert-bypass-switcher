@@ -23,11 +23,11 @@ Lochmitten in mm, von außen gesehen. Vor dem Bohren mit den echten Teilen prüf
 
 | Loch | von links | von oben | Durchmesser |
 |---|---|---|---|
-| INPUT (SW5) | 9,5 | 21 | 6 |
+| INPUT (SW5) | 9,5 | 21 | 5,8 |
 | FINE (RV1) | 36 | 21 | 8 |
-| COARSE (SW4) | 50,5 | 21 | 6 |
-| DRY / WET (SW1) | 39 | 49 | 6 |
-| SEND (SW3) | 12 | 59,5 | 6 |
+| COARSE (SW4) | 50,5 | 21 | 5,8 |
+| DRY / WET (SW1) | 39 | 49 | 5,8 |
+| SEND (SW3) | 12 | 59,5 | 5,8 |
 | Abstandshalter innen H1 und H2 | 6,4 und 53,6 | 12,6 | M2,5 |
 | Abstandshalter innen H3 | 6,4 | 41 | M2,5 |
 | Abstandshalter innen H4 | 53,6 | 39,2 | M2,5 |
@@ -42,14 +42,14 @@ Lochmitten in mm, von außen gesehen. Vor dem Bohren mit den echten Teilen prüf
 
 Für die Klinkenbuchsen NMJ6HFD2 nennt Neutrik 11,2 mm und höchstens 3 mm Wandstärke. Das Gewinde misst im 3D-Modell 11,1 mm, bei 11,5 mm hat es also etwas Spiel. Scheibe und Mutter verdecken das Loch.
 
-Die großen Löcher haben absichtlich etwas Luft: Neutrik nennt für die Kombibuchse mindestens 23,8 mm und für die XLR-Buchse 24 mm. Die Kombibuchse kommt von innen und muss mit ihrer PUSH-Taste schräg durch das Loch. Die Schalterhebel stehen schräg und brauchen beim Einschieben der Platine 5,1 mm. Den Einbau prüft [`einbau_testen.py`](../5_Tests/einbau_testen.py) am 3D-Modell.
+Die großen Löcher haben absichtlich etwas Luft: Neutrik nennt für die Kombibuchse mindestens 23,8 mm und für die XLR-Buchse 24 mm. Die Kombibuchse kommt von innen und muss mit ihrer PUSH-Taste schräg durch das Loch. Die Schalterhebel stehen schräg und brauchen beim Einschieben der Platine etwa 5,2 mm, bei leicht schief sitzenden Schaltern etwas mehr. Deshalb sind ihre Löcher 5,8 mm groß. Den Einbau prüft [`einbau_testen.py`](../5_Tests/einbau_testen.py) am 3D-Modell.
 
 Der Deckel liegt hinten auf dem Rand auf. Zwei Laschen an den Seiten, ein Steg oben und einer unten führen ihn mit 0,4 mm Luft. Gehalten wird er von zwei Schrauben M2,5 von der Seite.
 
 ## Poti und Knopf
 
 - Das Poti ragt mit dem Gewinde etwa 0,5 mm und mit der Achse 8 mm aus der Front des Testgehäuses. Bei 1,5 mm Blech ist es 0,5 mm mehr, ebenso bei den Schaltern.
-- Drehknopf: [Same Sky SPK-010A](https://www.sameskydevices.com/product/motion-and-control/motion-and-control-accessories/knobs/spk-010a), 11 mm Durchmesser, 13,5 mm hoch, für eine 6-mm-Achse mit flacher Seite (4,5 mm). Sein weißer Strich liegt gegenüber der flachen Seite und passt damit zu den Markierungen auf der Front. Er sitzt vor dem Gewinde und verdeckt das 8-mm-Loch. JLCPCB hat keinen Drehknopf auf Lager und legt lose Teile nicht bei.
+- Drehknopf: [Same Sky SPK-010A](https://www.sameskydevices.com/product/motion-and-control/motion-and-control-accessories/knobs/spk-010a), 11 mm Durchmesser, 13,5 mm hoch, für eine 6-mm-Achse mit flacher Seite (4,5 mm). Sein weißer Strich liegt gegenüber der flachen Seite und passt damit zu den Markierungen auf der Front. Er sitzt etwa 1 mm vor der Front (bei 1,5 mm Blech 1,5 mm), damit er nicht am Gewinde des Potis schleift, und verdeckt das 8-mm-Loch. JLCPCB hat keinen Drehknopf auf Lager und legt lose Teile nicht bei.
 - Der Drehweg ist 300°. Die beiden Striche auf der Front markieren die Enden.
 
 ## Einkauf

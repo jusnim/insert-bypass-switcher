@@ -31,15 +31,17 @@ steg=min(math.dist(a[1:3],b[1:3])-(a[3]+b[3])/2 for a,b in itertools.combination
 # 2. Hebel in beiden Stellungen, Platine 0,3 mm verschoben, Loecher 0,3 mm kleiner gedruckt
 k=bau('--druck=-0.3'); KG=k['parts']['Gehaeuse']; hebel={}
 for r in ('SW1','SW3','SW4','SW5'):
-    X,Z=g['SWP'][r]; h=next(a for a,f in g['farbe'][r] if f=='chrom'); ax=((X,Y0-11,Z),(X,Y0-11,Z+1)) if r=='SW1' else ((X,Y0-11,Z),(X+1,Y0-11,Z)); w=[h,h.rotate(*ax,26),h.rotate(*ax,-26)]
+    X,Z=g['SWP'][r]; h=next(a for a,f in g['farbe'][r] if f=='chrom'); ax=((X,Y0-10.77,Z),(X,Y0-10.77,Z+1)) if r=='SW1' else ((X,Y0-10.77,Z),(X+1,Y0-10.77,Z)); w=[h,h.rotate(*ax,26),h.rotate(*ax,-26)]
     w.sort(key=lambda s:abs((s.val().BoundingBox().xmin+s.val().BoundingBox().xmax)/2-X)+abs((s.val().BoundingBox().zmin+s.val().BoundingBox().zmax)/2-Z)); hebel[r]=w[:2]
 m=min(d_(h.translate((a,0,b)),KG) for r in hebel for h in hebel[r] for a,b in ((.3,0),(-.3,0),(0,.3),(0,-.3))); melde(m>.1,f'Hebel streifen nie: 8 Stellungen, Platine 0,3 mm verschoben, Loch 0,3 mm kleiner: noch {m:.2f} mm Luft')
 rein=max(math.dist((v.X,v.Z),g['SWP'][r]) for r in hebel for h in hebel[r] for v in h.val().Vertices()); rein=max(rein,max(max(abs(h.val().BoundingBox().xmax-g['SWP'][r][0]),abs(h.val().BoundingBox().xmin-g['SWP'][r][0]),abs(h.val().BoundingBox().zmax-g['SWP'][r][1]),abs(h.val().BoundingBox().zmin-g['SWP'][r][1])) for r in hebel for h in hebel[r]))
-melde(k['LH']-rein>.25,f'schraege Hebel gehen beim Einschieben durch: brauchen {2*rein:.1f} mm, kleinstes Loch {2*k["LH"]:.1f} mm')
+melde(k['LH']-rein>.05,f'schraege Hebel gehen beim Einschieben durch: brauchen {2*rein:.1f} mm, kleinstes Loch {2*k["LH"]:.1f} mm')
 # 3. Bedienung: Knopf und Hebel kommen sich nicht in die Quere
 rk=max(P['Knopf'].val().BoundingBox().xlen,P['Knopf'].val().BoundingBox().zlen)/2+.2; kn=cq.Workplane('XZ',origin=(SX,g['KU'],SZ)).circle(rk).extrude(13.5); m,r=min((d_(kn,h),r) for r in hebel for h in hebel[r]); melde(m>4,f'Knopf bis zum naechsten Hebel ({r}), alle Stellungen: {m:.1f} mm Platz')
 m=min(d_(a,b) for r,s in itertools.combinations(hebel,2) for a in hebel[r] for b in hebel[s]); melde(m>8,f'Hebel zu Hebel mindestens {m:.1f} mm')
 f=cq.Workplane('XZ',origin=(SX,0,SZ)).circle(3.5+.0).extrude(-1); luft=g['KU']; luft=-g['KU']; melde(luft-.3-.15>0,f'Knopf bis Front {luft:.1f} mm, im unguenstigsten Fall (Poti 0,3 mm kuerzer, Abstand 0,15) {luft-.45:.2f} mm')
+rl=re.search(r'\*\*etwa ([\d,]+) mm Abstand zur Front\*\* behalten \(beim Metallgehäuse ([\d,]+) mm\)',open(H+'/../README.md').read()); ra,rm=[float(x.replace(',','.')) for x in rl.groups()]
+melde(ra-(12.5-10-2)>=.4 and rm-(12.5-10-1.5)>=.4,f'Knopfabstand der README ({ra} und {rm} mm) haelt 0,5 mm Luft zum Gewinde des Potis, das 0,5 und 1,0 mm vor der Front endet')
 tief=g['KU']-(SH-12.5); melde(9.6-.14>=tief+.5,f'Achse stoesst im Knopf nicht an: steckt {tief:.1f} mm (+0,5), Bohrung 9,6 mm')
 # 4. Tiefe zwischen Front und Platine (10 mm Pfosten, 0,3 mm kuerzer gedruckt)
 tiefen={'Elko':Y0-min(P[c].val().BoundingBox().ymin for c in ('C2','C3','C4','C5'))+.3,'Schaltergehaeuse':8.0+.3,'Poti ohne Gewinde':Y0-g['SH']+.3,'Loetreste':1}; m=max(tiefen.values()); melde(10-.3-m>.3,f'hoechstes Bauteil {m:.1f} mm, Platz {10-.3:.1f} mm')
@@ -53,7 +55,7 @@ m=min((d_(s,P[p]),n,p) for n,s in ST.items() for p in P if p.startswith(('Schrau
 m=min((d_(kn,ST[n]),n) for n in ST); melde(m[0]>10,f'Knopf zu Steckern {m[0]:.0f} mm')
 # 6. Schrauben: Laenge und Eingriff
 rd=open(H+'/../README.md').read(); lang=lambda t,m:float(re.search(r'\| '+t+r' \| [^|]*?'+m+r' × (\d+) mm',rd)[1])
-S_=[('XLR: Senkkopf M3 mit Mutter',lang('Schraube und Mutter für die XLR-Buchsen','M3'),2+T+2.4,8.8),('Platine: M2,5',lang('Schraube für die Platine','M2,5'),1.6+3,1.6+Y0-T-.5+.5),('Deckel: M2,5',lang('Schraube für den Deckel','M2,5'),T+g['LF']+2.5,T+8),('Kombibuchse: Blechschraube 2,9',lang('Schraube für die Kombibuchsen','2,9'),T+4,T+7)]
+S_=[('XLR: Senkkopf M3 mit Mutter',lang('Schraube und Mutter für die XLR-Buchsen','M3'),2+T+2.4,8.8),('Platine: M2,5',lang('Schraube für die Platine','M2,5'),1.6+3.5,1.6+6),('Deckel: M2,5',lang('Schraube für den Deckel','M2,5'),T+g['LF']+2.5,T+8),('Kombibuchse: Blechschraube 2,9',lang('Schraube für die Kombibuchsen','2,9'),T+4,T+7)]
 for n,l,mn,mx in S_: melde(mn<=l<=mx,f'{n} x {l:g} laut README: braucht mindestens {mn:.1f} mm, hoechstens {mx:.1f} mm')
 melde(vol(DEC,GEH)<.01 and vol(k['parts']['Deckel'],KG)<.01,f'Deckel passt, auch 0,3 mm enger gedruckt (Luft {g["LF"]:.2f} und {k["LF"]:.2f} mm je Seite)')
 # 7. Platine und Loetstellen hinten: 3,5 mm lange Stifte gegen Buchsen

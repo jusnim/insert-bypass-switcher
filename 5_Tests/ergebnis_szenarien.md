@@ -47,7 +47,7 @@ Empfohlene Schalterstellungen. Gesucht ist die Stellung von FINE, bei der WET so
 | Cinch-Gerät als Bearbeitung → Line-Eingang | 0 dB | 0 dB | 1199 mV | 83 % des Wegs | 0,0 dB | ok |
 | Röhrengerät als Bearbeitung → Line-Eingang | 0 dB | 0 dB | 1199 mV | 44 % des Wegs | 0,1 dB | ok |
 
-**Pedal direkt an SEND** (DRY / WET): Line symmetrisch 100 Ω, INPUT 0 dB: 587 / 607 mV; Keyboard Mono-Klinke 1 kΩ, INPUT 0 dB: 170 / 274 mV; Line symmetrisch 100 Ω, INPUT −34 dB: 13 / 14 mV; Keyboard Mono-Klinke 1 kΩ, INPUT −34 dB: 32 / 118 mV. Pedale brauchen etwa 100 bis 1000 mV, deshalb direkt nur bei INPUT 0 dB.
+**Pedal direkt an SEND**, Spannung am Pedal, während die Box auf DRY / WET steht: Line symmetrisch 100 Ω, INPUT 0 dB: 587 / 607 mV; Keyboard Mono-Klinke 1 kΩ, INPUT 0 dB: 170 / 274 mV; Line symmetrisch 100 Ω, INPUT −34 dB: 13 / 14 mV; Keyboard Mono-Klinke 1 kΩ, INPUT −34 dB: 32 / 118 mV. Pedale brauchen etwa 100 bis 1000 mV, deshalb direkt nur bei INPUT 0 dB.
 
 ## Brummen je nach Kabel
 

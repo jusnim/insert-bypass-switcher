@@ -103,15 +103,15 @@ lib('Diode_SMD',D,'D3','S3MA',26,27.6,0,{'1':'GLB_B','2':'GND'}); lib('Diode_SMD
 lib(A,R,'R4','100R',17,36,0,{'1':'GND','2':'LOOP_GND'})
 lib('Capacitor_SMD','C_1206_3216Metric_Pad1.33x1.80mm_HandSolder','C1','10n',26,36,0,{'1':'GND','2':'LOOP_GND'})
 lib('Jumper','SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm','JP1','OPEN',33.6,36,0,{'1':'GND','2':'LOOP_GND'})
-for t,X,Y in (('D1',14,25.2),('D2',21.5,33.9),('D3',23,25.2),('D4',30.6,33.9),('R4',20.9,36),('C1',29.9,36)): silk(b,t,X,Y,.8)
+for t,X,Y in (('D1',14,25.2),('D2',21,34.4),('D3',23,25.2),('D4',30.6,33.9),('R4',20.9,36),('C1',29.9,36)): silk(b,t,X,Y,.8)
 silk(b,'JP1 GND',39,36,.8)
 silk(b,'INSERT BYPASS SWITCHER',W/2,30.2,1.3,p.B_SilkS); silk(b,'V22',W/2,32.3,1.3,p.B_SilkS); silk(b,'MIC / LINE LEVEL ONLY',W/2,34.6,1.0,p.B_SilkS); silk(b,'NO POWER AMP OUTPUTS - NO 48V',W/2,37.1,1.0,p.B_SilkS); silk(b,'1=GND 2=HOT(+) 3=COLD(-)',W/2,38.9,1.0,p.B_SilkS)
 MH=[(3.4,9.6),(50.6,9.6),(3.4,38),(50.6,36.2)]
 # H1 joins GND and the metal case through its bare ring, the other three stay insulated
-pad(fp('H1','M2.5 CHASSIS',*MH[0]),'1',*MH[0],5,5,2.7,2.7,'GND',p.PAD_SHAPE_CIRCLE); silk(b,'CHASSIS',MH[0][0]+6.2,MH[0][1],.8,p.B_SilkS)
+pad(fp('H1','M2.5 CHASSIS',*MH[0]),'1',*MH[0],5,5,2.9,2.9,'GND',p.PAD_SHAPE_CIRCLE); silk(b,'CHASSIS',MH[0][0]+6.2,MH[0][1],.8,p.B_SilkS)
 for i,(hx,hy) in list(enumerate(MH))[1:]:
     f=fp('H%d'%(i+1),'M2.5',hx,hy); q=p.PAD(f); q.SetNumber(''); q.SetAttribute(p.PAD_ATTRIB_NPTH); q.SetLayerSet(p.PAD.PTHMask())
-    q.SetShape(p.PAD_SHAPE_CIRCLE); q.SetSize(VECTOR2I(mm(2.7),mm(2.7))); q.SetDrillSize(VECTOR2I(mm(2.7),mm(2.7))); f.Add(q); q.SetPosition(V(hx,hy)); circ(hx,hy,2.4)
+    q.SetShape(p.PAD_SHAPE_CIRCLE); q.SetSize(VECTOR2I(mm(2.9),mm(2.9))); q.SetDrillSize(VECTOR2I(mm(2.9),mm(2.9))); f.Add(q); q.SetPosition(V(hx,hy)); circ(hx,hy,2.4)
     z=p.ZONE(b); z.SetIsRuleArea(True); z.SetDoNotAllowCopperPour(True); z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True); z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
     z.SetLayerSet(p.LSET.AllCuMask(2)); o=z.Outline(); o.NewOutline()
     for k in range(24): o.Append(V(hx+3*math.cos(k*math.pi/12),hy+3*math.sin(k*math.pi/12)))   # 5 mm hex spacer

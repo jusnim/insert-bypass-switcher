@@ -24,7 +24,7 @@ Welche Geräte genau passen, steht unter [Geräte](3_Geraete.md).
 | A1 | Keine Quelle braucht Phantomspeisung | +48 V bleibt an allen angeschlossenen Geräten aus, Mikrofone sind also dynamisch oder haben ein eigenes Speisegerät | entschieden |
 | A2 | Die Bearbeitung hat pro Kanal einen Eingang und einen Ausgang | einer für SEND, einer für RETURN | angenommen |
 | A3 | Verzögerung der Bearbeitung bleibt unter etwa 10 ms | nur bei digitaler Bearbeitung wichtig, ab etwa 20 ms stört sie | hängt vom angeschlossenen Gerät ab, wird für die Box nicht getestet |
-| A4 | Mikrofonpegel | 2 bis 10 mV, gerechnet mit 3 mV | angenommen |
+| A4 | Mikrofonpegel | 1 bis 10 mV, gerechnet mit 3 mV | angenommen |
 | A5 | Ausgangspegel der Bearbeitung (RETURN) | meist Line-Pegel, 0,3 bis 1,2 V, gerechnet mit 300 mV. COARSE und FINE senken ihn auf den Pegel von INPUT ab. Mikrofonpegel geht auch: COARSE 0 dB und FINE ganz rechts lassen ihn mit etwa 2,6 dB Verlust durch | angenommen |
 | A6 | Eingangswiderstand eines Mikrofoneingangs | ca. 3 kΩ | angenommen |
 | A7 | Massestörung | ca. 1 mV bei 0,1 Ω Schirmwiderstand; bei einem Gerät ohne Schutzleiter ca. 115 V über 4,4 nF | angenommen |
@@ -54,4 +54,5 @@ Alle elf Anforderungen sind in V22 gezeichnet und gerechnet. Bestätigt sind sie
 - WET ist auch bei FINE ganz rechts etwa 1,5 dB leiser als DRY. Ausgleich am Ausgangsregler des Geräts an RETURN.
 - Die Box kann nur durchleiten und leiser machen, nicht verstärken.
 - Es gibt keine Pegelanzeige. INPUT und RETURN werden nach Gehör angeglichen oder mit der Pegelanzeige des Geräts an OUTPUT: zwischen DRY und WET umschalten und FINE drehen, bis beide gleich hoch ausschlagen. Eine passive Anzeige in der Box ist nicht sinnvoll: Mikrofonsignale (wenige mV) sind viel zu schwach für Zeiger oder LED. Bei Line-Pegel ginge ein Zeigerinstrument (VU-Meter), es würde das Signal aber belasten und leicht verzerren.
+- Der Ground Loop Breaker trennt SEND/RETURN von INPUT/OUTPUT. Hängen an INPUT ein geerdetes Gerät mit unsymmetrischem Ausgang (PC, Keyboard) und an OUTPUT ein geerdetes Mischpult, kann es zwischen diesen beiden brummen. Auch Cinch-Geräte an RETURN brummen bei COARSE 0 dB stärker (am Line-Eingang gerechnet etwa 100 bis 160 µV je 1 mV Störung). Abhilfe: Line-Übertrager am unsymmetrischen Gerät.
 - Ein Gerät mit Netzteil ohne Schutzleiter, zum Beispiel ein Laptop, kann trotz Ground Loop Breaker brummen. Nur Übertrager trennen vollständig.

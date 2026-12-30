@@ -28,6 +28,10 @@ Die Spalte „INPUT“ gilt für Mikrofoneingänge an OUTPUT und SEND. Bei Line-
 
 RETURN bekommt den Ausgang der Bearbeitung. Geeignet sind Mikrofon- und Line-Ausgänge, symmetrisch oder unsymmetrisch. Bei Line-Ausgängen mit COARSE −20 dB und FINE ganz links beginnen, siehe [Schaltung](2_Schaltung.md#return-level-coarse-und-fine). **Pedale immer mit COARSE −20 dB** betreiben. **Cinch-Ausgänge und Röhrengeräte** mit −20 dB, wenn OUTPUT an einem Mikrofoneingang hängt. Hängt OUTPUT an einem Line-Eingang, COARSE 0 dB und FINE ganz rechts nehmen, sonst ist WET etwa 14 dB leiser als DRY. Bei COARSE 0 dB und FINE weit links wird RETURN für diese Geräte zu niederohmig, der Ton verliert dann Pegel und Bass.
 
+**Keinen Stereo-Ausgang** (links/rechts, zum Beispiel PC, Kopfhörer oder Stereo-Effekt) mit einem Stereokabel anschließen: Alles, was auf beiden Kanälen gleich ist, löscht sich aus, zum Beispiel Gesang. Einen Adapter nehmen, der beide Kanäle zu Mono mischt oder sie in zwei Stecker trennt, und dann nur einen Kanal anschließen. Einen Mono-Stecker nicht direkt in die Stereo-Buchse stecken, er schließt den rechten Kanal kurz.
+
+**Rückkopplung vermeiden:** Hängen OUTPUT und RETURN am selben Interface oder Mischpult, darf das Signal von OUTPUT nicht auf den Ausgang gelangen, der zu RETURN führt. Sonst pfeift es in WET.
+
 ## Pedale
 
 Pedale haben Mono-Klinken und sind unsymmetrisch. Damit es nicht brummt:
@@ -36,11 +40,11 @@ Pedale haben Mono-Klinken und sind unsymmetrisch. Damit es nicht brummt:
 2. **Von SEND zum Pedal:** ein Kabel mit Stereoklinke an der Box, deren Ring nicht angeschlossen ist: Spitze auf Spitze, Schaft auf Schaft. Ein normales Mono-Kabel legt Pin 3 auf Masse, dann kann auch DRY brummen (gerechnet bis etwa 800 µV je 1 mV Störung statt unter 1 µV). Mit offenem Ring bekommt das Pedal etwa 6 dB weniger Pegel.
 3. **Vom Pedal zu RETURN:** ein normales Mono-Kabel, COARSE auf −20 dB.
 4. **Zwischen SEND und Pedal gehört ein Interface oder Vorverstärker**, wenn ein Mikrofon an INPUT hängt oder INPUT auf −34 dB steht: SEND führt dann nur Mikrofonpegel, viel zu leise für ein Pedal. Aufbau siehe unten, Weg A oder B.
-5. **Pedal direkt an SEND** geht nur mit Line-Pegel und INPUT 0 dB. DRY ist dann etwa 20 dB lauter als WET, weil RETURN für Pedale auf COARSE −20 dB steht. Das kann nur das Gerät an OUTPUT ausgleichen.
+5. **Pedal direkt an SEND** geht nur mit Line-Pegel und INPUT 0 dB. DRY ist dann je nach Quelle etwa 13 bis 21 dB lauter als WET, weil RETURN für Pedale auf COARSE −20 dB steht. Das kann nur das Gerät an OUTPUT ausgleichen.
 
 **Warum COARSE −20 dB?** Bei 0 dB verliert ein Pedal Pegel und Bass, siehe [Last an RETURN](2_Schaltung.md#return-level-coarse-und-fine). Außerdem brummt es viel stärker, in jeder Stellung von FINE: Die Mono-Klinke macht die beiden Leitungen ungleich, und nur R1 und R2 (je 10 kΩ) gleichen das weitgehend aus. Gerechnet je 1 mV Störung sind es etwa 280 µV bei 0 dB und 8 µV bei −20 dB.
 
-**Typische Spannungen:** Mikrofon 1 bis 20 mV, E-Gitarre 0,1 bis 0,3 V, Pedal 0,1 bis 1 V, Profi-Line 1,2 V. Die 9 V eines Pedals sind nur seine Stromversorgung.
+**Typische Spannungen:** Mikrofon 1 bis 10 mV, E-Gitarre 0,1 bis 1 V, Pedal 0,1 bis 1 V, Profi-Line 1,2 V. Die 9 V eines Pedals sind nur seine Stromversorgung.
 
 ### Mikrofon, Interface und Pedal zusammen
 
@@ -69,4 +73,6 @@ SEND gibt das Original aus, solange der Schalter SEND auf ON steht, egal ob DRY 
 | Line-Eingang, Quelle liefert Line-Pegel | INPUT auf 0 dB, das Signal läuft fast ungedämpft durch. RETURN LEVEL so, dass WET gleich laut ist wie DRY | ja, über die Klinkenbuchse |
 | Unsymmetrischer Eingang (Cinch, Mono-Klinke) an OUTPUT | – | **nein**, −34 dB und FINE wirken kaum. Line-Übertrager 1:1 (symmetrisch auf unsymmetrisch) dazwischen, keine DI-Box |
 | Line-Eingang, Quelle ist ein Mikrofon | – | nein, zu leise |
+| Unsymmetrischer Eingang (Cinch, Mono-Klinke) an SEND | – | ja, mit dem Kabel mit offenem Ring wie bei [Pedalen](#pedale). Sonst kann es auch in DRY brummen |
+| Stereo-Eingang (links/rechts) von PC, Recorder oder Kamera, an SEND oder OUTPUT | – | **nein**, links und rechts kommen gegenphasig an, in Mono verschwindet der Ton. Line-Übertrager 1:1 dazwischen |
 | Kopfhörer | – | nein, braucht einen Verstärker |

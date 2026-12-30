@@ -9,7 +9,7 @@ MOD=next((a.split('=',1)[1] for a in sys.argv if a.startswith('--modelle=')),Non
 CW,CH,CD=60,70,68; T=2.0        # Aussenmasse, Wand (3D-Druck)
 GAP=8.7 if OLD else 10.0; PCB=1.6 # Abstandshalter, Platine
 DR=next((float(a.split('=')[1]) for a in sys.argv if a.startswith('--druck=')),0)   # so viel mm groesser oder kleiner druckt der Drucker (Durchmesser, Spalt)
-LB,LH,LK,LF=(12.25+DR/2,3+DR/2,5.75+DR/2,.4+DR/2)   # Lochradien: Kombi- und XLR-Buchsen, Schalterhebel (schraeg 2,54), Klinke; Luft der Deckelfuehrung
+LB,LH,LK,LF=(12.25+DR/2,2.9+DR/2,5.75+DR/2,.4+DR/2)   # Lochradien: Kombi- und XLR-Buchsen, Schalterhebel (schraeg 2,63), Klinke; Luft der Deckelfuehrung
 TOPY=39.1                       # Mitte Kombibuchsen ab Front
 XLRY=31.9; JACKY=55.0 if OLD else 57.5
 XS=(15.9,43.9) if OLD else (16,44); M=-1 if OLD else 1   # M=-1: Schraubloecher gespiegelt wie im Bild
@@ -28,7 +28,7 @@ def orig(n,key,t,ax=(0,0,1),w=0,rz=0):      # erst um z drehen, dann um ax, dann
     parts[n]=_c[key].rotate((0,0,0),(0,0,1),rz).rotate((0,0,0),ax,w).translate(t); src[n]=(key,t,ax,w,rz)
 # ---------------------------------------------------------------- TEILE
 pcb=B(PX(0),PX(54),Y0,Y1,PZ(64),PZ(0))
-for h in D['holes']: pcb=pcb.cut(Cy(PX(h[0]),PZ(h[1]),Y0-1,Y1+1,1.35))
+for h in D['holes']: pcb=pcb.cut(Cy(PX(h[0]),PZ(h[1]),Y0-1,Y1+1,1.45))
 parts['Platine']=pcb
 HT={'C':8.0,'D':2.4,'R':.7}
 def fbox(ref,w,h,t): x,y=D['pos'][ref][:2]; return B(PX(x)-w/2,PX(x)+w/2,Y0-t,Y0,PZ(y)-h/2,PZ(y)+h/2)
@@ -48,8 +48,8 @@ for ref in ('SW1','SW3','SW4','SW5'):       # Nidec ATE2D-2M3: 5 x 9.5 x 8, Buch
     case=d(B(X-2.3,X+2.3,Y0-7.4,Y0-.3,Z-4.4,Z+4.4))
     blech=d(B(X-2.5,X+2.5,Y0-8,Y0-7.4,Z-4.75,Z+4.75)).union(d(B(X-2.5,X+2.5,Y0-8,Y0-1.2,Z-4.75,Z-4.4))).union(d(B(X-2.5,X+2.5,Y0-8,Y0-1.2,Z+4.4,Z+4.75)))
     buchse=Cy(X,Z,Y0-12,Y0-8,2.0).cut(Cy(X,Z,Y0-13,Y0-11,1.6))
-    hebel=cq.Workplane('XZ',origin=(X,Y0-11,Z)).circle(.8).workplane(offset=5.75).circle(1.25).loft().union(cq.Workplane('XY').sphere(1.25).translate((X,Y0-16.75,Z)))
-    hebel=d(hebel.rotate((X,Y0-11,Z),(X+1,Y0-11,Z),-13))
+    hebel=cq.Workplane('XZ',origin=(X,Y0-10.77,Z)).circle(.8).workplane(offset=5.98).circle(1.25).loft().union(cq.Workplane('XY').sphere(1.25).translate((X,Y0-16.75,Z)))
+    hebel=d(hebel.rotate((X,Y0-10.77,Z),(X+1,Y0-10.77,Z),-13))   # Drehpunkt 10,77 mm ueber der Platine, gemessen in der Nidec-Zeichnung
     fuss=None
     for a,b in D['pads'][ref]: q=d(B(-.15,.15,Y0-.4,Y0+3.3,-.3,.3).translate((X,0,Z))).translate((PX(a)-X,0,PZ(b)-Z)); fuss=q if fuss is None else fuss.union(q)
     put(ref,(case,'schalter'),(blech,'stahl'),(buchse,'nickel'),(hebel,'chrom'),(fuss,'silber')); SWP[ref]=(X,Z)
@@ -122,7 +122,8 @@ for X in XS:
     body=body.cut(Cz(X,TOPY,zi-1,CH+1,LB)).cut(Cz(X,XLRY,-1,T+1,LB)).cut(Cz(X,JACKY,-1,T+1,LK))
     for a in (1,-1): body=body.cut(Cz(X-10*a*M,TOPY+11.5*a,zi-1,CH+1,1.6)).cut(Cz(X-9.5*a*M,XLRY-12*a,-1,T+1,1.6))
 for i,h in enumerate(D['holes']):
-    X,Z=PX(h[0]),PZ(h[1]); post=Cy(X,Z,T-.5,Y0,2.5).cut(Cy(X,Z,T-.5+1,Y0+1,1.05)); body=body.union(post)
+    X,Z=PX(h[0]),PZ(h[1]); post=Cy(X,Z,T-.5,Y0,2.5).cut(Cy(X,Z,Y0-6,Y0+1,1.05))   # Bohrung 6 mm tief, damit beim Nylondruck kein Pulver darin bleibt
+    body=body.union(post)
     parts[f'Schraube Platine {i+1}']=Cy(X,Z,Y1,Y1+1.7,2.4).union(Cy(X,Z,Y0-4.4,Y1,1.0))
 lid=B(0,CW,CD-T,CD,0,CH).edges('|Y').fillet(2); LZ=(33,)
 for z0,z1,x0,x1 in ((CH-T-2,CH-T-LF,12,48),(T+LF,T+2.2,26.5,33.5)): lid=lid.union(B(x0,x1,CD-T-3,CD-T+.5,z0,z1))   # Stege fuehren den Deckel oben und zwischen den Klinkenbuchsen

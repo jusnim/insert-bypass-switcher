@@ -10,7 +10,7 @@ def panel(X,Y,w,h,t,sub):
 txt(15,14,'Insert Bypass Switcher V22: Bohrschablone 1:1',5.5,'start',1)
 txt(15,20,'Mit 100 % drucken, nicht „an Seite anpassen“. Alle Ansichten von außen. Maße in mm. Vor dem Bohren mit den echten Teilen prüfen.',2.8,'start')
 X,Y=15,38; panel(X,Y,60,70,'Vorne','60 × 70')
-for x,y,d,t in ((9.5,21,6,'INPUT Ø 6'),(36,21,8,'FINE Ø 8'),(50.5,21,6,'COARSE Ø 6'),(39,49,6,'DRY/WET Ø 6'),(12,59.5,6,'SEND Ø 6')): hole(X+x,Y+y,d,t)
+for x,y,d,t in ((9.5,21,5.8,'INPUT Ø 5,8'),(36,21,8,'FINE Ø 8'),(50.5,21,5.8,'COARSE Ø 5,8'),(39,49,5.8,'DRY/WET Ø 5,8'),(12,59.5,5.8,'SEND Ø 5,8')): hole(X+x,Y+y,d,t)
 for i,(x,y) in enumerate(((6.4,12.6),(53.6,12.6),(6.4,41),(53.6,39.2))):
     o.append(f'<circle cx="{X+x}" cy="{Y+y}" r="2.5" fill="none" stroke="#06c" stroke-width=".2" stroke-dasharray=".8 .5"/>'); txt(X+x,Y+y+.8,f'H{i+1}',2,c='#06c')
 txt(X,Y+75,'Blau: Abstandshalter M2,5 innen, 10 mm lang. H1 Metall, H2 bis H4 Kunststoff.',2.3,'start')

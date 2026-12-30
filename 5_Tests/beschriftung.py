@@ -33,7 +33,7 @@ for n,(w,h,s) in seiten.items(): open(f'{sys.argv[1]}/{n}.svg','w').write(f'<svg
 
 # ---------------------------------------------------------------- Ansichten
 k=lambda x,y,r,c,e='':f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" {e}/>'
-hebel=lambda x,y,w=0:k(x,y,3,'#111')+k(x,y,2,'#a5a59d')+k(x,y,1.6,'#6a6a62')+f'<path transform="rotate({w} {x} {y})" d="M{x-.8} {y}L{x-1.1} {y-1.7}A1.1 1.1 0 0 1 {x+1.1} {y-1.7}L{x+.8} {y}Z" fill="#ecece8"/>'
+hebel=lambda x,y,w=0:k(x,y,2.9,'#111')+k(x,y,2,'#a5a59d')+k(x,y,1.6,'#6a6a62')+f'<path transform="rotate({w} {x} {y})" d="M{x-.8} {y}L{x-1.1} {y-1.7}A1.1 1.1 0 0 1 {x+1.1} {y-1.7}L{x+.8} {y}Z" fill="#ecece8"/>'
 teile=hebel(9.5,21)+hebel(50.5,21)+hebel(12,59.5)+hebel(39,49,-90)+k(36,21,5.5,'#0c0c0d','stroke="#55554f" stroke-width=".25"')+k(36,21,5.1,'#19191a')+'<rect x="35.5" y="15.95" width="1" height="3.3" fill="#f2f2ee"/>'
 combo=lambda x,y=28.9:k(x-10,y-11.5,1.6,'#b4b4ac')+k(x+10,y+11.5,1.6,'#b4b4ac')+k(x,y,11.9,'#111','stroke="#8a8a84" stroke-width=".35"')+k(x,y,9.6,'#30302f')+k(x,y,4.6,'#8c8c84')+k(x,y,3.3,'#000')+k(x-6.6,y-2,1.3,'#000')+k(x+6.6,y-2,1.3,'#000')+k(x,y+6.9,1.3,'#000')
 def aus(x):

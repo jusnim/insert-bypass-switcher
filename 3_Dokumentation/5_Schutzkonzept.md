@@ -29,7 +29,7 @@ Simuliert: 48 V liegen an, dann werden Pin 2 und 3 mit Pin 1 verbunden. Am INPUT
 |---|---|---|
 | V17, OUTPUT, COARSE 0 dB | −48 V | 0,5 A |
 | V18, OUTPUT | −19 bis −21 V | 2,8 A |
-| V18, SEND | −18 bis −19 V | 2,8 A |
+| V18, SEND | −18 bis −19 V | 2,8 A (SEND ON), etwa 4,5 A (SEND OFF) |
 
 Die Widerstände nehmen in der Spitze kurz bis zu etwa 80 W (OUTPUT) auf, an SEND bei SEND OFF bis zu etwa 210 W. Seit V19 ist deshalb ein stoßfester Typ vorgesehen (Panasonic ERJ-P08, 0,66 W). Das Datenblatt nennt aber keine Grenze für so kurze Impulse. Nach einem solchen Fehler R14 bis R17 nachmessen: 10 Ω.
 
