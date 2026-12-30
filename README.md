@@ -4,7 +4,7 @@ Diese passive Box schaltet ein Audiosignal zwischen Original (INPUT) und bearbei
 
 Entstanden ist sie für Mikrofone, sie funktioniert aber auch mit Line-Geräten wie Keyboards, Effektgeräten und Mischpulten.
 
-> **Stand V22 (30.12.2026):** am Rechner geprüft, aber noch nicht gebaut und nicht gemessen. **V22 ersetzt V21** und unterdrückt Brummen im WET-Weg deutlich besser: FINE ist jetzt ein einfaches Poti quer zwischen beiden Leitungen. Dafür endet FINE rechts bei −3 dB statt 0 dB, und C2 bis C5 werden nach der Lieferung kurz nachgemessen. Nicht mit Dateien älterer Versionen mischen.
+> **Stand V22 (30.12.2026):** am Rechner geprüft, aber noch nicht gebaut und nicht gemessen. Die Schaltung ist auf möglichst wenig Brummen ausgelegt. Dafür endet FINE rechts bei −3 dB statt 0 dB, und C2 bis C5 werden nach der Lieferung kurz nachgemessen.
 
 <p>
   <img src="2_Bilder/front.png" alt="Frontplatte mit Schaltern, Regler und farbigem Signalweg" width="380">
@@ -25,7 +25,7 @@ flowchart LR
 | Element | Stellungen | Aufgabe |
 |---|---|---|
 | INPUT (SW5) | 0 dB, −34 dB LINE → MIC | **0 dB:** Signal geht unverändert durch, für Mikrofon → Mikrofoneingang und Line → Line-Eingang. **−34 dB:** nur wenn ein Line-Gerät an INPUT hängt, OUTPUT und SEND aber an Mikrofoneingängen |
-| Umschalter (SW1) | DRY, WET | wählt, was am OUTPUT ankommt: DRY ist das Original von INPUT, WET das bearbeitete Signal von RETURN. Auf Platine und Schaltplan heißt er OUTPUT SOURCE mit INPUT und RETURN |
+| Umschalter (SW1) | DRY, WET | wählt, was am OUTPUT ankommt: DRY ist das Original von INPUT, WET das bearbeitete Signal von RETURN. Auf der Platine heißt er OUTPUT SOURCE mit INPUT und RETURN |
 | SEND (SW3) | ON, OFF | ON gibt das Original dauerhaft aus, egal ob DRY oder WET gewählt ist. OFF legt SEND auf Masse |
 | RETURN LEVEL COARSE (SW4) | 0 dB, −20 dB | senkt RETURN zusätzlich um etwa 20 dB |
 | RETURN LEVEL FINE (RV1) | stufenlos | Pegel von RETURN fein, von −3 dB (rechts) bis etwa −37 dB (links), immer zusätzlich zu COARSE |
@@ -51,13 +51,12 @@ Ist DRY plötzlich viel leiser, SEND auf OFF stellen. Wird es wieder laut, hat d
 
 | Ordner | Inhalt |
 |---|---|
-| [`1_JLCPCB_Bestellung`](1_JLCPCB_Bestellung) | Gerber, Stückliste (BOM) und Bestückungspositionen (CPL) |
+| [`1_Bestellung`](1_Bestellung/README.md) | was wo gekauft wird, dazu ein Ordner je Händler: Platine (JLCPCB), Druckdateien des Testgehäuses (JLC3DP), Einkaufslisten (Mouser, Thomann) |
 | [`2_Bilder`](2_Bilder) | Front, Gehäuse, Platine, Schaltplan |
 | [`3_Dokumentation`](3_Dokumentation/README.md) | [Anforderungen](3_Dokumentation/1_Anforderungen.md), [Schaltung](3_Dokumentation/2_Schaltung.md), [Geräte](3_Dokumentation/3_Geraete.md), [Gehäuse](3_Dokumentation/4_Gehaeuse.md), [Alternativen](3_Dokumentation/6_Alternativen.md) |
 | [`5_Schutzkonzept.md`](3_Dokumentation/5_Schutzkonzept.md) | was kaputtgehen kann und was dagegen hilft |
-| [`4_Quelldateien`](4_Quelldateien) | KiCad-Platine und Python-Skript zum Erzeugen |
-| [`5_Tests`](5_Tests) | Prüfprogramme für Schaltung, Bestelldaten und Gehäuse, mit Ergebnis für [Schaltung](5_Tests/ergebnis_schaltung.md), [Szenarien](5_Tests/ergebnis_szenarien.md) und [Ende zu Ende](5_Tests/ergebnis_ende_zu_ende.md) |
-| [`6_Gehaeuse`](6_Gehaeuse) | 3D-Modell (STEP, STL), [Bohrschablone 1:1](6_Gehaeuse/bohrschablone_1zu1.pdf) und Beschriftung aller Seiten als Vektorgrafik |
+| [`4_Quelldateien`](4_Quelldateien/README.md) | KiCad-Platine und Gehäuse (3D-Modell, [Bohrschablone 1:1](4_Quelldateien/Gehaeuse/bohrschablone_1zu1.pdf), Beschriftung), dazu die Programme zum Erzeugen |
+| [`5_Tests`](5_Tests/README.md) | Prüfprogramme und Ergebnisse, mit Erklärung jeder Datei |
 
 ## Schaltung und Platine
 
@@ -73,32 +72,11 @@ Die Platine ist 54 × 64 mm groß, das [Gehäuse](2_Bilder/gehaeuse.png) 60 × 7
 
 ## Nachbauen
 
-### 1. Platine bei JLCPCB bestellen
+### 1. Bestellen
 
-JLCPCB bestückt alles außer den Buchsen.
+Was wo gekauft wird, steht mit Stückzahlen und Bestellanleitung unter [Bestellung](1_Bestellung/README.md): Platine und Testgehäuse bei JLCPCB und JLC3DP, Buchsen, Knopf und Schrauben einzeln.
 
-1. **Lagerbestand prüfen:** C2921532 (Schalter Nidec ATE2D-2M3-10-Z, vier pro Platine, am 30.12.2026 waren es 26), C18213420 (Poti CTR R09542N0, eins pro Platine, 105), C344075 (Elkos C2 bis C5), C136889 (R1, R2) und C17887 (R18, R19). Andere Schalter passen nicht auf die Platine.
-2. `gerber_v22.zip` hochladen, nicht entpacken. Einstellungen: 2 Lagen, 54 × 64 mm, FR-4, **1,6 mm dick**, 1 oz Kupfer. Farbe **grün**, Oberfläche HASL bleifrei (ENIG geht auch). Andere Farben schränken die Bestückung „Economic“ ein. Bietet JLCPCB Randstreifen oder Passlöcher an, „Added by JLCPCB“ wählen und Randstreifen später abbrechen.
-3. Zuerst die kleinste Menge bestellen. Als Bestückung „Economic“ wählen, für „Standard“ ist die Platine zu klein.
-4. Bestückung der **Oberseite (Top Side)** wählen, dann `stueckliste_bom_v22.csv` und `bestueckung_cpl_v22.csv` hochladen. **Keinen automatisch vorgeschlagenen Ersatz annehmen.**
-5. In der Vorschau prüfen: Strich von D1 bis D4 und Plus von C2 bis C5 müssen zur Markierung auf der Platine passen: Plus bei C2 und C3 links, bei C4 und C5 unten. Schalter und Poti müssen in ihren Rechtecken liegen, die drei Stifte des Potis unten. Passt etwas nicht, das Teil in der Vorschau drehen und nicht so bestellen.
-6. **Testgehäuse bei JLC3DP**, geht im selben Warenkorb: `6_Gehaeuse/gehaeuse.stl` und `6_Gehaeuse/deckel.stl` hochladen, Einheit mm, je ein Stück pro Box. Material Nylon (PA12, MJF oder SLS), kein sprödes Harz, weil sich die Schrauben ihr Gewinde selbst schneiden.
-
-### 2. Weitere Teile (pro Box)
-
-| Anzahl | Teil | Typ |
-|---|---|---|
-| 1 | Drehknopf für FINE | Same Sky **SPK-010A**, schwarz mit weißem Strich, 11 × 13,5 mm. Gibt es wie die Klinkenbuchsen bei Mouser |
-| 2 | Kombibuchse für INPUT und RETURN | Neutrik NCJ6FI-S |
-| 2 | XLR-Buchse für SEND und OUTPUT | Neutrik NC3MD-L-1 |
-| 2 | Klinkenbuchse für SEND und OUTPUT | Neutrik NMJ6HFD2, vorne ganz aus Kunststoff. SEND darf das Metallgehäuse nicht berühren, deshalb keine Buchse mit Metallring nehmen |
-| 4 | Schraube für die Kombibuchsen | Blechschraube 2,9 × 8 mm, Linsenkopf (kein Senkkopf), zum Beispiel Neutrik A-SCREW-1-8. Keine M3-Schraube |
-| 4 + 4 | Schraube und Mutter für die XLR-Buchsen | M3 × 8 mm Senkkopf, Mutter M3. Nicht länger |
-| 4 | Schraube für die Platine | M2,5 × 6 mm, Linsen- oder Zylinderkopf, kein Senkkopf |
-| 2 | Schraube für den Deckel | M2,5 × 6 mm, Linsen- oder Zylinderkopf, kein Senkkopf |
-| – | Kleinteile | Litze 0,25 bis 0,5 mm², etwa 3 m. Schrumpfschlauch. Kleber für Nylon, zum Beispiel Zweikomponenten-Epoxid |
-
-Die Muttern der Klinkenbuchsen liegen bei. Beim Auspacken prüfen, ob auch die Scheiben dabei sind.
+### 2. Elkos prüfen
 
 Reihenfolge: erst die Elkos ansehen und messen, dann die Kabel zu den Buchsen anlöten.
 
@@ -112,7 +90,7 @@ Reihenfolge: erst die Elkos ansehen und messen, dann die Kabel zu den Buchsen an
 
 ### 3. In das Gehäuse einbauen
 
-Zum Anpassen zuerst `6_Gehaeuse/gehaeuse.stl` und `deckel.stl` in Kunststoff drucken. Die [Bohrschablone](6_Gehaeuse/bohrschablone_1zu1.pdf) mit 100 % drucken und den Maßstab nachmessen.
+Zum Anpassen zuerst das [Testgehäuse](1_Bestellung/JLC3DP) in Kunststoff drucken. Die [Bohrschablone](4_Quelldateien/Gehaeuse/bohrschablone_1zu1.pdf) mit 100 % drucken und den Maßstab nachmessen.
 
 **Welches Kabel an welchen Kontakt?** Die Zahlen 1, 2 und 3 stehen auf der Platine und an den XLR-Kontakten.
 
@@ -163,60 +141,9 @@ Mit dem Multimeter, ohne angeschlossene Geräte.
 | RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, WET, FINE links | 20,6 kΩ |
 | RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, WET, FINE Mitte | etwa 22 kΩ. Bei etwa 25 kΩ ist es ein lineares Poti (B103), also das falsche |
 
-## Platine neu erzeugen
-
-`platine_erzeugen.py` nutzt die Python-Schnittstelle `pcbnew` von KiCad. Die vorliegenden Daten stammen aus KiCad 7.0.11. Das Skript erwartet die Footprints unter `/usr/share/kicad/footprints/` (Linux).
-
-```bash
-mkdir -p build && cd build
-python3 ../4_Quelldateien/platine_erzeugen.py
-cd ..
-```
-
-Es schreibt die KiCad-Platine, `bestueckung_cpl_v22.csv` und den Prüfbericht `drc.rpt` in den aktuellen Ordner. Nach Änderungen an Bauteilen sucht `--suche` neue Leiterbahnen, das dauert mehrere Minuten. `platine_bild.py <platine> <bild.png>` erzeugt das Bild der Platine, `schaltplan_bild.py <bild.svg>` den Schaltplan. Danach die Gerber-Dateien neu exportieren und alle Dateien aus `gerber` außer `.gbrjob` als `gerber_v22.zip` packen. Platine, ZIP und CPL gehören immer zusammen, sonst meldet `bestelldaten_testen.py` einen Fehler:
-
-```bash
-P=build/insert_bypass_switcher_v22.kicad_pcb
-mkdir -p build/gerber
-kicad-cli pcb export gerbers -o build/gerber/ --subtract-soldermask -l F.Cu,B.Cu,F.Mask,B.Mask,F.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts $P
-kicad-cli pcb export drill -o build/gerber/ --format excellon --excellon-separate-th $P
-```
-
-## Am Rechner prüfen
-
-```bash
-P=4_Quelldateien/insert_bypass_switcher_v22.kicad_pcb
-mkdir -p build
-python3 5_Tests/schaltung_testen.py $P build/bericht.md
-python3 5_Tests/szenarien_testen.py $P build/szenarien.md      # alle Geräte in allen Stellungen, Aufbaufehler
-python3 5_Tests/bestelldaten_testen.py $P 1_JLCPCB_Bestellung
-python3 5_Tests/ende_zu_ende_testen.py . --wav=build            # ganze Kette von den Bestelldateien bis zum Ton, mit Hörproben
-python3 5_Tests/lieferstand_luecken.py                         # Aufdruck, Gerber, Stückliste, Bilder
-python3 5_Tests/lieferstand_zahlen.py                          # Zahlen der Doku nachgerechnet
-python3 5_Tests/lieferstand_texte.py                           # Warnungen und Berichte
-python3 5_Tests/platine_lesen.py $P build/platine.json
-python3 5_Tests/gehaeuse_modell.py build/platine.json build/gehaeuse
-python3 5_Tests/passung_testen.py build/platine.json            # Maße, Toleranzen, Bohrschablone
-python3 5_Tests/lieferstand_mechanik.py                        # Druckdateien, Bohrschablone als Bild
-python3 5_Tests/bohrschablone.py build/bohrschablone.svg
-```
-
-Nötig sind KiCad 7, numpy und ngspice, für das Gehäuse zusätzlich `cadquery`, `pdftotext` und `pdftoppm` (Paket poppler-utils), für `lieferstand_*.py` auch `trimesh`, `pillow` und `rsvg-convert` (Paket librsvg2-bin). `beschriftung.py <ordner>` (der Ordner muss vorhanden sein) zeichnet die Beschriftung und die Bilder von Front und Gehäuse als SVG.
-
-Drehbare 3D-Ansicht mit den Originalmodellen der Hersteller (`ansicht.html` öffnen, sie lädt `modell.js` aus demselben Ordner):
-
-```bash
-sh 5_Tests/modelle_laden.sh build/modelle
-python3 5_Tests/ansicht_bauen.py build/platine.json 2_Bilder/platine.png build/modelle build/modell.js
-python3 5_Tests/einbau_testen.py build/platine.json build/modelle   # lassen sich alle Teile einsetzen?
-cp 5_Tests/ansicht.html build/
-```
-
-Dafür sind zusätzlich `trimesh`, `pillow`, `curl` und `rsvg-convert` (Paket librsvg2-bin) nötig. Die Herstellermodelle gehören Neutrik und liegen deshalb nicht im Repository.
-
 ## Offen
 
-- [ ] Vor dem Bestellen den Lagerbestand von C17887 (R18, R19), C136889 (R1, R2), C344075 (C2 bis C5), C2921532 (Schalter, vier pro Platine) und C18213420 (Poti) bei JLCPCB prüfen
+- [ ] Vor dem Bestellen den [Lagerbestand bei JLCPCB](1_Bestellung/README.md#platine-bei-jlcpcb) prüfen
 - [ ] Am ersten Aufbau nach Gehör prüfen, ob FINE bei COARSE 0 dB unter −15 dB fein genug regelt
 - [ ] Platine in Originalgröße ausdrucken und mit echten Teilen vergleichen
 - [ ] Einen Kanal bauen und messen

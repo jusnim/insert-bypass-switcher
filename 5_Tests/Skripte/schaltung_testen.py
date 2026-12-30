@@ -83,7 +83,7 @@ for c,lo in (('0',-20),('-20',-50)):
     for q in (.1,.15,.25):   # jeder Startwinkel in Schritten von 0,25 Grad
         L_=[gain(S(c),'RETURN','OUTPUT',fine=x/1200,v={'MITTE':q}) for x in range(1201)]; mono&=all(b-a>-.001 for a,b in zip(L_,L_[1:])); m=max(m,*(b-a for a,b in zip(L_,L_[8:]) if a>=lo))
     check(f'FINE einstellbar, COARSE {c} dB'.replace('-','−'),mono and m<3,f'wird nach rechts nie leiser; oberhalb von {lo} dB höchstens {m:.1f} dB je 2° Drehung, auch im ungünstigsten Fall der Kennlinie'.replace('.',',').replace(' -',' −'))
-ht=re.search(r'const KURVE=(\[\[.*?\]\]);',open(os.path.dirname(os.path.abspath(__file__))+'/ansicht.html').read()); check('3D-Ansicht rechnet mit derselben Kennlinie',ht and tuple(map(tuple,eval(ht[1])))==KURVE[.15],f'{len(KURVE[.15])} Stützstellen')
+ht=re.search(r'const KURVE=(\[\[.*?\]\]);',open(os.path.dirname(os.path.abspath(__file__))+'/../../4_Quelldateien/Gehaeuse/ansicht.html').read()); check('3D-Ansicht rechnet mit derselben Kennlinie',ht and tuple(map(tuple,eval(ht[1])))==KURVE[.15],f'{len(KURVE[.15])} Stützstellen')
 w=0
 for s in STATES:
     for fr in ('INPUT','RETURN'):
@@ -172,7 +172,7 @@ for j in J:
     q=[{k.lower():v for k,v in d.items()} for d in q]; pk=lambda names:max((abs(d.get((a+n+k).lower(),0)) for d in q for n in names if n!=j for a in 'np' for k in '23'),default=0)
     rv=max(0,-min(d.get('rc%d'%c,0) for d in q for c in (2,3,4,5))); pw=max(d.get('wr%d'%r,0) for d in q for r in (14,15,16,17))
     a,b=pk(('INPUT','RETURN')),pk(('SEND','OUTPUT')); say(f'| {j} | {a:.0f} V | {b:.0f} V | {rv:.0f} V | {pw:.0f} W |')
-    if a>{'INPUT':.5,'SEND':19.5,'RETURN':.5,'OUTPUT':21.5}[j] or b>19.5: bad.append(f'48 V an {j}: {a:.1f} V und {b:.1f} V an den Geraeten, mehr als bei V21')
+    if a>{'INPUT':.5,'SEND':19.5,'RETURN':.5,'OUTPUT':21.5}[j] or b>19.5: bad.append(f'48 V an {j}: {a:.1f} V und {b:.1f} V an den Geraeten, mehr als erlaubt')
 say(f'\nAusgewertete Simulationen: {len(R)-miss} von {len(R)}.')
 if miss: bad.append(f'{miss} Simulationen ohne Ergebnis')
 say('\n## Ergebnis\n\n'+('Alle Prüfungen bestanden.' if not bad else 'Auffällig:\n\n'+'\n'.join('- '+b for b in bad)))

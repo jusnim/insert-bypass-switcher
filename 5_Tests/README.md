@@ -1,0 +1,73 @@
+# Tests
+
+Alles wird gerechnet oder am 3D-Modell geprüft, gemessen ist noch nichts. Die Programme liegen in [`Skripte`](Skripte), die Berichte in [`Ergebnisse`](Ergebnisse).
+
+## Ergebnisse
+
+| Bericht | Frage | Erzeugt von |
+|---|---|---|
+| [Schaltung](Ergebnisse/ergebnis_schaltung.md) | Stimmen Pegel, Brummen, Schutz und Bauteilausfälle? | `schaltung_testen.py` |
+| [Szenarien](Ergebnisse/ergebnis_szenarien.md) | Funktioniert es mit allen Geräten in allen Stellungen, und findet die Messtabelle Aufbaufehler? | `szenarien_testen.py` |
+| [Ende zu Ende](Ergebnisse/ergebnis_ende_zu_ende.md) | Ergibt sich aus den Bestelldateien eine funktionierende Box? | von Hand geschrieben, `ende_zu_ende_testen.py` vergleicht die wichtigsten Zahlen |
+
+## Skripte
+
+### Schaltung und Bestellung
+
+| Datei | Aufgabe |
+|---|---|
+| `schaltung_testen.py` | rechnet die Schaltung so durch, wie sie in der KiCad-Platine steht, auch den Unfall mit 48 V |
+| `szenarien_testen.py` | rechnet alle Schalterstellungen mit allen Gerätearten und prüft, ob das Multimeter Aufbaufehler findet |
+| `bestelldaten_testen.py` | vergleicht Gerber, Stückliste und Bestückung mit der Platine |
+| `ende_zu_ende_testen.py` | baut aus den Bestelldateien am Rechner eine Box, misst und benutzt sie. Schreibt auf Wunsch Hörproben |
+| `ende_zu_ende_daten.json` | Werte und Maße der Bauteile mit Quelle, gehört zu `ende_zu_ende_testen.py` |
+
+### Gehäuse und Einbau
+
+| Datei | Aufgabe |
+|---|---|
+| `passung_testen.py` | prüft Maße und Toleranzen und vergleicht Modell, Doku, Druckdateien und Bohrschablone |
+| `einbau_testen.py` | schiebt alle Teile am 3D-Modell hinein: Lässt sich die Box zusammenbauen? |
+
+### Passen alle Dateien zusammen?
+
+| Datei | Aufgabe |
+|---|---|
+| `lieferstand_luecken.py` | Aufdruck, Gerber, Stückliste, Bilder, Schaltplanwerte und Links |
+| `lieferstand_zahlen.py` | rechnet die Zahlen aus README und Doku nach |
+| `lieferstand_texte.py` | wichtige Warnungen und Einbausätze sind vorhanden, Berichte sind aktuell |
+| `lieferstand_mechanik.py` | Druckdateien, Gesamtmodell und Bohrschablone |
+
+## Starten
+
+Alle Befehle im Hauptordner des Projekts ausführen. Ein Programm mit Fehlern endet mit einer Zeile `FEHLER`.
+
+```bash
+P=4_Quelldateien/Platine/insert_bypass_switcher_v22.kicad_pcb
+mkdir -p build
+python3 5_Tests/Skripte/schaltung_testen.py $P build/bericht.md
+python3 5_Tests/Skripte/szenarien_testen.py $P build/szenarien.md
+python3 5_Tests/Skripte/bestelldaten_testen.py $P 1_Bestellung/JLCPCB
+python3 5_Tests/Skripte/ende_zu_ende_testen.py . --wav=build
+python3 5_Tests/Skripte/lieferstand_luecken.py
+python3 5_Tests/Skripte/lieferstand_zahlen.py
+python3 5_Tests/Skripte/lieferstand_texte.py
+```
+
+Gehäuse. Die ersten beiden Befehle erzeugen das Modell mit den [Gehäuseprogrammen](../4_Quelldateien/README.md#gehäuse):
+
+```bash
+python3 4_Quelldateien/Gehaeuse/platine_lesen.py $P build/platine.json
+python3 4_Quelldateien/Gehaeuse/gehaeuse_modell.py build/platine.json build/gehaeuse
+python3 5_Tests/Skripte/passung_testen.py build/platine.json
+python3 5_Tests/Skripte/lieferstand_mechanik.py
+```
+
+Einbautest mit den Originalmodellen der Hersteller:
+
+```bash
+sh 4_Quelldateien/Gehaeuse/modelle_laden.sh build/modelle
+python3 5_Tests/Skripte/einbau_testen.py build/platine.json build/modelle
+```
+
+**Nötig sind:** KiCad 7, numpy und ngspice. Für das Gehäuse zusätzlich `cadquery`, `pdftotext` und `pdftoppm` (Paket poppler-utils), für `lieferstand_*.py` auch `trimesh`, `pillow` und `rsvg-convert` (Paket librsvg2-bin), für die Herstellermodelle `curl`.

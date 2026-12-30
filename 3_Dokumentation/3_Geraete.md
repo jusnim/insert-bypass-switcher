@@ -44,6 +44,16 @@ Pedale haben Mono-Klinken und sind unsymmetrisch. Damit es nicht brummt:
 
 **Warum COARSE −20 dB?** Bei 0 dB verliert ein Pedal Pegel und Bass, siehe [Last an RETURN](2_Schaltung.md#return-level-coarse-und-fine). Außerdem brummt es viel stärker, in jeder Stellung von FINE: Die Mono-Klinke macht die beiden Leitungen ungleich, und nur R1 und R2 (je 10 kΩ) gleichen das weitgehend aus. Gerechnet je 1 mV Störung sind es etwa 280 µV bei 0 dB und 8 µV bei −20 dB.
 
+**Warum der offene Ring?** Eine Mono-Klinke an SEND verbindet Pin 3 mit Masse, dadurch wird auch DRY unsymmetrisch:
+
+| Stecker in SEND (SEND ON) | Brummen in DRY je 1 mV Störung | Pegel am Pedal |
+|---|---|---|
+| Mono-Klinke, Quelle erdfrei (Mikrofon) | ca. 95 µV | −1 dB |
+| Mono-Klinke, Quelle geerdet (Line) | ca. 415 µV, je nach Quelle bis etwa 800 µV, DRY wird außerdem leiser | etwa −3 dB |
+| **Stereoklinke, Ring nicht angeschlossen** | **unter 1 µV** | etwa −7 dB |
+
+Der offene Ring schützt nur DRY. Am Eingang des Pedals bleibt die volle Störung, weil er unsymmetrisch ist. Dagegen hilft nur Punkt 1.
+
 **Typische Spannungen:** Mikrofon 1 bis 10 mV, E-Gitarre 0,1 bis 1 V, Pedal 0,1 bis 1 V, Profi-Line 1,2 V. Die 9 V eines Pedals sind nur seine Stromversorgung.
 
 ### Mikrofon, Interface und Pedal zusammen

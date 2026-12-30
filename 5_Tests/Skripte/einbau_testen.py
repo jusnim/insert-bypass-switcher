@@ -1,7 +1,7 @@
 """Laesst sich die Box zusammenbauen? Schiebt alle Teile am 3D-Modell hinein.   (braucht cadquery)
 python einbau_testen.py platine.json modellordner [--druck=-0.3]   (Modelle aus modelle_laden.sh; --druck: Loecher und Spalte so viel enger)"""
 import cadquery as cq,numpy as np,math,heapq,sys,os,time
-H=os.path.dirname(os.path.abspath(__file__)); PJ,MO=sys.argv[1:3]; q=open(H+'/gehaeuse_modell.py').read()
+H=os.path.dirname(os.path.abspath(__file__)); PJ,MO=sys.argv[1:3]; q=open(H+'/../../4_Quelldateien/Gehaeuse/gehaeuse_modell.py').read()
 def bau(*opt):          # Teile und Gehaeuse ohne die Pruefungen
     import tempfile; alt=sys.argv; sys.argv=['x',PJ,tempfile.mkdtemp(),*opt,*alt[3:]]; g={'__name__':'m'}; exec(q[:q.index('# ---------------------------------------------------------------- PRUEFUNG')],g); sys.argv=alt; return g
 fehler=0

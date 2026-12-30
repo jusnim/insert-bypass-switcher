@@ -1,10 +1,10 @@
 """Laeuft mit: python3 (System, pcbnew, numpy).  python3 lieferstand_zahlen.py [repo]
 Rechnet Zahlen aus README und Doku mit eigenem Knotensolver nach (Netze aus der Platine, Kontakttabelle aus dem Nidec-Datenblatt S. 452: Hebel links 2-3/5-6, rechts 2-1/5-4)."""
 import sys,re,math,os,pcbnew as p,numpy as np
-R=os.path.abspath(sys.argv[1] if len(sys.argv)>1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); nf=0
+R=os.path.abspath(sys.argv[1] if len(sys.argv)>1 else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); nf=0
 def ck(ok,t,x=''): global nf; nf+=not ok; print(('ok     ' if ok else 'FEHLER ')+t,x,flush=True)
 rd=lambda f:open(R+'/'+f,encoding='utf8').read(); z=lambda s:float(s.replace('−','-').replace(',','.').replace('–','-'))
-b=p.LoadBoard(R+'/4_Quelldateien/insert_bypass_switcher_v22.kicad_pcb'); F={f.GetReference():f for f in b.GetFootprints()}; mm=p.ToMM
+b=p.LoadBoard(R+'/4_Quelldateien/Platine/insert_bypass_switcher_v22.kicad_pcb'); F={f.GetReference():f for f in b.GetFootprints()}; mm=p.ToMM
 N=lambda r,k:[q for q in F[r].Pads() if q.GetNumber()==k][0].GetNetname(); pos=lambda r,k:(lambda v:(mm(v.x),mm(v.y)))([q for q in F[r].Pads() if q.GetNumber()==k][0].GetPosition())
 val=lambda s:float(re.sub('[kR]','.',s).rstrip('.'))*(1e3 if 'k' in s else 1)
 RES={r:val(f.GetValue()) for r,f in F.items() if re.fullmatch(r'R\d+',r)}
@@ -52,12 +52,12 @@ for inp in (OBEN,UNTEN):
     for x,pa,t in ((100,r'FINE rechts \| ([\d,]+) kΩ',.06),(0,r'FINE links \| ([\d,]+) kΩ',.06),(50,r'FINE Mitte \| etwa ([\d,]+) kΩ',.3)): nah(ohm(netz(inp,UNTEN,OBEN,RECHTS,x),r2,r3)/1e3,w(pa),t,f'README RETURN 2-3, FINE {x} %','kΩ')
 nah(ohm(netz(OBEN,OBEN,OBEN,LINKS,50),jn('RETURN','1'),i1),100,1,'README Pin 1 RETURN gegen INPUT','Ω')
 # Pegeltabellen
-d2,d7=rd('3_Dokumentation/2_Schaltung.md'),rd('3_Dokumentation/7_Konzept_V22.md')
+d2=rd('3_Dokumentation/2_Schaltung.md')
 for co,n in ((OBEN,'0 dB'),(UNTEN,'−20 dB')):
     m=re.search(r'^\| '+n+r' \| (−\d+) dB oder leiser \| (−\d+) dB \| (−\d+) dB \| (−[\d,]+) dB',d2,re.M)
     for x,v in zip((0,25,50,100),m.groups()): nah(ret(co,x),z(v),.75,f'Schaltungsdoku COARSE {n}, FINE {x} %')
-    m=re.search(r'^\| COARSE '+n+r' \| '+' \\| '.join([r'(−[\d,]+)']*7)+r' \|',d7,re.M)
-    for x,v in zip((0,5,10,25,50,75,100),m.groups()): nah(ret(co,x),z(v),.35,f'Konzept COARSE {n}, FINE {x} %')
+    m=re.search(r'^\| COARSE '+n+r' \| '+' \\| '.join([r'(−[\d,]+)']*7)+r' \|',d2,re.M)
+    for x,v in zip((0,5,10,25,50,75,100),m.groups()): nah(ret(co,x),z(v),.35,f'Schaltungsdoku Regelweg COARSE {n}, FINE {x} %')
 nah(ret(OBEN,100,10000),-1.3,.15,'Schaltungsdoku Line 10 kΩ, COARSE 0 dB'); nah(ret(UNTEN,100,10000),-15,.5,'Schaltungsdoku Line 10 kΩ, COARSE -20 dB')
 nah(dry(OBEN),-1.1,.06,'DRY, SEND ON'); nah(dry(UNTEN),-34,.5,'DRY -34 dB'); nah(dry(OBEN)-ret(OBEN,100),1.5,.15,'WET ganz rechts leiser als DRY')
 L=[(x,ret(OBEN,x)) for x in np.arange(5,100,.25)]; zi=lambda t,co=OBEN:min(np.arange(5,100,.25),key=lambda x:abs(ret(co,x)-t))
@@ -68,18 +68,18 @@ d6=rd('3_Dokumentation/6_Alternativen.md')
 for r,a,l in ((300,-2.6,600),(220,-2.1,440),(68,-1.1,136)): e={'R18':r,'R19':r}; nah(ret(OBEN,100,res=e),a,.06,f'Alternativen R18 {r} Ω rechts'); nah(lastR(OBEN,0,e),l,3,f'Alternativen R18 {r} Ω Last','Ω')
 nah((28/9620)**2*4700,.04,.002,'Schutz Nr. 5: Leistung R7 bei 28 V','W'); nah(1e3/(2*math.pi*50*22e-3),145,1,'C2 bei 50 Hz','Ω'); nah(1/(2*math.pi*1e6*1e-8),16,.2,'C1 bei 1 MHz','Ω'); nah(115*2*math.pi*50*4.4e-9*1e3,.16,.005,'Strom ohne Schutzleiter','mA'); nah(.7746*10**(24/20)*2**.5/2,8.7,.05,'+24 dBu Spitze je Leitung','V')
 # Ansicht: Formel gegen Rechnung, alle Knopfstellungen
-an=rd('5_Tests/ansicht.html'); K=eval(re.search(r'const KURVE=(\[\[.*?\]\]);',an)[1]); ck([tuple(a) for a in K]==[tuple(a) for a in KU],'Ansicht: Kennlinie 15A'); ab=0
+an=rd('4_Quelldateien/Gehaeuse/ansicht.html'); K=eval(re.search(r'const KURVE=(\[\[.*?\]\]);',an)[1]); ck([tuple(a) for a in K]==[tuple(a) for a in KU],'Ansicht: Kennlinie 15A'); ab=0
 for co,add in ((OBEN,0),(UNTEN,2e4)):
     for x in range(0,101,2): rv=max(10,100*np.interp(x,*zip(*K))); P=1/(1/rv+1/2808); ab=max(ab,abs(db(P/(P+750+add))-ret(co,x)))
 ck('p/(p+750+(stand.SW4?2e4:0))' in an and ab<.6,'Ansicht: Pegelformel weicht von der Rechnung hoechstens ab um',f'{ab:.2f} dB')
 ck("SW5:['0 dB','−34 dB, LINE → MIC'],SW4:['0 dB','−20 dB'],SW3:['ON','OFF'],SW1:['DRY','WET']" in an,'Ansicht: Stellungsnamen (0 = Hebel oben oder links)')
 # Beschriftung der Front gegen Kontakte
-v=rd('6_Gehaeuse/beschriftung/vorne.svg'); T=[(m[3],float(m[1]),float(m[2])) for m in re.finditer(r'<text x="([\d.]+)" y="([\d.]+)"[^>]*>([^<]+)</text>',v)]
+v=rd('4_Quelldateien/Gehaeuse/beschriftung/vorne.svg'); T=[(m[3],float(m[1]),float(m[2])) for m in re.finditer(r'<text x="([\d.]+)" y="([\d.]+)"[^>]*>([^<]+)</text>',v)]
 S={r:(mm(F[r].GetPosition().x)-100+3,mm(F[r].GetPosition().y)-60+3) for r in ('SW1','SW3','SW4','SW5','RV1')}
 def ri(sw,txt): c=S[sw]; t=min((t for t in T if t[0]==txt),key=lambda t:math.dist(t[1:],c)); y=t[2]-1; return (LINKS if t[1]<c[0] else RECHTS) if sw=='SW1' else (OBEN if y<c[1] else UNTEN)
 for sw,txt,a in (('SW5','0 dB',{('IN2','INR2'),('IN3','INR3')}),('SW5','−34 dB',{('IN2','PI2'),('IN3','PI3')}),('SW4','0 dB',{('A2','RTN2'),('A3','RTN3')}),('SW4','−20 dB',{('A2','B2'),('A3','B3')}),('SW3','ON',{('SND2','IN2'),('SND3','IN3')}),('SW3','OFF',{('SND2','LOOP_GND'),('SND3','LOOP_GND')}),('SW1','DRY',{('OUT2','IN2'),('OUT3','IN3')}),('SW1','WET',{('OUT2','RO2'),('OUT3','RO3')})): ck(set(kontakt(sw,ri(sw,txt)))==a,f'Front: Hebel auf {txt} ({sw}) schliesst {sorted(a)}')
 l=[t for t in T if t[0]=='−37 dB'][0]; r=[t for t in T if t[0]=='−3 dB'][0]; ck(l[1]<S['RV1'][0]<r[1] and N('RV1','1')=='RO3' and pos('RV1','1')[0]<pos('RV1','3')[0],'Front: FINE links leise, rechts laut')
-o=rd('6_Gehaeuse/beschriftung/oben.svg'); ck('MIC / LINE LEVEL ONLY' in o and 'NO POWER AMP OUTPUTS · NO 48V' in o,'Warnung auf der Oberseite')
+o=rd('4_Quelldateien/Gehaeuse/beschriftung/oben.svg'); ck('MIC / LINE LEVEL ONLY' in o and 'NO POWER AMP OUTPUTS · NO 48V' in o,'Warnung auf der Oberseite')
 # Brummen: 1 mV / 50 Hz zwischen den Geraetemassen, unsymmetrisches Geraet an RETURN (Ring auf Schaft)
 d3,d1=rd('3_Dokumentation/3_Geraete.md'),rd('3_Dokumentation/1_Anforderungen.md')
 def brumm(co,zl,rs): V=loes(netz(OBEN,co,OBEN,RECHTS,100)+last('OUTPUT',zl)+last('SEND',3000)+[(jn('RETURN','2'),jn('RETURN','1'),1/rs),(jn('RETURN','3'),jn('RETURN','1'),1e3)],q('INPUT',0)+[(jn('RETURN','1'),'GND',1e-3,.01)],50); return abs(V(jn('OUTPUT','2'))-V(jn('OUTPUT','3')))*1e6

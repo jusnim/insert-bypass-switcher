@@ -19,7 +19,7 @@ Auf der Front zeigen farbige Linien denselben Weg: grün von INPUT zu SEND, oran
 
 ![Schaltplan](../2_Bilder/schaltplan.png)
 
-Gezeichnet sind SW5 auf 0 dB, SEND ON, SW1 auf INPUT (DRY) und SW4 auf −20 dB. Leitungen, die sich ohne Punkt kreuzen, sind nicht verbunden. Platine und Schaltplan nennen den Umschalter SW1 „OUTPUT SOURCE“ mit INPUT und RETURN, das Gehäuse DRY und WET.
+Gezeichnet sind SW5 auf 0 dB, SEND ON, SW1 auf DRY und SW4 auf −20 dB. Leitungen, die sich ohne Punkt kreuzen, sind nicht verbunden. Der Aufdruck der Platine nennt SW1 „OUTPUT SOURCE“ mit INPUT (= DRY) und RETURN (= WET).
 
 ## Anschlüsse
 
@@ -44,7 +44,7 @@ Gezeichnet sind SW5 auf 0 dB, SEND ON, SW1 auf INPUT (DRY) und SW4 auf −20 dB.
 | SW4 | wie SW1 | COARSE: 0 dB oder −20 dB | bei 0 dB liegt nur der Schalter im Weg |
 | SW5 | wie SW1 | INPUT: 0 dB oder −34 dB | sitzt vor der Aufteilung, damit SEND und OUTPUT denselben Pegel bekommen |
 | RV1 | 10 kΩ logarithmisch (CTR R09542N0-FB12.5A7.0-A103-005) | FINE: stellt RETURN stufenlos ein | liegt quer zwischen Pin 2 und 3, dadurch bleiben beide Leitungen gleich, siehe [FINE und Brummen](#fine-und-brummen). Der Schleifer ist mit dem rechten Ende verbunden: Verliert er kurz Kontakt, wird es lauter, aber keine Leitung ist offen |
-| R18, R19 | 300 Ω, 1 % | Vorwiderstände für FINE | ohne sie könnte FINE nichts absenken. Größer hieße mehr Verlust ganz rechts, kleiner mehr Last für das Gerät an RETURN |
+| R18, R19 | 300 Ω, 1 % | Vorwiderstände für FINE | ohne sie könnte FINE nichts absenken. Größer hieße mehr Verlust ganz rechts, kleiner mehr Last für das Gerät an RETURN, siehe [Vergleich](6_Alternativen.md#fine-wie-der-pegel-eingestellt-wird). Bauform 1206 wegen der Wärme bei lautem Line-Pegel |
 | R1, R2 | 10 kΩ, 0,1 % | dämpfen RETURN bei COARSE −20 dB | RETURN sieht dort mindestens 20 kΩ, das vertragen auch Pedale |
 | R7, R8 | 4,7 kΩ, 1 % | dämpfen INPUT bei −34 dB | belasten Line-Geräte nur mit etwa 10 kΩ |
 | R9 | 220 Ω, 1 % | bildet mit R7 und R8 den Spannungsteiler | macht aus Line etwa Mikrofonpegel und verhält sich am Ausgang ähnlich wie ein Mikrofon |
@@ -61,7 +61,7 @@ Gezeichnet sind SW5 auf 0 dB, SEND ON, SW1 auf INPUT (DRY) und SW4 auf −20 dB.
 
 ## Pegel
 
-Gerechnet mit 150 Ω Quellwiderstand, Mikrofoneingängen mit 3 kΩ und der Kennlinie des Potis laut Datenblatt. Alle Stellungen stehen im [Testbericht](../5_Tests/ergebnis_schaltung.md).
+Gerechnet mit 150 Ω Quellwiderstand, Mikrofoneingängen mit 3 kΩ und der Kennlinie des Potis laut Datenblatt. Alle Stellungen stehen im [Testbericht](../5_Tests/Ergebnisse/ergebnis_schaltung.md).
 
 ### RETURN LEVEL: COARSE und FINE
 
@@ -71,6 +71,15 @@ Gerechnet mit 150 Ω Quellwiderstand, Mikrofoneingängen mit 3 kΩ und der Kennl
 | −20 dB | −66 dB oder leiser | −36 dB | −27 dB | −20,4 dB | Pedale und Line-Geräte, OUTPUT an einem Mikrofoneingang |
 
 An einem Line-Eingang mit 10 kΩ sind es ganz rechts etwa −1,3 dB und −15 dB.
+
+Der ganze Regelweg in dB:
+
+| Drehweg FINE | 0 % | 5 % | 10 % | 25 % | 50 % | 75 % | 100 % |
+|---|---|---|---|---|---|---|---|
+| COARSE 0 dB | −37,7 | −37,7 | −20,7 | −10,3 | −5,0 | −3,1 | −2,6 |
+| COARSE −20 dB | −66,4 | −66,4 | −48,8 | −36,0 | −27,0 | −22,0 | −20,4 |
+
+Ein Line-Gerät an einem Mikrofoneingang braucht etwa −34 bis −40 dB. Das liegt bei COARSE −20 dB auf etwa 21 bis 28 % des Drehwegs. Schwachstelle: Bei COARSE 0 dB liegen −10 bis −20 dB auf nur etwa 11 bis 26 % des Drehwegs, noch leisere Werte sind nur grob einstellbar. Das ist der Preis für das geringe Brummen.
 
 RETURN LEVEL hat nur eine Aufgabe: RETURN so laut machen wie INPUT.
 
@@ -113,12 +122,11 @@ Rest am OUTPUT bei WET für 1 mV Störung zwischen den Massen, in 95 % der Fäll
 
 | | COARSE 0 dB | COARSE −20 dB |
 |---|---|---|
-| V21 mit Doppelpoti, wie geliefert | ca. 70 µV | ca. 30 µV |
-| **V22, C2 und C3 höchstens 4 % auseinander** | **ca. 3 µV** | **ca. 0,4 µV** |
-| V22, Elkos ungeprüft (±20 %) | ca. 23 µV | ca. 4 µV |
-| V22, Pedal mit 1 kΩ und Mono-Klinke | ca. 280 µV | ca. 8 µV |
+| **C2 und C3 höchstens 4 % auseinander** | **ca. 3 µV** | **ca. 0,4 µV** |
+| Elkos ungeprüft (±20 %) | ca. 23 µV | ca. 4 µV |
+| Pedal mit 1 kΩ und Mono-Klinke | ca. 280 µV | ca. 8 µV |
 
-Der Rest kommt fast nur von C2 und C3: Bei 50 Hz wirkt jeder wie etwa 145 Ω, bei ±20 % Toleranz aber zwischen 121 und 181 Ω. Deshalb werden sie auf der fertigen Platine nachgemessen, siehe [Anleitung](../README.md#2-weitere-teile-pro-box). Kabel, Abschirmung und die Eingänge der anderen Geräte sind nicht mitgerechnet und können überwiegen.
+Der Rest kommt fast nur von C2 und C3: Bei 50 Hz wirkt jeder wie etwa 145 Ω, bei ±20 % Toleranz aber zwischen 121 und 181 Ω. Deshalb werden sie auf der fertigen Platine nachgemessen, siehe [Anleitung](../README.md#2-elkos-prüfen). Bei einem Gerät ohne Schutzleiter ist die Störung etwa 16-mal so groß. Kabel, Abschirmung und die Eingänge der anderen Geräte sind nicht mitgerechnet und können überwiegen.
 
 ## Masse: Ground Loop Breaker
 

@@ -2,11 +2,11 @@
 Druckdateien, Gesamtmodell, Bohrschablone als Bild, Masse gegen Herstellerzeichnungen."""
 import sys,os,re,math,subprocess,tempfile,numpy as np,trimesh,cadquery as cq
 from PIL import Image; Image.MAX_IMAGE_PIXELS=None
-R=os.path.abspath(sys.argv[1] if len(sys.argv)>1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); nf=0; G=R+'/6_Gehaeuse/'; tmp=tempfile.mkdtemp()
+R=os.path.abspath(sys.argv[1] if len(sys.argv)>1 else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); nf=0; G=R+'/4_Quelldateien/Gehaeuse/'; tmp=tempfile.mkdtemp()
 def ck(ok,t,x=''): global nf; nf+=not ok; print(('ok     ' if ok else 'FEHLER ')+t,x,flush=True)
 M={}
 for n,ext in (('gehaeuse',(60,66,70)),('deckel',(60,None,70))):
-    m=trimesh.load(G+n+'.stl'); m.merge_vertices(digits_vertex=4); M[n]=m; s=cq.importers.importStep(G+n+'.step').val()
+    m=trimesh.load(R+'/1_Bestellung/JLC3DP/'+n+'.stl'); m.merge_vertices(digits_vertex=4); M[n]=m; s=cq.importers.importStep(G+n+'.step').val()
     ck(m.is_watertight and m.is_winding_consistent and m.volume>0 and m.body_count==1,f'{n}.stl: dicht, Normalen nach aussen, ein Koerper',f'{len(m.faces)} Dreiecke, {m.volume/1000:.1f} cm3')
     ck(abs(m.volume-s.Volume())/s.Volume()<.01 and np.allclose(sorted(m.extents),sorted([s.BoundingBox().xlen,s.BoundingBox().ylen,s.BoundingBox().zlen]),atol=.02) and max(m.extents)<71 and max(m.extents)>69,f'{n}.stl: mm, gleich gross wie STEP',str(m.extents.round(2)))
 B=cq.importers.importStep(G+'box_komplett.step'); bb=B.val().BoundingBox(); ns=len(B.solids().vals()); ck(ns>=60 and 60<=bb.xlen<=64,'box_komplett.step enthaelt alle Teile',f'{ns} Koerper, {bb.xlen:.1f} x {bb.ylen:.1f} x {bb.zlen:.1f} mm')

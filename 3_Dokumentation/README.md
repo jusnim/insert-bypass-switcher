@@ -9,8 +9,6 @@ Stand: V22, 30.12.2026. Alles ist gezeichnet und am Rechner geprüft, aber noch 
 | [Geräte](3_Geraete.md) | was an INPUT, RETURN, SEND und OUTPUT passt und welche Stellung richtig ist |
 | [Gehäuse](4_Gehaeuse.md) | Bauweise, Bohrmaße, Einbau |
 | [Schutzkonzept](5_Schutzkonzept.md) | was kaputtgehen kann und was dagegen hilft |
-| [Alternativen](6_Alternativen.md) | verworfene Lösungen, Änderungen seit V16, Idee für später |
-| [Konzept V22](7_Konzept_V22.md) | warum V22 so gebaut ist: Ziel, Abwägung, Pedale |
-| [Umbauplan V22](8_Umbauplan_V22.md) | Schritte und Sollwerte des Umbaus von V21 auf V22, abgeschlossen |
+| [Alternativen](6_Alternativen.md) | verworfene Lösungen mit Begründung, Idee für später |
 
-Bestellen, Löten, Messen und offene Punkte stehen in der [README des Projekts](../README.md), alle berechneten Pegel im [Testbericht](../5_Tests/ergebnis_schaltung.md).
+Bezugsquellen stehen unter [Bestellung](../1_Bestellung/README.md), Einbau, Messen und offene Punkte in der [README des Projekts](../README.md), alle berechneten Pegel im [Testbericht](../5_Tests/Ergebnisse/ergebnis_schaltung.md).

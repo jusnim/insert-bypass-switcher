@@ -29,10 +29,10 @@ Mit `--wav=build` schreibt der Test drei Dateien nach `build/`: `mikrofon_quelle
 ## Starten
 
 ```bash
-python3 5_Tests/ende_zu_ende_testen.py . --wav=build
+python3 5_Tests/Skripte/ende_zu_ende_testen.py . --wav=build
 ```
 
-Nötig ist nur Python 3 mit numpy, die Dauer liegt bei etwa einer Minute. In `5_Tests/ende_zu_ende_daten.json` stehen Werte und Maße der Bauteile mit Quelle.
+Nötig ist nur Python 3 mit numpy, die Dauer liegt bei etwa einer Minute. In `5_Tests/Skripte/ende_zu_ende_daten.json` stehen Werte und Maße der Bauteile mit Quelle.
 
 ## Was der Test nicht zeigt
 

@@ -31,7 +31,7 @@ Welche Geräte genau passen, steht unter [Geräte](3_Geraete.md).
 
 ## Anforderungen
 
-Alle elf Anforderungen sind in V22 gezeichnet und gerechnet. Bestätigt sind sie erst, wenn ein Kanal gebaut und gemessen ist.
+Alle elf Anforderungen sind gezeichnet und gerechnet. Bestätigt sind sie erst, wenn ein Kanal gebaut und gemessen ist.
 
 | Nr. | Anforderung | Umsetzung |
 |---|---|---|

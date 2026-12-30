@@ -18,7 +18,7 @@ from collections import defaultdict,Counter
 import numpy as np
 HIER=os.path.dirname(os.path.abspath(__file__))
 ARG=[a for a in sys.argv[1:] if not a.startswith('--')]
-REPO=ARG[0] if ARG else os.path.join(HIER,'..')
+REPO=ARG[0] if ARG else os.path.join(HIER,'..','..')
 if not os.path.exists(os.path.join(REPO,'README.md')): sys.exit('Bitte den Projektordner als erstes Argument angeben')
 OPT={a.split('=')[0]:a.split('=')[-1] for a in sys.argv[1:] if a.startswith('--')}
 MINUS='−'
@@ -151,7 +151,7 @@ def bohrungen(txt):
     return L
 class Platine: pass
 def fertigen(F,S):
-    p=Platine(); Z=zipfile.ZipFile(io.BytesIO(F['1_JLCPCB_Bestellung/gerber_v22.zip'])); N={n.rsplit('-',1)[-1]:Z.read(n) for n in Z.namelist()}
+    p=Platine(); Z=zipfile.ZipFile(io.BytesIO(F['1_Bestellung/JLCPCB/gerber_v22.zip'])); N={n.rsplit('-',1)[-1]:Z.read(n) for n in Z.namelist()}
     soll={'F_Cu.gtl','B_Cu.gbl','F_Mask.gts','B_Mask.gbs','F_Paste.gtp','F_Silkscreen.gto','B_Silkscreen.gbo','Edge_Cuts.gm1','PTH.drl','NPTH.drl'}
     if not S(set(N)==soll,f'ZIP enthaelt genau die {len(soll)} noetigen Dateien'+('' if set(N)==soll else f': fehlt {soll-set(N)}, zu viel {set(N)-soll}')): return None
     k=[o[1] for o in gerber(N['Edge_Cuts.gm1'].decode())[0]]; P=[q for s in k for q in ((s[1],s[2]),(s[3],s[4]))]
@@ -196,7 +196,7 @@ def fertigen(F,S):
 def wert_text(t):
     m=re.match(r'([\d.]+)\s*(uF|nF|k|R)\b',t); return float(m[1])*{'uF':1e-6,'nF':1e-9,'k':1e3,'R':1}[m[2]] if m else None
 def bestuecken(F,S,p,D):
-    bom=list(csv.DictReader(io.StringIO(F['1_JLCPCB_Bestellung/stueckliste_bom_v22.csv'].decode('utf-8-sig')))); cpl=list(csv.DictReader(io.StringIO(F['1_JLCPCB_Bestellung/bestueckung_cpl_v22.csv'].decode('utf-8-sig'))))
+    bom=list(csv.DictReader(io.StringIO(F['1_Bestellung/JLCPCB/stueckliste_bom_v22.csv'].decode('utf-8-sig')))); cpl=list(csv.DictReader(io.StringIO(F['1_Bestellung/JLCPCB/bestueckung_cpl_v22.csv'].decode('utf-8-sig'))))
     nr={};txt={}
     for z in bom:
         for r in z['Designator'].split(','): nr[r.strip()]=z['JLCPCB Part #'].strip(); txt[r.strip()]=z['Comment']
@@ -236,7 +236,7 @@ def bestuecken(F,S,p,D):
     for r,t in p.teile.items():
         for n in t['pins']: t['netz'].setdefault(n[0],('luft',r,n[0]))
     # Polung: README-Text, Aufdruck und Bauteil muessen dieselbe Seite nennen
-    rd=F['README.md'].decode(); R={'links':(-1,0),'rechts':(1,0),'oben':(0,-1),'unten':(0,1)}
+    rd=F['README.md'].decode()+F['1_Bestellung/README.md'].decode(); R={'links':(-1,0),'rechts':(1,0),'oben':(0,-1),'unten':(0,1)}
     def seite(t,n): dx,dy=t['ort'][n][0]-t['x'],t['ort'][n][1]-t['y']; return ('rechts' if dx>0 else 'links') if abs(dx)>abs(dy) else ('unten' if dy>0 else 'oben')
     m=re.search(r'Plus bei (C\d) und (C\d) (\w+), bei (C\d) und (C\d) (\w+)\.',rd); q=re.search(r'Balken auf dem Elko ist Minus\. Er muss bei (C\d) und (C\d) (\w+) und bei (C\d) und (C\d) (\w+) liegen',rd)
     for r,plus,minus in((m[1],m[3],q[3]),(m[2],m[3],q[3]),(m[4],m[6],q[6]),(m[5],m[6],q[6])):
@@ -446,7 +446,7 @@ def messbox(p,st,fine,rq=150,last=3000):
     for n in('SEND','OUTPUT'): k.R.append((N[n,'2'],N[n,'3'],last))
     return k.ac(N['INPUT','1'],[(N['OUTPUT','2'],N['OUTPUT','3']),(N['SEND','2'],N['SEND','3'])],[1000])[0]
 def gehaeuse(F,S,p,D):
-    V=stl(F['6_Gehaeuse/gehaeuse.stl']); L=stl(F['6_Gehaeuse/deckel.stl']); A=np.concatenate([V,L]).reshape(-1,3); T=A.max(0)-A.min(0)
+    V=stl(F['1_Bestellung/JLC3DP/gehaeuse.stl']); L=stl(F['1_Bestellung/JLC3DP/deckel.stl']); A=np.concatenate([V,L]).reshape(-1,3); T=A.max(0)-A.min(0)
     m=re.search(r'\[Gehäuse\]\([^)]*\) (\d+) × (\d+) × (\d+) mm',F['README.md'].decode()); S(np.allclose(T,[int(m[1]),int(m[3]),int(m[2])],atol=.05),f'STL-Teile ergeben {T[0]:.0f} x {T[2]:.0f} x {T[1]:.0f} mm wie in der README')
     B,H,Tf=T[0],T[2],T[1]; vorne=kreise(schnitt(V,1,1.013)); oben=kreise(schnitt(V,2,H-1.013)); unten=kreise(schnitt(V,2,1.013)); pf=[c for c in kreise(schnitt(V,1,7.013)) if 2<c[2]<3]
     lo=[q for _,q in p.npth]+[p.chassis[1]]; ok=len(pf)==4
@@ -472,7 +472,7 @@ def gehaeuse(F,S,p,D):
     eng=[r for r,t in p.teile.items() if t['art']=='ELKO' for q in lo if math.hypot(max(abs(q[0]-t['x'])-3.3,0),max(abs(q[1]-t['y'])-3.3,0))<2.6]; S(not eng,'Pfosten (5 mm) beruehren keinen Elko')
     # Buchsen
     p.buchse={}; kl=[(c,'XLR' if c[2]>9 else 'KLINKE') for c in unten if c[2]>4]; ko=[(c,'KOMBI') for c in oben if c[2]>9]; ist=sorted(k for _,k in kl+ko); S(ist==['KLINKE']*2+['KOMBI']*2+['XLR']*2,'oben 2 Loecher fuer Kombibuchsen, unten 2 fuer XLR und 2 fuer Klinke')
-    tx={'oben':schrift(F['6_Gehaeuse/beschriftung/oben.svg'])[0],'unten':schrift(F['6_Gehaeuse/beschriftung/unten.svg'])[0]}; koerper=[]
+    tx={'oben':schrift(F['4_Quelldateien/Gehaeuse/beschriftung/oben.svg'])[0],'unten':schrift(F['4_Quelldateien/Gehaeuse/beschriftung/unten.svg'])[0]}; koerper=[]
     for (c,art),fl,klein in [(k,'unten',unten) for k in kl]+[(k,'oben',oben) for k in ko]:
         w=[(math.hypot(x-c[0],0),n) for n,x,y in tx[fl] if n in NAMEN]; w=min(w,default=(99,'?')); g=D['buchsen'][art]; sl=[min((math.dist((c[0]+a,c[1]+b),q[:2]) for q in klein if 1.4<q[2]<2),default=99) for a,b in g['schrauben']]
         S(w[0]<1 and w[1] in(('INPUT','RETURN') if art=='KOMBI' else('SEND','OUTPUT')) and 2*c[2]>=g['loch_min'] and max(sl,default=0)<.25,f'{fl}, {c[0]:.0f} mm von links: {art} {g["typ"]} heisst {w[1]}, Loch {2*c[2]:.1f} mm (mindestens {g["loch_min"]}), Schraubloecher passen'); p.buchse[w[1],art]=c
@@ -491,7 +491,7 @@ def gehaeuse(F,S,p,D):
     w=[(a[0],b[0]) for i,a in enumerate(koerper) for b in koerper[:i] if any(treff(q,r) for q in a[1] for r in b[1])]; S(not w,'Buchsen und Platine beruehren sich nicht'+(f': {w}' if w else ''))
     w=[(a[0],b[0]) for a in koerper if a[2] for b in koerper if b is not a and (any(treff(a[2],r) for r in b[1]) or b[2] and treff(a[2],b[2]))]+[a[0] for a in koerper if a[2] and steckt(a[2])]; S(not w,'an jede Buchse kommt ein Stecker heran, auch wenn alle anderen stecken'+(f': {w}' if w else ''))
     # Beschriftung gegen Funktion
-    t,_=schrift(F['6_Gehaeuse/beschriftung/vorne.svg']); wo=p.vorn; schalter=[r for r in wo if bed[r]['art']=='SCHALTER']; poti=[r for r in wo if bed[r]['art']=='POTI'][0]
+    t,_=schrift(F['4_Quelldateien/Gehaeuse/beschriftung/vorne.svg']); wo=p.vorn; schalter=[r for r in wo if bed[r]['art']=='SCHALTER']; poti=[r for r in wo if bed[r]['art']=='POTI'][0]
     nah=lambda x,y,L_:min(L_,key=lambda r:math.dist(wo[r],(x,y))); titel={}
     for n,f_ in(('INPUT','INPUT'),('COARSE','COARSE'),('SEND','SEND')):
         q=[(x,y) for a,x,y in t if a==n]; titel[f_]=nah(*q[0],schalter) if len(q)==1 else None
@@ -763,7 +763,7 @@ STUFEN=[('FERTIGEN: Gerber und Bohrdateien',lambda F,S,p,D,k,o:fertigen(F,S)),('
 class Dateien(dict):
     """liest nur ausgelieferte Dateien und merkt sich, welche"""
     def __missing__(s,k):
-        assert not k.startswith(('4_','5_')),'Quelldateien sind hier verboten'
+        assert k.startswith('4_Quelldateien/Gehaeuse/beschriftung/') or not k.startswith(('4_','5_')),'Quelldateien sind hier verboten'
         with open(os.path.join(REPO,k),'rb') as f: s[k]=f.read()
         return s[k]
 def kette(F,D,laut=True,kurz=False,ordner=None):
@@ -778,7 +778,7 @@ def kette(F,D,laut=True,kurz=False,ordner=None):
         if p is None and i<len(STUFEN): laut and print(f'        Stufen {i+1} bis {len(STUFEN)} nicht moeglich, weil Stufe {i} kein Ergebnis liefert'); return i,n,anz
     return (None,[]) if not laut else (None,n,anz)
 def sabotagen():
-    B='1_JLCPCB_Bestellung/'; Z=B+'gerber_v22.zip'; BO=B+'stueckliste_bom_v22.csv'; CP=B+'bestueckung_cpl_v22.csv'; GE='3_Dokumentation/3_Geraete.md'; ST='6_Gehaeuse/gehaeuse.stl'; VO='6_Gehaeuse/beschriftung/vorne.svg'
+    B='1_Bestellung/JLCPCB/'; Z=B+'gerber_v22.zip'; BO=B+'stueckliste_bom_v22.csv'; CP=B+'bestueckung_cpl_v22.csv'; GE='3_Dokumentation/3_Geraete.md'; ST='1_Bestellung/JLC3DP/gehaeuse.stl'; VO='4_Quelldateien/Gehaeuse/beschriftung/vorne.svg'
     def ers(k,a,b,n=1):
         def f(F,D): t=F[k].decode(); assert t.count(a)>=1,f'Sabotage greift nicht: {a}'; F[k]=t.replace(a,b,n).encode()
         return f
@@ -822,7 +822,7 @@ def main():
     t0=time.time(); D=json.load(open(HIER+'/ende_zu_ende_daten.json',encoding='utf-8')); F=Dateien(); ordner=OPT.get('--wav')
     if ordner: os.makedirs(ordner,exist_ok=True)
     halt,n,anz=kette(F,D,ordner=ordner)
-    try: b=open(HIER+'/ergebnis_ende_zu_ende.md',encoding='utf-8').read(); q=[re.search(r'mindestens (\d+) dB unter dem Ton',b)[1],re.search(r'der Pegel höchstens ([\d,]+) dB ab',b)[1].replace(',','.'),re.search(r'(\d+) Prüfungen, 0 Fehler',b)[1],re.search(r'bis zu ([\d,]+) dB leiser',b)[1].replace(',','.'),re.search(r'kurz bis zu −(\d+) V',b)[1],re.search(r'Stoß von etwa (\d+) V',b)[1]]; ist=[f'{min(MESS["br"]):.0f}',f'{max(MESS["g"]):.1f}',str(anz),f'{max(MESS["re"]):.1f}',f'{max(MESS["sp"]):.0f}',f'{max(MESS["st"]):.0f}']
+    try: b=open(HIER+'/../Ergebnisse/ergebnis_ende_zu_ende.md',encoding='utf-8').read(); q=[re.search(r'mindestens (\d+) dB unter dem Ton',b)[1],re.search(r'der Pegel höchstens ([\d,]+) dB ab',b)[1].replace(',','.'),re.search(r'(\d+) Prüfungen, 0 Fehler',b)[1],re.search(r'bis zu ([\d,]+) dB leiser',b)[1].replace(',','.'),re.search(r'kurz bis zu −(\d+) V',b)[1],re.search(r'Stoß von etwa (\d+) V',b)[1]]; ist=[f'{min(MESS["br"]):.0f}',f'{max(MESS["g"]):.1f}',str(anz),f'{max(MESS["re"]):.1f}',f'{max(MESS["sp"]):.0f}',f'{max(MESS["st"]):.0f}']
     except Exception as x: q,ist=['?'],[repr(x)]
     n+=q!=ist; print(('ok      ' if q==ist else 'FEHLER  ')+f'  Bericht ergebnis_ende_zu_ende.md nennt dieselben Zahlen: Bericht {q}, gerechnet {ist}'); print(f'\nKette: {anz} Pruefungen, {n} FEHLER, benutzte Dateien: '+', '.join(sorted(F)))
     if '--ohne-sabotage' not in OPT:

@@ -4,7 +4,7 @@ Das Gehäuse ist 60 × 70 × 68 mm groß (Breite × Höhe × Tiefe). INPUT und R
 
 ![Alle Seiten mit Beschriftung](../2_Bilder/gehaeuse.png)
 
-Zuerst kommt ein Testgehäuse aus dem 3D-Drucker, danach die endgültige Version aus Aluminium. Modelle, Bohrschablone und Beschriftung liegen in [`6_Gehaeuse`](../6_Gehaeuse). Die Reihenfolge beim Einbau steht in der [README des Projekts](../README.md#3-in-das-gehäuse-einbauen).
+Zuerst kommt ein Testgehäuse aus dem 3D-Drucker, danach die endgültige Version aus Aluminium. Modelle, Bohrschablone und Beschriftung liegen in [`4_Quelldateien/Gehaeuse`](../4_Quelldateien/Gehaeuse), die Druckdateien und alle Bezugsquellen unter [Bestellung](../1_Bestellung/README.md). Die Reihenfolge beim Einbau steht in der [README des Projekts](../README.md#3-in-das-gehäuse-einbauen).
 
 ## Bauweise
 
@@ -17,7 +17,7 @@ Zuerst kommt ein Testgehäuse aus dem 3D-Drucker, danach die endgültige Version
 
 ## Bohrmaße
 
-Lochmitten in mm, von außen gesehen. Vor dem Bohren mit den echten Teilen prüfen. Die [Bohrschablone 1:1](../6_Gehaeuse/bohrschablone_1zu1.pdf) enthält dieselben Maße.
+Lochmitten in mm, von außen gesehen. Vor dem Bohren mit den echten Teilen prüfen. Die [Bohrschablone 1:1](../4_Quelldateien/Gehaeuse/bohrschablone_1zu1.pdf) enthält dieselben Maße.
 
 ### Front
 
@@ -42,23 +42,12 @@ Lochmitten in mm, von außen gesehen. Vor dem Bohren mit den echten Teilen prüf
 
 Für die Klinkenbuchsen NMJ6HFD2 nennt Neutrik 11,2 mm und höchstens 3 mm Wandstärke. Das Gewinde misst im 3D-Modell 11,1 mm, bei 11,5 mm hat es also etwas Spiel. Scheibe und Mutter verdecken das Loch.
 
-Die großen Löcher haben absichtlich etwas Luft: Neutrik nennt für die Kombibuchse mindestens 23,8 mm und für die XLR-Buchse 24 mm. Die Kombibuchse kommt von innen und muss mit ihrer PUSH-Taste schräg durch das Loch. Die Schalterhebel stehen schräg und brauchen beim Einschieben der Platine etwa 5,2 mm, bei leicht schief sitzenden Schaltern etwas mehr. Deshalb sind ihre Löcher 5,8 mm groß. Den Einbau prüft [`einbau_testen.py`](../5_Tests/einbau_testen.py) am 3D-Modell.
+Die großen Löcher haben absichtlich etwas Luft: Neutrik nennt für die Kombibuchse mindestens 23,8 mm und für die XLR-Buchse 24 mm. Die Kombibuchse kommt von innen und muss mit ihrer PUSH-Taste schräg durch das Loch. Die Schalterhebel stehen schräg und brauchen beim Einschieben der Platine etwa 5,2 mm, bei leicht schief sitzenden Schaltern etwas mehr. Deshalb sind ihre Löcher 5,8 mm groß. Den Einbau prüft [`einbau_testen.py`](../5_Tests/Skripte/einbau_testen.py) am 3D-Modell.
 
 Der Deckel liegt hinten auf dem Rand auf. Zwei Laschen an den Seiten, ein Steg oben und einer unten führen ihn mit 0,4 mm Luft. Gehalten wird er von zwei Schrauben M2,5 von der Seite.
 
 ## Poti und Knopf
 
 - Das Poti ragt mit dem Gewinde etwa 0,5 mm und mit der Achse 8 mm aus der Front des Testgehäuses. Bei 1,5 mm Blech ist es 0,5 mm mehr, ebenso bei den Schaltern.
-- Drehknopf: [Same Sky SPK-010A](https://www.sameskydevices.com/product/motion-and-control/motion-and-control-accessories/knobs/spk-010a), 11 mm Durchmesser, 13,5 mm hoch, für eine 6-mm-Achse mit flacher Seite (4,5 mm). Sein weißer Strich liegt gegenüber der flachen Seite und passt damit zu den Markierungen auf der Front. Er sitzt etwa 1 mm vor der Front (bei 1,5 mm Blech 1,5 mm), damit er nicht am Gewinde des Potis schleift, und verdeckt das 8-mm-Loch. JLCPCB hat keinen Drehknopf auf Lager und legt lose Teile nicht bei.
+- Drehknopf: [Same Sky SPK-010A](https://www.sameskydevices.com/product/motion-and-control/motion-and-control-accessories/knobs/spk-010a), 11 mm Durchmesser, 13,5 mm hoch, für eine 6-mm-Achse mit flacher Seite (4,5 mm). Sein weißer Strich liegt gegenüber der flachen Seite und passt damit zu den Markierungen auf der Front. Er sitzt etwa 1 mm vor der Front (bei 1,5 mm Blech 1,5 mm), damit er nicht am Gewinde des Potis schleift, und verdeckt das 8-mm-Loch.
 - Der Drehweg ist 300°. Die beiden Striche auf der Front markieren die Enden.
-
-## Einkauf
-
-| Quelle | Teile |
-|---|---|
-| JLC3DP | Testgehäuse und Deckel, [zusammen mit der Platine im selben Warenkorb](https://jlc3dp.com/help/article/How-to-combine-orders-for-JLC3DP-and-JLCPCB-products) |
-| JLCPCB | Platine mit allen Widerständen, Kondensatoren und Dioden sowie den vier Goldschaltern und dem Poti |
-| Thomann | Neutrik-Buchsen NCJ6FI-S und NC3MD-L-1 |
-| Mouser oder ein anderer Elektronikhändler | Drehknopf Same Sky SPK-010A, unter 1 €. Neutrik NMJ6HFD2 für SEND und OUTPUT, etwa 1 € pro Stück. Die NMJ6HFD2-AU mit vergoldeten Kontakten passt auch |
-
-Die vollständige Liste mit Stückzahlen steht in der [README des Projekts](../README.md#2-weitere-teile-pro-box).

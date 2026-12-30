@@ -1,7 +1,6 @@
 # Was kaputtgehen kann und was dagegen hilft
 
-Stand: V22, 30.12.2026. Die Schutzschaltung ist seit V18 gleich. V22 ändert nur den Pegelsteller von RETURN, die Spitzen bei 48 V sind nicht höher als vorher (192 Simulationen). Alle Werte sind gerechnet oder mit ngspice simuliert, nicht gemessen.
-
+Alle Werte sind gerechnet oder mit ngspice simuliert, nicht gemessen.
 
 | Nr. | Fehlerfall | Folge | Schutz | Offen |
 |---|---|---|---|---|
@@ -27,11 +26,11 @@ Simuliert: 48 V liegen an, dann werden Pin 2 und 3 mit Pin 1 verbunden. Am INPUT
 
 | Aufbau | Spitze am Gerät | Strom aus dem Elko |
 |---|---|---|
-| V17, OUTPUT, COARSE 0 dB | −48 V | 0,5 A |
-| V18, OUTPUT | −19 bis −21 V | 2,8 A |
-| V18, SEND | −18 bis −19 V | 2,8 A (SEND ON), etwa 4,5 A (SEND OFF) |
+| ohne D5 bis D8 und R14 bis R17: OUTPUT, COARSE 0 dB | −48 V | 0,5 A |
+| mit Schutz: OUTPUT | −19 bis −21 V | 2,8 A |
+| mit Schutz: SEND | −18 bis −19 V | 2,8 A (SEND ON), etwa 4,5 A (SEND OFF) |
 
-Die Widerstände nehmen in der Spitze kurz bis zu etwa 80 W (OUTPUT) auf, an SEND bei SEND OFF bis zu etwa 210 W. Seit V19 ist deshalb ein stoßfester Typ vorgesehen (Panasonic ERJ-P08, 0,66 W). Das Datenblatt nennt aber keine Grenze für so kurze Impulse. Nach einem solchen Fehler R14 bis R17 nachmessen: 10 Ω.
+Die Widerstände nehmen in der Spitze kurz bis zu etwa 80 W (OUTPUT) auf, an SEND bei SEND OFF bis zu etwa 210 W. Deshalb ist ein stoßfester Typ vorgesehen (Panasonic ERJ-P08, 0,66 W). Das Datenblatt nennt aber keine Grenze für so kurze Impulse. Nach einem solchen Fehler R14 bis R17 nachmessen: 10 Ω.
 
 Symmetrische Line-Pegel bis +24 dBu (8,7 V Spitze pro Leitung) bleiben unter 15 V. Unsymmetrisch verzerrt es ab etwa +22 dBu.
 
@@ -66,7 +65,7 @@ Kabel an der Platine mit Kabelbinder oder Heißkleber sichern. Einen Schutzbüge
 
 ## 48 V Phantomspeisung
 
-**Entschieden am 30.12.2026:** Die Box unterstützt keine 48 V, der Aufdruck „NO 48V“ bleibt. Liegen sie versehentlich an SEND oder OUTPUT an, halten C2 bis C5 sie aus der Box heraus. Ein Kondensatormikrofon an INPUT bekommt deshalb keinen Strom.
+**Entscheidung:** Die Box unterstützt keine 48 V, der Aufdruck „NO 48V“ bleibt. Liegen sie versehentlich an SEND oder OUTPUT an, halten C2 bis C5 sie aus der Box heraus. Ein Kondensatormikrofon an INPUT bekommt deshalb keinen Strom.
 
 **Kondensatormikrofon trotzdem benutzen:** ein externes 48-V-Speisegerät zwischen Mikrofon und INPUT stecken. Die Box bleibt unverändert. Vorher am Gerät prüfen, dass an seinem Ausgang keine 48 V anliegen.
 
