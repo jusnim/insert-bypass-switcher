@@ -2,7 +2,7 @@
 Druckdateien, Gesamtmodell, Bohrschablone als Bild, Masse gegen Herstellerzeichnungen."""
 import sys,os,re,math,subprocess,tempfile,numpy as np,trimesh,cadquery as cq
 from PIL import Image; Image.MAX_IMAGE_PIXELS=None
-R=os.path.abspath(sys.argv[1] if len(sys.argv)>1 else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); nf=0; G=R+'/4_Quelldateien/Gehaeuse/'; tmp=tempfile.mkdtemp()
+R=os.path.abspath(sys.argv[1] if len(sys.argv)>1 else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); nf=0; G=R+'/2_Quelldateien/Gehaeuse/'; tmp=tempfile.mkdtemp()
 def ck(ok,t,x=''): global nf; nf+=not ok; print(('ok     ' if ok else 'FEHLER ')+t,x,flush=True)
 M={}
 for n,ext in (('gehaeuse',(60,66,70)),('deckel',(60,None,70))):

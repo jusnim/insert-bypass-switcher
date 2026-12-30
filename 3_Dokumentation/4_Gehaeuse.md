@@ -2,9 +2,9 @@
 
 Das Gehäuse ist 60 × 70 × 68 mm groß (Breite × Höhe × Tiefe). INPUT und RETURN sitzen oben, SEND und OUTPUT unten, die Rückseite bleibt frei.
 
-![Alle Seiten mit Beschriftung](../2_Bilder/gehaeuse.png)
+![Alle Seiten mit Beschriftung](../4_Bilder/gehaeuse.png)
 
-Zuerst kommt ein Testgehäuse aus dem 3D-Drucker, danach die endgültige Version aus Aluminium. Modelle, Bohrschablone und Beschriftung liegen in [`4_Quelldateien/Gehaeuse`](../4_Quelldateien/Gehaeuse), die Druckdateien und alle Bezugsquellen unter [Bestellung](../1_Bestellung/README.md). Die Reihenfolge beim Einbau steht in der [README des Projekts](../README.md#3-in-das-gehäuse-einbauen).
+Zuerst kommt ein Testgehäuse aus dem 3D-Drucker, danach die endgültige Version aus Aluminium. Modelle, Bohrschablone und Beschriftung liegen in [`2_Quelldateien/Gehaeuse`](../2_Quelldateien/Gehaeuse), die Druckdateien und alle Bezugsquellen unter [Bestellung](../1_Bestellung/README.md). Die Reihenfolge beim Einbau steht in der [README des Projekts](../README.md#3-in-das-gehäuse-einbauen).
 
 ## Bauweise
 
@@ -17,7 +17,7 @@ Zuerst kommt ein Testgehäuse aus dem 3D-Drucker, danach die endgültige Version
 
 ## Bohrmaße
 
-Lochmitten in mm, von außen gesehen. Vor dem Bohren mit den echten Teilen prüfen. Die [Bohrschablone 1:1](../4_Quelldateien/Gehaeuse/bohrschablone_1zu1.pdf) enthält dieselben Maße.
+Lochmitten in mm, von außen gesehen. Vor dem Bohren mit den echten Teilen prüfen. Die [Bohrschablone 1:1](../2_Quelldateien/Gehaeuse/bohrschablone_1zu1.pdf) enthält dieselben Maße.
 
 ### Front
 

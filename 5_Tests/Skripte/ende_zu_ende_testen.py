@@ -472,7 +472,7 @@ def gehaeuse(F,S,p,D):
     eng=[r for r,t in p.teile.items() if t['art']=='ELKO' for q in lo if math.hypot(max(abs(q[0]-t['x'])-3.3,0),max(abs(q[1]-t['y'])-3.3,0))<2.6]; S(not eng,'Pfosten (5 mm) beruehren keinen Elko')
     # Buchsen
     p.buchse={}; kl=[(c,'XLR' if c[2]>9 else 'KLINKE') for c in unten if c[2]>4]; ko=[(c,'KOMBI') for c in oben if c[2]>9]; ist=sorted(k for _,k in kl+ko); S(ist==['KLINKE']*2+['KOMBI']*2+['XLR']*2,'oben 2 Loecher fuer Kombibuchsen, unten 2 fuer XLR und 2 fuer Klinke')
-    tx={'oben':schrift(F['4_Quelldateien/Gehaeuse/beschriftung/oben.svg'])[0],'unten':schrift(F['4_Quelldateien/Gehaeuse/beschriftung/unten.svg'])[0]}; koerper=[]
+    tx={'oben':schrift(F['2_Quelldateien/Gehaeuse/beschriftung/oben.svg'])[0],'unten':schrift(F['2_Quelldateien/Gehaeuse/beschriftung/unten.svg'])[0]}; koerper=[]
     for (c,art),fl,klein in [(k,'unten',unten) for k in kl]+[(k,'oben',oben) for k in ko]:
         w=[(math.hypot(x-c[0],0),n) for n,x,y in tx[fl] if n in NAMEN]; w=min(w,default=(99,'?')); g=D['buchsen'][art]; sl=[min((math.dist((c[0]+a,c[1]+b),q[:2]) for q in klein if 1.4<q[2]<2),default=99) for a,b in g['schrauben']]
         S(w[0]<1 and w[1] in(('INPUT','RETURN') if art=='KOMBI' else('SEND','OUTPUT')) and 2*c[2]>=g['loch_min'] and max(sl,default=0)<.25,f'{fl}, {c[0]:.0f} mm von links: {art} {g["typ"]} heisst {w[1]}, Loch {2*c[2]:.1f} mm (mindestens {g["loch_min"]}), Schraubloecher passen'); p.buchse[w[1],art]=c
@@ -491,7 +491,7 @@ def gehaeuse(F,S,p,D):
     w=[(a[0],b[0]) for i,a in enumerate(koerper) for b in koerper[:i] if any(treff(q,r) for q in a[1] for r in b[1])]; S(not w,'Buchsen und Platine beruehren sich nicht'+(f': {w}' if w else ''))
     w=[(a[0],b[0]) for a in koerper if a[2] for b in koerper if b is not a and (any(treff(a[2],r) for r in b[1]) or b[2] and treff(a[2],b[2]))]+[a[0] for a in koerper if a[2] and steckt(a[2])]; S(not w,'an jede Buchse kommt ein Stecker heran, auch wenn alle anderen stecken'+(f': {w}' if w else ''))
     # Beschriftung gegen Funktion
-    t,_=schrift(F['4_Quelldateien/Gehaeuse/beschriftung/vorne.svg']); wo=p.vorn; schalter=[r for r in wo if bed[r]['art']=='SCHALTER']; poti=[r for r in wo if bed[r]['art']=='POTI'][0]
+    t,_=schrift(F['2_Quelldateien/Gehaeuse/beschriftung/vorne.svg']); wo=p.vorn; schalter=[r for r in wo if bed[r]['art']=='SCHALTER']; poti=[r for r in wo if bed[r]['art']=='POTI'][0]
     nah=lambda x,y,L_:min(L_,key=lambda r:math.dist(wo[r],(x,y))); titel={}
     for n,f_ in(('INPUT','INPUT'),('COARSE','COARSE'),('SEND','SEND')):
         q=[(x,y) for a,x,y in t if a==n]; titel[f_]=nah(*q[0],schalter) if len(q)==1 else None
@@ -763,7 +763,7 @@ STUFEN=[('FERTIGEN: Gerber und Bohrdateien',lambda F,S,p,D,k,o:fertigen(F,S)),('
 class Dateien(dict):
     """liest nur ausgelieferte Dateien und merkt sich, welche"""
     def __missing__(s,k):
-        assert k.startswith('4_Quelldateien/Gehaeuse/beschriftung/') or not k.startswith(('4_','5_')),'Quelldateien sind hier verboten'
+        assert k.startswith('2_Quelldateien/Gehaeuse/beschriftung/') or not k.startswith(('2_','5_')),'Quelldateien sind hier verboten'
         with open(os.path.join(REPO,k),'rb') as f: s[k]=f.read()
         return s[k]
 def kette(F,D,laut=True,kurz=False,ordner=None):
@@ -778,7 +778,7 @@ def kette(F,D,laut=True,kurz=False,ordner=None):
         if p is None and i<len(STUFEN): laut and print(f'        Stufen {i+1} bis {len(STUFEN)} nicht moeglich, weil Stufe {i} kein Ergebnis liefert'); return i,n,anz
     return (None,[]) if not laut else (None,n,anz)
 def sabotagen():
-    B='1_Bestellung/JLCPCB/'; Z=B+'gerber_v22.zip'; BO=B+'stueckliste_bom_v22.csv'; CP=B+'bestueckung_cpl_v22.csv'; GE='3_Dokumentation/3_Geraete.md'; ST='1_Bestellung/JLC3DP/gehaeuse.stl'; VO='4_Quelldateien/Gehaeuse/beschriftung/vorne.svg'
+    B='1_Bestellung/JLCPCB/'; Z=B+'gerber_v22.zip'; BO=B+'stueckliste_bom_v22.csv'; CP=B+'bestueckung_cpl_v22.csv'; GE='3_Dokumentation/3_Geraete.md'; ST='1_Bestellung/JLC3DP/gehaeuse.stl'; VO='2_Quelldateien/Gehaeuse/beschriftung/vorne.svg'
     def ers(k,a,b,n=1):
         def f(F,D): t=F[k].decode(); assert t.count(a)>=1,f'Sabotage greift nicht: {a}'; F[k]=t.replace(a,b,n).encode()
         return f

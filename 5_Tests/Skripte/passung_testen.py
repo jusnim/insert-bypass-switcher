@@ -1,14 +1,14 @@
 """Passen die Teile auch mit Druck- und Bauteiltoleranzen, und stimmen Modell, Doku und Bohrschablone ueberein?   (braucht cadquery und pdftotext)
 python passung_testen.py platine.json"""
 import cadquery as cq,sys,os,re,math,itertools,tempfile,subprocess,html
-H=os.path.dirname(os.path.abspath(__file__)); PJ=sys.argv[1]; q=open(H+'/../../4_Quelldateien/Gehaeuse/gehaeuse_modell.py').read(); fehler=0
+H=os.path.dirname(os.path.abspath(__file__)); PJ=sys.argv[1]; q=open(H+'/../../2_Quelldateien/Gehaeuse/gehaeuse_modell.py').read(); fehler=0
 def bau(*opt):
     alt=sys.argv; sys.argv=['x',PJ,tempfile.mkdtemp(),*opt]; g={'__name__':'m'}; exec(q[:q.index('# ---------------------------------------------------------------- PRUEFUNG')],g); sys.argv=alt; return g
 def melde(ok,t): global fehler; fehler+=not ok; print('ok    ' if ok else 'FEHLER',t,flush=True)
 g=bau(); P=g['parts']; T,CW,CH,CD=g['T'],g['CW'],g['CH'],g['CD']; Y0,Y1,SH=g['Y0'],g['Y1'],g['SH']; SX,SZ=g['SX'],g['SZ']; GEH,DEC=P['Gehaeuse'],P['Deckel']
 d_=lambda a,b:a.val().distance(b.val()); vol=lambda a,b:sum(o.Volume() for o in a.intersect(b).vals())
 # 1. Loecher: exportierte STEP-Datei gegen Tabelle in der Doku und gegen die Bohrschablone
-E=cq.importers.importStep(H+'/../../4_Quelldateien/Gehaeuse/gehaeuse.step'); L=set()
+E=cq.importers.importStep(H+'/../../2_Quelldateien/Gehaeuse/gehaeuse.step'); L=set()
 for e in E.edges('%CIRCLE').vals():
     c,r,n=e.arcCenter(),e.radius(),e.normalAt() if hasattr(e,'normalAt') else None; b=e.BoundingBox()
     if abs(b.zmax-b.zmin)<1e-3 and (abs(c.z)<.01 or abs(c.z-CH)<.01): L.add(('Oben' if c.z>1 else 'Unten',round(c.x,2),round(c.y,2),round(2*r,2)))
@@ -22,7 +22,7 @@ for n,s in (('Oben','Kombibuchsen'),('Unten','XLR'),('Unten','Klinke')):
         D.add((n,x,z(m[3]),z(m[4])))
         if m[5]: D|={(n,x-a*z(m[5])/2,z(m[3])+(a if n=='Oben' else -a)*z(m[6])/2,3.2) for a in (1,-1)}
 melde(L==D and len(L)==19,f'{len(L)} Bohrungen: STEP-Datei = Tabelle in der Doku'+(f' {sorted(L^D)[:6]}' if L!=D else ''))
-alt=sys.argv; tf=tempfile.mktemp('.svg'); sys.argv=['x',tf]; exec(open(H+'/../../4_Quelldateien/Gehaeuse/bohrschablone.py').read(),{}); sys.argv=alt
+alt=sys.argv; tf=tempfile.mktemp('.svg'); sys.argv=['x',tf]; exec(open(H+'/../../2_Quelldateien/Gehaeuse/bohrschablone.py').read(),{}); sys.argv=alt
 C=[tuple(map(float,m)) for m in re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)" fill="none" stroke="#000"',open(tf).read())]
 B_={('Vorne',round(x-15,2),round(y-38,2),round(2*r,2)) if x<80 else ('Oben',round(x-100,2),round(68-(y-38),2),round(2*r,2)) if x<170 else ('Unten',round(x-185,2),round(y-38,2),round(2*r,2)) for x,y,r in C}
 melde(B_==L,'Bohrschablone = STEP-Datei'+(f' {sorted(L^B_)[:6]}' if L!=B_ else ''))
@@ -69,8 +69,8 @@ for n,s in (('Gehaeuse',GEH),('Deckel',DEC)): melde(s.val().isValid() and len(s.
 rp=[f._geomAdaptor().Cylinder() for f in GEH.faces('%CYLINDER').vals()]; rp=[c.Radius() for c in rp if abs(c.Axis().Direction().Y())>.9 and any(abs(c.Axis().Location().X()-g['PX'](a))+abs(c.Axis().Location().Z()-g['PZ'](b))<.01 for a,b in g['D']['holes'])]; wp=max(rp)-min(rp)
 melde(T>=1.5 and wp>=1.4,f'Wand {T:.1f} mm, Wand der Pfosten {wp:.2f} mm (JLC3DP raet zu 1,5 mm: Schrauben nur handfest)')
 # 9. Namen: INPUT/RETURN, SEND/OUTPUT ueberall auf derselben Seite wie auf der Platine
-bs=tempfile.mkdtemp(); alt=sys.argv; sys.argv=['x',bs]; exec(open(H+'/../../4_Quelldateien/Gehaeuse/beschriftung.py').read(),{}); sys.argv=alt; BE=H+'/../../4_Quelldateien/Gehaeuse/beschriftung/'
-melde(all(open(BE+f).read()==open(bs+'/'+f).read() for f in ('vorne.svg','oben.svg','unten.svg','links.svg')),'Beschriftung in 4_Quelldateien/Gehaeuse ist aktuell')
+bs=tempfile.mkdtemp(); alt=sys.argv; sys.argv=['x',bs]; exec(open(H+'/../../2_Quelldateien/Gehaeuse/beschriftung.py').read(),{}); sys.argv=alt; BE=H+'/../../2_Quelldateien/Gehaeuse/beschriftung/'
+melde(all(open(BE+f).read()==open(bs+'/'+f).read() for f in ('vorne.svg','oben.svg','unten.svg','links.svg')),'Beschriftung in 2_Quelldateien/Gehaeuse ist aktuell')
 wo=lambda t,n:[float(x) for x in re.findall(r'<text x="([\d.]+)"[^>]*>'+n+'</text>',t)]; J_={'INPUT':'J1','RETURN':'J3','SEND':'J2','OUTPUT':'J4'}; pads=g['D']['pads']; bt=open(tf).read(); ok_=True
 for n,j in J_.items():
     links=pads[j][1][0]<pads['J3' if j=='J1' else 'J1' if j=='J3' else 'J4' if j=='J2' else 'J2'][1][0]; X=16 if links else 44; f='oben.svg' if j in ('J1','J3') else 'unten.svg'; x0=100 if f[0]=='o' else 185
@@ -86,11 +86,11 @@ import numpy as np
 def stl(f): a=np.fromfile(f,dtype=np.uint8)[84:].reshape(-1,50)[:,12:48].copy().view('<f4').reshape(-1,3,3).astype(float); return abs(np.einsum('ij,ij->i',a[:,0],np.cross(a[:,1],a[:,2])).sum()/6),a.reshape(-1,3).min(0),a.reshape(-1,3).max(0),set(map(tuple,(np.round(a.reshape(-1,3),2)+0.).tolist()))   # Volumen, Grenzen, alle Eckpunkte (merkt gespiegelte und verschobene Loecher)
 tb=tempfile.mkdtemp(); okk=True
 for n,s in (('gehaeuse',GEH),('deckel',DEC)):
-    e=cq.importers.importStep(f'{H}/../../4_Quelldateien/Gehaeuse/{n}.step'); okk&=abs(e.val().Volume()-s.val().Volume())<.5 and abs(vol(s,e)-s.val().Volume())<.5
+    e=cq.importers.importStep(f'{H}/../../2_Quelldateien/Gehaeuse/{n}.step'); okk&=abs(e.val().Volume()-s.val().Volume())<.5 and abs(vol(s,e)-s.val().Volume())<.5
     cq.exporters.export(s,f'{tb}/{n}.stl',tolerance=.05); A_,B2=stl(f'{H}/../../1_Bestellung/JLC3DP/{n}.stl'),stl(f'{tb}/{n}.stl'); okk&=abs(A_[0]-B2[0])<.5 and A_[3]==B2[3] and np.allclose(A_[1],B2[1],atol=.02) and np.allclose(A_[2],B2[2],atol=.02)
 melde(okk,'gehaeuse und deckel (STEP und STL) sind aktuell')
 tab=[t for t in re.findall(r'>([^<]+)</text>',bt)]; sl=[tab[i:i+3] for i,t in enumerate(tab) if t.startswith(('Vorne: ','Oben: ','Unten: '))]; zahl=lambda t:[float(x.replace(',','.')) for x in re.findall(r'[\d,]*\d',t)]
 melde(len(sl)==8 and all(any(l[0]==a.split(':')[0] and abs(l[1]-x)<.01 and abs(l[2]-zahl(c)[0])<.01 and l[3]>4 for l in L) for a,b,c in sl for x in zahl(b)),'Zahlentabelle auf der Bohrschablone stimmt')
 hh=[(float(a)-15,float(b)-38) for a,b in re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="2.5"',bt)]; melde(sorted((round(a,2),round(CH-b,2)) for a,b in hh)==so,'H1 bis H4 auf der Bohrschablone stimmen')
-pt=subprocess.run(['pdftotext','-layout',H+'/../../4_Quelldateien/Gehaeuse/bohrschablone_1zu1.pdf','-'],capture_output=True,text=True).stdout; wort=lambda s:sorted(re.sub(r'\s','',s)); melde(wort(pt)==wort(''.join(html.unescape(t) for t in re.findall(r'>([^<>]+)</text>',bt))),'Bohrschablone als PDF ist aktuell (gleicher Text und gleiche Zahlen)')
+pt=subprocess.run(['pdftotext','-layout',H+'/../../2_Quelldateien/Gehaeuse/bohrschablone_1zu1.pdf','-'],capture_output=True,text=True).stdout; wort=lambda s:sorted(re.sub(r'\s','',s)); melde(wort(pt)==wort(''.join(html.unescape(t) for t in re.findall(r'>([^<>]+)</text>',bt))),'Bohrschablone als PDF ist aktuell (gleicher Text und gleiche Zahlen)')
 print('ERGEBNIS:','alles passt' if not fehler else f'{fehler} Fehler'); sys.exit(bool(fehler))

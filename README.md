@@ -7,7 +7,7 @@ Entstanden ist sie für Mikrofone, sie funktioniert aber auch mit Line-Geräten 
 > **Stand V22 (30.12.2026):** am Rechner geprüft, aber noch nicht gebaut und nicht gemessen. Die Schaltung ist auf möglichst wenig Brummen ausgelegt. Dafür endet FINE rechts bei −3 dB statt 0 dB, und C2 bis C5 werden nach der Lieferung kurz nachgemessen.
 
 <p>
-  <img src="2_Bilder/front.png" alt="Frontplatte mit Schaltern, Regler und farbigem Signalweg" width="380">
+  <img src="4_Bilder/front.png" alt="Frontplatte mit Schaltern, Regler und farbigem Signalweg" width="380">
 </p>
 
 ## Signalweg
@@ -52,23 +52,23 @@ Ist DRY plötzlich viel leiser, SEND auf OFF stellen. Wird es wieder laut, hat d
 | Ordner | Inhalt |
 |---|---|
 | [`1_Bestellung`](1_Bestellung/README.md) | was wo gekauft wird, dazu ein Ordner je Händler: Platine (JLCPCB), Druckdateien des Testgehäuses (JLC3DP), Einkaufslisten (Mouser, Thomann) |
-| [`2_Bilder`](2_Bilder) | Front, Gehäuse, Platine, Schaltplan |
+| [`2_Quelldateien`](2_Quelldateien/README.md) | KiCad-Platine und Gehäuse (3D-Modell, [Bohrschablone 1:1](2_Quelldateien/Gehaeuse/bohrschablone_1zu1.pdf), Beschriftung), dazu die Programme zum Erzeugen |
 | [`3_Dokumentation`](3_Dokumentation/README.md) | [Anforderungen](3_Dokumentation/1_Anforderungen.md), [Schaltung](3_Dokumentation/2_Schaltung.md), [Geräte](3_Dokumentation/3_Geraete.md), [Gehäuse](3_Dokumentation/4_Gehaeuse.md), [Alternativen](3_Dokumentation/6_Alternativen.md) |
 | [`5_Schutzkonzept.md`](3_Dokumentation/5_Schutzkonzept.md) | was kaputtgehen kann und was dagegen hilft |
-| [`4_Quelldateien`](4_Quelldateien/README.md) | KiCad-Platine und Gehäuse (3D-Modell, [Bohrschablone 1:1](4_Quelldateien/Gehaeuse/bohrschablone_1zu1.pdf), Beschriftung), dazu die Programme zum Erzeugen |
+| [`4_Bilder`](4_Bilder) | Front, Gehäuse, Platine, Schaltplan |
 | [`5_Tests`](5_Tests/README.md) | Prüfprogramme und Ergebnisse, mit Erklärung jeder Datei |
 
 ## Schaltung und Platine
 
-![Schaltplan](2_Bilder/schaltplan.png)
+![Schaltplan](4_Bilder/schaltplan.png)
 
 D5 bis D8 und R14 bis R17 schützen angeschlossene Geräte, falls doch einmal 48 V anliegen und kurzgeschlossen werden. Einzelheiten stehen im [Schutzkonzept](3_Dokumentation/5_Schutzkonzept.md).
 
-![Platine, Vorder- und Rückseite](2_Bilder/platine.png)
+![Platine, Vorder- und Rückseite](4_Bilder/platine.png)
 
-Die Platine ist 54 × 64 mm groß, das [Gehäuse](2_Bilder/gehaeuse.png) 60 × 70 × 68 mm.
+Die Platine ist 54 × 64 mm groß, das [Gehäuse](4_Bilder/gehaeuse.png) 60 × 70 × 68 mm.
 
-![3D-Modell, auseinandergezogen](2_Bilder/box_explosion.png)
+![3D-Modell, auseinandergezogen](4_Bilder/box_explosion.png)
 
 ## Nachbauen
 
@@ -84,13 +84,13 @@ Reihenfolge: erst die Elkos ansehen und messen, dann die Kabel zu den Buchsen an
 
 **Elkos messen, wichtig gegen Brummen:** C2 und C3 sollen gleich sein, der genaue Wert ist egal. Das geht mit einem Kapazitätsmessgerät direkt auf der bestückten Platine, solange keine Kabel angeschlossen sind.
 
-1. C2 und C3 jeweils an den beiden Lötstellen des Elkos messen, danach C4 und C5. Ihre Namen sind vom Elko verdeckt: C2 (oben) und C3 (unten) liegen übereinander am rechten Rand, C4 (links) und C5 (rechts) nebeneinander über SEND, siehe [Bild der Platine](2_Bilder/platine.png).
+1. C2 und C3 jeweils an den beiden Lötstellen des Elkos messen, danach C4 und C5. Ihre Namen sind vom Elko verdeckt: C2 (oben) und C3 (unten) liegen übereinander am rechten Rand, C4 (links) und C5 (rechts) nebeneinander über SEND, siehe [Bild der Platine](4_Bilder/platine.png).
 2. Höchstens 4 % Unterschied (bei 22 µF etwa 0,9 µF): nichts tun.
 3. Mehr Unterschied: Die Box funktioniert, kann aber etwas mehr brummen, in WET und bei SEND ON auch in DRY. Eine andere Platine nehmen oder einen der beiden Elkos tauschen.
 
 ### 3. In das Gehäuse einbauen
 
-Zum Anpassen zuerst das [Testgehäuse](1_Bestellung/JLC3DP) in Kunststoff drucken. Die [Bohrschablone](4_Quelldateien/Gehaeuse/bohrschablone_1zu1.pdf) mit 100 % drucken und den Maßstab nachmessen.
+Zum Anpassen zuerst das [Testgehäuse](1_Bestellung/JLC3DP) in Kunststoff drucken. Die [Bohrschablone](2_Quelldateien/Gehaeuse/bohrschablone_1zu1.pdf) mit 100 % drucken und den Maßstab nachmessen.
 
 **Welches Kabel an welchen Kontakt?** Die Zahlen 1, 2 und 3 stehen auf der Platine und an den XLR-Kontakten.
 
@@ -113,7 +113,7 @@ Zum Anpassen zuerst das [Testgehäuse](1_Bestellung/JLC3DP) in Kunststoff drucke
 6. **Kombibuchsen** verdrahten. **Jetzt, vor dem Einsetzen,** beide genauso gegen die Lötpunkte der Platine messen, danach kommt man kaum noch heran. Dann von innen einsetzen, die PUSH-Taste zeigt nach hinten: etwa 30° neigen, zuerst die PUSH-Taste durch das Loch schieben, dann gerade stellen und von oben anschrauben.
 7. **Restliche Messungen** aus Abschnitt 4, danach den Deckel gerade von hinten aufschieben und seitlich anschrauben. Der breite Steg gehört nach oben.
 
-- **Testgehäuse aus Kunststoff:** Die vier Abstandshalter sind schon mitgedruckt. Die Schrauben schneiden sich ihr Gewinde selbst, also nur handfest anziehen. Ist ein Loch zu eng, aufbohren: Pfosten innen 2,1 mm, Schraublöcher der Buchsen 3,2 mm, Löcher der Schalterhebel 5,8 mm (klemmt ein Hebel trotzdem: bis 6 mm), Loch von FINE 8 mm. Pulverreste vom Druck vorher aus den Pfosten entfernen. Das gedruckte Gehäuse ist nicht beschriftet, die Bedeutung der Schalter zeigt das [Bild der Front](2_Bilder/front.png).
+- **Testgehäuse aus Kunststoff:** Die vier Abstandshalter sind schon mitgedruckt. Die Schrauben schneiden sich ihr Gewinde selbst, also nur handfest anziehen. Ist ein Loch zu eng, aufbohren: Pfosten innen 2,1 mm, Schraublöcher der Buchsen 3,2 mm, Löcher der Schalterhebel 5,8 mm (klemmt ein Hebel trotzdem: bis 6 mm), Loch von FINE 8 mm. Pulverreste vom Druck vorher aus den Pfosten entfernen. Das gedruckte Gehäuse ist nicht beschriftet, die Bedeutung der Schalter zeigt das [Bild der Front](4_Bilder/front.png).
 - **Metallgehäuse:** Abstandshalter **10 mm lang, rund, höchstens 5 mm Durchmesser**, sonst stößt der bei H4 an C2. Am Schraubloch oben links (H1, blanker Ring, hinten mit CHASSIS beschriftet) einen **aus Metall**, er verbindet GND mit dem Gehäuse. Die Kontaktstelle muss blank sein. An den drei anderen Löchern Abstandshalter und Schrauben **aus Kunststoff**.
 - Das Poti wird nicht mit der Front verschraubt. Das Gewinde steckt nur im 8-mm-Loch.
 - Knopf FINE: die flache Seite der Bohrung auf die flache Seite der Achse stecken und aufdrücken. Er passt nur in einer Stellung und soll **etwa 1 mm Abstand zur Front** behalten (beim Metallgehäuse 1,5 mm). Das Gewinde des Potis steht etwas vor der Front, der Knopf darf es nicht berühren. Schleift er, etwas weiter herausziehen. Am linken Anschlag zeigt der Strich auf „−37 dB“, am rechten auf „−3 dB“.

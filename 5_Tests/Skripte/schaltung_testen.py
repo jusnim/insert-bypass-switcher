@@ -83,7 +83,7 @@ for c,lo in (('0',-20),('-20',-50)):
     for q in (.1,.15,.25):   # jeder Startwinkel in Schritten von 0,25 Grad
         L_=[gain(S(c),'RETURN','OUTPUT',fine=x/1200,v={'MITTE':q}) for x in range(1201)]; mono&=all(b-a>-.001 for a,b in zip(L_,L_[1:])); m=max(m,*(b-a for a,b in zip(L_,L_[8:]) if a>=lo))
     check(f'FINE einstellbar, COARSE {c} dB'.replace('-','−'),mono and m<3,f'wird nach rechts nie leiser; oberhalb von {lo} dB höchstens {m:.1f} dB je 2° Drehung, auch im ungünstigsten Fall der Kennlinie'.replace('.',',').replace(' -',' −'))
-ht=re.search(r'const KURVE=(\[\[.*?\]\]);',open(os.path.dirname(os.path.abspath(__file__))+'/../../4_Quelldateien/Gehaeuse/ansicht.html').read()); check('3D-Ansicht rechnet mit derselben Kennlinie',ht and tuple(map(tuple,eval(ht[1])))==KURVE[.15],f'{len(KURVE[.15])} Stützstellen')
+ht=re.search(r'const KURVE=(\[\[.*?\]\]);',open(os.path.dirname(os.path.abspath(__file__))+'/../../2_Quelldateien/Gehaeuse/ansicht.html').read()); check('3D-Ansicht rechnet mit derselben Kennlinie',ht and tuple(map(tuple,eval(ht[1])))==KURVE[.15],f'{len(KURVE[.15])} Stützstellen')
 w=0
 for s in STATES:
     for fr in ('INPUT','RETURN'):

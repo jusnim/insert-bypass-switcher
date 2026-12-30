@@ -5,7 +5,7 @@ import pcbnew as p,numpy as np
 R=os.path.abspath(sys.argv[1] if len(sys.argv)>1 else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); nf=0
 def ck(ok,t,x=''): global nf; nf+=not ok; print(('ok     ' if ok else 'FEHLER ')+t,x,flush=True)
 rd=lambda f:open(R+'/'+f,encoding='utf8').read(); mm=p.ToMM
-PCB=R+'/4_Quelldateien/Platine/insert_bypass_switcher_v22.kicad_pcb'; b=p.LoadBoard(PCB); F={f.GetReference():f for f in b.GetFootprints()}
+PCB=R+'/2_Quelldateien/Platine/insert_bypass_switcher_v22.kicad_pcb'; b=p.LoadBoard(PCB); F={f.GetReference():f for f in b.GetFootprints()}
 xy=lambda v:(mm(v.x),mm(v.y)); pad=lambda r,k:[q for q in F[r].Pads() if q.GetNumber()==k][0]; net=lambda r,k:pad(r,k).GetNetname()
 TX=[(q.GetText(),xy(q.GetPosition()),q.GetLayer()) for q in b.GetDrawings() if q.GetClass()=='PCB_TEXT']
 # 1 Bauteilnamen: naechstes eigenes Bauteil (Kante des Umrisses) ist das richtige
@@ -26,7 +26,7 @@ for r in ('D1','D2','D3','D4'):
 for r,seite in (('C2','links'),('C3','links'),('C4','unten'),('C5','unten')):
     q,c=xy(pad(r,'1').GetPosition()),xy(F[r].GetPosition()); w='links' if q[0]<c[0]-1 else 'rechts' if q[0]>c[0]+1 else 'unten' if q[1]>c[1] else 'oben'; kreuz=[s for s in silk(r) if math.dist(*s)<1.2]; kl=[s for s in kreuz if math.dist(((s[0][0]+s[1][0])/2,(s[0][1]+s[1][1])/2),q)<math.dist(((s[0][0]+s[1][0])/2,(s[0][1]+s[1][1])/2),xy(pad(r,'2').GetPosition()))]
     ck(w==seite and net(r,'1')[2]=='J' and len(kreuz)==2==len(kl),f'{r}: Plus {seite}, Pluszeichen im Aufdruck dort, Buchsenseite')
-rm=rd('README.md')+rd('1_Bestellung/README.md')+rd('4_Quelldateien/README.md'); ck('Plus bei C2 und C3 links, bei C4 und C5 unten' in rm and 'bei C2 und C3 rechts und bei C4 und C5 oben liegen' in rm,'README: Plus und Minusbalken gegenueber')
+rm=rd('README.md')+rd('1_Bestellung/README.md')+rd('2_Quelldateien/README.md'); ck('Plus bei C2 und C3 links, bei C4 und C5 unten' in rm and 'bei C2 und C3 rechts und bei C4 und C5 oben liegen' in rm,'README: Plus und Minusbalken gegenueber')
 # 3 Rueckseite
 bt=[s for s,t,l in TX if l==p.B_SilkS]; ck({'MIC / LINE LEVEL ONLY','NO POWER AMP OUTPUTS - NO 48V','1=GND 2=HOT(+) 3=COLD(-)','V22','CHASSIS'}<=set(bt),'Warnungen und Legende auf der Rueckseite')
 c=[t for s,t,l in TX if s=='CHASSIS'][0]; ck(min(('H1','H2','H3','H4'),key=lambda h:math.dist(c,xy(F[h].GetPosition())))=='H1' and math.dist(c,xy(F['H1'].GetPosition()))<7,'CHASSIS steht an H1')
@@ -65,7 +65,7 @@ for e,a,q in (('F_Cu.gtl','Copper,L1,Top','Positive'),('B_Cu.gbl','Copper,L2,Bot
 for e in ('-PTH.drl','-NPTH.drl'): s=z.read([x for x in z.namelist() if x.endswith(e)][0]).decode(); ck('METRIC' in s and 'INCH' not in s,f'{e}: metrisch')
 ck(open(glob.glob(R+'/1_Bestellung/JLCPCB/best*cpl*.csv')[0]).readline().strip()=='Designator,Mid X,Mid Y,Layer,Rotation' and open(glob.glob(R+'/1_Bestellung/JLCPCB/stueck*.csv')[0]).readline().strip()=='Comment,Designator,Footprint,JLCPCB Part #','Kopfzeilen von CPL und BOM')
 # 8 README-Befehle ergeben dieselbe ZIP; Generator ergibt dieselbe Platine
-tmp=tempfile.mkdtemp(); subprocess.run(['python3',R+'/4_Quelldateien/Platine/platine_erzeugen.py'],cwd=tmp,capture_output=True); os.mkdir(tmp+'/gerber'); cmd=re.findall(r'^kicad-cli .*$',rm,re.M)
+tmp=tempfile.mkdtemp(); subprocess.run(['python3',R+'/2_Quelldateien/Platine/platine_erzeugen.py'],cwd=tmp,capture_output=True); os.mkdir(tmp+'/gerber'); cmd=re.findall(r'^kicad-cli .*$',rm,re.M)
 for c in cmd: subprocess.run(c.replace('$P','insert_bypass_switcher_v22.kicad_pcb').replace('build/',''),shell=True,cwd=tmp,capture_output=True)
 
 def kl(s):   # D-Nummern sind frei waehlbar: jede Zeichnung mit ihrer Blendenform vergleichen
@@ -92,12 +92,12 @@ from PIL import Image
 def bild(a,b_,t,lim=3):
     A,B=Image.open(a).convert('L'),Image.open(b_).convert('L'); w=(600,round(600*A.height/A.width)); d=np.abs(np.asarray(A.resize(w),float)-np.asarray(B.resize(w),float)); ck(A.width*B.height*.99<A.height*B.width<A.width*B.height*1.01 and d.mean()<lim,t+' ist aktuell',f'mittlere Abweichung {d.mean():.2f} von 255')
     B=B.resize(A.size); d=np.abs(np.asarray(A,float)-np.asarray(B,float)); h,w=(v//12*12 for v in d.shape); m=d[:h,:w].reshape(h//12,12,w//12,12).mean((1,3)).max(); ck(m<1,t+': auch jede einzelne Stelle',f'groesstes 12x12-Feld {m:.0f} von 255')
-subprocess.run(['python3',R+'/4_Quelldateien/Platine/platine_bild.py',PCB,tmp+'/pl.png'],capture_output=True); bild(R+'/2_Bilder/platine.png',tmp+'/pl.png','platine.png')
-subprocess.run(['python3',R+'/4_Quelldateien/Platine/schaltplan_bild.py',tmp+'/s.svg']); os.mkdir(tmp+'/bs'); subprocess.run(['python3',R+'/4_Quelldateien/Gehaeuse/beschriftung.py',tmp+'/bs'])
+subprocess.run(['python3',R+'/2_Quelldateien/Platine/platine_bild.py',PCB,tmp+'/pl.png'],capture_output=True); bild(R+'/4_Bilder/platine.png',tmp+'/pl.png','platine.png')
+subprocess.run(['python3',R+'/2_Quelldateien/Platine/schaltplan_bild.py',tmp+'/s.svg']); os.mkdir(tmp+'/bs'); subprocess.run(['python3',R+'/2_Quelldateien/Gehaeuse/beschriftung.py',tmp+'/bs'])
 for s,o,n in ((tmp+'/s.svg','s.png','schaltplan.png'),(tmp+'/bs/front_bild.svg','f.png','front.png'),(tmp+'/bs/gehaeuse_bild.svg','g.png','gehaeuse.png')):
-    subprocess.run(['rsvg-convert','-w',str(Image.open(R+'/2_Bilder/'+n).width),'-o',tmp+'/'+o,s]); bild(R+'/2_Bilder/'+n,tmp+'/'+o,n)
+    subprocess.run(['rsvg-convert','-w',str(Image.open(R+'/4_Bilder/'+n).width),'-o',tmp+'/'+o,s]); bild(R+'/4_Bilder/'+n,tmp+'/'+o,n)
 # 10 Schaltplan: Werte und Plus
-sp=rd('4_Quelldateien/Platine/schaltplan_bild.py'); W=dict(re.findall(r"'(R\d+) (\d+(?:,\d)? k?Ω)",sp)); w2=lambda s:float(s.replace(',','.').split()[0].replace('Ω',''))*(1e3 if 'k' in s else 1); pv=lambda s:float(re.sub('[kR]','.',s).rstrip('.'))*(1e3 if 'k' in s else 1)
+sp=rd('2_Quelldateien/Platine/schaltplan_bild.py'); W=dict(re.findall(r"'(R\d+) (\d+(?:,\d)? k?Ω)",sp)); w2=lambda s:float(s.replace(',','.').split()[0].replace('Ω',''))*(1e3 if 'k' in s else 1); pv=lambda s:float(re.sub('[kR]','.',s).rstrip('.'))*(1e3 if 'k' in s else 1)
 ck({'R1','R2','R7','R8','R9','R10','R11','R12','R13','R18','R19','R4'}<=set(W) and all(w2(v)==pv(F[r].GetValue()) for r,v in W.items()),'Schaltplan: Widerstandswerte = Platine',str(W))
 d2=rd('3_Dokumentation/2_Schaltung.md'); DW={r:m[1] for m in re.finditer(r'^\| ((?:R\d+(?:, | bis )?)+) \| ([\d,]+ k?Ω)',d2,re.M) for r in ([f'R{i}' for i in range(int(m[0].split('|')[1].split(' bis ')[0].strip()[1:]),int(m[0].split('|')[1].split(' bis ')[1].strip()[1:])+1)] if ' bis ' in m[0].split('|')[1] else re.findall(r'R\d+',m[1]))} if False else {}
 for m in re.finditer(r'^\| (R[^|]*) \| ([\d,]+ k?Ω)',d2,re.M):

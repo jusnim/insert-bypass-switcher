@@ -17,7 +17,7 @@ Alle Befehle im Hauptordner des Projekts ausführen. `platine_erzeugen.py` nutzt
 
 ```bash
 mkdir -p build && cd build
-python3 ../4_Quelldateien/Platine/platine_erzeugen.py
+python3 ../2_Quelldateien/Platine/platine_erzeugen.py
 cd ..
 ```
 
@@ -48,22 +48,22 @@ kicad-cli pcb export drill -o build/gerber/ --format excellon --excellon-separat
 ### Gehäuse neu erzeugen
 
 ```bash
-P=4_Quelldateien/Platine/insert_bypass_switcher_v22.kicad_pcb
+P=2_Quelldateien/Platine/insert_bypass_switcher_v22.kicad_pcb
 mkdir -p build/beschriftung
-python3 4_Quelldateien/Gehaeuse/platine_lesen.py $P build/platine.json
-python3 4_Quelldateien/Gehaeuse/gehaeuse_modell.py build/platine.json build/gehaeuse
-python3 4_Quelldateien/Gehaeuse/bohrschablone.py build/bohrschablone.svg
-python3 4_Quelldateien/Gehaeuse/beschriftung.py build/beschriftung
+python3 2_Quelldateien/Gehaeuse/platine_lesen.py $P build/platine.json
+python3 2_Quelldateien/Gehaeuse/gehaeuse_modell.py build/platine.json build/gehaeuse
+python3 2_Quelldateien/Gehaeuse/bohrschablone.py build/bohrschablone.svg
+python3 2_Quelldateien/Gehaeuse/beschriftung.py build/beschriftung
 ```
 
-Danach die STEP-Dateien nach `4_Quelldateien/Gehaeuse` und die STL-Dateien nach `1_Bestellung/JLC3DP` kopieren.
+Danach die STEP-Dateien nach `2_Quelldateien/Gehaeuse` und die STL-Dateien nach `1_Bestellung/JLC3DP` kopieren.
 
 3D-Ansicht mit den Originalmodellen. Danach `build/ansicht.html` öffnen, sie lädt `modell.js` aus demselben Ordner und braucht Internet:
 
 ```bash
-sh 4_Quelldateien/Gehaeuse/modelle_laden.sh build/modelle
-python3 4_Quelldateien/Gehaeuse/ansicht_bauen.py build/platine.json 2_Bilder/platine.png build/modelle build/modell.js
-cp 4_Quelldateien/Gehaeuse/ansicht.html build/
+sh 2_Quelldateien/Gehaeuse/modelle_laden.sh build/modelle
+python3 2_Quelldateien/Gehaeuse/ansicht_bauen.py build/platine.json 4_Bilder/platine.png build/modelle build/modell.js
+cp 2_Quelldateien/Gehaeuse/ansicht.html build/
 ```
 
 Nötig sind `cadquery`, `trimesh`, `pillow`, `curl` und `rsvg-convert` (Paket librsvg2-bin).

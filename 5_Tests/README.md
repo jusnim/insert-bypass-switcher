@@ -43,7 +43,7 @@ Alles wird gerechnet oder am 3D-Modell geprüft, gemessen ist noch nichts. Die P
 Alle Befehle im Hauptordner des Projekts ausführen. Ein Programm mit Fehlern endet mit einer Zeile `FEHLER`.
 
 ```bash
-P=4_Quelldateien/Platine/insert_bypass_switcher_v22.kicad_pcb
+P=2_Quelldateien/Platine/insert_bypass_switcher_v22.kicad_pcb
 mkdir -p build
 python3 5_Tests/Skripte/schaltung_testen.py $P build/bericht.md
 python3 5_Tests/Skripte/szenarien_testen.py $P build/szenarien.md
@@ -54,11 +54,11 @@ python3 5_Tests/Skripte/lieferstand_zahlen.py
 python3 5_Tests/Skripte/lieferstand_texte.py
 ```
 
-Gehäuse. Die ersten beiden Befehle erzeugen das Modell mit den [Gehäuseprogrammen](../4_Quelldateien/README.md#gehäuse):
+Gehäuse. Die ersten beiden Befehle erzeugen das Modell mit den [Gehäuseprogrammen](../2_Quelldateien/README.md#gehäuse):
 
 ```bash
-python3 4_Quelldateien/Gehaeuse/platine_lesen.py $P build/platine.json
-python3 4_Quelldateien/Gehaeuse/gehaeuse_modell.py build/platine.json build/gehaeuse
+python3 2_Quelldateien/Gehaeuse/platine_lesen.py $P build/platine.json
+python3 2_Quelldateien/Gehaeuse/gehaeuse_modell.py build/platine.json build/gehaeuse
 python3 5_Tests/Skripte/passung_testen.py build/platine.json
 python3 5_Tests/Skripte/lieferstand_mechanik.py
 ```
@@ -66,7 +66,7 @@ python3 5_Tests/Skripte/lieferstand_mechanik.py
 Einbautest mit den Originalmodellen der Hersteller:
 
 ```bash
-sh 4_Quelldateien/Gehaeuse/modelle_laden.sh build/modelle
+sh 2_Quelldateien/Gehaeuse/modelle_laden.sh build/modelle
 python3 5_Tests/Skripte/einbau_testen.py build/platine.json build/modelle
 ```
 
