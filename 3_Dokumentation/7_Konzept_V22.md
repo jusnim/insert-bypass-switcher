@@ -43,11 +43,11 @@ Mikrofoneingang (3 kΩ) an OUTPUT, Kennlinie und 10 Ω Restwiderstand laut CTR-D
 
 | Drehweg FINE | 0 % | 5 % | 10 % | 25 % | 50 % | 75 % | 100 % |
 |---|---|---|---|---|---|---|---|
-| COARSE 0 dB | −37,7 | −37,7 | −15,3 | −7,6 | −5,0 | −2,9 | −2,6 |
-| COARSE −20 dB | −66,4 | −66,4 | −42,5 | −32,0 | −27,0 | −21,4 | −20,4 |
+| COARSE 0 dB | −37,7 | −37,7 | −20,7 | −10,3 | −5,0 | −3,1 | −2,6 |
+| COARSE −20 dB | −66,4 | −66,4 | −48,8 | −36,0 | −27,0 | −22,0 | −20,4 |
 
-- **Line-Gerät an Mikrofoneingang** (etwa −34 bis −40 dB nötig): COARSE −20 dB, FINE bei etwa 12 bis 21 %. Höchstens 2,8 dB je 2° Drehung, also mit ruhiger Hand einstellbar.
-- **Schwachstelle:** Werte zwischen etwa −10 und −20 dB liegen bei COARSE 0 dB auf den ersten 15 % des Drehwegs und sind nur grob einstellbar. V21 ist hier besser.
+- **Line-Gerät an Mikrofoneingang** (etwa −34 bis −40 dB nötig): COARSE −20 dB, FINE bei etwa 21 bis 28 %. Höchstens 2,5 dB je 2° Drehung, also mit ruhiger Hand einstellbar.
+- **Schwachstelle:** Werte zwischen −10 und −20 dB liegen bei COARSE 0 dB auf etwa 11 bis 26 % des Drehwegs. Noch leisere Werte sind nur grob einstellbar. V21 ist hier besser.
 - An einem Line-Eingang mit 10 kΩ liefert COARSE −20 dB ganz rechts etwa −15 dB.
 - WET ist ganz rechts etwa 1,5 dB leiser als DRY (−1,1 dB). Ausgleich am Ausgangsregler des Geräts an RETURN.
 
@@ -60,7 +60,7 @@ Rest am OUTPUT bei WET, 1 mV Störung zwischen den Massen, in 95 % der Fälle we
 | V21 wie geliefert | ca. 70 µV | ca. 30 µV |
 | V21, Potihälften und Elkos auf 2 % ausgesucht | ca. 7 µV | ca. 3 µV |
 | **V22, symmetrisches Gerät an RETURN** | **ca. 3 µV** | **ca. 0,4 µV** |
-| **V22, Pedal mit 1 kΩ und Mono-Klinke** | ca. 300 µV | **ca. 7 µV** |
+| **V22, Pedal mit 1 kΩ und Mono-Klinke** | ca. 280 µV | **ca. 8 µV** |
 
 Bei einem Gerät ohne Schutzleiter ist die Störung etwa 16-mal so groß. Kabel, Abschirmung und die Eingänge der anderen Geräte sind nicht mitgerechnet und können überwiegen.
 
@@ -73,14 +73,14 @@ Bei einem Gerät ohne Schutzleiter ist die Störung etwa 16-mal so groß. Kabel,
 | Stecker in SEND (SEND ON) | Brummen in DRY je 1 mV Störung | Pegel am Pedal |
 |---|---|---|
 | Mono-Klinke, Quelle erdfrei (Mikrofon) | ca. 95 µV | −1 dB |
-| Mono-Klinke, Quelle geerdet (Line) | ca. 415 µV, DRY wird außerdem leiser | etwa −3 dB |
+| Mono-Klinke, Quelle geerdet (Line) | ca. 415 µV, je nach Quelle bis etwa 800 µV, DRY wird außerdem leiser | etwa −3 dB |
 | **Stereoklinke, Ring nicht angeschlossen** | **unter 1 µV** | etwa −7 dB |
 
 Der offene Ring schützt nur DRY. Am Eingang des Pedals bleibt die volle Störung, weil er unsymmetrisch ist. Regeln für die Anleitung:
 
 1. Pedal mit **Batterie oder isoliertem Netzteil** betreiben. Ohne Masseschleife gibt es keine Störung, das ist die wirksamste Maßnahme.
 2. Für SEND ein Kabel mit **Stereoklinke an der Box und offenem Ring** verwenden.
-3. Mikrofone sind für Pedale zu leise und rauschen dann. Vor INPUT gehört ein Vorverstärker.
+3. Mikrofone sind für Pedale zu leise und rauschen dann. Zwischen SEND und Pedal gehört ein Vorverstärker oder Interface.
 
 ## Betrachtete Wege
 
@@ -88,13 +88,13 @@ Der offene Ring schützt nur DRY. Am Eingang des Pedals bleibt die volle Störun
 |---|---|
 | **Querpoti ohne Zusatzschalter** | **gewählt:** wenig Brummen, Bedienung wie V21 |
 | Querpoti mit Schalter FINE ON / OFF | bringt nur etwa 1,5 dB mehr Pegel, kostet Platz und einen dreipoligen Schalter |
-| V21 behalten, Poti und Elkos aussuchen | keine neue Platine, Regelweg besser, aber etwa das Dreifache an Restbrummen bei COARSE 0 dB und das Zehnfache bei −20 dB |
+| V21 behalten, Poti und Elkos aussuchen | keine neue Platine, Regelweg besser, aber etwa das Zwei- bis Dreifache an Restbrummen bei COARSE 0 dB und das Sieben- bis Achtfache bei −20 dB |
 | Übertrager | am wirksamsten, extern jederzeit nachrüstbar |
 
 ## Beim Umsetzen entschieden
 
 - **Poti:** CTR R09542N0-FB12.5A7.0-A103-005 (C18213420), am 30.12.2026 bei JLCPCB 105 auf Lager und dort bestückbar. Zuerst war das Alpha RD901F mit 5 kΩ geplant, das Lochbild ist gleich.
 - **Kein zusätzlicher 3-Ω-Widerstand:** Das Poti hat selbst bis zu 10 Ω Restwiderstand.
-- **Elkos:** gepolt, von JLCPCB bestückt und danach auf der Platine nachgemessen. Ungeprüft (±20 %) wären es bis ca. 27 µV bei COARSE 0 dB und ca. 4 µV bei −20 dB. Bipolare mit 22 µF und 63 V fanden sich nicht, siehe [Schutzkonzept](5_Schutzkonzept.md#b-bipolare-elkos).
-- **Regelweg:** statt auf dem Steckbrett mit den Grenzkurven des Datenblatts (10 bis 25 % bei halber Drehung) gerechnet: höchstens 1,8 dB je 2° Drehung.
+- **Elkos:** gepolt, von JLCPCB bestückt und danach auf der Platine nachgemessen. Ungeprüft (±20 %) wären es bis ca. 23 µV bei COARSE 0 dB und ca. 4 µV bei −20 dB. Bipolare mit 22 µF und 63 V fanden sich nicht, siehe [Schutzkonzept](5_Schutzkonzept.md#b-bipolare-elkos).
+- **Regelweg:** statt auf dem Steckbrett mit den Grenzkurven des Datenblatts (10 bis 25 % bei halber Drehung) gerechnet: höchstens 2,5 dB je 2° Drehung.
 - **Schutz:** 48-V-Spitzen wie bei V21, siehe [Schutzkonzept](5_Schutzkonzept.md).

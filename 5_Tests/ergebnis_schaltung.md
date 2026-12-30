@@ -34,16 +34,17 @@ Alle Werte sind aus der Platinendatei berechnet, nicht gemessen. Annahmen: Quell
 | Zusatzverlust durch SEND ON | 0,4 dB (erwartet: 0,4 bis 1,3 dB) | ok |
 | INPUT −34 dB, SEND ON | −34,2 dB | ok |
 | INPUT −34 dB, SEND OFF | −33,7 dB | ok |
-| FINE bei COARSE 0 dB | 0 %: −37,7 dB, 25 %: −7,6 dB, 50 %: −5,0 dB, 100 %: −2,6 dB | ok |
-| FINE bei COARSE −20 dB | 0 %: −66,4 dB, 25 %: −32,0 dB, 50 %: −27,0 dB, 100 %: −20,4 dB | ok |
-| FINE einstellbar, COARSE 0 dB | wird nach rechts nie leiser; oberhalb von −20 dB höchstens 2,5 dB je 2° Drehung, auch im ungünstigsten Fall der Kennlinie | ok |
-| FINE einstellbar, COARSE −20 dB | wird nach rechts nie leiser; oberhalb von −50 dB höchstens 2,8 dB je 2° Drehung, auch im ungünstigsten Fall der Kennlinie | ok |
+| FINE bei COARSE 0 dB | 0 %: −37,7 dB, 25 %: −10,3 dB, 50 %: −5,0 dB, 100 %: −2,6 dB | ok |
+| FINE bei COARSE −20 dB | 0 %: −66,4 dB, 25 %: −36,0 dB, 50 %: −27,0 dB, 100 %: −20,4 dB | ok |
+| FINE einstellbar, COARSE 0 dB | wird nach rechts nie leiser; oberhalb von −20 dB höchstens 1,8 dB je 2° Drehung, auch im ungünstigsten Fall der Kennlinie | ok |
+| FINE einstellbar, COARSE −20 dB | wird nach rechts nie leiser; oberhalb von −50 dB höchstens 2,5 dB je 2° Drehung, auch im ungünstigsten Fall der Kennlinie | ok |
+| 3D-Ansicht rechnet mit derselben Kennlinie | 25 Stützstellen | ok |
 | Frequenzgang 20 Hz bis 20 kHz | größte Abweichung 0,22 dB | ok |
 | Phase | Pin 2 bleibt Pin 2, nichts wird verpolt | ok |
 | Brummen auf RETURN, COARSE 0 dB | 1 mV Störung zwischen den Massen → 95 % unter 2,5 µV in der ungünstigsten Stellung von FINE (0 %). Grenze 5 µV | ok |
 | Brummen auf RETURN, COARSE −20 dB | 1 mV Störung zwischen den Massen → 95 % unter 0,4 µV in der ungünstigsten Stellung von FINE (0 %). Grenze 1 µV | ok |
 | Brummen mit Pedal (Mono-Klinke, 1 kΩ), COARSE −20 dB | 1 mV Störung zwischen den Massen → 95 % unter 7,8 µV in der ungünstigsten Stellung von FINE (100 %). Grenze 10 µV | ok |
-| Brummen, Elkos ungeprüft (±20 %), COARSE 0 dB | 95 % unter 22,4 µV. Grenze 35 µV | ok |
+| Brummen, Elkos ungeprüft (±20 %), COARSE 0 dB | 95 % unter 23,0 µV. Grenze 35 µV | ok |
 | Brummen, Elkos ungeprüft (±20 %), COARSE −20 dB | 95 % unter 3,7 µV. Grenze 5 µV | ok |
 | Brummen im Bypass, SEND OFF | höchstens 0,00 µV | ok |
 | Last an RETURN, COARSE 0 dB | mindestens 600 Ω. Grenze 600 Ω | ok |
@@ -92,7 +93,7 @@ Verglichen wird der Bypass (INPUT 0 dB, SEND ON, SOURCE INPUT) und der Weg über
 
 ## 48 V an einer Buchse, danach Kurzschluss von Pin 2 und 3 nach Pin 1
 
-Je 16 Schalterstellungen mit FINE links, Mitte und rechts, schlimmster Wert. TVS mit 18,5 V Durchbruch gerechnet (oberes Ende).
+Je 16 Schalterstellungen mit FINE links, Mitte und rechts, schlimmster Wert. TVS mit 18,5 V Durchbruch (oberes Ende) und Elkos mit 1,2 Ω Innenwiderstand. Leiten die TVS früher und haben die Elkos weniger, werden es an R14 bis R17 etwa 80 W (OUTPUT) und 210 W (SEND).
 
 | 48 V an | Spitze an Gerät an INPUT oder RETURN | Spitze an Gerät an SEND oder OUTPUT | größte falsche Polung C2 bis C5 | Spitzenleistung R14 bis R17 |
 |---|---|---|---|---|

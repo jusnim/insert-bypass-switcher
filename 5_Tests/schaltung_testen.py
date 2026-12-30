@@ -14,8 +14,13 @@ for r_ in VAL: assert abs(ohmwert(WERT[r_])-VAL[r_])<1e-6,f'{r_}: Platine {WERT[
 CAP={'C1':10e-9,'C2':22e-6,'C3':22e-6,'C4':22e-6,'C5':22e-6}; ESR=1.2; POT=10000
 TOL={**{r:.01 for r in VAL},**{r:.001 for r in ('R1','R2')},'RV':.2,**{c:.02 for c in CAP},'C1':.1}   # C2 bis C5 gemessen und hoechstens 4 % auseinander
 REST=10   # Restwiderstand am linken Anschlag, Hoechstwert laut CTR-Datenblatt
-def taper(k,mitte=.15):   # R09542N0, Kennlinie 15A: 15 % des Werts bei halber Drehung, geprueft mit 10 bis 25 %, die ersten und letzten 5 % des Wegs sind tot
-    k=min(1,max(0,(k-.05)/.9)); return 2*mitte*k if k<=.5 else mitte+2*(1-mitte)*(k-.5)
+# R09542N0: Kennlinien 10A, 15A (dieses Poti) und 25A, abgelesen aus dem CTR-Datenblatt S. 4: Drehweg in % -> Wert in %. Die ersten und letzten 5 % des Wegs sind tot
+KURVE={.10:((0,0),(5,0),(12,.6),(15,.75),(18,.9),(20,1.3),(22,1.7),(25,2.1),(28,2.8),(30,3.2),(33,3.9),(36,4.8),(40,6.1),(45,7.7),(50,10),(60,17.3),(70,33),(80,60),(90,86),(95,100),(100,100)),
+ .15:((0,0),(5,0),(12,1.1),(15,1.4),(18,1.7),(20,2),(22,2.6),(25,3.8),(28,5.2),(30,6.3),(33,7.3),(36,8.5),(40,10),(45,12.1),(50,15),(55,17.7),(60,22.5),(65,28.3),(70,38.5),(75,50.4),(80,63),(85,74.8),(90,87),(95,100),(100,100)),
+ .25:((0,0),(5,0),(12,2.5),(15,3.6),(18,4.7),(22,6.7),(25,8.5),(28,10.3),(33,14.1),(36,16.3),(40,19),(50,25),(60,34),(70,50),(80,70),(90,90),(95,100),(100,100)),
+ .50:((0,0),(5,0),(95,100),(100,100))}
+def taper(k,mitte=.15):   # mitte = Wert bei halber Drehung, dazwischen wird gemittelt
+    m=sorted(KURVE); w=[np.interp(100*k,*zip(*KURVE[a]))/100 for a in m]; return float(np.interp(mitte,m,w))
 # Hebelstellung -> geschlossene Kontakte (Hebel zeigt vom geschlossenen Kontakt weg)
 A=(('1','2'),('4','5')); B=(('2','3'),('5','6'))
 SW={'SW5':{'0 dB':A,'-34 dB':B},'SW4':{'0':A,'-20':B},'SW3':{'ON':A,'OFF':B},'SW1':{'INPUT':A,'RETURN':B}}
@@ -70,14 +75,15 @@ x=g('0 dB','0','OFF','INPUT')[0]; check('Verlust INPUT 0 dB',x>-1,fmt(x))
 x=g('0 dB','0','ON','INPUT')[0]; check('DRY mit SEND ON',abs(x+1.1)<.2,fmt(x))
 x=g('0 dB','0','OFF','INPUT')[0]-g('0 dB','0','ON','INPUT')[0]; check('Zusatzverlust durch SEND ON',.2<x<1.3,fmt(x)+' (erwartet: 0,4 bis 1,3 dB)')
 for k in ('ON','OFF'): x=g('-34 dB','0',k,'INPUT')[0]; check(f'INPUT −34 dB, SEND {k}',-36.5<x<-32.5,fmt(x))
-for k,W_ in (('0',((0,-37.7),(.25,-7.6),(.5,-5),(1,-2.6))),('-20',((0,-66.4),(.25,-32),(.5,-27),(1,-20.4)))):
+for k,W_ in (('0',((0,-37.7),(.25,-10.3),(.5,-5),(1,-2.6))),('-20',((0,-66.4),(.25,-36),(.5,-27),(1,-20.4)))):
     c=[gain(S(k),'RETURN','OUTPUT',fine=x) for x,_ in W_]; check(f'FINE bei COARSE {k} dB'.replace('-','−'),all(abs(a-b)<.7 for a,(_,b) in zip(c,W_)),', '.join(f'{100*x:.0f} %: {fmt(a)}' for a,(x,_) in zip(c,W_)))
 # FINE von Hand: groesste Aenderung bei 2 Grad Drehung im nutzbaren Bereich, auch mit den Grenzkurven des Datenblatts
 for c,lo in (('0',-20),('-20',-50)):
     m=0; mono=True
-    for q in (.1,.15,.25):
-        L_=[gain(S(c),'RETURN','OUTPUT',fine=x/150,v={'MITTE':q}) for x in range(151)]; mono&=all(b-a>-.001 for a,b in zip(L_,L_[1:])); m=max(m,*(b-a for a,b in zip(L_,L_[1:]) if a>=lo))
+    for q in (.1,.15,.25):   # jeder Startwinkel in Schritten von 0,25 Grad
+        L_=[gain(S(c),'RETURN','OUTPUT',fine=x/1200,v={'MITTE':q}) for x in range(1201)]; mono&=all(b-a>-.001 for a,b in zip(L_,L_[1:])); m=max(m,*(b-a for a,b in zip(L_,L_[8:]) if a>=lo))
     check(f'FINE einstellbar, COARSE {c} dB'.replace('-','−'),mono and m<3,f'wird nach rechts nie leiser; oberhalb von {lo} dB höchstens {m:.1f} dB je 2° Drehung, auch im ungünstigsten Fall der Kennlinie'.replace('.',',').replace(' -',' −'))
+ht=re.search(r'const KURVE=(\[\[.*?\]\]);',open(os.path.dirname(os.path.abspath(__file__))+'/ansicht.html').read()); check('3D-Ansicht rechnet mit derselben Kennlinie',ht and tuple(map(tuple,eval(ht[1])))==KURVE[.15],f'{len(KURVE[.15])} Stützstellen')
 w=0
 for s in STATES:
     for fr in ('INPUT','RETURN'):
@@ -85,7 +91,7 @@ for s in STATES:
         if r>-100: w=max(w,*(abs(gain(s,fr,'OUTPUT',f)-r) for f in (20,50,100,5000,20000)))
 check('Frequenzgang 20 Hz bis 20 kHz',w<1,f'größte Abweichung {w:.2f} dB'.replace('.',','))
 # Polaritaet
-pol=all(np.real(solve(parts(s),dev(fr,1.),1000,IN('OUTPUT')+IN('SEND')+[(f'x{k}','R',J[o]['23'[k]] if 0 else J[o][str(k+2)],J[o]['1'],75) for k in (0,1)])(J['OUTPUT']['2']))>0 for s in STATES for fr,o in (('INPUT','RETURN'),('RETURN','INPUT')) if s['SW1']==fr)
+pol=all(np.real(solve(parts(s),dev(fr,1.),1000,IN('OUTPUT')+IN('SEND')+[(f'x{k}','R',J[o]['23'[k]] if 0 else J[o][str(k+2)],J[o]['1'],75) for k in (0,1)])(J['OUTPUT']['2']))>0 for s in STATES for fr,o in (('INPUT','RETURN'),('RETURN','INPUT')) if s['SW1']==fr) and all(np.real(solve(parts(s),dev('INPUT',1.),1000,IN('OUTPUT')+IN('SEND'))(J['SEND']['2']))>0 for s in STATES if s['SW3']=='ON')
 check('Phase',pol,'Pin 2 bleibt Pin 2, nichts wird verpolt')
 # Brummen: Stoerspannung zwischen LOOP_GND und GND
 rng=np.random.default_rng(1); NOM={**VAL,**CAP,'RV':POT}; STREU=lambda:{k:NOM[k]*(1+rng.uniform(-t,t)) for k,t in TOL.items()}
@@ -159,7 +165,7 @@ def spice(job):
     os.unlink(f); return jack,s,{k.lower():float(v) for k,v in re.findall(r'^(\w+)\s+=\s+(\S+) at',t,re.M)}
 jobs=[(j,s,x) for j in J for s in STATES for x in (0,.5,1)]
 with ThreadPoolExecutor(5) as ex: R=list(ex.map(spice,jobs))
-say('\n## 48 V an einer Buchse, danach Kurzschluss von Pin 2 und 3 nach Pin 1\n\nJe 16 Schalterstellungen mit FINE links, Mitte und rechts, schlimmster Wert. TVS mit 18,5 V Durchbruch gerechnet (oberes Ende).\n\n| 48 V an | Spitze an Gerät an INPUT oder RETURN | Spitze an Gerät an SEND oder OUTPUT | größte falsche Polung C2 bis C5 | Spitzenleistung R14 bis R17 |\n|---|---|---|---|---|')
+say('\n## 48 V an einer Buchse, danach Kurzschluss von Pin 2 und 3 nach Pin 1\n\nJe 16 Schalterstellungen mit FINE links, Mitte und rechts, schlimmster Wert. TVS mit 18,5 V Durchbruch (oberes Ende) und Elkos mit 1,2 Ω Innenwiderstand. Leiten die TVS früher und haben die Elkos weniger, werden es an R14 bis R17 etwa 80 W (OUTPUT) und 210 W (SEND).\n\n| 48 V an | Spitze an Gerät an INPUT oder RETURN | Spitze an Gerät an SEND oder OUTPUT | größte falsche Polung C2 bis C5 | Spitzenleistung R14 bis R17 |\n|---|---|---|---|---|')
 miss=sum(1 for r in R if len(r[2])<20)
 for j in J:
     q=[r[2] for r in R if r[0]==j and r[2]]; pk=lambda names:max((abs(d.get(a+n+k,0)) for d in q for n in names if n!=j for a in 'np' for k in '23'),default=0)

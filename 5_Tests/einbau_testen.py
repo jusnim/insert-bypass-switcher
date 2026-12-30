@@ -1,9 +1,9 @@
 """Laesst sich die Box zusammenbauen? Schiebt alle Teile am 3D-Modell hinein.   (braucht cadquery)
-python einbau_testen.py platine.json modellordner   (Modelle aus modelle_laden.sh)"""
+python einbau_testen.py platine.json modellordner [--druck=-0.3]   (Modelle aus modelle_laden.sh; --druck: Loecher und Spalte so viel enger)"""
 import cadquery as cq,numpy as np,math,heapq,sys,os,time
 H=os.path.dirname(os.path.abspath(__file__)); PJ,MO=sys.argv[1:3]; q=open(H+'/gehaeuse_modell.py').read()
 def bau(*opt):          # Teile und Gehaeuse ohne die Pruefungen
-    import tempfile; alt=sys.argv; sys.argv=['x',PJ,tempfile.mkdtemp(),*opt]; g={'__name__':'m'}; exec(q[:q.index('# ---------------------------------------------------------------- PRUEFUNG')],g); sys.argv=alt; return g
+    import tempfile; alt=sys.argv; sys.argv=['x',PJ,tempfile.mkdtemp(),*opt,*alt[3:]]; g={'__name__':'m'}; exec(q[:q.index('# ---------------------------------------------------------------- PRUEFUNG')],g); sys.argv=alt; return g
 fehler=0
 def melde(ok,t): global fehler; fehler+=not ok; print('ok    ' if ok else 'FEHLER',t,flush=True)
 # 1. gerade eingeschobene Teile
@@ -24,7 +24,7 @@ schieb('Klinkenbuchsen von innen',[n for n in P if n.startswith('Klinke')],[(0,0
 drin|={n for n in P if n.startswith(('Buchse','Ring'))}
 schieb('Deckel von hinten, alles eingebaut',['Deckel'],[(0,d,0) for d in (0,.5,1,2,4,6,8,10)])
 # 2. Kombibuchse: Weg mit Verschieben und Neigen suchen (0,5 mm und 2 Grad)
-P=bau('--modelle='+MO)['parts']; D=2*g['LB']; t0=time.time()
+P=bau('--modelle='+MO)['parts']; D=2*g['LB']
 def pts(sh,d):
     o=[]
     v,f=sh.val().tessellate(.1,.3); v=np.array([p.toTuple() for p in v]); f=np.array(f); A=v[f[:,0]];B=v[f[:,1]];C=v[f[:,2]]
@@ -43,7 +43,7 @@ def frei(st):
         if ((X>h.xmin)&(X<h.xmax)&(Y>h.ymin)&(Y<h.ymax)&(Z>h.zmin)&(Z<h.zmax)).any(): return False
     return True
 start=(0,0,0); melde(frei(start),'Kombibuchse passt in die Endlage'); Q=[(0,start)]; seen={start:None}; ziel=None; best=0
-while Q and time.time()-t0<60:
+while Q and len(seen)<400000:   # Schritte statt Zeit, damit ein langsamer Rechner nichts aendert
     _,u=heapq.heappop(Q)
     if u[0]*.5>62: ziel=u; break          # ganz hinten heraus
     for d in ((1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1),(1,-1,0),(-1,-1,0),(0,-1,1),(0,-1,-1),(1,-1,1),(1,-1,-1),(-1,-1,1),(-1,-1,-1)):

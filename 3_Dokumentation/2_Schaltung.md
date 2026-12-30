@@ -31,7 +31,7 @@ Gezeichnet sind SW5 auf 0 dB, SEND ON, SW1 auf INPUT (DRY) und SW4 auf −20 dB.
 | OUTPUT | XLR male und Klinke, unten | GND | Ton + | Ton − |
 
 - **Kombibuchsen:** XLR und Klinke werden parallel verdrahtet: Pin 1 mit Schaft, Pin 2 mit Spitze, Pin 3 mit Ring.
-- **Klinke an SEND und OUTPUT:** liegt parallel zur XLR-Buchse und führt dasselbe Signal. Die Kabel gehen von Buchse zu Buchse.
+- **Klinke an SEND und OUTPUT:** liegt parallel zur XLR-Buchse und führt dasselbe Signal. Die Kabel gehen von Buchse zu Buchse. Kontakte S, T und R verwenden, TN, RN und SN bleiben frei, siehe [Einbau](../README.md#3-in-das-gehäuse-einbauen).
 - **SEND-Klinke:** Ihr Schaft liegt auf LOOP_GND und darf ein Metallgehäuse nicht berühren. Deshalb wird die Neutrik NMJ6HFD2 verwendet: Gewinde, Scheibe und Mutter sind aus Kunststoff. Ein Metallring wie bei der NMJ6HCD2 kann Kontakt zum Schaft haben und den Ground Loop Breaker überbrücken, dann kann es brummen. OUTPUT bekommt denselben Typ, damit man nichts vertauschen kann. Nötig ist es dort nicht, weil GND ohnehin am Gehäuse liegt.
 - **Nur Stereo-Klinkenkabel (TRS)** an SEND und OUTPUT. Ein Mono-Stecker legt Pin 3 auf Masse, auch an der XLR-Buchse daneben, und kann sogar DRY brummen lassen. Für Pedale siehe [Geräte](3_Geraete.md#pedale).
 
@@ -39,7 +39,7 @@ Gezeichnet sind SW5 auf 0 dB, SEND ON, SW1 auf INPUT (DRY) und SW4 auf −20 dB.
 
 | Teil | Wert | Aufgabe | Warum so gewählt |
 |---|---|---|---|
-| SW1 | DPDT ON-ON, Gold (Nidec ATE2D-2M3-10-Z) | wählt DRY oder WET für OUTPUT | zweipolig, damit Pin 2 und 3 gemeinsam schalten. Gold, weil Silberkontakte bei schwachen Mikrofonsignalen mit der Zeit knacken können |
+| SW1 | zweipoliger Umschalter (DPDT ON-ON), Gold (Nidec ATE2D-2M3-10-Z) | wählt DRY oder WET für OUTPUT | zweipolig, damit Pin 2 und 3 gemeinsam schalten. Gold, weil Silberkontakte bei schwachen Mikrofonsignalen mit der Zeit knacken können |
 | SW3 | wie SW1 | SEND an oder auf Masse | Masse statt offen, damit der Eingang der Bearbeitung ruhig bleibt |
 | SW4 | wie SW1 | COARSE: 0 dB oder −20 dB | bei 0 dB liegt nur der Schalter im Weg |
 | SW5 | wie SW1 | INPUT: 0 dB oder −34 dB | sitzt vor der Aufteilung, damit SEND und OUTPUT denselben Pegel bekommen |
@@ -56,7 +56,7 @@ Gezeichnet sind SW5 auf 0 dB, SEND ON, SW1 auf INPUT (DRY) und SW4 auf −20 dB.
 | D5 bis D8 | SMF15CA | begrenzen die Spannung an den Geräten | siehe [Schutzkonzept](5_Schutzkonzept.md) |
 | R4 | 100 Ω, 1 % | verbindet LOOP_GND mit GND | groß genug gegen die Masseschleife, klein genug für einen gemeinsamen Bezug |
 | C1 | 10 nF, 50 V | verbindet den Schirm für Funkfrequenzen | bei 1 MHz etwa 16 Ω, bei 50 Hz etwa 320 kΩ, also ohne Wirkung auf Brummen |
-| D1 bis D4 | S3MA (3 A, 1000 V) | begrenzen die Spannung zwischen den Massen auf etwa 1,2 V | zwei in Reihe pro Richtung, damit sie im Normalbetrieb nicht leiten |
+| D1 bis D4 | S3MA (3 A, 1000 V) | begrenzen die Spannung zwischen den Massen auf etwa 1,2 V, bei 3 A auf höchstens 2,2 V | zwei in Reihe pro Richtung, damit sie im Normalbetrieb nicht leiten |
 | JP1 | Lötbrücke, offen | verbindet die Massen direkt | Reserve, falls der Ground Loop Breaker in einem Aufbau nicht hilft |
 
 ## Pegel
@@ -67,8 +67,8 @@ Gerechnet mit 150 Ω Quellwiderstand, Mikrofoneingängen mit 3 kΩ und der Kennl
 
 | COARSE | FINE links | FINE Viertel | FINE Mitte | FINE rechts | Für |
 |---|---|---|---|---|---|
-| 0 dB | −37 dB oder leiser | −8 dB | −5 dB | −2,6 dB | Geräte mit Mikrofonpegel, Line durchleiten |
-| −20 dB | −66 dB oder leiser | −32 dB | −27 dB | −20,4 dB | Pedale und Line-Geräte, OUTPUT an einem Mikrofoneingang |
+| 0 dB | −37 dB oder leiser | −10 dB | −5 dB | −2,6 dB | Geräte mit Mikrofonpegel, Line durchleiten |
+| −20 dB | −66 dB oder leiser | −36 dB | −27 dB | −20,4 dB | Pedale und Line-Geräte, OUTPUT an einem Mikrofoneingang |
 
 An einem Line-Eingang mit 10 kΩ sind es ganz rechts etwa −1,3 dB und −15 dB.
 
@@ -78,7 +78,7 @@ RETURN LEVEL hat nur eine Aufgabe: RETURN so laut machen wie INPUT.
 2. FINE nach rechts drehen, bis WET so laut ist wie DRY.
 3. Reicht es ganz rechts nicht, FINE wieder nach links drehen, COARSE auf 0 dB stellen und neu angleichen.
 
-FINE hat keine Rasten. In der rechten Hälfte ändert sich der Pegel am feinsten, ganz links am gröbsten: im nutzbaren Bereich höchstens etwa 2,5 dB (COARSE 0 dB) und 2,8 dB (COARSE −20 dB) je 2° Drehung, auch mit der ungünstigsten Kennlinie laut Datenblatt. Die ersten und letzten etwa 5 % des Drehwegs ändern nichts. Muss RETURN bei COARSE 0 dB um mehr als etwa 15 dB leiser werden, besser am Ausgangsregler des Geräts absenken.
+FINE hat keine Rasten. In der rechten Hälfte ändert sich der Pegel am feinsten, ganz links am gröbsten: im nutzbaren Bereich höchstens etwa 1,8 dB (COARSE 0 dB) und 2,5 dB (COARSE −20 dB) je 2° Drehung, auch mit der ungünstigsten Kennlinie laut Datenblatt. Bei COARSE −20 dB und sehr leisen Pegeln um −50 dB wird es grob, dann das Gerät an RETURN leiser stellen. Die ersten und letzten etwa 5 % des Drehwegs ändern nichts. Muss RETURN bei COARSE 0 dB um mehr als etwa 15 dB leiser werden, besser am Ausgangsregler des Geräts absenken.
 
 **Last (Impedanz) an RETURN:** Sie sagt, wie viel Strom das angeschlossene Gerät liefern muss. Weniger Ohm heißt mehr Arbeit für das Gerät. Wird es zu viel, wird der Ton leiser, dünner oder verzerrt. FINE nach links **senkt** die Impedanz, COARSE −20 dB hebt sie stark an.
 
@@ -90,7 +90,7 @@ FINE hat keine Rasten. In der rechten Hälfte ändert sich der Pegel am feinsten
 | −20 dB | beliebig | über 20 kΩ |
 
 - **Line-Geräte und Interfaces**, die für 600 Ω ausgelegt sind, lassen sich mit FINE über den ganzen Weg regeln, auch bei COARSE 0 dB. Braucht ein Gerät laut Datenblatt mehr, COARSE −20 dB nehmen.
-- **Pedale, Cinch-Ausgänge und Röhrengeräte** immer mit COARSE −20 dB betreiben. Ihr Innenwiderstand liegt oft bei 1 kΩ und mehr. An 600 Ω gehen dann über 8 dB und der Bass verloren.
+- **Pedale** immer mit COARSE −20 dB betreiben, **Cinch-Ausgänge und Röhrengeräte** auch, wenn OUTPUT an einem Mikrofoneingang hängt. Am Line-Eingang gehören Cinch und Röhre auf COARSE 0 dB und FINE ganz rechts. Ihr Innenwiderstand liegt oft bei 1 kΩ und mehr. An 600 Ω gehen dann über 8 dB und der Bass verloren.
 
 **Höchster Pegel:** Bei COARSE 0 dB und FINE in der linken Hälfte nicht dauerhaft lauter als +4 dBu (üblicher Profi-Line-Pegel). Weit links fließt der Strom nur durch einen kleinen Teil der Widerstandsbahn, sie kann sonst verschleißen. Kurze Spitzen und COARSE −20 dB sind unkritisch.
 
@@ -101,7 +101,7 @@ SW5 liegt vor der Aufteilung auf SEND und SW1. Die Geräte an SEND und OUTPUT be
 | Stellung | Dämpfung | Beispiel | Wann |
 |---|---|---|---|
 | 0 dB | höchstens ca. 1 dB | 3 mV bleiben ca. 3 mV | Mikrofon → Mikrofoneingang, Line → Line-Eingang |
-| −34 dB, LINE → MIC | ca. 34 dB | aus 0,3 V werden ca. 6 mV | Line-Gerät an INPUT, aber Mikrofoneingang an OUTPUT oder SEND |
+| −34 dB, LINE → MIC | ca. 34 dB | aus 0,3 V werden ca. 6 mV | Line-Gerät an INPUT, aber Mikrofoneingänge an OUTPUT und SEND |
 
 Fein eingestellt wird mit GAIN an den angeschlossenen Geräten. Danach RETURN mit RETURN LEVEL an INPUT angleichen.
 
@@ -115,10 +115,10 @@ Rest am OUTPUT bei WET für 1 mV Störung zwischen den Massen, in 95 % der Fäll
 |---|---|---|
 | V21 mit Doppelpoti, wie geliefert | ca. 70 µV | ca. 30 µV |
 | **V22, C2 und C3 höchstens 4 % auseinander** | **ca. 3 µV** | **ca. 0,4 µV** |
-| V22, Elkos ungeprüft (±20 %) | ca. 27 µV | ca. 4 µV |
-| V22, Pedal mit 1 kΩ und Mono-Klinke | ca. 300 µV | ca. 7 µV |
+| V22, Elkos ungeprüft (±20 %) | ca. 23 µV | ca. 4 µV |
+| V22, Pedal mit 1 kΩ und Mono-Klinke | ca. 280 µV | ca. 8 µV |
 
-Der Rest kommt fast nur von C2 und C3: Bei 50 Hz wirkt jeder wie etwa 145 Ω, bei ±20 % Toleranz aber zwischen 121 und 181 Ω. Deshalb werden sie auf der fertigen Platine nachgemessen, siehe [Anleitung](../README.md#2-von-hand-löten-pro-box). Kabel, Abschirmung und die Eingänge der anderen Geräte sind nicht mitgerechnet und können überwiegen.
+Der Rest kommt fast nur von C2 und C3: Bei 50 Hz wirkt jeder wie etwa 145 Ω, bei ±20 % Toleranz aber zwischen 121 und 181 Ω. Deshalb werden sie auf der fertigen Platine nachgemessen, siehe [Anleitung](../README.md#2-weitere-teile-pro-box). Kabel, Abschirmung und die Eingänge der anderen Geräte sind nicht mitgerechnet und können überwiegen.
 
 ## Masse: Ground Loop Breaker
 

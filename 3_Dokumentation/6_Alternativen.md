@@ -22,9 +22,9 @@ Gewählt ist ein einfaches Poti quer zwischen Pin 2 und 3, weil möglichst wenig
 
 | Lösung | Brummen | Stufenlos | Echte 0 dB | Nachteile |
 |---|---|---|---|---|
-| **Einfaches Poti quer (V22)** | sehr gering | ja | nein, −3 dB | Bereich um −10 bis −20 dB nur grob einstellbar |
+| **Einfaches Poti quer (V22)** | sehr gering | ja | nein, −3 dB | bei COARSE 0 dB unter etwa −20 dB nur grob einstellbar |
 | Querpoti mit Schalter FINE ON / OFF | sehr gering | ja | ja, bei OFF | dreipoliger Schalter, mehr Platz, nur etwa 1,5 dB Gewinn |
-| Doppelpoti (V21), Hälften ausgesucht | gering | ja | ja | jedes Poti ausmessen, etwa das Zwei- bis Siebenfache an Brummrest |
+| Doppelpoti (V21), Hälften ausgesucht | gering | ja | ja | jedes Poti ausmessen, etwa das Zwei- bis Achtfache an Brummrest |
 | Einfaches Poti in nur einer Leitung | stark | ja | fast | macht die Leitungen ungleich |
 | Stufenschalter mit festen Widerständen | sehr gering | nein | ja | groß, viele Widerstände |
 | Aktive Schaltung | sehr gering | ja | ja | braucht Strom |
@@ -73,7 +73,7 @@ R18 und R19 bestimmen, wie laut FINE ganz rechts ist und wie viel Last das Gerä
 |---|---|
 | V17 | Leiterbahnen neu verlegt |
 | V18 | Schutz gegen Entladung bei 48 V (D5 bis D8, R14 bis R17), stärkere Dioden D1 bis D4, Gehäusekontakt an H1 |
-| V19 | Drehung der Elkos in der Bestückungsdatei korrigiert, stoßfeste Widerstände R14 bis R17, Gehäusemodell und Tests |
+| V19 | Drehung der Elkos in der Bestückungsdatei geändert (war falsch, in V22 zurückgenommen), stoßfeste Widerstände R14 bis R17, Gehäusemodell und Tests |
 | V20 | INPUT und RETURN LEVEL weiter auseinander, neue Front mit DRY und WET |
 | V21 | FINE wirkt immer, stufenlos von 0 bis −40 dB (Doppelpoti), INPUT neu beschriftet, Gehäuse 68 statt 66 mm tief |
 | V22 | FINE als einfaches Poti quer zwischen den Leitungen (−3 bis −37 dB), R1 und R2 10 kΩ, R18 und R19 neu, R3 und R5 entfallen, C2 bis C5 werden nachgemessen, kleinere Goldschalter und ein Poti, die JLCPCB bestückt |

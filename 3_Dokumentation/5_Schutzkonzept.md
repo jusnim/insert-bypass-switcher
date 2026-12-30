@@ -7,7 +7,7 @@ Stand: V22, 30.12.2026. Die Schutzschaltung ist seit V18 gleich. V22 ändert nur
 |---|---|---|---|---|
 | 1 | 48 V liegen an OUTPUT oder SEND, dann berühren Pin 2 und 3 Masse (Kabel stecken, falscher Stecker) | C2 bis C5 entladen sich nach innen: kurz bis ca. −48 V am Gerät an INPUT oder RETURN | **A:** D5 bis D8 und R14 bis R17 begrenzen die Spitze auf ca. −18 bis −21 V | – |
 | 2 | 48 V kommen durch falsche Verkabelung an INPUT oder RETURN | C2 bis C5 werden falsch herum geladen und können ausfallen | D5 bis D8 begrenzen die Spannung auf ca. 17 bis 19 V | **B:** falsche Polung bleibt möglich |
-| 3 | Netzfehler oder großer Ausgleichsstrom zwischen den Geräten an SEND/RETURN und INPUT/OUTPUT | Strom läuft durch D1 bis D4. Brennen sie oder die Leiterbahn durch, fehlt die Begrenzung auf ca. 1,2 V | **C:** S3MA (3 A) statt M7 (1 A), Leiterbahn 1,2 mm | echter Netzkurzschluss |
+| 3 | Netzfehler oder großer Ausgleichsstrom zwischen den Geräten an SEND/RETURN und INPUT/OUTPUT | Strom läuft durch D1 bis D4. Brennen sie oder die Leiterbahn durch, fehlt die Begrenzung auf ca. 1,2 bis 2,2 V | **C:** S3MA (3 A) statt M7 (1 A), Leiterbahn 1,2 mm | echter Netzkurzschluss |
 | 4 | Endstufen-Ausgang (Lautsprecherausgang) an INPUT, Stellung 0 dB | volle Spannung geht an die Geräte an SEND und OUTPUT. Ab ca. 17 V Spitze leiten D5 bis D8 dauerhaft, werden heiß und können durchbrennen. Gilt auch für RETURN bei COARSE 0 dB | **D:** Aufdruck auf Gehäuse und Platine, Hinweis in der Anleitung | **G:** keine Sicherung |
 | 5 | Endstufen-Ausgang (Lautsprecherausgang) an INPUT, Stellung −34 dB | bei 28 V nur ca. 0,04 W in R7 und R8. Trotzdem nicht machen: Bei Brückenendstufen schließt Pin 1 den Ausgang kurz | R7, R8, **D:** Aufdruck | – |
 | 6 | Pin 1 von SEND oder RETURN berührt das Metallgehäuse, auch über Kontakt G oder das Steckergehäuse eines Kabels | Ground Loop Breaker überbrückt, es kann brummen; kein Schaden | SEND-Klinke NMJ6HFD2 mit Kunststoffgewinde, G frei lassen | messen: 100 Ω zwischen Pin 1 SEND und Gehäuse |
@@ -31,7 +31,7 @@ Simuliert: 48 V liegen an, dann werden Pin 2 und 3 mit Pin 1 verbunden. Am INPUT
 | V18, OUTPUT | −19 bis −21 V | 2,8 A |
 | V18, SEND | −18 bis −19 V | 2,8 A |
 
-Die Widerstände nehmen in der Spitze kurz bis zu 58 W (OUTPUT) auf, an SEND bei SEND OFF bis zu 179 W. Seit V19 ist deshalb ein stoßfester Typ vorgesehen (Panasonic ERJ-P08, 0,66 W). Das Datenblatt nennt aber keine Grenze für so kurze Impulse. Nach einem solchen Fehler R14 bis R17 nachmessen: 10 Ω.
+Die Widerstände nehmen in der Spitze kurz bis zu etwa 80 W (OUTPUT) auf, an SEND bei SEND OFF bis zu etwa 210 W. Seit V19 ist deshalb ein stoßfester Typ vorgesehen (Panasonic ERJ-P08, 0,66 W). Das Datenblatt nennt aber keine Grenze für so kurze Impulse. Nach einem solchen Fehler R14 bis R17 nachmessen: 10 Ω.
 
 Symmetrische Line-Pegel bis +24 dBu (8,7 V Spitze pro Leitung) bleiben unter 15 V. Unsymmetrisch verzerrt es ab etwa +22 dBu.
 
@@ -78,5 +78,6 @@ Kabel an der Platine mit Kabelbinder oder Heißkleber sichern. Einen Schutzbüge
 Was bei falsch angeschlossenen 48 V bleibt:
 
 - 48 V an INPUT oder RETURN laden C2 bis C5 falsch herum. Bipolare Elkos würden das lösen, siehe B.
-- Ob R14 bis R17 den Entladestrom aushalten, nennt das Datenblatt nicht, siehe A. Nach einem solchen Fehler nachmessen.
+- Ob R14 bis R17 den Entladestrom aushalten, nennt das Datenblatt nicht, siehe A. Nach einem solchen Fehler nachmessen, auch die Kontakte des Schalters SEND (SW3).
+- C2 bis C5 bleiben nach dem Abziehen geladen. Vor dem Umstecken: 48 V ausschalten, bei gestecktem Kabel zwei Sekunden warten, alle vier Buchsen abziehen und an SEND und an OUTPUT der Box jeweils Pin 2 und 3 zwei Sekunden mit Pin 1 verbinden, sonst bekommt das nächste Gerät einen Spannungsstoß.
 - Beim Ein- und Ausschalten der 48 V kann es an SEND und OUTPUT laut knacken. Vorher stummschalten.

@@ -47,27 +47,27 @@ for ref,xs,y,n,t in (('J1',XA,4.2,['GND','INR2','INR3'],'INPUT'),('J3',XB,4.2,['
         pad(f,str(i+1),xs[i],y,2.7,2.7,1.3,1.3,n[i],p.PAD_SHAPE_RECT if i==0 else p.PAD_SHAPE_CIRCLE)
         silk(b,str(i+1),xs[i],y+(2.3 if up else -2.3),1.0); silk(b,str(i+1),xs[i],y+(2.3 if up else -2.3),1.0,p.B_SilkS)
     for l in (p.F_SilkS,p.B_SilkS): silk(b,t,xs[1],y-2.45 if up else y+2.45,1.0,l)
-GOLD='ATE2D-2M3-10-Z'   # Nidec, DPDT ON-ON, gold contacts, pins 2.54 x 2.54, body 5 x 9.5; closed contact lies opposite to the lever
+GOLD='ATE2D-2M3-10-Z'   # Nidec, DPDT ON-ON, gold contacts, pins 2.54 x 2.54, holes 1.0 (datasheet page 10), body 5 x 9.5; closed contact lies opposite to the lever
 def dpdt(ref,X,Y,n,typ=GOLD):
     f=fp(ref,typ,X,Y)
-    for k,x,y in (('3',-1.27,-2.54),('2',-1.27,0),('1',-1.27,2.54),('6',1.27,-2.54),('5',1.27,0),('4',1.27,2.54)): pad(f,k,X+x,Y+y,1.5,1.5,.9,.9,n[k])
+    for k,x,y in (('3',-1.27,-2.54),('2',-1.27,0),('1',-1.27,2.54),('6',1.27,-2.54),('5',1.27,0),('4',1.27,2.54)): pad(f,k,X+x,Y+y,1.6,1.6,1,1,n[k])
     rect(X-2.6,Y-4.85,X+2.6,Y+4.85)
 D2=lambda *a: dict(zip('123456',a))
 x,y=E(9.5,21); dpdt('SW5',x,y,D2('INR2','IN2','PI2','INR3','IN3','PI3')); silk(b,'SW5 INPUT',x+3,y-6.8,.8); silk(b,'0 dB',x+4.7,y-3,.8); silk(b,'-34 dB',x+5.3,y+3,.8); silk(b,'LINE > MIC',x,y+6.4,.8); 
 x,y=E(50.5,21); dpdt('SW4',x,y,D2('RTN2','A2','B2','RTN3','A3','B3')); silk(b,'SW4 COARSE',x-3.7,y-6.8,.8); silk(b,'0 dB',x-4.7,y-3,.8); silk(b,'-20 dB',x-5.3,y+3,.8)
 # SW1 lies on its side: lever left = INPUT, so the INPUT contacts are on the right
 x,y=E(39,49); f=fp('SW1',GOLD,x,y)
-for k,px,py,t in (('3',-1.27,-2.54,'RO2'),('2',-1.27,0,'OUT2'),('1',-1.27,2.54,'IN2'),('6',1.27,-2.54,'RO3'),('5',1.27,0,'OUT3'),('4',1.27,2.54,'IN3')): pad(f,k,x+py,y-px,1.5,1.5,.9,.9,t)
+for k,px,py,t in (('3',-1.27,-2.54,'RO2'),('2',-1.27,0,'OUT2'),('1',-1.27,2.54,'IN2'),('6',1.27,-2.54,'RO3'),('5',1.27,0,'OUT3'),('4',1.27,2.54,'IN3')): pad(f,k,x+py,y-px,1.6,1.6,1,1,t)
 rect(x-4.85,y-2.6,x+4.85,y+2.6); silk(b,'SW1 OUTPUT SOURCE',x,y+3.7,.8); silk(b,'INPUT',x-3,y-3.7,.8); silk(b,'RETURN',x+2.4,y-3.7,.8)
 # SW3: lever up = ON
 x,y=E(12,59.5); f=fp('SW3',GOLD,x,y)
-for k,px,py,t in (('3',-1.27,-2.54,'LOOP_GND'),('2',-1.27,0,'SND2'),('1',-1.27,2.54,'IN2'),('6',1.27,-2.54,'LOOP_GND'),('5',1.27,0,'SND3'),('4',1.27,2.54,'IN3')): pad(f,k,x+px,y+py,1.5,1.5,.9,.9,t)
+for k,px,py,t in (('3',-1.27,-2.54,'LOOP_GND'),('2',-1.27,0,'SND2'),('1',-1.27,2.54,'IN2'),('6',1.27,-2.54,'LOOP_GND'),('5',1.27,0,'SND3'),('4',1.27,2.54,'IN3')): pad(f,k,x+px,y+py,1.6,1.6,1,1,t)
 rect(x-2.6,y-4.85,x+2.6,y+4.85); silk(b,'SW3 SEND',x,y-5.8,.8); silk(b,'ON',x+4.1,y-3,.8); silk(b,'OFF',x+4.4,y+3,.8)
 # FINE: CTR R09542N0 (single 10k log, shoulder 7.5, shaft 12.5) across pin 2 and 3. Drawing seen from the shaft side: pins below the shaft, 1 = left end, 2 = wiper, 3 = right end
 x,y=E(36,21); f=fp('RV1','10k log (R09542N0-FB12.5A7.0-A103-005)',x,y)
 for k,dx,n in (('1',-2.5,'RO3'),('2',0,'RO2'),('3',2.5,'RO2')):   # 3 joins the wiper: a bad wiper contact leaves 10k instead of an open circuit
     pad(f,k,x+dx,y+7.5,1.6,1.6,1.1,1.1,n,p.PAD_SHAPE_RECT if k=='1' else p.PAD_SHAPE_CIRCLE)
-for d in (-4.75,4.75): pad(f,'MP',x+d,y,3.2,2.5,1.9,1.2,'GND')
+for d in (-4.75,4.75): pad(f,'MP',x+d,y,3.2,2.5,2.4,1.2,'GND')   # slot twice as long as wide, as JLCPCB asks
 line(x-4.75,y-4.85,x+4.75,y-4.85); line(x-4.75,y+6.5,x+4.75,y+6.5)
 for u in (-4.75,4.75): line(x+u,y-4.85,x+u,y-1.6); line(x+u,y+1.6,x+u,y+6.5)
 circ(x,y,2.4); silk(b,'RETURN LEVEL FINE',x-.5,y-8.4,.8); silk(b,'RV1',x,y,.8); silk(b,'10k LOG',x-.5,y-6.7,.8); silk(b,'-37 dB',x-7.6,y+5.2,.8); silk(b,'-3 dB',x+7.3,y+5.2,.8)
@@ -86,16 +86,18 @@ for ref,v,X,n1,n2 in (('R7','4k7',3.4,'INR2','PI2'),('R8','4k7',7,'INR3','PI3'),
 lib(A,R,'R18','300R',33,32.2,-90,{'1':'A2','2':'RO2'}); silk(b,'R18',35.1,32.2,.8)   # R18 and R19 let the shunt pot work
 D='D_SMA'
 # phantom blocking: + towards OUTPUT / SEND jack, bleeders hold the inner side at 0 V
-for ref,X,Y,rot,a,c in (('C2',48.6,42.5,0,'OUJ2','OC2'),('C3',48.6,50.2,0,'OUJ3','OC3'),('C4',17.4,45.8,90,'SNJ2','SC2'),('C5',25.1,45.8,90,'SNJ3','SC3')):
+for ref,X,Y,rot,a,c in (('C2',48.1,42.5,0,'OUJ2','OC2'),('C3',48.1,50.2,0,'OUJ3','OC3'),('C4',17.4,45.8,90,'SNJ2','SC2'),('C5',25.1,45.8,90,'SNJ3','SC3')):
     lib('Capacitor_SMD','CP_Elec_6.3x7.7',ref,'22u 63V',X,Y,rot,{'1':a,'2':c}); silk(b,ref,X,Y,.8)
 for ref,v,X,Y,a,c in (('R10','22k',33.6,57.4,'OUT2','GND'),('R11','22k',36.4,57.4,'OUT3','GND'),('R12','22k',4.6,46,'IN2','GND'),('R13','22k',8.2,46,'IN3','GND')):
     lib(A,R,ref,v,X,Y,-90,{'1':a,'2':c}); silk(b,ref,X,{5:1.7,57.4:60.8,46:42.7}[Y],.8)
 # 48 V discharge protection: 10R limits the current out of C2-C5, the TVS clamps the inner side
 for ref,X,Y,a,c in (('R14',45,37.6,'OC2','OUT2'),('R15',49.4,55.3,'OC3','OUT3'),('R16',17.4,39.2,'SC2','SND2'),('R17',25.1,39.2,'SC3','SND3')):
     lib(A,R,ref,'10R',X,Y,0,{'1':a,'2':c})
-for ref,X,Y,rot,a,c in (('D5',42.6,44.6,90,'OUT2','GND'),('D6',42.4,54.4,0,'OUT3','GND'),('D7',20.6,52.3,0,'SND2','LOOP_GND'),('D8',20.6,55,0,'SND3','LOOP_GND')):
-    lib('Diode_SMD','D_SOD-123F',ref,'SMF15CA',X,Y,rot,{'1':a,'2':c})
-for t,X,Y in (('R14',45,35.9),('R15',46,55.3),('R16',13.6,39.2),('R17',21.3,39.2),('D5',42.6,47.7),('D6',42.4,56.1),('D7',24.2,52.3),('D8',24.2,55)): silk(b,t,X,Y,.8)
+for ref,X,Y,rot,a,c in (('D5',42.1,44.6,90,'OUT2','GND'),('D6',42.4,54.4,0,'OUT3','GND'),('D7',20.6,52.3,0,'SND2','LOOP_GND'),('D8',20.6,55,0,'SND3','LOOP_GND')):
+    f=lib('Diode_SMD','D_SOD-123F',ref,'SMF15CA',X,Y,rot,{'1':a,'2':c})
+    for q in f.Pads():   # land pattern of the SMF15CA datasheet: 1.2 x 1.2, 3.2 apart (KiCad: 1.1 and 2.8)
+        q.SetSize(VECTOR2I(mm(1.2),mm(1.2))); u,w=(1.6 if q.GetNumber()=='2' else -1.6),math.radians(rot); q.SetPosition(V(X+u*math.cos(w),Y-u*math.sin(w))); q.SetPos0(VECTOR2I(mm(u),0))
+for t,X,Y in (('R14',45,35.9),('R15',46,55.3),('R16',13.6,39.2),('R17',21.3,39.2),('D5',42.1,47.7),('D6',42.4,56.1),('D7',24.2,52.3),('D8',24.2,55)): silk(b,t,X,Y,.8)
 lib('Diode_SMD',D,'D1','S3MA',17,27.6,0,{'1':'GLB_A','2':'LOOP_GND'}); lib('Diode_SMD',D,'D2','S3MA',17,31.8,180,{'2':'GLB_A','1':'GND'})
 lib('Diode_SMD',D,'D3','S3MA',26,27.6,0,{'1':'GLB_B','2':'GND'}); lib('Diode_SMD',D,'D4','S3MA',26,31.8,180,{'2':'GLB_B','1':'LOOP_GND'})
 lib(A,R,'R4','100R',17,36,0,{'1':'GND','2':'LOOP_GND'})
@@ -294,6 +296,6 @@ S=['R1','R2','R4','R7','R8','R9','R10','R11','R12','R13','C1','D1','D2','D3','D4
 with open('bestueckung_cpl_v22.csv','w') as o:
     o.write('Designator,Mid X,Mid Y,Layer,Rotation\n')
     for r in S:
-        # JLCPCB's models are turned against these footprints: electrolytics 180, switches 90 (SW1 lies on its side: 180)
+        # JLCPCB's switch model is turned by 90 against this footprint (SW1 lies on its side: 180). C344075 has + on the left like KiCad: no correction, although general tables list 180 for CP_Elec
         c=M[r].GetPosition(); dy=3.75 if r=='RV1' else 0   # the pot's JLCPCB model is centred between lugs and pins
-        o.write('%s,%.2fmm,%.2fmm,Top,%d\n'%(r,p.ToMM(c.x),-p.ToMM(c.y)-dy,(M[r].GetOrientationDegrees()+{'C2':180,'C3':180,'C4':180,'C5':180,'SW1':180,'SW3':90,'SW4':90,'SW5':90}.get(r,0))%360))
+        o.write('%s,%.2fmm,%.2fmm,Top,%d\n'%(r,p.ToMM(c.x),-p.ToMM(c.y)-dy,(M[r].GetOrientationDegrees()+{'SW1':180,'SW3':90,'SW4':90,'SW5':90}.get(r,0))%360))
