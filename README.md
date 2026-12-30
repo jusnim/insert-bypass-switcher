@@ -5,7 +5,8 @@ Diese passive Box schaltet ein Audiosignal zwischen Original (INPUT) und bearbei
 Entstanden ist sie für Mikrofone, sie funktioniert aber auch mit Line-Geräten wie Keyboards, Effektgeräten und Mischpulten.
 
 <p>
-  <img src="4_Bilder/box_zu.png" alt="3D-Modell der fertigen Box" width="420">
+  <img src="4_Bilder/box_oben.png" alt="3D-Modell der fertigen Box, leicht von oben" width="49%">
+  <img src="4_Bilder/box_unten.png" alt="3D-Modell der fertigen Box, leicht von unten" width="49%">
 </p>
 
 ## Signalweg
@@ -44,7 +45,7 @@ Die wichtigsten Regeln stehen auch auf der Box: Warnungen an den Buchsen und ein
 | Nicht machen | Stattdessen | Sonst |
 |---|---|---|
 | Phantomspeisung an einem angeschlossenen Mischpult oder Interface einschalten. Der Schalter gilt oft für mehrere Kanäle | Kondensatormikrofone mit [externem Speisegerät](3_Dokumentation/5_Schutzkonzept.md#48-v-phantomspeisung) vor INPUT | **48 V beschädigen Geräte** |
-| An SEND oder OUTPUT XLR und Klinke gleichzeitig benutzen, sie sind direkt verbunden | Jeweils nur eine Buchse benutzen. Ohne 48 V geht nichts kaputt, es kann aber brummen und leiser werden | **48 V wandern weiter** |
+| Wenn 48 V anliegen könnten: an SEND oder OUTPUT XLR und Klinke gleichzeitig benutzen | Jeweils nur eine Buchse benutzen | **48 V wandern weiter** zum Gerät an der anderen Buchse und können es beschädigen. Beide Buchsen sind direkt verbunden |
 | Endstufen-Ausgänge an INPUT oder RETURN anschließen (NO POWER AMP OUTPUTS), also Ausgänge für passive Lautsprecher | Line-Ausgänge, auch solche für Aktivboxen | **Dioden brennen durch** |
 | Den Schutzleiter am Netzstecker abkleben oder abtrennen, auch nicht gegen Brummen | Schutzleiter immer angeschlossen lassen | **Stromschlag** |
 
@@ -55,6 +56,7 @@ Die wichtigsten Regeln stehen auch auf der Box: Warnungen an den Buchsen und ein
 | An INPUT oder RETURN einen Stereo-Ausgang (links/rechts, zum Beispiel PC oder Handy) mit Stereokabel anschließen | Adapter, der zu Mono mischt, oder nur einen Kanal, siehe [Stereo-Ausgänge](3_Dokumentation/3_Geraete.md#stereo-ausgänge) | **Alles, was links und rechts gleich ist, verschwindet**, meist Gesang und Bass |
 | SEND oder OUTPUT an einen Stereo-Eingang (links/rechts) anschließen | Mono-Eingang benutzen | **Klingt hohl, und in Mono abgespielt ist der ganze Ton weg** |
 | Ein Gitarrenpedal an RETURN mit COARSE 0 dB betreiben | Gitarrenpedale immer mit COARSE −20 dB, siehe [Pedale](3_Dokumentation/3_Geraete.md#pedale) | **Dünner Ton, Brummen** |
+| An SEND oder OUTPUT XLR und Klinke gleichzeitig benutzen, auch ohne 48 V | Pro Anschluss nur ein Gerät | **Leiser, und es kann brummen** |
 | COARSE nach Gefühl einstellen | Stellung [passend zum Gerät](3_Dokumentation/3_Geraete.md#an-return) wählen | **Zu laut oder zu leise** |
 
 ### Damit es nicht brummt
@@ -67,13 +69,16 @@ Die wichtigsten Regeln stehen auch auf der Box: Warnungen an den Buchsen und ein
 
 ## Wenn etwas nicht stimmt
 
+DRY und WET sind die beiden Stellungen des Umschalters: **DRY** ist das Original von INPUT, **WET** das bearbeitete Signal von RETURN.
+
 | Wenn | Dann | Grund |
 |---|---|---|
 | In WET kommt kein Ton | SEND auf ON stellen, Gerät an SEND und RETURN prüfen | Bei SEND OFF erhält die Bearbeitung kein Signal |
 | DRY ist plötzlich viel leiser | SEND auf OFF stellen. Wird es wieder laut, Kabel und Gerät an SEND prüfen | Kurzschluss an SEND |
 | WET bleibt leiser als DRY, auch mit FINE ganz rechts | FINE nach links, COARSE auf 0 dB und [neu angleichen](3_Dokumentation/8_Pegel.md#wet-so-laut-machen-wie-dry). Reicht das nicht, das Gerät an RETURN lauter stellen. Pedale bleiben auf −20 dB | Die Box kann nicht verstärken |
-| Der Ton ist verzerrt | Line-Gerät an INPUT und Mikrofoneingänge an OUTPUT und SEND: INPUT auf −34 dB. Nur WET verzerrt: Pegel an der Bearbeitung senken | Zu viel Pegel am nächsten Gerät |
-| In WET pfeift es | [Rückkopplung](3_Dokumentation/3_Geraete.md#an-return) am Interface oder Mischpult suchen | OUTPUT gelangt wieder auf RETURN |
+| DRY und WET sind verzerrt | Hängt ein Line-Gerät (zum Beispiel ein Keyboard) an INPUT und gehen SEND und OUTPUT in Mikrofoneingänge? Dann INPUT auf −34 dB stellen | Line-Geräte sind für Mikrofoneingänge zu laut |
+| Nur WET ist verzerrt | Das Gerät zwischen SEND und RETURN leiser stellen | Dieses Gerät ist übersteuert oder gibt zu viel Pegel aus |
+| Es pfeift, sobald der Umschalter auf WET steht | Am Interface oder Mischpult prüfen, dass der Ton von OUTPUT nicht wieder zu RETURN geschickt wird, siehe [Rückkopplung](3_Dokumentation/3_Geraete.md#an-return) | Der Ton läuft im Kreis und schaukelt sich auf |
 | Es brummt trotz richtiger Kabel | Pedale mit Batterie betreiben, sonst Line-Übertrager, siehe [Brummen](3_Dokumentation/9_Brummen.md#was-trotzdem-brummen-kann) | Störung über Netzteile oder Schutzleiter |
 | 48 V waren versehentlich an | Vor dem Umstecken [entladen](3_Dokumentation/5_Schutzkonzept.md#48-v-phantomspeisung) | Die Kondensatoren bleiben geladen, das nächste Gerät bekommt einen Stoß |
 
