@@ -46,7 +46,7 @@ Die wichtigsten Regeln stehen auch auf der Box: Warnungen an den Buchsen und ein
 | Grund | Nicht machen | Stattdessen |
 |---|---|---|
 | **48 V beschädigen Geräte** | Phantomspeisung an einem angeschlossenen Mischpult oder Interface einschalten. Der Schalter gilt oft für mehrere Kanäle | Kondensatormikrofone mit [externem Speisegerät](3_Dokumentation/5_Schutzkonzept.md#48-v-phantomspeisung) vor INPUT |
-| **48 V wandern weiter** | an SEND oder OUTPUT XLR und Klinke gleichzeitig benutzen, sie sind direkt verbunden | jeweils nur eine Buchse benutzen |
+| **48 V wandern weiter** | an SEND oder OUTPUT XLR und Klinke gleichzeitig benutzen, sie sind direkt verbunden | jeweils nur eine Buchse benutzen. Ohne 48 V geht nichts kaputt, es kann aber brummen und leiser werden |
 | **Dioden brennen durch** | Endstufen-Ausgänge an INPUT oder RETURN anschließen (NO POWER AMP OUTPUTS), also Ausgänge für passive Lautsprecher | Line-Ausgänge, auch solche für Aktivboxen |
 | **Stromschlag** | den Schutzleiter am Netzstecker abkleben oder abtrennen, auch nicht gegen Brummen | Schutzleiter immer angeschlossen lassen |
 
