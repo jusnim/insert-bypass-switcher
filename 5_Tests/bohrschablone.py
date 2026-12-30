@@ -10,18 +10,18 @@ def panel(X,Y,w,h,t,sub):
 txt(15,14,'Insert Bypass Switcher V22: Bohrschablone 1:1',5.5,'start',1)
 txt(15,20,'Mit 100 % drucken, nicht „an Seite anpassen“. Alle Ansichten von außen. Maße in mm. Vor dem Bohren mit den echten Teilen prüfen.',2.8,'start')
 X,Y=15,38; panel(X,Y,60,70,'Vorne','60 × 70')
-for x,y,d,t in ((9.5,21,4.8,'INPUT Ø 4,8'),(36,21,8,'FINE Ø 8'),(50.5,21,4.8,'COARSE Ø 4,8'),(39,49,4.8,'DRY/WET Ø 4,8'),(12,59.5,4.8,'SEND Ø 4,8')): hole(X+x,Y+y,d,t)
+for x,y,d,t in ((9.5,21,5.2,'INPUT Ø 5,2'),(36,21,8,'FINE Ø 8'),(50.5,21,5.2,'COARSE Ø 5,2'),(39,49,5.2,'DRY/WET Ø 5,2'),(12,59.5,5.2,'SEND Ø 5,2')): hole(X+x,Y+y,d,t)
 for i,(x,y) in enumerate(((6.4,12.6),(53.6,12.6),(6.4,41),(53.6,39.2))):
     o.append(f'<circle cx="{X+x}" cy="{Y+y}" r="2.5" fill="none" stroke="#06c" stroke-width=".2" stroke-dasharray=".8 .5"/>'); txt(X+x,Y+y+.8,f'H{i+1}',2,c='#06c')
 txt(X,Y+75,'Blau: Abstandshalter M2,5 innen, 10 mm lang. H1 Metall, H2 bis H4 Kunststoff.',2.3,'start')
 X=100; panel(X,Y,60,68,'Oben','60 × 68, Front ist unten')
 for x,n in ((16,'INPUT'),(44,'RETURN')):
-    y=68-39.1; hole(X+x,Y+y,23.8); txt(X+x,Y+y-3,n,3,b=1); txt(X+x,Y+y+5,'Ø 23,8',2.3)
+    y=68-39.1; hole(X+x,Y+y,24.2); txt(X+x,Y+y-3,n,3,b=1); txt(X+x,Y+y+5,'Ø 24,2',2.3)
     for a in (1,-1): hole(X+x-10*a,Y+y-11.5*a,3.2)
 txt(X,Y+73,'Schraublöcher Ø 3,2: 20 × 23, oben links und unten rechts.',2.3,'start')
 X=185; panel(X,Y,60,68,'Unten','60 × 68, Front ist oben')
 for x,n in ((16,'SEND'),(44,'OUTPUT')):
-    y=31.9; hole(X+x,Y+y,23.8); txt(X+x,Y+y-3,n,3,b=1); txt(X+x,Y+y+5,'Ø 23,8',2.3)
+    y=31.9; hole(X+x,Y+y,24.2); txt(X+x,Y+y-3,n,3,b=1); txt(X+x,Y+y+5,'Ø 24,2',2.3)
     for a in (1,-1): hole(X+x-9.5*a,Y+y-12*a,3.2)
     hole(X+x,Y+57.5,11.4); txt(X+x,Y+57.5+2.6,'Ø 11,4',2)
 txt(X,Y+73,'Schraublöcher Ø 3,2: 19 × 24, oben links und unten rechts.',2.3,'start')

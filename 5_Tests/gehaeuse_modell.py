@@ -8,6 +8,7 @@ D=json.load(open(sys.argv[1])); OUT=sys.argv[2]; OLD='--wie-gezeichnet' in sys.a
 MOD=next((a.split('=',1)[1] for a in sys.argv if a.startswith('--modelle=')),None)
 CW,CH,CD=60,70,68; T=2.0        # Aussenmasse, Wand (3D-Druck)
 GAP=8.7 if OLD else 10.0; PCB=1.6 # Abstandshalter, Platine
+LB,LH=12.1,2.6                  # Lochradien: Kombi- und XLR-Buchsen, Schalterhebel (schraeg 2,54)
 TOPY=39.1                       # Mitte Kombibuchsen ab Front
 XLRY=31.9; JACKY=55.0 if OLD else 57.5
 XS=(15.9,43.9) if OLD else (16,44); M=-1 if OLD else 1   # M=-1: Schraubloecher gespiegelt wie im Bild
@@ -113,15 +114,16 @@ for n,X in zip(('SEND','OUTPUT'),XS):
         Q='INPUT' if n=='SEND' else 'RETURN'; parts[f'Schraube {Q} {i+1}']=Cz(X-10*a*M,TOPY+11.5*a,zi,CH+2,1.24).union(Cz(X-10*a*M,TOPY+11.5*a,CH,CH+2,2.75).faces('>Z').edges().chamfer(.5).cut(kreuz(X-10*a*M,TOPY+11.5*a,CH+2)))
 # ---------------------------------------------------------------- GEHAEUSE
 body=B(0,CW,0,CD-T,0,CH).edges('|Y').fillet(2).cut(B(T,CW-T,T,CD,T,CH-T))
-for ref,(X,Z) in SWP.items(): body=body.cut(Cy(X,Z,-1,T+1,2.4))
+for ref,(X,Z) in SWP.items(): body=body.cut(Cy(X,Z,-1,T+1,LH))
 body=body.cut(Cy(SX,SZ,-1,T+1,4.0))
 for X in XS:
-    body=body.cut(Cz(X,TOPY,zi-1,CH+1,11.95)).cut(Cz(X,XLRY,-1,T+1,11.9)).cut(Cz(X,JACKY,-1,T+1,5.75))
+    body=body.cut(Cz(X,TOPY,zi-1,CH+1,LB)).cut(Cz(X,XLRY,-1,T+1,LB)).cut(Cz(X,JACKY,-1,T+1,5.75))
     for a in (1,-1): body=body.cut(Cz(X-10*a*M,TOPY+11.5*a,zi-1,CH+1,1.6)).cut(Cz(X-9.5*a*M,XLRY-12*a,-1,T+1,1.6))
 for i,h in enumerate(D['holes']):
     X,Z=PX(h[0]),PZ(h[1]); post=Cy(X,Z,T-.5,Y0,2.5).cut(Cy(X,Z,T-.5+1,Y0+1,1.05)); body=body.union(post)
     parts[f'Schraube Platine {i+1}']=Cy(X,Z,Y1,Y1+1.7,2.4).union(Cy(X,Z,Y0-4.4,Y1,1.0))
 lid=B(0,CW,CD-T,CD,0,CH).edges('|Y').fillet(2); LZ=(33,)
+for z0,z1,x0,x1 in ((CH-T-2,CH-T-.2,12,48),(T+.2,T+2,26.5,33.5)): lid=lid.union(B(x0,x1,CD-T-3,CD-T+.5,z0,z1))   # Stege fuehren den Deckel oben und zwischen den Klinkenbuchsen
 for X0,X1,s in ((T+.2,T+3.4,-1),(CW-T-3.4,CW-T-.2,1)):
     tab=B(X0,X1,CD-T-9,CD-T+.5,LZ[0]-6,LZ[0]+6); hx=0 if s<0 else CW
     hole=cq.Workplane('YZ').center(CD-T-5,LZ[0]).circle(1.05).extrude(8).translate((X0-1,0,0)); lid=lid.union(tab.cut(hole))
@@ -155,6 +157,9 @@ print('Luft Kombibuchse -> Klinkenbuchse: %.1f mm'%parts['Buchse INPUT'].val().d
 print('Luft Kombibuchse -> XLR: %.1f mm'%parts['Buchse INPUT'].val().distance(parts['XLR SEND'].val()))
 print('Luft Platine -> Kombibuchse: %.1f mm, -> XLR: %.1f mm'%(parts['Platine'].val().distance(parts['Buchse INPUT'].val()),parts['Platine'].val().distance(parts['XLR SEND'].val())))
 print('Hebel steht vor der Front: %.1f mm, Potiachse: %.1f mm'%(18-GAP-T,20-GAP-T))
+for a,b in [('Platine','Gehaeuse'),('Deckel','Gehaeuse')]+[(n,'Gehaeuse') for n in parts if n.startswith(('Buchse','XLR','Klinke'))]:   # Sitz: liegt auf
+    d=parts[a].val().distance(parts[b].val()); assert d<.02 or OLD,f'{a} liegt nicht auf: {d:.2f} mm'
+print('Sitz: Platine, Deckel und alle Buchsen liegen auf')
 assert all(parts['Gehaeuse'].val().distance(parts[r].val())>.3 for r in SWP),'Schalter streift das Gehaeuse'
 # Montage: Platine und Buchsen muessen durch die offene Rueckseite passen
 print('Platine passt durch die Rueckseite:',54<CW-2*T and 64<CH-2*T)

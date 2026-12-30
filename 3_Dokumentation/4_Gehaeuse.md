@@ -23,11 +23,11 @@ Lochmitten in mm, von außen gesehen. Vor dem Bohren mit den echten Teilen prüf
 
 | Loch | von links | von oben | Durchmesser |
 |---|---|---|---|
-| INPUT (SW5) | 9,5 | 21 | 4,8 |
+| INPUT (SW5) | 9,5 | 21 | 5,2 |
 | FINE (RV1) | 36 | 21 | 8 |
-| COARSE (SW4) | 50,5 | 21 | 4,8 |
-| DRY / WET (SW1) | 39 | 49 | 4,8 |
-| SEND (SW3) | 12 | 59,5 | 4,8 |
+| COARSE (SW4) | 50,5 | 21 | 5,2 |
+| DRY / WET (SW1) | 39 | 49 | 5,2 |
+| SEND (SW3) | 12 | 59,5 | 5,2 |
 | Abstandshalter innen H1 und H2 | 6,4 und 53,6 | 12,6 | M2,5 |
 | Abstandshalter innen H3 | 6,4 | 41 | M2,5 |
 | Abstandshalter innen H4 | 53,6 | 39,2 | M2,5 |
@@ -36,11 +36,15 @@ Lochmitten in mm, von außen gesehen. Vor dem Bohren mit den echten Teilen prüf
 
 | Loch | von links | von der Front | Durchmesser | Schraublöcher Ø 3,2 |
 |---|---|---|---|---|
-| Kombibuchsen INPUT und RETURN, oben | 16 und 44 | 39,1 | 23,8 | Abstand 20 × 23, diagonal |
-| XLR SEND und OUTPUT, unten | 16 und 44 | 31,9 | 23,8 | Abstand 19 × 24, diagonal |
+| Kombibuchsen INPUT und RETURN, oben | 16 und 44 | 39,1 | 24,2 | Abstand 20 × 23, diagonal |
+| XLR SEND und OUTPUT, unten | 16 und 44 | 31,9 | 24,2 | Abstand 19 × 24, diagonal |
 | Klinke SEND und OUTPUT, unten | 16 und 44 | 57,5 | 11,4 | – |
 
 Für die Klinkenbuchsen NMJ6HFD2 nennt Neutrik 11,2 mm und höchstens 3 mm Wandstärke. Das Gewinde misst im 3D-Modell 11,1 mm, bei 11,4 mm hat es also etwas Spiel. Scheibe und Mutter verdecken das Loch.
+
+Die großen Löcher haben absichtlich etwas Luft: Neutrik nennt für die Kombibuchse mindestens 23,8 mm und für die XLR-Buchse 24 mm. Die Kombibuchse kommt von innen und muss mit ihrer PUSH-Taste schräg durch das Loch. Die Schalterhebel stehen schräg und brauchen beim Einschieben der Platine 5,1 mm. Den Einbau prüft [`einbau_testen.py`](../5_Tests/einbau_testen.py) am 3D-Modell.
+
+Der Deckel liegt hinten auf dem Rand auf. Zwei Laschen an den Seiten, ein Steg oben und einer unten führen ihn mit 0,2 mm Luft. Gehalten wird er von zwei Schrauben M2,5 von der Seite.
 
 ## Poti und Knopf
 

@@ -98,10 +98,11 @@ Reihenfolge: erst die Elkos prüfen, dann die Kabel zu den Buchsen anlöten.
 
 Zum Anpassen zuerst `6_Gehaeuse/gehaeuse.stl` und `deckel.stl` in Kunststoff drucken. Die [Bohrschablone](6_Gehaeuse/bohrschablone_1zu1.pdf) mit 100 % drucken und den Maßstab nachmessen.
 
-1. **Zuerst die Platine** von hinten einsetzen und anschrauben. Sind die Kombibuchsen drin, passt sie nicht mehr hindurch.
-2. Danach die Buchsen einsetzen und verdrahten. Die Kabel vorher an der Platine anlöten.
-3. Die Stifte der Klinkenbuchsen zeigen zur Front. Die Mitte der Klinkenbuchsen liegt 57,5 mm hinter der Front.
-4. Die Kunststoffmuttern der Klinkenbuchsen haben Schlüsselweite 15 mm und werden handfest angezogen.
+1. **Zuerst die Platine** von hinten einsetzen und anschrauben. Die Kabel vorher an der Platine anlöten. Sind die Kombibuchsen drin, passt sie nicht mehr hindurch.
+2. **XLR-Buchsen** von außen einsetzen und innen mit den Muttern festschrauben. Mit den Klinkenbuchsen daneben kommt man schlecht an die Muttern.
+3. **Klinkenbuchsen** von innen einsetzen, die Stifte zeigen zur Front. Ihre Mitte liegt 57,5 mm hinter der Front. Die Kunststoffmuttern haben Schlüsselweite 15 mm und werden handfest angezogen.
+4. **Kombibuchsen** von innen einsetzen: etwa 30° neigen, zuerst die PUSH-Taste durch das Loch schieben, dann gerade stellen und von oben anschrauben.
+5. Buchsen verdrahten und den Deckel gerade von hinten aufschieben.
 
 - Abstandshalter: **10 mm lang, rund, höchstens 5 mm Durchmesser**, sonst stößt der bei H4 an C2.
 - Am Schraubloch oben links (H1, blanker Ring, hinten mit CHASSIS beschriftet) einen **Abstandshalter aus Metall** verwenden. Er verbindet GND mit dem Metallgehäuse. Die Kontaktstelle am Gehäuse muss blank sein.
@@ -154,6 +155,7 @@ Drehbare 3D-Ansicht mit den Originalmodellen der Hersteller (`ansicht.html` öff
 ```bash
 sh 5_Tests/modelle_laden.sh build/modelle
 python3 5_Tests/ansicht_bauen.py build/platine.json 2_Bilder/platine.png build/modelle build/modell.js
+python3 5_Tests/einbau_testen.py build/platine.json build/modelle   # lassen sich alle Teile einsetzen?
 cp 5_Tests/ansicht.html build/
 ```
 
