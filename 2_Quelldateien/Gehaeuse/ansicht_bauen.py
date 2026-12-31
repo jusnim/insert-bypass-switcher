@@ -57,12 +57,12 @@ uri=lambda b,t:f'data:image/{t};base64,'+base64.b64encode(b).decode()
 bild={}
 for n in ('schalter','buchsen'):
     im=Image.open(f'{PNG}/{n}platine.png').convert('RGB'); bw,bh=(m['D'] if n=='schalter' else m['DB'])['groesse']; w=round(im.height*bw/bh)
-    for k,b in ((n+'_vorn',(0,0,w,im.height)),(n+'_hinten',(im.width-w,0,im.width,im.height))): o=io.BytesIO(); q=np.array(im.crop(b).resize((24*bw,24*bh),Image.LANCZOS)); a=np.where(q.min(2)>247,0,255).astype('uint8'); Image.fromarray(np.dstack([q,a])).save(o,'WEBP',quality=88); bild[k]=uri(o.getvalue(),'webp')   # Schlitze und Kerben sind im Bild weiss: durchsichtig
+    for k,b in ((n+'_vorn',(0,0,w,im.height)),(n+'_hinten',(im.width-w,0,im.width,im.height))): o=io.BytesIO(); q=np.array(im.crop(b).resize((24*bw,24*bh),Image.LANCZOS)); a=np.where(q.min(2)>247,0,255).astype('uint8'); Image.fromarray(np.dstack([q,a])).save(o,'WEBP',quality=88); bild[k]=uri(o.getvalue(),'webp')   # Schlitze und Aussparungen sind im Bild weiss: durchsichtig
 subprocess.run([sys.executable,H+'/beschriftung.py',tmp],check=True)
 for k in ('vorne','oben','unten','links','rechts'): bild[k]=uri(subprocess.run(['rsvg-convert','-w','1800' if k in('links','rechts') else '2600',f'{tmp}/{k}.svg'],check=True,capture_output=True).stdout,'png')
-def kabel(i,r):   # Weg des Folienkabels als Punkte (y,z): Stecker vorn, um den Rand, zwischen den Platinen, Schlitz, Schlaufe, Stecker hinten
-    a,b=m['DB']['schlitze'][i]; zs=m['PZ']((a[1]+b[1])/2); v=1-2*i; zf,zb=m['PZ'](m['D']['pos'][r][1]),m['PZ'](m['DB']['pos'][r][1]); rand=m['PZ'](0 if i==0 else 64); y0,y1,c0,c1=m['Y0'],m['Y1'],m['YC0'],m['YC1']; mi=(y1+c0)/2
-    return [(y0-1,zf+v*1),(y0-1,rand-v*3),(y0+.3,rand-v*1),(y1+.8,rand-v*1.2),(mi,rand-v*6),(mi,zs+v*6),(c0-.6,zs+v*.4),(c1+2,zs),(c1+12,zs-v*.5),(c1+21,zs-v*4),(c1+20,zs-v*8),(c1+12,zs-v*7),(c1+5,zs-v*3),(c1+1.6,zs-v*2.6),(c1+1,zb+v*1)]
+def kabel(r):   # Weg des Folienkabels als Punkte (x,y,z): Stecker vorn, gerade nach oben, durch beide Schlitze, Schlaufe hinter der Buchsenplatine, von oben in den hinteren Stecker
+    x=m['PX'](m['D']['pos'][r][0]); k=['J1','J2'].index(r); a,b=m['D']['schlitze'][k]; zs=m['PZ']((a[1]+b[1])/2); zf,zb=m['PZ'](m['D']['pos'][r][1]),m['PZ'](m['DB']['pos'][r][1]); y0,c1=m['Y0'],m['YC1']
+    return [(x,round(y,3),round(z,3)) for y,z in ((y0-1,zf+1),(y0-1,zf+9),(y0-1.1,zs-3),(y0-.5,zs-.5),(y0+.8,zs),(y0+3,zs),(c1-2,zs+.2),(c1+4,zs+.3),(c1+14,zs-.5),(c1+22,zs-5),(c1+24,zs-12),(c1+20,zs-17),(c1+14,zs-14),(c1+9,zs-8),(c1+5,zs-4.2),(c1+2,zs-4.4),(c1+1,zs-7),(c1+1,zb+6),(c1+1,zb+1))]
 MASS=dict(B=m['CW'],H=m['CH'],T=m['CD'],spalt=m['CH']-m['ZT'],hebel={n:[*map(lambda v:round(v,3),p),'z' if n=='SW1' else 'x'] for n,p in m['SWP'].items()},knopf=[m['SX'],m['SZ']],push=[[X,m['TOPY']+13.4] for X in m['XK']],
- platinen=[['schalter','Platine',*m['D']['groesse'],m['Y0'],m['Y1'],0],['buchsen','Buchsenplatine',*m['DB']['groesse'],m['YC0'],m['YC1'],1]],kabel=[kabel(0,'J1'),kabel(1,'J2')],kabelbreite=8.5)
+ platinen=[['schalter','Platine',*m['D']['groesse'],m['Y0'],m['Y1'],0],['buchsen','Buchsenplatine',*m['DB']['groesse'],m['YC0'],m['YC1'],1]],kabel=[kabel('J1'),kabel('J2')],kabelbreite=8.5)
 open(AUS,'w').write('// erzeugt von ansicht_bauen.py: Punkte in 1/250 mm\n'+''.join(f'const {a}={json.dumps(b)};\n' for a,b in (('MASS',MASS),('GEO',geo),('TEILE',teile),('BILD',bild)))); print(tri,'Dreiecke',len(teile),'Teile',os.path.getsize(AUS)//1024,'KB')

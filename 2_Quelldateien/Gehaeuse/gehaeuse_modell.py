@@ -15,7 +15,7 @@ TOPY,XLRY,JACKY=YC1+15,YC1+12.5,YC1+8.29   # Achsen der Buchsen ab Front, laut Z
 B=lambda x0,x1,y0,y1,z0,z1:cq.Workplane('XY').box(x1-x0,y1-y0,z1-z0,centered=False).translate((x0,y0,z0))
 Cz=lambda x,y,z0,z1,r:cq.Workplane('XY').center(x,y).circle(r).extrude(z1-z0).translate((0,0,z0))
 Cy=lambda x,z,y0,y1,r:cq.Workplane('XZ').center(x,z).circle(r).extrude(-(y1-y0)).translate((0,y0,0))
-PX0=(CW-54)/2; PX=lambda x:PX0+x; PZ=lambda y:CH-3-y; QX=lambda x:CW-3-x;   # QX: Buchsenplatine, von hinten gesehen, deshalb gespiegelt
+PX=lambda x:3+x; PZ=lambda y:CH-3-y; QX=lambda x:CW-3-x;   # QX: Buchsenplatine, von hinten gesehen, deshalb gespiegelt
 mitte=lambda ref,d:round(QX(sum(q[0] for q in DB['pads'][ref] if d(q))/max(1,sum(1 for q in DB['pads'][ref] if d(q)))),3)
 XK=[mitte(n,lambda q:q[2]==1.2 and abs(q[1]-17.4)<.1) for n in ('J3','J4')]; XX=[mitte(n,lambda q:abs(q[1]-47.22)<.1) for n in ('J5','J6')]; XJ=[mitte(n,lambda q:1) for n in ('J7','J8')]
 Y0=T+GAP; Y1=Y0+PCB     # Platinenkoordinaten -> Box
@@ -29,9 +29,10 @@ def orig(n,key,t,ax=(0,0,1),w=0,rz=0):      # erst um z drehen, dann um ax, dann
     if key not in _c: _c[key]=cq.importers.importStep(f'{MOD}/{key}.step')
     parts[n]=_c[key].rotate((0,0,0),(0,0,1),rz).rotate((0,0,0),ax,w).translate(t); src[n]=(key,t,ax,w,rz)
 # ---------------------------------------------------------------- TEILE
-pcb=B(PX(0),PX(54),Y0,Y1,PZ(64),PZ(0))
+pcb=B(PX(0),PX(90),Y0,Y1,PZ(64),PZ(0)); eb,eh=D['ecke']
 for h in D['holes']: pcb=pcb.cut(Cy(PX(h[0]),PZ(h[1]),Y0-1,Y1+1,1.45))
-for x0,x1 in ((21.5,32.5),): pcb=pcb.cut(B(PX(x0),PX(x1),Y0-1,Y1+1,PZ(2),PZ(-1))).cut(B(PX(x0),PX(x1),Y0-1,Y1+1,PZ(65),PZ(62)))
+for x0,x1 in ((-1,eb),(90-eb,91)): pcb=pcb.cut(B(PX(x0),PX(x1),Y0-1,Y1+1,PZ(eh),PZ(-1)))   # Platz fuer die Laschen der Deckelschrauben
+for (x0,y0),(x1,y1) in D['schlitze']: pcb=pcb.cut(B(PX(x0),PX(x1),Y0-1,Y1+1,PZ(y1),PZ(y0)))
 parts['Platine']=pcb
 bp=B(3,CW-3,YC0,YC1,PZ(64),PZ(0))
 for (x0,y0),(x1,y1) in DB['schlitze']: bp=bp.cut(B(QX(x1),QX(x0),YC0-1,YC1+1,PZ(y1),PZ(y0)))

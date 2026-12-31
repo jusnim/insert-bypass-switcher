@@ -34,10 +34,14 @@ schieb('Schalterplatine senkrecht von oben hineinsenken',vorn,2,(0,ZUR,0)); drin
 drin.update(n for n in P if n.startswith('Schraube Platine'))
 HUB=50   # so viel hoeher kommt die Buchsenplatine von hinten herein, damit die Klinken ueber die seitlichen Laschen gehen
 schieb(f'Buchsenplatine mit allen sechs Buchsen {HUB} mm hoeher von hinten',hinten,1,(0,0,HUB)); drin-=set(hinten); schieb('Buchsenplatine gerade nach unten senken',hinten,2)
-KA=HERST['kabel']; zf=lambda y:g['PZ'](y)
-for k,r in enumerate(('J1','J2')):   # beide Folienkabel stecken dabei schon: vorderer Stecker, um den Rand, gerade zum Schlitz, hinterer Stecker
-    (_,y0),(_,y1)=g['DB']['schlitze'][k]; rand=zf(0) if k==0 else zf(64); zs=zf((y0+y1)/2); f=abs(zf(g['D']['pos'][r][1])-rand); h=abs(zs-zf(g['DB']['pos'][r][1])); lg=max(f+4+np.hypot(zs+d-rand,g['YC0']-g['Y1'])+4+h for d in (0,HUB))
-    melde(KA['laenge']-lg>=GRENZ['kabel_reserve'],f'Folienkabel {r} bleibt beim Einsetzen gesteckt: braucht hoechstens {lg:.0f} von {KA["laenge"]} mm')
+KA=HERST['kabel']; STEIF=KA['versteifung']+KA['versteifung_toleranz']
+for r in ('J1','J2'):   # beide Folienkabel stecken dabei schon: vorderer Stecker, gerade zum Schlitz, schraeg zum hoeheren Schlitz der Buchsenplatine, hinterer Stecker
+    a,b=next(q for q in g['D']['schlitze'] if q[0][0]<g['D']['pos'][r][0]<q[1][0]); zs=g['PZ']((a[1]+b[1])/2); lg=sum(zs-g['PZ'](q['pos'][r][1]) for q in (g['D'],g['DB']))+2*g['PCB']+np.hypot(HUB,g['YC0']-g['Y1'])
+    melde(KA['laenge']-KA['laenge_toleranz']-lg>=GRENZ['kabel_zug'],f'Folienkabel {r} bleibt beim Einsetzen gesteckt: braucht {lg:.0f} von mindestens {KA["laenge"]-KA["laenge_toleranz"]} mm')
+    # Einstecken an der noch losen Platine: das steife Ende kommt gerade von oben, Finger und Riegel kommen von der Bestueckungsseite heran
+    for n,wer,y0,y1 in ((r,vorn,-40,g['Y0']),(r+' hinten',hinten,g['YC1'],g['YC1']+60)):
+        q=bb(P[n]); xm=q.center.x; s=g['B'](xm-KA['breite']/2-GRENZ['kabel_frei'],xm+KA['breite']/2+GRENZ['kabel_frei'],y0,y1,q.zmin,q.zmax+STEIF); weg=[k for k in wer if k not in (n,'Platine','Buchsenplatine') and vol(s,k)>.01]
+        melde(not weg,f'{n}: steifes Kabelende ({STEIF} mm) laesst sich gerade einstecken, von der Bestueckungsseite ist alles frei'+(f' {weg}' if weg else ''))
 drin.update(k for k in P if k.startswith(('Ring','Scheibe')))
 drin.update(n for n in P if n.startswith('Schraube XLR'))
 schieb('Deckel gerade von oben ueber die Kombibuchsen',['Deckel'],2)

@@ -24,11 +24,11 @@ Gelötet wird nichts. Nötig sind ein Schraubendreher, ein Schlüssel mit 15 mm 
 
 **So funktionieren die Kabelstecker:** Riegel mit dem Fingernagel hochklappen, Kabel gerade bis zum Anschlag einschieben, Riegel zuklappen. **Die blanken Kontakte am Kabelende zeigen zur Platine**, die blaue Seite zeigt zu dir. Das gilt an allen vier Steckern. Das Kabel nicht scharf knicken, nur biegen.
 
-1. **Kabel an die Schalterplatine stecken:** je eins an J1 (TOP) und J2 (BOTTOM). J1 führt nach oben, J2 nach unten. Dann beide Kabel durch die Kerben am Platinenrand nach hinten biegen.
+1. **Kabel an die Schalterplatine stecken:** je eins von oben an J1 (LEFT) und J2 (RIGHT). Dann das freie Ende durch den Schlitz darüber nach hinten führen. Die ersten 10 mm am Stecker sind steif, erst danach biegen.
 2. **Schalterplatine einsetzen:** etwa 2 cm hinter der Front von oben in die Wanne senken, dann nach vorn schieben, bis die Hebel durch die Löcher schauen. Alle vier Schrauben erst ansetzen, dann festziehen. Jetzt den Knopf aufstecken und die Platine dabei von hinten abstützen.
 3. **Prüfen:** Bewegen sich alle vier Schalter und der Knopf frei?
-4. **Kabel an die Buchsenplatine stecken:** Die Buchsenplatine hinter die Wanne halten, Buchsen nach hinten. Das obere Kabel von vorn durch den oberen Schlitz führen und an J1 (TOP) stecken, das untere durch den unteren Schlitz an J2 (BOTTOM). Nicht vertauschen.
-5. **Buchsenplatine einsetzen:** etwa 5 cm höher als ihre Endlage von hinten über die Wanne schieben, dann gerade nach unten senken, bis XLR und Klinken durch ihre Löcher im Boden schauen. Das untere Kabel ist dabei fast gestreckt, nicht daran ziehen. Die überschüssigen Kabel liegen als Bogen hinter der Platine zwischen den Buchsen.
+4. **Kabel an die Buchsenplatine stecken:** Die Buchsenplatine hinter die Wanne halten, Buchsen nach hinten. Jedes Kabel von vorn durch den Schlitz direkt gegenüber führen und dahinter von oben einstecken: an J1 (LEFT) und J2 (RIGHT). „LEFT“ und „RIGHT“ gelten von vorn gesehen, von hinten ist es umgekehrt. Nicht überkreuzen.
+5. **Buchsenplatine einsetzen:** etwa 5 cm höher als ihre Endlage von hinten über die Wanne schieben, dann gerade nach unten senken, bis XLR und Klinken durch ihre Löcher im Boden schauen. Die Kabel sind dabei fast gestreckt, nicht daran ziehen. Danach liegt der Rest als Schlaufe hinter der Platine über den Klinkenbuchsen.
 6. **Unten befestigen:** Scheiben und Muttern der Klinkenbuchsen handfest anziehen, dann die XLR-Buchsen mit vier Blechschrauben anschrauben.
 7. **Messen** nach Abschnitt 4.
 8. **Deckel** gerade von oben aufsetzen, die PUSH-Tasten passen durch die Schlitze. Zuerst die Kombibuchsen mit vier Blechschrauben anschrauben, dann die fünf Deckelschrauben: zwei oben, drei hinten.
@@ -57,5 +57,5 @@ Mit dem Multimeter, ohne angeschlossene Geräte.
 | RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, WET, FINE rechts | 28,7 kΩ (±2 kΩ) |
 | RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, WET, FINE links | 20,6 kΩ |
 | RETURN Pin 2 gegen Pin 3 | COARSE −20 dB, WET, FINE Mitte | etwa 22 kΩ. Bei etwa 25 kΩ ist es ein lineares Poti (B103), also das falsche |
-| Kapazität SEND Pin 2 gegen Pin 3, dabei an INPUT Pin 2 mit Pin 3 verbunden | INPUT 0 dB, SEND ON | etwa 11 µF. Sonst sitzt das untere Folienkabel nicht richtig |
-| Kapazität OUTPUT Pin 2 gegen Pin 3, dabei an INPUT Pin 2 mit Pin 3 verbunden | INPUT 0 dB, DRY, SEND OFF | etwa 11 µF. Sonst sitzt das untere Folienkabel nicht richtig |
+| Kapazität SEND Pin 2 gegen Pin 3, dabei an INPUT Pin 2 mit Pin 3 verbunden | INPUT 0 dB, SEND ON | etwa 11 µF. Sonst sitzt das linke Folienkabel (J1) nicht richtig |
+| Kapazität OUTPUT Pin 2 gegen Pin 3, dabei an INPUT Pin 2 mit Pin 3 verbunden | INPUT 0 dB, DRY, SEND OFF | etwa 11 µF. Sonst sitzt das rechte Folienkabel (J2) nicht richtig |

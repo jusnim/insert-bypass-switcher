@@ -27,7 +27,7 @@ def drill(im):
         x,y=(p.ToMM(c.x)-100)*s,(p.ToMM(c.y)-60)*s; w,h=p.ToMM(w)*s,p.ToMM(h)*s; r=min(w,h)/2
         dx=np.maximum(abs(X-x)-(w/2-r),0); dy=np.maximum(abs(Y-y)-(h/2-r),0); im[dx*dx+dy*dy<r*r]=(50,50,50)
     return im
-def aussen(im):   # Schlitze und Kerben ausschneiden: alles ausserhalb des Platinenumrisses wird weiss
+def aussen(im):   # Schlitze und Aussparungen ausschneiden: alles ausserhalb des Platinenumrisses wird weiss
     P=p.SHAPE_POLY_SET(); b.GetBoardPolygonOutlines(P); m=Image.new('L',(im.shape[1],im.shape[0]),0); z=ImageDraw.Draw(m); s=D/25.4
     eck=lambda q:[((p.ToMM(q.CPoint(i).x)-100)*s,(p.ToMM(q.CPoint(i).y)-60)*s) for i in range(q.PointCount())]
     for i in range(P.OutlineCount()):

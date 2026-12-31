@@ -7,7 +7,7 @@
   "schalter": "Nidec ATE2D-2M3: Hebel nach links verbindet 2-3, nach rechts 2-1, von der Beschriftungsseite gesehen liegt 3 rechts: der Hebel verbindet also die Mitte mit dem GEGENUEBERLIEGENDEN Stift (Datenblatt)",
   "poti": "CTR R09542N0 FB12.5 A103 15A: Anteil Anschluss 1-2 in % ueber Drehweg in %, aus dem Diagramm abgelesen; Rechtsdrehung geht von 1 nach 3; Restwiderstand am Anschlag hoechstens 10 Ohm; Achse liegt auf der Linie der beiden Haltelaschen; flache Achsseite steht am linken Anschlag 30 Grad rechts von oben",
   "buchsen": "Neutrik: Huellmasse und Schraubloecher, an den 3D-Modellen selbst gemessen. Lokale Achsen: x rechts, y nach hinten, w nach aussen (0 = Auflageflaeche)",
-  "kabel": "Wuerth 687616100002: FFC 16 Adern, Raster 0,5 mm, 100 mm, Type 1 = Kontakte an beiden Enden auf derselben Seite, 8,5 mm breit",
+  "kabel": "Wuerth 687616100002: FFC 16 Adern, Raster 0,5 mm, 100 mm, Type 1 = Kontakte an beiden Enden auf derselben Seite, 8,5 mm breit, Enden auf 8 +- 2 mm verstaerkt, Laenge +- 3 mm (Datenblatt Rev. 001.003)",
   "stecker": "typische groesste Durchmesser: XLR-Kabelstecker 20 mm, Klinke 15 mm",
   "einbaulage": "oeffnung: Seite, zu der sich Buchse oder Kabelstecker oeffnet; flansch: Mitte der Auflageflaeche; achshoehe: Buchsenmitte ueber der Platine. Alles in den Achsen der Pin-Lage, an den Neutrik-Modellen gemessen. kontakt: Seite, auf der der Stecker (Hirose FH12, untere Kontakte) das Kabel beruehrt"
  },
@@ -1029,7 +1029,10 @@
   "adern": 16,
   "laenge": 100,
   "breite": 8.5,
-  "kontakte": "gleiche Seite"
+  "kontakte": "gleiche Seite",
+  "laenge_toleranz": 3,
+  "versteifung": 8,
+  "versteifung_toleranz": 2
  },
  "knopf": {
   "typ": "SPK-010A",
@@ -1590,6 +1593,144 @@
     [
      0.667,
      0
+    ]
+   ]
+  ],
+  "L": [
+   [
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0.5,
+     0
+    ]
+   ]
+  ],
+  "F": [
+   [
+    [
+     0.5,
+     1
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0.52
+    ],
+    [
+     0.35,
+     0.52
+    ]
+   ]
+  ],
+  "H": [
+   [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   [
+    [
+     0.57,
+     0
+    ],
+    [
+     0.57,
+     1
+    ]
+   ],
+   [
+    [
+     0,
+     0.52
+    ],
+    [
+     0.57,
+     0.52
+    ]
+   ]
+  ],
+  "G": [
+   [
+    [
+     0.57,
+     0.95
+    ],
+    [
+     0.43,
+     1
+    ],
+    [
+     0.28,
+     1
+    ],
+    [
+     0.14,
+     0.95
+    ],
+    [
+     0.05,
+     0.86
+    ],
+    [
+     0,
+     0.7
+    ],
+    [
+     0,
+     0.3
+    ],
+    [
+     0.05,
+     0.14
+    ],
+    [
+     0.14,
+     0.05
+    ],
+    [
+     0.28,
+     0
+    ],
+    [
+     0.4,
+     0
+    ],
+    [
+     0.57,
+     0.05
+    ],
+    [
+     0.62,
+     0.1
+    ],
+    [
+     0.62,
+     0.43
+    ],
+    [
+     0.43,
+     0.43
     ]
    ]
   ]

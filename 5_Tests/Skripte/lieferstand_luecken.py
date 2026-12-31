@@ -33,7 +33,7 @@ for r,seite in (('C2','links'),('C3','links'),('C4','unten'),('C5','unten')):
 rm=rd('README.md')+rd('3_Dokumentation/7_Nachbauen.md')+rd('1_Bestellung/README.md')+rd('2_Quelldateien/README.md'); ck('Plus bei C2 und C3 links, bei C4 und C5 unten' in rm and 'bei C2 und C3 rechts und bei C4 und C5 oben liegen' in rm,'README: Plus und Minusbalken gegenueber')
 # 3 Rueckseite
 for n,l,nr in (('Schalterplatine',p.B_SilkS,'V23 SCHALTER'),('Buchsenplatine',p.F_SilkS,'V23 BUCHSEN')): bt=[s for s,t,l_ in TXP[n] if l_==l]; ck({'MIC / LINE LEVEL ONLY','NO POWER AMP OUTPUTS - NO 48V',nr}<=set(bt),f'{n}: Warnungen und Nummer auf der Seite, die man nach dem Oeffnen sieht')
-for n in PLATINEN: ck({'J1 TOP','J2 BOTTOM'}<={s for s,_,_ in TXP[n]},f'{n}: Kabelstecker beschriftet'); y={k:xy(FP[n][k].GetPosition())[1] for k in ('J1','J2')}; ck(y['J1']<y['J2'],f'{n}: TOP liegt oben')
+for n in PLATINEN: ck({'J1 LEFT','J2 RIGHT'}<={s for s,_,_ in TXP[n]},f'{n}: Kabelstecker beschriftet'); y={k:xy(FP[n][k].GetPosition())[0] for k in ('J1','J2')}; ck((y['J1']<y['J2'])==(n==PLATINEN[0]),f'{n}: LEFT liegt von vorn gesehen links')
 c=[t for s,t,l in TX if s=='CHASSIS'][0]; ck(min(('H1','H2','H3','H4'),key=lambda h:math.dist(c,xy(F[h].GetPosition())))=='H1' and math.dist(c,xy(F['H1'].GetPosition()))<7,'CHASSIS steht an H1')
 for name,(a,k) in BUCHSE.items():   # Name auf beiden Seiten am richtigen Buchsenpaar
     for l in (p.F_SilkS,p.B_SilkS):

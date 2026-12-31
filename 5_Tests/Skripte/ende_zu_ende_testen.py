@@ -163,6 +163,8 @@ def eine(F,S,name,bund):
     if not S(set(N)==soll,f'ZIP enthaelt genau die {len(soll)} noetigen Dateien'+('' if set(N)==soll else f': fehlt {soll-set(N)}, zu viel {set(N)-soll}')): return None
     k=[o[1] for o in gerber(N['Edge_Cuts.gm1'].decode())[0]]; P=[q for s in k for q in ((s[1],s[2]),(s[3],s[4]))]
     p.x0,p.y0=min(x for x,_ in P),min(y for _,y in P); p.x1,p.y1=max(x for x,_ in P),max(y for _,y in P)
+    p.flach=[]; yy=sorted({round(y,4) for _,y in P})   # Platine ohne Schlitze und Aussparungen als Rechtecke
+    for ya,yb_ in zip(yy,yy[1:]): xs=sorted(s[1] for s in k if abs(s[1]-s[3])<1e-6 and min(s[2],s[4])<(ya+yb_)/2<max(s[2],s[4])); p.flach+=[(u,ya,w,yb_) for u,w in zip(xs[::2],xs[1::2])]
     zu=all(c==2 for c in Counter((round(x,3),round(y,3)) for x,y in P).values())
     m=re.search(rf'\| {name} \| (\d+) × (\d+) mm',F['1_Bestellung/README.md'].decode()); S(zu and abs(p.x1-p.x0-int(m[1]))<.01 and abs(p.y1-p.y0-int(m[2]))<.01,f'Umriss ist geschlossen, {p.x1-p.x0:.0f} x {p.y1-p.y0:.0f} mm wie in der README')
     r=(p.x0,p.y0,p.x1,p.y1); lagen=[lage(N[n],r) for n in('F_Cu.gtl','B_Cu.gbl')]; p.netz=bund; p.name=name
@@ -308,7 +310,7 @@ def lesen(p,D):
         akt=[c]
     o=[]
     for w in worte:
-        for name in(*NAMEN,'TOP','BOTTOM'):
+        for name in(*NAMEN,'LEFT','RIGHT'):
             if len(name)==len(w):
                 e=[abstand(c[4],b) for c,b in zip(w,name)]
                 if np.mean(e)<.055 and max(e)<.1: o.append((np.mean(e),name,(w[0][0]+w[-1][1])/2,(w[0][2]+w[0][3])/2))
@@ -329,10 +331,10 @@ def verbinden(F,S,p,D):
     m=re.search(r'\| (\d) \| Folienkabel[^|]*\|[^|]*\*\*(\d+)\*\*: (\d+) Adern[^|]*?(\d+) mm lang, Kontakte an beiden Enden auf (derselben|verschiedenen) Seite',best); S(m and int(m[1])==2 and m[2]==ka['typ'] and int(m[3])==ka['adern'] and int(m[4])==ka['laenge'] and (m[5]=='derselben')==(ka['kontakte']=='gleiche Seite') and re.search(rf'(?m)^.*{ka["typ"]}.*$',F['1_Bestellung/Mouser/einkaufsliste.csv'].decode()),f'Bestellanleitung und Einkaufsliste nennen 2 Folienkabel {ka["typ"]}, wie beim Hersteller beschrieben')
     ff={}; T=[(q['platine'],r.split()[0],q) for r,q in p.teile.items() if q['art']=='FFC']
     for n,r,t in T:
-        w=min(((math.dist((t['x'],t['y']),(a,b)),wort) for _,wort,a,b in worte[n] if wort in('TOP','BOTTOM')),default=(99,'?')); ff[n,w[1] if w[0]<4 else '?']=(r,t)
-    if not S(set(ff)=={(n,w) for n in PLATINEN for w in('TOP','BOTTOM')},'Aufdruck gelesen: auf jeder Platine ein Kabelstecker TOP und einer BOTTOM'): return None
-    S(all(f'{ff[n,w][0]} ({w})' in rd for n in PLATINEN for w in('TOP','BOTTOM')) and 'Die blanken Kontakte am Kabelende zeigen zur Platine' in rd and all(t['kontakt']=='Platine' for _,_,t in T),'Anleitung nennt dieselben Stecker, die Kontakte zeigen zur Platine, wie es der Stecker verlangt')
-    for w in('TOP','BOTTOM'):
+        w=min(((math.dist((t['x'],t['y']),(a,b)),wort) for _,wort,a,b in worte[n] if wort in('LEFT','RIGHT')),default=(99,'?')); ff[n,w[1] if w[0]<4 else '?']=(r,t)
+    if not S(set(ff)=={(n,w) for n in PLATINEN for w in('LEFT','RIGHT')},'Aufdruck gelesen: auf jeder Platine ein Kabelstecker LEFT und einer RIGHT'): return None
+    S(all(f'{ff[n,w][0]} ({w})' in rd for n in PLATINEN for w in('LEFT','RIGHT')) and 'Die blanken Kontakte am Kabelende zeigen zur Platine' in rd and all(t['kontakt']=='Platine' for _,_,t in T),'Anleitung nennt dieselben Stecker, die Kontakte zeigen zur Platine, wie es der Stecker verlangt')
+    for w in('LEFT','RIGHT'):
         a,b=(ff[n,w][1] for n in PLATINEN); ra,rb=richtung(a),richtung(b); gerade=ra[0]==rb[0]==0 and abs(quer(p,PLATINEN[0],a['x'])-quer(p,PLATINEN[1],b['x']))<1
         gleich=ra==rb   # die Platinen sehen in entgegengesetzte Richtungen: Kontakte liegen genau dann beide auf der Platinenseite, wenn sich beide Stecker zur selben Seite oeffnen und das Kabel sie auf derselben Seite hat
         kontakt=gerade and gleich==(ka['kontakte']=='gleiche Seite'); n=0
@@ -503,10 +505,12 @@ def gehaeuse(F,S,p,D):
     mx=np.mean([c[0] for c,_ in kl+ko])-np.mean([quer(p,t['platine'],mund(t)[0]) for t in bt]); px=lambda t:quer(p,t['platine'],mund(t)[0])+mx; zw=[H-w_-(-mund(t)[1]) if t['art']=='KOMBI' else w_-(-mund(t)[1]) for t in bt]; mz=np.mean(zw); wahl=[min(((c,a) for c,a in kl+ko if a==t['art']),key=lambda k:abs(k[0][0]-px(t)))[0] for t in bt]; tief=[c[1]-t['achshoehe'] for t,c in zip(bt,wahl)]; yb=np.mean(tief); p.passt={r:c for v_ in p.bu.values() for r in v_ for t,c in zip(bt,wahl) if p.teile[r] is t}
     ab=[max(abs(c[0]-px(t)),abs(z-mz),abs(y-yb)) for t,c,z,y in zip(bt,wahl,zw,tief)]; S(max(ab)<.2 and len({c[:2] for c in wahl})==6,f'alle sechs Buchsen der Buchsenplatine sitzen zugleich in ihren Loechern und liegen am Blech an (groesste Abweichung {max(ab):.2f} mm)')
     y2=yb-1.6; bb=lambda x,y:(quer(p,PLATINEN[1],x)+mx,mz-y); st_=max(D['buchsen'][t['art']]['stift'] for t in bt); S(y2-(st_-1.6)-(y0+1.6)>2,f'Buchsenplatine liegt {y2-y0-1.6:.1f} mm hinter der Schalterplatine, ihre Loetstifte lassen {y2-(st_-1.6)-(y0+1.6):.1f} mm frei')
-    for name,yy,a,b in((PLATINEN[0],y0+.8,bx(ps.x0,ps.y1),bx(ps.x1,ps.y0)),(PLATINEN[1],yb-.8,bb(pb.x1,pb.y1),bb(pb.x0,pb.y0))):
+    for name,yy,re_ in((PLATINEN[0],y0+.8,[(bx(u,z),bx(w,y)) for u,y,w,z in ps.flach]),(PLATINEN[1],yb-.8,[(bb(w,z),bb(u,y)) for u,y,w,z in pb.flach])):
         rd_=[]
         for q in schnitt(np.concatenate([V,L]),1,yy): q=np.vstack([q,q[:1]]); rd_+=[q[k]+(q[k+1]-q[k])*t_ for k in range(len(q)-1) for t_ in np.linspace(0,1,60)]
-        rd_=np.array(rd_); dx=np.maximum(a[0]-rd_[:,0],rd_[:,0]-b[0]); dz=np.maximum(a[1]-rd_[:,1],rd_[:,1]-b[1]); luft=np.where((dx>0)&(dz>0),np.hypot(dx,dz),np.maximum(dx,dz)).min(); S(luft>=.3,f'{name} passt zwischen die Waende, kleinste Luft {luft:.1f} mm')
+        rd_=np.array(rd_); luft=9e9
+        for a,b in re_: dx=np.maximum(a[0]-rd_[:,0],rd_[:,0]-b[0]); dz=np.maximum(a[1]-rd_[:,1],rd_[:,1]-b[1]); luft=min(luft,np.where((dx>0)&(dz>0),np.hypot(dx,dz),np.maximum(dx,dz)).min())
+        S(luft>=.3,f'{name} passt zwischen die Waende, kleinste Luft {luft:.1f} mm')
     # Bedienelemente
     bed={r:t for r,t in p.teile.items() if t['art'] in('SCHALTER','POTI')}; p.vorn={}
     vl=[c for c in vorne if c[2]>2.3]; S(len(vl)==len(bed)==5,f'Front hat {len(vl)} Loecher fuer {len(bed)} Bedienelemente')
@@ -533,8 +537,8 @@ def gehaeuse(F,S,p,D):
         for a,b,e,f,u,o in g['huelle']: Q.append(('q',c[0]+a,c[0]+b,c[1]+e,c[1]+f,*sorted((auf+vz*u,auf+vz*o))))
         for r_,u,o in g['zylinder']: Q.append(('z',c[0]-r_,c[0]+r_,c[1]-r_,c[1]+r_,*sorted((auf+vz*u,auf+vz*o))))
         w0=auf+vz*(max(h[5] for h in g['huelle'])+.5); st=('z',c[0]-g['stecker_d']/2,c[0]+g['stecker_d']/2,c[1]-g['stecker_d']/2,c[1]+g['stecker_d']/2,*sorted((w0,w0+vz*60))); koerper.append((f'{art} {w[1]}',Q,st))
-    x0,z0=bx(ps.x0,ps.y1); x1,z1=bx(ps.x1,ps.y0); koerper.append((PLATINEN[0],[('q',x0,x1,y0,y0+1.6+2,z0,z1)],None))
-    x1,z1=bb(pb.x0,pb.y0); x0,z0=bb(pb.x1,pb.y1); koerper.append((PLATINEN[1],[('q',x0,x1,y2,yb,z0,z1)],None))
+    koerper.append((PLATINEN[0],[('q',bx(u,0)[0],bx(w,0)[0],y0,y0+1.6+2,bx(0,z)[1],bx(0,y)[1]) for u,y,w,z in ps.flach],None))
+    koerper.append((PLATINEN[1],[('q',bb(w,0)[0],bb(u,0)[0],y2,yb,bb(0,z)[1],bb(0,y)[1]) for u,y,w,z in pb.flach],None))
     u=np.random.default_rng(1); ALL=np.concatenate([V,L]); fl_=np.linalg.norm(np.cross(ALL[:,1]-ALL[:,0],ALL[:,2]-ALL[:,0]),axis=1)/2; i=u.choice(len(ALL),200000,p=fl_/fl_.sum()); r1,r2=np.sqrt(u.random((2,200000)))*[[1],[1]]; r2=r2**2; X=ALL[i,0]*(1-r1)[:,None]+ALL[i,1]*(r1*(1-r2))[:,None]+ALL[i,2]*(r1*r2)[:,None]
     def steckt(q,rand=.15):
         t,a,b,c,d,e,f=q; m=(X[:,0]>a+rand)&(X[:,0]<b-rand)&(X[:,1]>c+rand)&(X[:,1]<d-rand)&(X[:,2]>e+rand)&(X[:,2]<f-rand)
@@ -851,16 +855,16 @@ def sabotagen():
         q=[d for a,d,_,_ in gerber(t)[0] if a=='blitz' and d[0]==('R',[.3,1.3])]; netz=[n for a,d,n,_ in gerber(t)[0] if a=='blitz' and d[0]==('R',[.3,1.3])]
         i,j=next((i,j) for i in range(len(q)) for j in range(len(q)) if netz[i] and netz[j] and netz[i]!=netz[j] and math.dist(q[i][1:],q[j][1:])<.51); X=lambda d:f'X{round(d[1]*1e6)}Y{round(-d[2]*1e6)}'; nr=re.search(r'%ADD(\d+)R,0.300000X1.300000',t)[1]
         return t.replace('M02*',f'G01*\nD{nr}*\n{X(q[i])}D02*\n{X(q[j])}D01*\nM02*')
-    def via(t): return t.replace('X111.0Y-78.75\n','')
+    def via(t): return t.replace('X120.0Y-81.5\n','')   # Leitung INR2
     def druck(tausche):   # Woerter im Aufdruck vertauschen: tausche(x,y) -> neuer Ort
         def g(t): a,b=t.split('%LPC*%',1) if '%LPC*%' in t else (t,None); a=re.sub(r'X(-?\d+)Y(-?\d+)D',lambda m:'X{}Y{}D'.format(*(round(v*1e6) for v in tausche(int(m[1])/1e6,int(m[2])/1e6))),a); return a if b is None else a+'%LPC*%'+b
         return g
     def namen(x,y):   # SEND und OUTPUT bei den XLR-Buchsen
         if not -123.2<y<-121.8: return x,y
         return (x+25.8 if 127<x<137 else x-25.8 if 153<x<163 else x),y
-    def obenunten(x,y):   # TOP und BOTTOM
-        if not 140<x<150: return x,y
-        return x,(y-12.5 if -90.5<y<-89.4 else y+12.5 if -103<y<-101.9 else y)
+    def linksrechts(x,y):   # LEFT und RIGHT
+        if not -82.3<y<-80.8: return x,y
+        return (x+74 if 101<x<115 else x-74 if 175<x<189 else x),y
     def dreh(ord_,r,w):
         def f(F,D): CP=ord_+'bestueckung_cpl_v23.csv'; t=F[CP].decode(); n=re.sub(rf'(?m)^({r},.*,)(\d+)(\s*)$',lambda m:m[1]+str((int(m[2])+w)%360)+m[3],t); assert n!=t; F[CP]=n.encode()
         return f
@@ -876,7 +880,7 @@ def sabotagen():
     def kab(F,D): D['kabel']['kontakte']='verschiedene Seiten'; ers('1_Bestellung/README.md','Kontakte an beiden Enden auf derselben Seite','Kontakte an beiden Enden auf verschiedenen Seite')(F,D)   # passend beschrieben, passt aber nicht zu den Steckern
     return [(1,'eine Leiterbahn im Gerber fehlt',zipp(A,'F_Cu.gtl',schnitt_)),(1,'Loetbruecke am Kabelstecker',zipp(B,'F_Cu.gtl',bruecke)),(1,'ein Durchkontaktierungs-Loch fehlt',zipp(A,'-PTH.drl',via)),
      (2,'Elko C2 um 180 Grad gedreht',dreh(A,'C2',180)),(2,'Diode D3 um 180 Grad gedreht',dreh(B,'D3',180)),(2,'Schalter SW4 um 90 Grad gedreht',dreh(A,'SW4',90)),(2,'XLR-Buchse J6 um 180 Grad gedreht',dreh(B,'J6',180)),(2,'falsche LCSC-Nummer bei R7 und R8 (100 statt 4700 Ω)',ers(BO,'C17936','C17901')),
-     (3,'Aufdruck SEND und OUTPUT vertauscht',zipp(B,'F_Silkscreen.gto',druck(namen))),(3,'Aufdruck TOP und BOTTOM vertauscht',zipp(B,'F_Silkscreen.gto',druck(obenunten))),(3,'Folienkabel mit Kontakten auf verschiedenen Seiten (Type 2)',kab),
+     (3,'Aufdruck SEND und OUTPUT vertauscht',zipp(B,'F_Silkscreen.gto',druck(namen))),(3,'Aufdruck LEFT und RIGHT vertauscht',zipp(B,'F_Silkscreen.gto',druck(linksrechts))),(3,'Folienkabel mit Kontakten auf verschiedenen Seiten (Type 2)',kab),
      (4,'Gehaeuse gespiegelt',spiegel),(4,'Aufschrift DRY und WET vertauscht',tausch(VO,'>DRY<','>WET<')),(4,'Aufschrift ON und OFF vertauscht',tausch(VO,'>ON<','>OFF<')),(4,'R7/R8 und R18/R19 in BOM samt Nummer vertauscht',werte),
      (5,'README: 12,0 statt 9,6 kΩ',ers('3_Dokumentation/7_Nachbauen.md','9,6 kΩ','12,0 kΩ')),(5,'lineares statt logarithmisches Poti geliefert',linear),
      (6,'Dokument: Mikrofon mit INPUT −34 dB',ers(GE,'| 1 bis 10 mV | 0 dB |','| 1 bis 10 mV | −34 dB |')),(6,'Dokument: Pedal mit COARSE 0 dB',ers(GE,'SEND auf ON, COARSE auf −20 dB','SEND auf ON, COARSE auf 0 dB')),(6,'Dokument: Line-Eingang mit COARSE −20 dB',ers(GE,'An einem Line-Eingang COARSE 0 dB','An einem Line-Eingang COARSE −20 dB')),(6,'Schutzdioden D5 bis D8 fehlen in BOM und CPL',ohne)]

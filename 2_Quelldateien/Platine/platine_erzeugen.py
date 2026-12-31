@@ -1,6 +1,6 @@
 """Erzeugt die beiden Platinen von V23:   python3 platine_erzeugen.py schalter|buchsen [--suche [runden]]
 schalter: Schalter, Poti und Schaltung, hinter der Front.   buchsen: alle sechs Buchsen und der Brummschutz, dahinter.
-Zwei Folienkabel (16 Adern, je zwei pro Leitung) verbinden J1 mit J1 und J2 mit J2."""
+Zwei Folienkabel (16 Adern, je zwei pro Leitung) verbinden J1 mit J1 (links) und J2 mit J2 (rechts), von vorn gesehen."""
 import pcbnew as p, math, multiprocessing, sys
 WAS=sys.argv[1] if len(sys.argv)>1 else ''
 if WAS not in ('schalter','buchsen'): sys.exit(__doc__)
@@ -8,7 +8,8 @@ SCH=WAS=='schalter'; NAME=WAS+'platine_v23'
 from pcbnew import VECTOR2I, FromMM as mm
 L='/usr/share/kicad/footprints/'
 b=p.NewBoard(NAME+'.kicad_pcb'); OX,OY=100,60
-def V(x,y): return VECTOR2I(mm(x+OX),mm(y+OY))
+SX=18 if SCH else 0   # while parts are placed: the front pattern starts 18 mm right of the board edge
+def V(x,y): return VECTOR2I(mm(x+SX+OX),mm(y+OY))
 nets={}
 def net(n):
     if n not in nets:
@@ -43,23 +44,20 @@ def circ(x,y,r,layer=p.F_SilkS,w=.15):
 
 import heapq,random,math
 # enclosure (mm) drives the boards. The front pattern is 60 wide and sits in the middle of the 96 mm wide box
-CW,CH=60,70; M=3; W,H=(CW-2*M,CH-2*M) if SCH else (90,CH-2*M)
+CW,CH=60,70; M=3; W,H=90,CH-2*M
 def E(x,y): return (x-M,y-M)
-BLOCK=[]   # areas without copper: slots and notches (x1,y1,x2,y2)
-def outline(notches):
-    P=[(0,0)]
-    for x1,x2 in notches.get('oben',[]): P+=[(x1,0),(x1,KERBE),(x2,KERBE),(x2,0)]; BLOCK.append((x1,0,x2,KERBE))
-    P+=[(W,0),(W,H)]
-    for x1,x2 in notches.get('unten',[]): P+=[(x2,H),(x2,H-KERBE),(x1,H-KERBE),(x1,H)]; BLOCK.append((x1,H-KERBE,x2,H))
-    P+=[(0,H)]
-    for u,v in zip(P,P[1:]+P[:1]): line(*u,*v,p.Edge_Cuts,.1)
-KERBE=2.0   # the flat cable bends around the board edge here, the case is only 1 mm away
-def slot(x1,y1,x2,y2): rect(x1,y1,x2,y2,p.Edge_Cuts,.1); BLOCK.append((x1,y1,x2,y2))
+BLOCK=[]   # areas without copper: slots and cut corners (x1,y1,x2,y2) in board coordinates
+def outline(ecke=None):
+    """ecke: width and height cut off at both upper corners, where the tabs for the lid screws are"""
+    a,c=ecke or (0,0); P=[(0,c),(a,c),(a,0),(W-a,0),(W-a,c),(W,c),(W,H),(0,H)] if ecke else [(0,0),(W,0),(W,H),(0,H)]
+    if ecke: BLOCK.extend([(0,0,a,c),(W-a,0,W,c)])
+    for u,v in zip(P,P[1:]+P[:1]): line(u[0]-SX,u[1],v[0]-SX,v[1],p.Edge_Cuts,.1)
+def slot(x1,y1,x2,y2): rect(x1-SX,y1,x2-SX,y2,p.Edge_Cuts,.1); BLOCK.append((x1,y1,x2,y2))
 STUB=[]     # (net, x, y): end of the short track that joins the two pads of one line
 def ffc(ref,x,y,auf,ns,t):
     """Hirose FH12-16S, opening upwards or downwards. ns: 8 nets from left to right as seen on this side, two wires each"""
     f=p.FootprintLoad(L+'Connector_FFC-FPC.pretty','Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal'); f.SetReference(ref); f.SetValue('FH12-16S-0.5SH(55)'); b.Add(f)
-    f.SetPosition(V(x,y)); f.SetOrientationDegrees(180 if auf else 0); f.Value().SetVisible(False); f.Reference().SetVisible(False); d=1 if auf else -1
+    f.SetPosition(V(x-SX,y)); f.SetOrientationDegrees(180 if auf else 0); f.Value().SetVisible(False); f.Reference().SetVisible(False); d=1 if auf else -1
     P=sorted((q for q in f.Pads() if q.GetNumber()!='MP'),key=lambda q:q.GetPosition().x)
     for k,n in enumerate(ns):
         if not n: continue
@@ -69,8 +67,12 @@ def ffc(ref,x,y,auf,ns,t):
         STUB.append((n,xs[0],ym+.9*d,xs[1],ym+.9*d,.25)); STUB.append((n,sum(xs)/2,ym+.9*d,xm,ye,.4))
     for q in f.Pads():
         if q.GetNumber()=='MP': q.SetNet(net('GND'))
-    silk(b,ref+' '+t,x,y+(-1.2 if auf else 1.6),.8)
-OBEN=['GND','INR2','INR3','GND','LOOP_GND','RTN2','RTN3','LOOP_GND']; UNTEN=['LOOP_GND','SNJ2','SNJ3','LOOP_GND','GND','OUJ2','OUJ3','GND']   # left to right seen from the front
+    silk(b,ref+' '+t,x-SX,y+(-1.2 if auf else 1.6),.8)
+LINKS=['GND','INR2','INR3','GND','LOOP_GND','SNJ2','SNJ3','LOOP_GND']; RECHTS=['LOOP_GND','RTN2','RTN3','LOOP_GND','GND','OUJ2','OUJ3','GND']   # left to right seen from the front
+KX,KY,KS1,KS2=8,22.75,6.1,7.9   # flat cables: middle from the board edge, middle of the connector, slot. The end of the cable is stiff for up to 10 mm and goes in straight, so the slot is 10 mm away from the opening
+def kabel(links,rechts):
+    """both boards have connectors and slots at the same places, one behind the other"""
+    for ref,x,ns,t in (('J1',KX if SCH else W-KX,links,'LEFT'),('J2',W-KX if SCH else KX,rechts,'RIGHT')): slot(x-4.9,KS1,x+4.9,KS2); ffc(ref,x,KY,True,ns,t)
 GOLD='ATE2D-2M3-10-Z'   # Nidec, DPDT ON-ON, gold contacts, pins 2.54 x 2.54, holes 1.0 (datasheet page 10), body 5 x 9.5; closed contact lies opposite to the lever
 def dpdt(ref,X,Y,n,typ=GOLD):
     f=fp(ref,typ,X,Y)
@@ -78,8 +80,7 @@ def dpdt(ref,X,Y,n,typ=GOLD):
     rect(X-2.6,Y-4.85,X+2.6,Y+4.85)
 D2=lambda *a: dict(zip('123456',a))
 if SCH:
-    outline({'oben':[(21.5,32.5)],'unten':[(21.5,32.5)]})
-    ffc('J1',27,6.9,True,OBEN[:4]+['']+OBEN[5:7]+[''],'TOP'); ffc('J2',27,57.1,False,UNTEN,'BOTTOM')   # J1: the RETURN shield is joined on the other board only
+    outline((10,3)); kabel(LINKS,['']+RECHTS[1:3]+['']+RECHTS[4:])   # J2: the RETURN shield is joined on the other board only
     x,y=E(9.5,21); dpdt('SW5',x,y,D2('INR2','IN2','PI2','INR3','IN3','PI3')); silk(b,'SW5 INPUT',x+3,y-6.8,.8); silk(b,'0 dB',x+4.7,y-3,.8); silk(b,'-34 dB',x+5.3,y+3,.8); silk(b,'LINE > MIC',x,y+6.4,.8); 
     x,y=E(50.5,21); dpdt('SW4',x,y,D2('RTN2','A2','B2','RTN3','A3','B3')); silk(b,'SW4 COARSE',x-3.7,y-6.8,.8); silk(b,'0 dB',x-4.7,y-3,.8); silk(b,'-20 dB',x-5.3,y+3,.8); silk(b,'PEDALS',x,y+6.4,.8)
     # SW1 lies on its side: lever left = INPUT, so the INPUT contacts are on the right
@@ -131,7 +132,7 @@ if SCH:
                     if p.ToMM(ge().x)<-2: se(VECTOR2I(mm(-2.45),ge().y))
                 g.SetDrawCoord()
     for t,X,Y in (('R14',45,35.9),('R15',46,55.3),('R16',17.4,29.6),('R17',25.1,29.6),('D5',42.1,47.7),('D6',42.4,56.1),('D7',16.6,48),('D8',24.6,48)): silk(b,t,X,Y,.8)
-    silk(b,'INSERT BYPASS SWITCHER',W/2,30.2,1.3,p.B_SilkS); silk(b,'V23 SCHALTER',W/2,32.3,1.3,p.B_SilkS); silk(b,'MIC / LINE LEVEL ONLY',W/2,34.6,1.0,p.B_SilkS); silk(b,'NO POWER AMP OUTPUTS - NO 48V',W/2,37.1,1.0,p.B_SilkS); silk(b,'1=GND 2=HOT(+) 3=COLD(-)',W/2,38.9,1.0,p.B_SilkS)
+    silk(b,'INSERT BYPASS SWITCHER',27,30.2,1.3,p.B_SilkS); silk(b,'V23 SCHALTER',27,32.3,1.3,p.B_SilkS); silk(b,'MIC / LINE LEVEL ONLY',27,34.6,1.0,p.B_SilkS); silk(b,'NO POWER AMP OUTPUTS - NO 48V',27,37.1,1.0,p.B_SilkS); silk(b,'1=GND 2=HOT(+) 3=COLD(-)',27,38.9,1.0,p.B_SilkS)
     MH=[(3.4,9.6),(50.6,9.6),(3.4,38),(50.6,36.2)]
     # H1 joins GND and the metal case through its bare ring, the other three stay insulated
     pad(fp('H1','M2.5 CHASSIS',*MH[0]),'1',*MH[0],5,5,2.9,2.9,'GND',p.PAD_SHAPE_CIRCLE); silk(b,'CHASSIS',MH[0][0]+6.2,MH[0][1],.8,p.B_SilkS)
@@ -143,7 +144,7 @@ if SCH:
         for k in range(24): o.Append(V(hx+3*math.cos(k*math.pi/12),hy+3*math.sin(k*math.pi/12)))   # 5 mm hex spacer
         b.Add(z)
 
-XI,XR,XS,XO,KS,KO,XF=61,29,57.9,32.1,80.2,9.8,45   # middle of INPUT, RETURN, XLR SEND, OUTPUT, jack SEND, OUTPUT, flat cables, seen from the back (= component side)
+XI,XR,XS,XO,KS,KO=61,29,57.9,32.1,80.2,9.8   # middle of INPUT, RETURN, XLR SEND, OUTPUT, jack SEND, OUTPUT, seen from the back (= component side)
 def buchse(ref,val,lb,x,y,rot,ns):
     f=lib('Connector_Audio',lb,ref,val,x,y,rot,ns)
     for g in f.GraphicalItems():   # the outlines reach over the board edge; einbau_testen.py checks the real bodies in 3D
@@ -154,8 +155,7 @@ def buchse(ref,val,lb,x,y,rot,ns):
     return f
 if not SCH:
     # G touches the metal case: joined to GND at INPUT and OUTPUT, open at SEND and RETURN, whose ground must stay off the case
-    outline({}); slot(XF-4.9,24.6,XF+4.9,26.4); slot(XF-4.9,45.6,XF+4.9,47.4)
-    ffc('J1',XF,31.15,True,OBEN[::-1],'TOP'); ffc('J2',XF,40.85,False,UNTEN[::-1],'BOTTOM')
+    outline(); kabel(LINKS[::-1],RECHTS[::-1])
     for ref,x,g,n in (('J3',XI,'GND','INR'),('J4',XR,'LOOP_GND','RTN')): buchse(ref,'NCJ6FI-H','Jack_XLR-6.35mm_Neutrik_NCJ6FI-H_Horizontal',x-6.1,17.4,90,{**({'G':g} if g=='GND' else {}),'1':g,'2':n+'2','3':n+'3','S':g,'T':n+'2','R':n+'3'})
     for ref,x,g,n in (('J5',XS,'LOOP_GND','SNJ'),('J6',XO,'GND','OUJ')): buchse(ref,'NC3MAH','Jack_XLR_Neutrik_NC3MAH_Horizontal',x-3.81,47.22,0,{**({'G':g} if g=='GND' else {}),'1':g,'2':n+'2','3':n+'3'})
     for ref,x,g,n in (('J7',KS,'LOOP_GND','SNJ'),('J8',KO,'GND','OUJ')): buchse(ref,'NMJ6HFD2-AU','Jack_6.35mm_Neutrik_NMJ6HFD2-AU_Horizontal',x+8.115,47.95,270,{'S':g,'T':n+'2','R':n+'3'})
@@ -175,6 +175,7 @@ for f in b.GetFootprints():
 for f in b.GetFootprints():
     if f.GetReference() in ('D1','D2','D3','D4'):
         for q in f.Pads(): q.SetZoneConnection(p.ZONE_CONNECTION_FULL)
+SX=0   # from here on everything is in board coordinates
 # printed text, so that no via lands in it
 texts=[]
 for q in b.GetDrawings():
@@ -278,7 +279,7 @@ def search(seed):
             order=best[2][:]; i,j=rnd.sample(range(len(order)),2); order[i],order[j]=order[j],order[i]
     return best
 # routing order found by "--suche" (several minutes); without it the board is rebuilt from this list in seconds
-ORDER={'schalter':'SNJ2 B3 RTN3 RO2 PI2 A2 SND3 IN2 INR3 OUT3 PI3 RTN2 SND2 OUJ3 RO3 OC3 OUT2 SC3 SNJ3 INR2 LOOP_GND OC2 SC2 IN3 OUJ2 B2 A3','buchsen':'INR2 OUJ2 GLB_B RTN2 LOOP_GND OUJ3 LOOP_GND~ INR3 SNJ3 SNJ2 GLB_A RTN3'}[WAS].split()
+ORDER={'schalter':'SNJ3 LOOP_GND PI2 SNJ2 OUJ2 OC3 SC3 A3 IN3 RTN2 OUT2 OC2 RO2 PI3 A2 INR3 SC2 INR2 OUJ3 RTN3 OUT3 SND2 B3 B2 SND3 RO3 IN2','buchsen':'LOOP_GND SNJ2 GLB_B GLB_A RTN3 SNJ3 INR3 OUJ3 OUJ2 RTN2 INR2 LOOP_GND~'}[WAS].split()
 if '--suche' in sys.argv:
     RUNDEN=int(sys.argv[3]) if len(sys.argv)>3 else 36
     with multiprocessing.get_context('fork').Pool(6) as pool: found=[x for x in pool.map(search,range(1,7)) if x]

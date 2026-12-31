@@ -19,13 +19,17 @@ Zwei flache Folienkabel mit je 16 Adern. Sie werden gesteckt, nicht gelötet ([E
 
 | Kabel | Leitungen, von vorn gesehen von links |
 |---|---|
-| J1, TOP | GND, INPUT +, INPUT −, GND, LOOP_GND, RETURN +, RETURN −, LOOP_GND |
-| J2, BOTTOM | LOOP_GND, SEND +, SEND −, LOOP_GND, GND, OUTPUT +, OUTPUT −, GND |
+| J1, LEFT | GND, INPUT +, INPUT −, GND, LOOP_GND, SEND +, SEND −, LOOP_GND |
+| J2, RIGHT | LOOP_GND, RETURN +, RETURN −, LOOP_GND, GND, OUTPUT +, OUTPUT −, GND |
+
+**Weg der Kabel:** Links und rechts neben den Buchsen ist Platz, dazwischen nicht. Deshalb liegen die Stecker beider Platinen außen, genau hintereinander. Jedes Kabel geht vom vorderen Stecker nach oben, durch je einen Schlitz in beiden Platinen und von oben in den hinteren Stecker. Die übrige Länge liegt als Schlaufe hinter der Buchsenplatine.
+
+**Steifes Kabelende:** Die Enden sind laut [Datenblatt](https://www.we-online.com/components/products/datasheet/687616100002.pdf) auf 8 ± 2 mm verstärkt und lassen sich dort nicht biegen. Zwischen Stecker und Schlitz sind deshalb gut 10 mm frei. Das prüfen [`passung_testen.py` und `einbau_testen.py`](../5_Tests/README.md).
 
 - **Jede Leitung benutzt zwei Adern.** Hat eine keinen Kontakt, läuft der Ton trotzdem.
-- **Masse links und rechts neben jedem Tonpaar** schirmt INPUT gegen RETURN ab. Die Masse neben RETURN ist nur auf der Buchsenplatine angeschlossen, damit über sie kein Strom fließt.
+- **Masse links und rechts neben jedem Tonpaar** schirmt die beiden Signale im selben Kabel voneinander ab. INPUT und RETURN laufen in verschiedenen Kabeln. Die Masse neben RETURN ist nur auf der Buchsenplatine angeschlossen, damit über sie kein Strom fließt.
 - **Der [Ground Loop Breaker](9_Brummen.md#masse-ground-loop-breaker) sitzt auf der Buchsenplatine.** So läuft ein Fehlerstrom zwischen den Geräten über breites Kupfer direkt von Buchse zu Buchse und nicht durch die dünnen Folienkabel.
-- **Übersprechen:** überschlagen höchstens 1 pF zwischen INPUT und RETURN. Der [Szenarientest](../5_Tests/Ergebnisse/ergebnis_szenarien.md) rechnet mit 2 pF, also ungünstiger.
+- **Übersprechen:** überschlagen höchstens 1 pF zwischen RETURN und OUTPUT. Der [Szenarientest](../5_Tests/Ergebnisse/ergebnis_szenarien.md) rechnet mit 2 pF, also ungünstiger.
 
 ## Was noch unsicher ist
 

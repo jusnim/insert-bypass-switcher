@@ -77,12 +77,14 @@ vor=[g['Cy'](g['QX'](a),g['PZ'](b),g['YC0']-(HERST['buchsen'][DB['pos'][r][3]]['
 hin,vor=(cq.Workplane(cq.Compound.makeCompound(q)) for q in (hin,vor)); W_=lambda n:P[n]
 m=d_(hin,P['Buchsenplatine']); melde(m>GRENZ['loetstift_zu_buchse'],f'Loetstellen der Schalterplatine bis zur Buchsenplatine: {m:.1f} mm'); m=d_(vor,P['Platine']); melde(m>GRENZ['loetstift_zu_buchse'],f'Loetstellen der Buchsenplatine bis zur Schalterplatine: {m:.1f} mm')
 m=d_(hin,vor); melde(m>GRENZ['loetstift_zu_buchse'],f'Loetstellen beider Platinen zueinander: {m:.1f} mm'); m=min((d_(vor,P[n]),n) for n in P if n.startswith(('Schraube Platine','Abst'))); melde(m[0]>GRENZ['loetstift_zu_buchse'],f'Loetstellen der Buchsenplatine bis {m[1]}: {m[0]:.1f} mm')
-# Folienkabel: Weg vom vorderen Stecker um den Platinenrand, zwischen den Platinen und durch den Schlitz
-KA=HERST['kabel']
-for k,(r,oben) in enumerate((('J1',1),('J2',0))):
-    sp=[s for s in DB['schlitze']][k]; (x0,y0),(x1,y1)=sp; br=x1-x0; zs=g['PZ']((y0+y1)/2); rand=g['PZ'](0) if oben else g['PZ'](64); zf=g['PZ'](g['D']['pos'][r][1]); zb=g['PZ'](DB['pos'][r][1])
-    weg=abs(rand-zf)+(g['YC0']+Y1)/2-Y0+2+abs(rand-zs)+(g['YC1']-(g['YC0']+Y1)/2)+abs(zs-zb); mx=abs(g['PX'](g['D']['pos'][r][0])-g['QX'](DB['pos'][r][0]))
-    melde(br>=KA['breite']+1 and mx<.01,f'Kabel {r}: Schlitz {br:.1f} mm fuer {KA["breite"]} mm Kabel, beide Stecker auf einer Linie'); melde(KA['laenge']-weg>=GRENZ['kabel_reserve'],f'Kabel {r}: Weg etwa {weg:.0f} mm, {KA["laenge"]-weg:.0f} mm Reserve zum Einstecken'); kerbe=min(br,11.0); melde(kerbe>=KA['breite']+1 and g['YC0']-Y1>2,f'Kabel {r}: zwischen den Platinen {g["YC0"]-Y1:.1f} mm Platz')
+# Folienkabel: vom vorderen Stecker gerade nach oben, durch beide Schlitze, von oben in den hinteren Stecker
+KA=HERST['kabel']; STEIF=KA['versteifung']+KA['versteifung_toleranz']
+for k,r in enumerate(('J1','J2')):
+    q=[(D_,f,D_['pos'][r],next((a,b) for a,b in D_['schlitze'] if a[0]<D_['pos'][r][0]<b[0])) for D_,f in ((g['D'],g['PX']),(DB,g['QX']))]; xm=[f(p_[0]) for _,f,p_,_ in q]; sm=[f((a[0]+b[0])/2) for _,f,_,(a,b) in q]; zs=[g['PZ']((a[1]+b[1])/2) for *_,(a,b) in q]
+    melde(max(xm+sm)-min(xm+sm)<.01 and abs(zs[0]-zs[1])<.01,f'Kabel {r}: beide Stecker und beide Schlitze liegen genau hintereinander')
+    br=min(b[0]-a[0] for *_,(a,b) in q); ho=min(b[1]-a[1] for *_,(a,b) in q); melde(br>=KA['breite']+1 and ho>=GRENZ['schlitz_hoehe'],f'Kabel {r}: Schlitze {br:.1f} x {ho:.1f} mm fuer {KA["breite"]} mm breites Kabel')
+    for n,o,(_,_,p_,(a,b)) in zip((r,r+' hinten'),('vorn','hinten'),q): m=g['PZ'](b[1])-bb(P[n]).zmax; melde(m>=STEIF,f'Kabel {r} {o}: Schlitz {m:.1f} mm vom Stecker entfernt, steifes Kabelende hoechstens {STEIF} mm, geht also gerade hinein')
+    weg=2*(zs[0]-g['PZ'](DB['pos'][r][1]))+g['YC1']-Y0; melde(KA['laenge']-KA['laenge_toleranz']-weg>=GRENZ['kabel_reserve'],f'Kabel {r}: Weg etwa {weg:.0f} mm, vom kuerzesten Kabel bleiben {KA["laenge"]-KA["laenge_toleranz"]-weg:.0f} mm fuer die Schlaufe')
 # 8. Abstandshalter und Gewinde
 def zyl(s): return {(round(c.Radius(),2),abs(round(c.Axis().Direction().X())),abs(round(c.Axis().Direction().Y())),round(c.Axis().Location().X(),2),round(c.Axis().Location().Y(),2),round(c.Axis().Location().Z(),2)) for c in (cyl(f) for f in s.faces('%CYLINDER').vals())}
 ab=[P[k] for k in P if k.startswith('Abstandshalter')]; lg=zahl(re.search(r'Abstandshalter sind \*\*([\d,]+) mm lang\*\*',DOKU)[1]); melde(len(ab)==len(HOL) and all(abs(bb(a).ymax-T-lg)<.01 and abs(bb(a).ymin)<.01 and bb(a).xlen<=GRENZ['pfosten_d_max'] for a in ab),f'{len(ab)} Abstandshalter {lg:g} mm lang wie in der README, vorn buendig')

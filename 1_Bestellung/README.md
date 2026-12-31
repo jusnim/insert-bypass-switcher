@@ -19,7 +19,7 @@ Es sind **zwei getrennte Bestellungen**, jede mit eigenen Dateien. Sie können z
 
 | Platine | Größe | Darauf | Dateien |
 |---|---|---|---|
-| Schalterplatine | 54 × 64 mm | Schalter, Poti, Widerstände, Elkos, Schutzdioden | [`Schalterplatine`](JLCPCB/Schalterplatine) |
+| Schalterplatine | 90 × 64 mm | Schalter, Poti, Widerstände, Elkos, Schutzdioden | [`Schalterplatine`](JLCPCB/Schalterplatine) |
 | Buchsenplatine | 90 × 64 mm | alle sechs Buchsen, Brummschutz | [`Buchsenplatine`](JLCPCB/Buchsenplatine) |
 
 1. **Zuerst beim Support von JLCPCB nachfragen** (nur einmal nötig):
@@ -30,8 +30,8 @@ Es sind **zwei getrennte Bestellungen**, jede mit eigenen Dateien. Sie können z
 3. `gerber_v23.zip` der Platine hochladen, nicht entpacken. Einstellungen: 2 Lagen, FR-4, **1,6 mm dick**, 1 oz Kupfer. Farbe **grün**, Oberfläche HASL bleifrei (ENIG geht auch). Andere Farben schränken die Bestückung „Economic“ ein.
 4. Zuerst die kleinste Menge bestellen. Bestückung **„Economic“** und **Oberseite (Top Side)** wählen, dann `stueckliste_bom_v23.csv` und `bestueckung_cpl_v23.csv` aus demselben Ordner hochladen. **Keinen automatisch vorgeschlagenen Ersatz annehmen.**
 5. In der Vorschau prüfen. Passt etwas nicht, das Teil in der Vorschau drehen und nicht so bestellen.
-   - **Schalterplatine:** Plus bei C2 und C3 links, bei C4 und C5 unten. Schalter und Poti liegen in ihren Rechtecken, die drei Stifte des Potis unten. Beide Kabelstecker öffnen sich zum nahen Platinenrand.
-   - **Buchsenplatine:** Der Strich von D1 bis D4 passt zur Markierung auf der Platine. Die Kombibuchsen zeigen nach oben, die XLR- und Klinkenbuchsen nach unten, jeweils über den Rand hinaus. Beide Kabelstecker öffnen sich zu ihrem Schlitz.
+   - **Schalterplatine:** Plus bei C2 und C3 links, bei C4 und C5 unten. Schalter und Poti liegen in ihren Rechtecken, die drei Stifte des Potis unten. Beide Kabelstecker öffnen sich nach oben zu ihrem Schlitz.
+   - **Buchsenplatine:** Der Strich von D1 bis D4 passt zur Markierung auf der Platine. Die Kombibuchsen zeigen nach oben, die XLR- und Klinkenbuchsen nach unten, jeweils über den Rand hinaus. Beide Kabelstecker öffnen sich nach oben zu ihrem Schlitz.
 
 ## Gehäuse bei JLCCNC
 

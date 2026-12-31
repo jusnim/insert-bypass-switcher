@@ -10,6 +10,7 @@ def lies(datei):
         if r[0]=='H': o['holes'].append(xy(f.GetPosition())); continue
         o['pos'][r]=(*xy(f.GetPosition()),f.GetOrientationDegrees(),k); o['pads'][r]=[(*xy(q.GetPosition()),round(mm(q.GetDrillSize().x),2)) for q in f.Pads()]
         if r=='RV1': m=[xy(q.GetPosition()) for q in f.Pads() if q.GetNumber()=='MP']; o['shaft']=((m[0][0]+m[1][0])/2,(m[0][1]+m[1][1])/2)
+    eck=[xy(v) for d in b.GetDrawings() if d.GetLayer()==p.Edge_Cuts and d.GetShape()==p.SHAPE_T_SEGMENT for v in (d.GetStart(),d.GetEnd())]; o['ecke']=(min(x for x,y in eck if y<.01),min(y for x,y in eck if x<.01))   # Aussparung an beiden oberen Ecken: Breite, Hoehe
     for d in b.GetDrawings():   # Schlitze fuer die Folienkabel, als Rechteck auf Edge.Cuts
         if d.GetLayer()==p.Edge_Cuts and d.GetShape()==p.SHAPE_T_RECT: o['schlitze'].append(sorted((xy(d.GetStart()),xy(d.GetEnd()))))
     return o
